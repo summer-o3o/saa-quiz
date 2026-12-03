@@ -19,6 +19,7 @@ import { buildBank, canonicalMap, canonicalNumbers, loadSources, PDF_TOTAL, ROOT
 const errors: string[] = []
 const warns: string[] = []
 import { choiceProblems } from './choice-check.ts'
+import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-check.ts'
 const err = (m: string) => errors.push(m)
 
 const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4 }
@@ -92,6 +93,8 @@ function main() {
       if (l !== String.fromCharCode(65 + i)) err(`${tag}: 보기 순서가 A부터 차례대로가 아님 (${labels})`)
     })
     for (const msg of choiceProblems(q.choices)) err(`${tag}: ${msg}`)
+    const ko = hangulRatio(q.stem)
+    if (ko < 0.1) err(`${tag}: 문제 문장의 한글 비율 ${Math.round(ko * 100)}% (10% 미만 — 영어 원문이면 authored translation으로 번역)`)
     if (q.choices.length < 4) warns.push(`${tag}: 보기가 ${q.choices.length}개`)
     for (const a of q.answer) if (!labels.includes(a)) err(`${tag}: 정답 ${a}가 보기에 없음`)
     if (new Set(q.answer).size !== q.answer.length) err(`${tag}: 정답이 겹침`)
@@ -126,6 +129,8 @@ function main() {
 
   // 3) 진행 상황
   const canon = canonicalNumbers(src.dup)
+  const allow = (JSON.parse(readFileSync(join(ROOT, 'tools/duplicate-choices.json'), 'utf8')) as { allow: DupAllow[] }).allow
+  for (const msg of crossQuestionDuplicates(bank.questions, allow)) err(msg)
   const done = bank.questions.length
   console.log(`PDF 문제 ${src.raw.length}개 (Q1~Q${PDF_TOTAL}) · 중복 합침 ${bank.mergedCount}개 → 고유 ${canon.length}개`)
   console.log(`해설 완료 ${done}/${canon.length} · 실전 세트 준비 ${bank.sets.filter((s) => s.ready).length}/${bank.sets.length}`)

@@ -45,6 +45,8 @@ export const AuthoredSchema = z.object({
   fixes: z.array(z.tuple([z.string(), z.string()])).optional(),
   /** 보기가 그림이라 글자로 안 뽑힐 때, 그림에서 옮겨 적은 코드(JSON 등). 화면에서 코드 블록으로 보인다. */
   choiceCode: z.record(z.string(), z.string()).optional(),
+  /** PDF 문제·보기가 영어 원문일 때의 한국어 번역. 원문은 original로 따로 보관된다. */
+  translation: z.object({ stem: z.string(), choices: z.record(z.string(), z.string()) }).optional(),
 })
 export type Authored = z.infer<typeof AuthoredSchema>
 
@@ -127,7 +129,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
   const choiceImages = new Map(r.images.filter((i) => i.choice).map((i) => [i.choice!, i.src]))
   const choices = r.choices.map((c) => ({
     label: c.label,
-    text: fix(c.text),
+    text: a.translation?.choices[c.label] ?? fix(c.text),
     ...(a.choiceCode?.[c.label] ? { code: a.choiceCode[c.label] } : {}),
     ...(choiceImages.has(c.label) ? { image: choiceImages.get(c.label) } : {}),
   }))
@@ -165,7 +167,10 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     id: `q${n}`,
     order,
     numbers: members,
-    stem: fix(r.stem),
+    stem: a.translation ? a.translation.stem : fix(r.stem),
+    ...(a.translation
+      ? { original: { stem: fix(r.stem), choices: r.choices.map((c) => ({ label: c.label, text: fix(c.text) })) } }
+      : {}),
     choices,
     images,
     pick: a.answer.length,

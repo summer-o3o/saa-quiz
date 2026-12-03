@@ -499,7 +499,16 @@
     "sections": [19, 22],
     "notes": [
       "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
-    ]
+    ],
+    "translation": {
+      "stem": "회사가 AWS에서 멀티플레이어 게임 애플리케이션을 호스팅합니다. 회사는 애플리케이션이 1밀리초 미만의 지연 시간으로 데이터를 읽고, 과거 데이터에 대해 일회성 쿼리를 실행할 수 있기를 원합니다. 최소한의 운영 오버헤드로 이러한 요구 사항을 충족하는 솔루션은 무엇입니까?",
+      "choices": {
+        "A": "자주 액세스하는 데이터에 Amazon RDS를 사용합니다. 주기적으로 사용자 지정 스크립트를 실행하여 데이터를 Amazon S3 버킷으로 내보냅니다.",
+        "B": "데이터를 Amazon S3 버킷에 직접 저장합니다. 오래된 데이터를 장기 보관용 S3 Glacier Deep Archive로 옮기는 S3 수명 주기 정책을 구현합니다. Amazon Athena를 사용하여 Amazon S3의 데이터에 일회성 쿼리를 실행합니다.",
+        "C": "자주 액세스하는 데이터에 DynamoDB Accelerator(DAX)와 함께 Amazon DynamoDB를 사용합니다. DynamoDB 테이블 내보내기를 사용하여 데이터를 Amazon S3 버킷으로 내보냅니다. Amazon Athena를 사용하여 Amazon S3의 데이터에 일회성 쿼리를 실행합니다.",
+        "D": "자주 액세스하는 데이터에 Amazon DynamoDB를 사용합니다. Amazon Kinesis Data Streams로 스트리밍을 켭니다. Amazon Kinesis Data Firehose를 사용하여 Kinesis Data Streams에서 데이터를 읽습니다. 레코드를 Amazon S3 버킷에 저장합니다."
+      }
+    }
   },
   "362": {
     "answer": ["B", "E"],

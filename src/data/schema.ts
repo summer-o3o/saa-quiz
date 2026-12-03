@@ -42,6 +42,13 @@ export const QuestionSchema = z.object({
   numbers: z.array(z.number().int().min(1).max(725)).min(1),
   stem: z.string().min(10),
   choices: z.array(ChoiceSchema).min(3).max(8),
+  /** PDF가 영어 원문이라 번역해서 보여 줄 때, 번역 전 원문 (화면의 "영어 원문 보기") */
+  original: z
+    .object({
+      stem: z.string(),
+      choices: z.array(z.object({ label: z.string().regex(/^[A-H]$/), text: z.string() })),
+    })
+    .optional(),
   images: z.array(QImageSchema),
   /** 골라야 하는 보기 수 (= answer.length) */
   pick: z.number().int().min(1).max(3),

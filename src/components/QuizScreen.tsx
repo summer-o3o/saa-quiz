@@ -41,6 +41,21 @@ export function QuestionBody({ q, index, total }: { q: Question; index?: number;
       {q.images.map((img) => (
         <ZoomImage key={img.src} src={img.src} w={img.w} h={img.h} alt="문제 그림" className="mt-3" />
       ))}
+      {q.original && (
+        <details className="mt-3 rounded-xl bg-surface-2 px-4 py-2 text-sm">
+          <summary className="min-h-tap cursor-pointer content-center font-bold text-ink-2">영어 원문 보기</summary>
+          <div lang="en" className="pb-2 leading-relaxed text-ink-2">
+            <p className="whitespace-pre-line">{q.original.stem}</p>
+            <ul className="mt-2 space-y-1">
+              {q.original.choices.map((c) => (
+                <li key={c.label}>
+                  <b>{c.label}.</b> {c.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )}
       {q.pick > 1 && (
         <p className="mt-3 inline-flex rounded-full bg-primary-soft px-3 py-1 text-sm font-bold text-primary" role="note">
           {q.pick}개를 고르세요
