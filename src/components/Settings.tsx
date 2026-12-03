@@ -11,7 +11,8 @@ import { cx } from '../lib/cx'
 function Row({ label, desc, children }: { label: string; desc?: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3 first:border-t-0">
-      <div className="min-w-0 flex-1">
+      {/* 글자 칸에 최소 너비: 자리가 모자라면 오른쪽 조작 버튼이 다음 줄로 내려간다 (글자가 세로로 찌그러지지 않게) */}
+      <div className="min-w-0 flex-1 basis-[12rem]">
         <p className="font-semibold">{label}</p>
         {desc && <p className="text-sm text-muted">{desc}</p>}
       </div>
@@ -140,7 +141,7 @@ export function SettingsScreen() {
                       onClick={() => set({ examMinutes: m })}
                       className={cx('min-h-10 rounded-xl px-3 text-sm font-semibold', settings.examMinutes === m ? 'bg-bg shadow' : 'text-muted')}
                     >
-                      {m === EXAM_MINUTES_DEFAULT ? `${m}분 (기본)` : `${m}분 (영어 시험 연습용)`}
+                      {m === EXAM_MINUTES_DEFAULT ? `${m}분 (기본)` : `${m}분 (영어 시험용)`}
                     </button>
                   ))}
                 </div>

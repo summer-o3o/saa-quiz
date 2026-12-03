@@ -38,8 +38,11 @@ export function ChoiceCard({
   disabled,
   fun,
   multi,
+  reason,
 }: {
   choice: Choice;
+  /** 확인 뒤 이 보기가 왜 틀렸는지 (보기 바로 아래에 붙인다) */
+  reason?: string;
   mark: ChoiceMark;
   onClick?: () => void;
   disabled?: boolean;
@@ -117,6 +120,16 @@ export function ChoiceCard({
               )}
             >
               {mark === "wrong" ? "✕" : "✓"} {choice.label} {tag}
+            </span>
+          )}
+          {reason && (
+            <span
+              className={cx(
+                "mt-2 block border-t pt-2 text-[0.95rem] leading-relaxed",
+                mark === "wrong" ? "border-bad/25 text-bad-ink" : "border-line text-ink-2",
+              )}
+            >
+              → {reason}
             </span>
           )}
         </span>

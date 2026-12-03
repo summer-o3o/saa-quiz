@@ -73,7 +73,18 @@ export function QuestionTags({ q }: { q: Question }) {
  * 해설. picked를 주면 내가 고른 오답의 이유를 맨 위에 강조한다.
  * 순서: (PDF 정답과 다름 안내) → 내가 고른 오답이 틀린 이유 → 정답 이유 → 나머지 오답 이유 → 참고 → 공식 문서
  */
-export function ExplanationView({ q, picked, showTags = true }: { q: Question; picked?: string[]; showTags?: boolean }) {
+export function ExplanationView({
+  q,
+  picked,
+  showTags = true,
+  reasonsInline = false,
+}: {
+  q: Question
+  picked?: string[]
+  showTags?: boolean
+  /** 오답 이유를 보기 카드 아래에 이미 붙였으면 true: 여기서는 정답 이유·참고·문서만 */
+  reasonsInline?: boolean
+}) {
   const g = picked ? grade(q.answer, picked) : null
   const myWrong = g ? g.wrongPicks : []
   const restWrong = q.choices.filter((c) => !q.answer.includes(c.label) && !myWrong.includes(c.label))
@@ -88,7 +99,7 @@ export function ExplanationView({ q, picked, showTags = true }: { q: Question; p
         </div>
       )}
 
-      {myWrong.length > 0 && (
+      {!reasonsInline && myWrong.length > 0 && (
         <section className="rounded-2xl bg-bad-soft p-4" aria-label="내가 고른 보기가 틀린 이유">
           {myWrong.map((l) => (
             <div key={l} className="not-first:mt-3">
@@ -102,7 +113,7 @@ export function ExplanationView({ q, picked, showTags = true }: { q: Question; p
           )}
         </section>
       )}
-      {g && myWrong.length === 0 && g.missed.length > 0 && (
+      {g && (myWrong.length === 0 || (reasonsInline && g.hits.length > 0)) && g.missed.length > 0 && (
         <p className="rounded-2xl bg-bad-soft p-4 font-semibold text-bad-ink">
           {g.hits.length > 0 ? `맞힌 정답 ${g.hits.join(', ')} · ` : ''}놓친 정답 {g.missed.join(', ')}
         </p>
@@ -119,7 +130,7 @@ export function ExplanationView({ q, picked, showTags = true }: { q: Question; p
         </ul>
       </section>
 
-      {restWrong.length > 0 && (
+      {!reasonsInline && restWrong.length > 0 && (
         <section aria-label="오답 이유">
           <p className="font-bold text-ink-2">{myWrong.length > 0 ? '나머지 오답' : '오답 이유'}</p>
           <ul className="mt-1.5 space-y-2">

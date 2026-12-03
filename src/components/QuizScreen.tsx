@@ -234,7 +234,7 @@ export function QuizScreen({
         <p className="sr-only">{title}</p>
       </header>
 
-      <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-[60dvh] pt-2">
+      <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-48 pt-2">
         <div className="auto-cols">
           <div className="min-w-0">
             <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} />
@@ -247,6 +247,7 @@ export function QuizScreen({
                   fun
                   mark={markFor(c.label, q.answer, picked, !!checked)}
                   disabled={!!checked}
+                  reason={checked && !q.answer.includes(c.label) ? q.explanation.wrong[c.label] : undefined}
                   onClick={() => {
                     setPicked((p) => togglePick(p, c.label, q.pick))
                     feedback('tap', { sound: false, vibration: settings.vibration })
@@ -259,7 +260,7 @@ export function QuizScreen({
             <aside className="sticky top-20 min-w-0 space-y-4" aria-label="해설과 정보">
               {checked ? (
                 <div className="rounded-card bg-surface p-card">
-                  <ExplanationView q={q} picked={picked} />
+                  <ExplanationView q={q} picked={picked} reasonsInline />
                 </div>
               ) : (
                 <div className="space-y-4 rounded-card bg-surface p-card text-sm text-ink-2">
@@ -273,7 +274,10 @@ export function QuizScreen({
           )}
         </div>
         {!wide && checked && (
-          <div className="prose-q mt-6">
+          <div className="prose-q mt-6 space-y-4">
+            <section className="rounded-card bg-surface p-card" aria-label="해설">
+              <ExplanationView q={q} picked={picked} reasonsInline />
+            </section>
             <MemoField qid={q.id} />
           </div>
         )}
@@ -289,7 +293,6 @@ export function QuizScreen({
       {checked && (
         <ResultSheet
           q={q}
-          picked={picked}
           correct={checked.correct}
           phrase={phrase}
           noteMsg={noteMsg}
@@ -299,7 +302,6 @@ export function QuizScreen({
             setNoteMsg('오답노트에 넣었어요')
           }}
           onContinue={onContinue}
-          compact={wide}
           continueLabel={!endless && index + 1 >= ids.length ? '결과 보기' : '계속'}
         />
       )}
