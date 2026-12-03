@@ -1,0 +1,944 @@
+{
+  "_묶음": "5묶음 Q261~Q325",
+  "261": {
+    "answer": ["A", "C"],
+    "correct": [
+      "CloudFront가 기기별로 다른 콘텐츠 버전을 캐시하도록 설정해요(예: 기기 종류 헤더를 캐시 키에 포함).",
+      "Lambda@Edge가 User-Agent 헤더를 보고 사용자의 기기에 맞는 객체로 요청을 바꿔 보내요."
+    ],
+    "wrong": {
+      "B": "NLB는 4계층이라 호스트 헤더(HTTP)를 보고 라우팅하지 못해요.",
+      "D": "NLB는 호스트 기반 라우팅을 하지 못해요(ALB 기능).",
+      "E": "NLB는 경로 기반 라우팅도 하지 못해요(ALB 기능)."
+    },
+    "services": ["Amazon CloudFront", "Lambda@Edge"],
+    "sections": [15]
+  },
+  "262": {
+    "answer": ["A"],
+    "correct": [
+      "같은 리전의 두 VPC는 VPC 피어링으로 이으면 추가 장비 없이 사설 통신이 되고, 같은 AZ 안 트래픽은 요금도 없어요.",
+      "양쪽 라우팅 테이블에 경로를 넣고, ElastiCache 보안 그룹에서 앱 보안 그룹을 허용하면 돼요."
+    ],
+    "wrong": {
+      "B": "전송 VPC는 라우터 인스턴스 등을 따로 운영해야 해서 비싸고 복잡해요.",
+      "C": "피어링 연결에는 보안 그룹이 없어요. 규칙은 ElastiCache 쪽 보안 그룹에 걸어야 해요.",
+      "D": "전송 VPC는 비싸고, 보안 규칙도 ElastiCache 보안 그룹에 걸어야 해요."
+    },
+    "services": ["VPC 피어링", "Amazon ElastiCache", "보안 그룹"],
+    "sections": [27]
+  },
+  "263": {
+    "answer": ["A", "D"],
+    "correct": [
+      "ECS 클러스터를 만들고 Fargate 시작 유형으로 서비스를 배포하면 서버를 관리할 필요가 없어요.",
+      "원하는 태스크 수를 2 이상으로 두면 ECS가 여러 AZ에 나눠 띄우고, 하나가 죽으면 자동으로 다시 띄워요."
+    ],
+    "wrong": {
+      "B": "Kubernetes 제어 평면을 EC2에 직접 띄우면 관리할 인프라가 크게 늘어요.",
+      "C": "EC2 시작 유형은 컨테이너가 돌아갈 EC2 인스턴스를 직접 관리해야 해요.",
+      "E": "Kubernetes 작업자 노드를 EC2에 직접 운영하면 서버 관리가 필요해요."
+    },
+    "services": ["Amazon ECS", "AWS Fargate"],
+    "sections": [18]
+  },
+  "264": {
+    "answer": ["D"],
+    "correct": [
+      "ALB를 EC2 앞에 두면 ALB가 상태 확인(Health check)을 해서 정상 인스턴스로만 요청을 보내요.",
+      "Route 53은 ALB(별칭 레코드)만 가리키면 되니, 비정상 인스턴스 IP가 DNS 응답에 나올 일이 없어요."
+    ],
+    "wrong": {
+      "A": "단순 라우팅 정책 레코드에는 상태 확인을 연결할 수 없어요.",
+      "B": "장애 조치 라우팅은 기본·보조 두 대상 구성용이라 10개 이상 인스턴스에 고르게 나누지 못해요.",
+      "C": "CloudFront 원본에는 EC2마다 상태 확인을 붙이는 기능이 없고, 여러 인스턴스 부하 분산도 하지 않아요."
+    },
+    "services": ["Application Load Balancer", "Amazon Route 53"],
+    "sections": [8, 10]
+  },
+  "265": {
+    "answer": ["C"],
+    "correct": [
+      "CloudFront가 엣지에서 HTTPS 콘텐츠를 내보내 전송 시간이 가장 짧아요.",
+      "ALB만 퍼블릭으로 두고 EC2는 프라이빗 서브넷에 숨기면 인터넷에서 EC2에 바로 닿을 수 없어 가장 안전해요."
+    ],
+    "wrong": {
+      "A": "EC2를 퍼블릭 서브넷에 두면 인터넷에 노출돼 덜 안전해요.",
+      "B": "프라이빗 서브넷의 EC2는 CloudFront가 원본으로 직접 닿을 수 없어요. 원본은 ALB여야 해요.",
+      "D": "EC2를 퍼블릭으로 노출하고 원본으로 직접 쓰면 ALB의 고가용성도 활용하지 못해요."
+    },
+    "services": ["Amazon CloudFront", "Application Load Balancer"],
+    "sections": [15, 8]
+  },
+  "266": {
+    "answer": ["A"],
+    "correct": [
+      "Global Accelerator는 AWS 전용망으로 사용자를 가장 가까운 정상 리전의 ALB로 보내 지연 시간을 줄여요.",
+      "엔드포인트 상태를 계속 확인해서 비정상이면 몇 초 안에 다른 정상 엔드포인트로 트래픽을 돌려요."
+    ],
+    "wrong": {
+      "B": "게임 트래픽은 캐시할 수 없는 실시간 요청이라 CloudFront 캐시가 도움이 안 돼요.",
+      "C": "S3를 원본으로 두면 게임 서버(EC2)로 가지 않고, 정적 파일만 내보내요.",
+      "D": "DynamoDB와 DAX는 데이터 저장소 성능 문제라 상태 모니터링과 트래픽 전환을 하지 못해요."
+    },
+    "services": ["AWS Global Accelerator", "Application Load Balancer"],
+    "sections": [15]
+  },
+  "267": {
+    "answer": ["D"],
+    "correct": [
+      "Kinesis Data Firehose는 데이터를 받아 Parquet로 바꾸고 암호화해서 S3에 저장해 줘요(서버 관리 없음).",
+      "Kinesis Data Analytics로 흘러가는 데이터를 거의 실시간으로 SQL 분석해요."
+    ],
+    "wrong": {
+      "A": "Kinesis Data Streams는 S3에 직접 저장하지 못하고, Lambda로 데이터를 다시 보내는 단계가 불필요해요.",
+      "B": "EMR 클러스터를 운영해야 하고, Data Streams가 S3에 직접 저장하지도 못해요.",
+      "C": "EMR 클러스터는 관리할 게 많아 Data Analytics보다 운영 오버헤드가 커요."
+    },
+    "notes": [
+      "Kinesis Data Firehose는 지금 Amazon Data Firehose, Kinesis Data Analytics는 Amazon Managed Service for Apache Flink라는 이름으로 바뀌었어요."
+    ],
+    "services": ["Amazon Kinesis Data Firehose", "Amazon Kinesis Data Analytics"],
+    "sections": [17, 22]
+  },
+  "268": {
+    "answer": ["B"],
+    "correct": [
+      "RDS 프록시(RDS Proxy)는 앱과 DB 사이에서 연결을 모아 다시 써서, 연결이 몰릴 때 생기는 지연과 끊김을 줄여요.",
+      "앱은 접속 주소만 프록시로 바꾸면 돼서 아키텍처 변경이 거의 없어요."
+    ],
+    "wrong": {
+      "A": "ElastiCache도 읽기 성능을 높이지만, 앱에 캐시 읽기·쓰기 로직을 새로 넣어야 해서 변경이 커요.",
+      "C": "Lambda로 옮기면 앱 구조를 크게 바꿔야 해요.",
+      "D": "DynamoDB로 옮기면 데이터 모델과 코드를 크게 바꿔야 해요."
+    },
+    "ambiguous": "문제의 원인이 '읽기 성능'이라 ElastiCache(A)나 읽기 전용 복제본을 고르는 의견도 많아요. 이 문제는 '변경 최소화'를 근거로 PDF 정답(B)을 따랐어요.",
+    "services": ["Amazon RDS Proxy"],
+    "sections": [9]
+  },
+  "269": {
+    "answer": ["C"],
+    "correct": [
+      "읽기 전용 복제본(Read replica)을 만들고 분석가 쿼리를 그쪽으로 보내면, 기본 DB는 웹 애플리케이션만 처리해요.",
+      "웹 애플리케이션은 고칠 게 없어요."
+    ],
+    "wrong": {
+      "A": "DynamoDB로 내보내면 SQL 쿼리를 그대로 쓸 수 없어요.",
+      "B": "ElastiCache는 캐시라 분석가가 SQL 쿼리를 돌리는 곳이 아니에요.",
+      "D": "Redshift로 복사하면 데이터 이동 파이프라인과 클러스터 운영이 필요해 변경이 커요."
+    },
+    "services": ["Amazon RDS", "읽기 전용 복제본"],
+    "sections": [9]
+  },
+  "270": {
+    "answer": ["A"],
+    "correct": [
+      "클라이언트 측 암호화(Client-side encryption)는 데이터를 올리기 '전에' 클라이언트에서 암호화해요.",
+      "HTTPS로 올리면 전송 중에도 암호화되고, S3에 도착할 때 이미 암호화된 상태라 조건을 모두 지켜요."
+    ],
+    "wrong": {
+      "B": "서버 측 암호화는 S3에 도착한 '뒤에' 암호화해서 '업로드되기 전에'라는 조건과 안 맞아요.",
+      "C": "SSE-S3 강제도 S3에 도착한 뒤 암호화하는 방식이에요.",
+      "D": "KMS 기본 암호화도 서버 측 암호화라 업로드 전 암호화가 아니에요."
+    },
+    "services": ["클라이언트 측 암호화", "Amazon S3"],
+    "sections": [14]
+  },
+  "271": {
+    "answer": ["C"],
+    "correct": [
+      "작업이 매일 같은 시간(오전 1시)에 시작하고 필요한 용량도 같으니, 예약된 조정(Scheduled scaling)으로 그 직전에 원하는 용량까지 미리 늘려요.",
+      "작업이 끝나면 다시 줄이는 예약을 두면 쓸데없는 비용이 없어요."
+    ],
+    "wrong": {
+      "A": "최소 용량을 늘리면 낮에도 인스턴스가 계속 켜져 있어 비용이 늘어요.",
+      "B": "최대 용량을 늘려도 확장 속도는 그대로라 1시간이 걸리는 문제가 남아요.",
+      "D": "한 번에 더 많이 늘려도 지표를 보고 반응하는 방식이라 여전히 늦게 따라가요."
+    },
+    "fixes": [
+      ["최대 용량은 '매일 밤", "최대 용량은 매일 밤"]
+    ],
+    "services": ["EC2 Auto Scaling", "예약된 조정"],
+    "sections": [8]
+  },
+  "272": {
+    "answer": ["B"],
+    "correct": [
+      "ALB를 원본으로 CloudFront를 두면 전 세계 엣지가 요청을 받아 AWS 전용망으로 빠르게 전달하고, 캐시할 수 있는 응답은 엣지에서 바로 줘요.",
+      "Accept-Language 헤더를 캐시 키에 넣으면 언어별로 다른 페이지를 따로 캐시해요. 기존 아키텍처는 그대로예요."
+    ],
+    "wrong": {
+      "A": "동적 웹 사이트는 S3로 옮길 수 없어요.",
+      "C": "API Gateway는 리전 안에서 동작해서 먼 지역 사용자의 지연 시간을 줄이지 못해요(엣지 최적화도 웹 사이트 전체용은 아님).",
+      "D": "여러 리전에 캐시 서버를 직접 만드는 건 '여러 지역에 다시 만들기 싫다'는 조건과 맞지 않아요."
+    },
+    "services": ["Amazon CloudFront", "Application Load Balancer"],
+    "sections": [15]
+  },
+  "273": {
+    "answer": ["B"],
+    "correct": [
+      "Aurora 글로벌 데이터베이스(Global Database)는 다른 리전에 보통 1초 안의 지연으로 데이터를 복제해 DR 리전 DB를 최신으로 유지해요.",
+      "웜 스탠바이(Warm standby)는 DR 리전에 작은 규모로 인프라를 늘 켜 두었다가 필요하면 키우는 방식이라 RTO가 파일럿 라이트보다 짧아요."
+    ],
+    "wrong": {
+      "A": "파일럿 라이트(Pilot light)는 핵심 DB만 켜 두고 나머지는 꺼 둬서, 복구할 때 띄우는 시간만큼 RTO가 길어요.",
+      "C": "RDS 다중 AZ는 같은 리전 안 고가용성이라 다른 리전 DR이 아니에요.",
+      "D": "RDS 다중 AZ는 다른 리전에 데이터를 복제하지 않아요."
+    },
+    "services": ["Aurora 글로벌 데이터베이스", "재해 복구"],
+    "sections": [28, 9]
+  },
+  "274": {
+    "answer": ["B"],
+    "correct": [
+      "AMI로 EC2를 백업해 보조 리전에 복사해 두면, 평소에는 AMI 저장 비용만 들어요.",
+      "장애 때 CloudFormation 템플릿으로 보조 리전에 인프라를 자동으로 만들면 4시간 안에 복구할 수 있어요."
+    ],
+    "wrong": {
+      "A": "Lambda와 사용자 지정 스크립트를 직접 만들고 관리해야 해서 CloudFormation보다 운영이 비효율적이에요.",
+      "C": "보조 리전에 인스턴스를 늘 켜 두면 평소 리소스를 많이 써요.",
+      "D": "다른 AZ에 늘 켜 두면 리소스를 쓰고, 리전 전체 장애에는 대비하지 못해요."
+    },
+    "services": ["Amazon EC2 AMI", "AWS CloudFormation", "재해 복구"],
+    "sections": [28, 29]
+  },
+  "275": {
+    "answer": ["C"],
+    "correct": [
+      "대상 추적 조정(Target tracking scaling)의 CPU 목표값을 낮추면 부하가 늘기 시작할 때 더 일찍 인스턴스를 늘려요.",
+      "휴지 기간(Cooldown)을 줄이면 연달아 빠르게 늘릴 수 있어서 아침 부하를 금방 따라잡고, 필요한 만큼만 늘어나 비용도 아껴요."
+    ],
+    "wrong": {
+      "A": "출근 직전에 20대로 바로 늘리면 실제로 필요 없는 시간에도 최대 용량을 켜 두게 돼 비용이 늘어요.",
+      "B": "단계 조정도 될 수 있지만, 목표값만 정하면 알아서 맞추는 대상 추적보다 설정이 복잡해요.",
+      "D": "최소·최대를 모두 20으로 고정하면 그 시간 동안 줄일 수 없어 비용이 가장 많이 들어요."
+    },
+    "ambiguous": "매일 같은 시간에 느려지므로 예약된 조정(A)이 낫다는 의견도 있어요. 이 문제는 '비용 최소화'를 근거로 PDF 정답(C)을 따랐어요.",
+    "services": ["EC2 Auto Scaling", "대상 추적 조정"],
+    "sections": [8]
+  },
+  "276": {
+    "answer": ["A", "D"],
+    "correct": [
+      "RDS for Oracle의 스토리지 자동 조정(Storage Auto Scaling)을 켜면 남은 공간이 적을 때 스토리지가 자동으로 늘어요.",
+      "Auto Scaling 그룹에 평균 CPU를 조정 지표로 주면 트래픽이 늘 때 EC2가 자동으로 늘어요."
+    ],
+    "wrong": {
+      "B": "Aurora는 Oracle을 지원하지 않아서 Oracle 전용 PL/SQL 기능을 쓸 수 없어요.",
+      "C": "경보만 걸면 알려 줄 뿐 자동으로 늘지 않아요.",
+      "E": "EC2 기본 지표에는 메모리가 없어서 에이전트를 따로 깔아야 하고, CPU 과부하 문제에는 CPU 지표가 맞아요."
+    },
+    "services": ["Amazon RDS", "스토리지 자동 조정", "EC2 Auto Scaling"],
+    "sections": [9, 8]
+  },
+  "277": {
+    "answer": ["D"],
+    "correct": [
+      "S3는 EFS Standard보다 GB당 저장 비용이 훨씬 싸요.",
+      "처리할 때만 파일을 EBS 볼륨으로 잠깐 옮겨 작업하면, 평소에는 싼 S3에 보관해서 전체 비용이 크게 줄어요."
+    ],
+    "wrong": {
+      "A": "Storage Gateway는 온프레미스에서 AWS 스토리지를 쓰게 하는 서비스라 AWS 안의 EC2에는 맞지 않아요.",
+      "B": "볼륨 게이트웨이도 온프레미스용이고, 저장 비용 문제를 풀지 못해요.",
+      "C": "계속 EFS에 저장하니 비싼 저장 비용이 그대로예요."
+    },
+    "services": ["Amazon S3", "Amazon EBS"],
+    "sections": [12, 7]
+  },
+  "278": {
+    "answer": ["B", "E"],
+    "correct": [
+      "DynamoDB는 계층 구조 데이터를 키 설계로 저장하고, 트래픽이 많아도 한 자릿수 밀리초로 응답해요. 매월 S3로 내보내면 Macie가 검사할 수 있어요.",
+      "Amazon Macie가 S3 데이터에서 재무 정보 같은 민감 데이터를 찾고, EventBridge→SNS로 이메일 알림을 보내요."
+    ],
+    "wrong": {
+      "A": "Redshift는 분석용 데이터 웨어하우스라 트래픽 많은 조회에 최소 지연 응답을 주기에 맞지 않아요.",
+      "C": "Lambda로 보내기만 하면 이메일 알림이 생기지 않아요. 이메일은 SNS가 보내요.",
+      "D": "Athena와 QuickSight 대시보드는 분석 도구라 민감 정보 감지·이메일 알림 요구를 채우지 못해요."
+    },
+    "services": ["Amazon DynamoDB", "Amazon Macie", "Amazon EventBridge", "Amazon SNS"],
+    "sections": [19, 26]
+  },
+  "279": {
+    "answer": ["A"],
+    "correct": [
+      "AWS Backup 백업 계획으로 매월 1일에 DynamoDB를 백업해요.",
+      "수명 주기 규칙으로 6개월 뒤 콜드 스토리지로 옮겨 비용을 줄이고, 보존 기간을 7년으로 두면 그 뒤 자동으로 지워져요."
+    ],
+    "wrong": {
+      "B": "DynamoDB 온디맨드 백업은 S3 버킷에 저장되는 게 아니라서 S3 수명 주기 정책을 쓸 수 없어요.",
+      "C": "스크립트 두 개를 직접 만들고 관리해야 하고, DynamoDB 자체 백업에는 콜드 스토리지 전환 기능이 없어요.",
+      "D": "DynamoDB CLI 백업 명령에는 콜드 스토리지 전환·만료 옵션이 없어요."
+    },
+    "services": ["AWS Backup", "Amazon DynamoDB"],
+    "sections": [28]
+  },
+  "280": {
+    "answer": ["B"],
+    "correct": [
+      "Athena는 S3에 있는 CloudFront 로그를 그대로 표준 SQL로 분석해요.",
+      "QuickSight는 Athena 결과를 대시보드와 그래프로 보여 주는 시각화 도구예요."
+    ],
+    "wrong": {
+      "A": "Glue는 데이터 카탈로그·ETL 서비스라 시각화를 하지 않아요.",
+      "C": "DynamoDB는 S3 로그를 SQL로 분석하는 도구가 아니고, Glue는 시각화를 하지 않아요.",
+      "D": "DynamoDB로는 S3의 로그 파일을 바로 쿼리할 수 없어요."
+    },
+    "services": ["Amazon Athena", "Amazon QuickSight"],
+    "sections": [22]
+  },
+  "281": {
+    "answer": ["A"],
+    "correct": [
+      "다중 AZ 배포는 대기 인스턴스에 동기 복제(Synchronous replication)를 해서, 커밋된 데이터는 이미 두 곳에 저장돼요.",
+      "그래서 장애가 나도 잃는 데이터가 거의 없어 RPO 1초 미만을 맞춰요."
+    ],
+    "wrong": {
+      "B": "RDS DB 인스턴스는 Auto Scaling으로 데이터를 복제하지 않아요.",
+      "C": "읽기 전용 복제본은 비동기 복제라 복제 지연만큼 데이터를 잃을 수 있어요.",
+      "D": "DMS CDC도 비동기라 지연이 생기고, 복구용 구성으로는 복잡해요."
+    },
+    "services": ["Amazon RDS", "다중 AZ 배포"],
+    "sections": [9, 28]
+  },
+  "282": {
+    "answer": ["B"],
+    "correct": [
+      "EC2 보안 그룹의 인바운드 소스를 ALB의 보안 그룹으로 지정하면, ALB에서 오는 트래픽만 들어와요.",
+      "같은 서브넷의 다른 리소스나 외부에서는 접근할 수 없어요."
+    ],
+    "wrong": {
+      "A": "인터넷에서 EC2 사설 IP로 바로 오는 경로를 만들 수 없고, 그러면 오히려 노출이 늘어요.",
+      "C": "EC2를 퍼블릭 서브넷으로 옮기면 인터넷에 노출돼 반대 방향이에요.",
+      "D": "ALB 보안 그룹을 모두 열면 EC2 접근 제한과 상관없고 보안만 약해져요."
+    },
+    "services": ["보안 그룹", "Application Load Balancer"],
+    "sections": [27, 8]
+  },
+  "283": {
+    "answer": ["D"],
+    "correct": [
+      "FSx for NetApp ONTAP은 같은 데이터를 NFS(Linux)와 SMB(Windows)로 동시에 제공하는 파일 시스템이에요.",
+      "두 앱이 같은 파일 시스템을 보니 동기화할 필요가 없고 코드도 바꾸지 않아요."
+    ],
+    "wrong": {
+      "A": "Lambda와 S3로 바꾸려면 두 앱 모두 코드를 크게 고쳐야 해요.",
+      "B": "FSx 파일 게이트웨이는 온프레미스에서 FSx for Windows를 캐시하는 장치이고 SMB만 지원해요. ECS로 옮기는 것도 변경이 커요.",
+      "C": "SQS로 데이터를 주고받으려면 두 앱 코드를 고쳐야 해요."
+    },
+    "services": ["Amazon FSx for NetApp ONTAP"],
+    "sections": [16]
+  },
+  "284": {
+    "answer": ["B"],
+    "correct": [
+      "Cost Explorer는 비용을 태그(예: 사용자·부서 태그)별로 묶어 보고서를 만들고 CSV로 내려받을 수 있어요.",
+      "따로 만들 것 없이 콘솔에서 바로 쓸 수 있어 가장 효율적이에요."
+    ],
+    "wrong": {
+      "A": "Athena를 쓰려면 비용 및 사용 보고서(CUR)를 S3에 받아 테이블을 만드는 준비가 필요해요.",
+      "C": "청구서 세부 정보는 서비스별 요약이라 사용자별로 나누기 어려워요.",
+      "D": "예산 알림은 임계값을 넘을 때 알리는 기능이라 사용자별 청구 보고서를 만들지 않아요."
+    },
+    "services": ["AWS Cost Explorer"],
+    "sections": [30]
+  },
+  "285": {
+    "answer": ["B"],
+    "correct": [
+      "API Gateway와 Lambda는 요청이 올 때만 요금을 내서, 한 달 100회 미만 방문이면 거의 무료예요.",
+      "Lambda가 양식 내용을 받아 SES로 이메일을 보내면 정적 S3 사이트에 서버 없이 연락처 양식을 붙일 수 있어요."
+    ],
+    "wrong": {
+      "A": "ECS 작업은 계속 실행돼 요금이 나오고, SES를 타사 이메일 공급자에 연결할 필요도 없어요.",
+      "C": "Lightsail 서버는 월 요금이 계속 나오고, WorkMail은 회사 메일함 서비스라 양식 처리용이 아니에요.",
+      "D": "EC2를 계속 켜 두면 요금이 나오고, LAMP 스택 관리도 필요해요."
+    },
+    "services": ["Amazon API Gateway", "AWS Lambda", "Amazon SES"],
+    "sections": [19, 30]
+  },
+  "286": {
+    "answer": ["C"],
+    "correct": [
+      "S3에는 새 파일이 올라갔지만 CloudFront 엣지가 예전 파일을 캐시하고 있어서 업데이트가 안 보여요.",
+      "CloudFront 캐시 무효화(Invalidation)를 하면 엣지가 S3에서 새 파일을 다시 가져와요."
+    ],
+    "wrong": {
+      "A": "ALB는 EC2 같은 서버로 트래픽을 나누는 것이라 캐시 문제와 관계없어요.",
+      "B": "DB 캐시를 추가해도 CloudFront가 예전 파일을 주는 문제는 그대로예요.",
+      "D": "SSL 인증서는 HTTPS 연결 문제이지 콘텐츠가 오래된 문제와는 관계없어요."
+    },
+    "services": ["Amazon CloudFront"],
+    "sections": [15]
+  },
+  "287": {
+    "answer": ["B"],
+    "correct": [
+      "SQL Server의 기본 백업·데이터 품질 서비스(DQS) 같은 기능을 모두 쓰려면 DB를 EC2에 직접 설치해야 해요. RDS는 일부 기능을 지원하지 않아요.",
+      "계층끼리 파일을 나눠 쓰는 데는 Windows용 SMB 공유 파일 시스템인 FSx for Windows File Server가 맞아요."
+    ],
+    "wrong": {
+      "A": "FSx 파일 게이트웨이는 온프레미스에서 FSx를 캐시하는 장치라 AWS 안의 계층 간 공유에는 맞지 않아요.",
+      "C": "RDS for SQL Server는 데이터 품질 서비스 같은 기능을 지원하지 않고, EFS는 Windows를 지원하지 않아요.",
+      "D": "RDS는 일부 SQL Server 기능을 못 쓰고, EBS 볼륨은 여러 인스턴스가 파일을 공유하는 용도가 아니에요."
+    },
+    "services": ["Amazon EC2", "Amazon FSx for Windows File Server"],
+    "sections": [16]
+  },
+  "288": {
+    "answer": ["C"],
+    "correct": [
+      "EFS는 Linux 서버 여러 대가 NFS로 동시에 마운트해 같은 파일을 쓰는 공유 파일 시스템이에요.",
+      "기존 앱은 파일 경로만 그대로 쓰면 돼서 코드를 바꾸지 않아요."
+    ],
+    "wrong": {
+      "A": "S3는 객체 스토리지라 앱이 파일 시스템처럼 쓰려면 코드를 바꿔야 해요.",
+      "B": "CloudFront는 콘텐츠 전송용이라 웹 서버가 쓰는 공유 파일 저장소가 아니에요.",
+      "D": "gp3 EBS 볼륨은 여러 인스턴스에 동시에 마운트할 수 없어요(다중 연결은 io1/io2만)."
+    },
+    "services": ["Amazon EFS"],
+    "sections": [7]
+  },
+  "289": {
+    "answer": ["B"],
+    "correct": [
+      "Lambda 실행 역할(Execution role)에 그 버킷만 읽을 수 있는 정책을 붙이면, 키 없이 임시 자격 증명으로 안전하게 접근해요.",
+      "필요한 버킷 하나로만 범위를 좁혀 최소 권한 원칙을 지켜요."
+    ],
+    "wrong": {
+      "A": "버킷 정책만으로는 누구에게 읽기를 줄지 정해야 하고, 보안 주체를 넓게 잡으면 다른 사람도 읽을 수 있어요.",
+      "C": "코드에 액세스 키를 넣으면 유출 위험이 커요.",
+      "D": "계정의 모든 버킷 읽기 권한은 필요 이상이라 최소 권한이 아니에요."
+    },
+    "services": ["AWS Lambda", "IAM 역할"],
+    "sections": [19, 4]
+  },
+  "290": {
+    "answer": ["C"],
+    "correct": [
+      "장기 약정이 없으니 예약 인스턴스는 빼고, 기본 용량은 온디맨드로 안정적으로 유지해요.",
+      "늘어나는 부분을 스팟 인스턴스로 채우면(혼합 인스턴스 그룹) 비용을 크게 아껴요."
+    ],
+    "wrong": {
+      "A": "전용 인스턴스는 하드웨어를 혼자 쓰는 비싼 옵션이에요.",
+      "B": "온디맨드만 쓰면 스팟을 섞을 때보다 비싸요.",
+      "D": "예약 인스턴스는 1~3년 약정이라 '장기 약정 없이'와 안 맞아요."
+    },
+    "services": ["스팟 인스턴스", "온디맨드 인스턴스", "EC2 Auto Scaling"],
+    "sections": [5, 8]
+  },
+  "291": {
+    "answer": ["A", "B"],
+    "correct": [
+      "서명된 URL(Signed URL)은 쿠키를 못 쓰는 사용자 지정 HTTP 클라이언트도 URL만으로 권한을 확인받게 해 줘요.",
+      "서명된 쿠키(Signed cookies)는 URL을 바꾸지 않고 쿠키로 권한을 확인해서, 하드코딩된 URL을 못 바꾸는 사용자에게 맞아요."
+    ],
+    "wrong": {
+      "C": "AWS AppSync는 GraphQL API 서비스라 CloudFront 콘텐츠 접근 제어와 관계없어요.",
+      "D": "CloudFront는 JWT를 기본으로 검증하지 않아요. 직접 검증 로직을 만들어야 해요.",
+      "E": "Secrets Manager는 비밀 값을 저장하는 곳이라 사용자 접근 제어 수단이 아니에요."
+    },
+    "services": ["Amazon CloudFront", "서명된 URL", "서명된 쿠키"],
+    "sections": [15]
+  },
+  "292": {
+    "answer": ["A", "B"],
+    "correct": [
+      "Kinesis Data Streams로 받고 Kinesis Data Analytics로 변환한 뒤 Firehose로 S3에 쓰는 흐름, 또는 MSK로 받고 Glue(스트리밍 ETL)로 변환해 S3에 쓰는 흐름 모두 실시간 스트림을 변환할 수 있어요.",
+      "S3에 저장된 결과는 Athena로 SQL 쿼리해요."
+    ],
+    "wrong": {
+      "C": "DMS는 데이터베이스 마이그레이션 도구라 여러 실시간 스트리밍 소스를 받는 데 맞지 않아요.",
+      "D": "RDS 쿼리 편집기는 RDS(Aurora) DB용이라 S3 데이터를 쿼리하지 못해요.",
+      "E": "RDS 쿼리 편집기로는 S3 데이터를 쿼리할 수 없어요."
+    },
+    "notes": [
+      "Kinesis Data Analytics는 지금 Amazon Managed Service for Apache Flink, Kinesis Data Firehose는 Amazon Data Firehose라는 이름으로 바뀌었어요."
+    ],
+    "services": ["Amazon Kinesis Data Streams", "Amazon MSK", "AWS Glue", "Amazon Athena"],
+    "sections": [17, 22]
+  },
+  "293": {
+    "answer": ["D"],
+    "correct": [
+      "저장 볼륨(Stored volumes) 게이트웨이는 모든 데이터를 온프레미스에 두고, 스냅샷으로 AWS에 비동기 백업해요.",
+      "전체 데이터를 로컬에서 쓸 수 있고, 백업은 자동으로 암호화돼 AWS로 전송돼요."
+    ],
+    "wrong": {
+      "A": "Snowball은 한 번 옮기는 장치라 계속되는 백업 솔루션이 아니에요.",
+      "B": "Snowball Edge도 일회성 이동용이라 지속 백업과 로컬 접근을 함께 주지 못해요.",
+      "C": "캐시 볼륨(Cached volumes)은 데이터를 S3에 두고 일부만 로컬에 캐시해서 '모든 데이터 로컬 접근'을 못 지켜요."
+    },
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
+    "services": ["AWS Storage Gateway", "볼륨 게이트웨이"],
+    "sections": [16]
+  },
+  "294": {
+    "answer": ["B"],
+    "correct": [
+      "S3용 게이트웨이 VPC 엔드포인트(Gateway endpoint)를 두면 EC2에서 S3로 가는 트래픽이 인터넷을 지나지 않고 AWS 내부망으로 가요.",
+      "라우팅 테이블에 경로만 추가되고 요금도 없어요."
+    ],
+    "wrong": {
+      "A": "프라이빗 호스팅 영역은 VPC 안의 DNS 이름을 관리할 뿐, S3로 가는 트래픽 경로를 바꾸지 않아요.",
+      "C": "NAT 게이트웨이는 인터넷 게이트웨이를 거쳐 공용 S3 엔드포인트로 나가서 '인터넷을 통과하지 않음'을 지키지 못해요.",
+      "D": "S3 버킷과 Site-to-Site VPN을 맺을 수는 없어요. VPN은 온프레미스와 VPC를 잇는 것이에요."
+    },
+    "mismatch": "PDF 정답(C, NAT 게이트웨이)은 트래픽이 인터넷 게이트웨이를 거쳐 나가서 조건을 어겨요. AWS 문서는 인터넷을 거치지 않고 S3에 접근하려면 게이트웨이 VPC 엔드포인트를 쓰라고 안내해요.",
+    "mismatchLinks": ["https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"],
+    "services": ["VPC 엔드포인트", "Amazon S3"],
+    "sections": [27]
+  },
+  "295": {
+    "answer": ["B"],
+    "correct": [
+      "S3 Object Lambda는 애플리케이션이 객체를 읽을 때 Lambda가 끼어들어 데이터를 바꿔서 돌려줘요.",
+      "원본은 한 벌만 S3에 두고, PII가 필요 없는 두 앱에는 PII를 지운 결과를 돌려주니 복사본을 관리할 필요가 없어요."
+    ],
+    "wrong": {
+      "A": "프록시 애플리케이션 계층을 직접 만들고 운영해야 해서 오버헤드가 커요.",
+      "C": "버킷 세 개에 따로 변환해 저장하면 데이터가 바뀔 때마다 세 곳을 맞춰야 하고 저장 비용도 늘어요.",
+      "D": "DynamoDB 테이블 세 개를 따로 관리해야 해서 오버헤드와 비용이 커요."
+    },
+    "notes": [
+      "S3 Object Lambda는 2025년 10월부터 새 고객이 쓸 수 없어요. 대신 Lambda와 API Gateway 등으로 직접 변환 계층을 만들어요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "services": ["S3 Object Lambda"],
+    "sections": [13]
+  },
+  "296": {
+    "answer": ["D"],
+    "correct": [
+      "VPC 피어링을 하려면 두 VPC의 CIDR이 겹치면 안 돼요. 10.0.1.0/24는 192.168.0.0/24와 겹치지 않아요.",
+      "VPC CIDR은 /16에서 /28 사이여야 해서, 보기 중 유효한 가장 작은 블록은 /24예요."
+    ],
+    "wrong": {
+      "A": "/32는 VPC CIDR로 쓸 수 없어요(가장 작은 크기는 /28).",
+      "B": "개발 VPC와 CIDR이 똑같아 겹치므로 피어링할 수 없어요.",
+      "C": "/32는 VPC CIDR로 쓸 수 없어요."
+    },
+    "services": ["Amazon VPC", "VPC 피어링"],
+    "sections": [27]
+  },
+  "297": {
+    "answer": ["B"],
+    "correct": [
+      "Auto Scaling 그룹을 기존 ALB 대상 그룹에 붙이고, ASGAverageCPUUtilization 50%를 목표로 대상 추적 조정을 설정해요.",
+      "평소에는 2~3대로 줄여 비용을 아끼고, CPU가 튀면 최대 6대까지 자동으로 늘려 충분한 CPU를 확보해요."
+    ],
+    "wrong": {
+      "A": "인스턴스를 줄이기만 하고 늘리지 못해서 급증 때 CPU가 부족해요.",
+      "C": "조정 정책이 없어서 인스턴스 수가 자동으로 바뀌지 않아요.",
+      "D": "사람이 이메일을 보고 직접 늘리고 줄이는 건 자동화가 아니에요."
+    },
+    "services": ["EC2 Auto Scaling", "대상 추적 조정", "Application Load Balancer"],
+    "sections": [8]
+  },
+  "298": {
+    "answer": ["C"],
+    "correct": [
+      "서브넷은 AZ 하나에만 속하니 각 AZ에 서브넷을 하나씩 만들고, Auto Scaling 그룹이 두 AZ에 EC2를 나눠 띄우게 해요.",
+      "DB 인스턴스를 다중 AZ로 바꾸면 다른 AZ의 대기 인스턴스로 자동 장애 조치돼요."
+    ],
+    "wrong": {
+      "A": "DB 인스턴스를 여러 네트워크에 연결한다고 고가용성이 생기지 않아요. 다중 AZ가 필요해요.",
+      "B": "서브넷 하나가 두 AZ에 걸칠 수 없어요.",
+      "D": "서브넷은 AZ를 넘어 확장할 수 없어요."
+    },
+    "services": ["EC2 Auto Scaling", "Amazon RDS", "서브넷"],
+    "sections": [8, 9, 27]
+  },
+  "299": {
+    "answer": ["B"],
+    "correct": [
+      "FSx for Lustre는 수백 대 Linux EC2가 함께 쓰는 고성능 파일 시스템이고, SSD 스토리지는 1밀리초 미만 지연과 높은 처리량을 줘요.",
+      "S3 버킷과 연결해 원시 데이터를 가져오고 결과를 내보낼 수 있어요."
+    ],
+    "wrong": {
+      "A": "ONTAP의 계층화 정책 ALL은 데이터를 바로 용량 풀(느린 계층)로 보내서 1밀리초 미만 지연을 지키지 못해요.",
+      "C": "HDD 스토리지는 SSD보다 지연이 길어서 1밀리초 미만 요구를 맞추기 어려워요.",
+      "D": "ONTAP도 빠르지만, 수백 대 HPC 인스턴스의 높은 병렬 처리량에는 Lustre가 더 맞아요."
+    },
+    "fixes": [
+      ["fila 시스템", "파일 시스템"]
+    ],
+    "services": ["Amazon FSx for Lustre", "Amazon S3"],
+    "sections": [16]
+  },
+  "300": {
+    "answer": ["C"],
+    "correct": [
+      "24시간 7일 계속 도는 앱은 EC2 예약 인스턴스로 약정하면 크게 할인받아요.",
+      "Aurora는 스토리지가 자동으로 늘어나서 계속 커지는 DB에 맞고, Aurora 예약 인스턴스로 DB 비용도 줄여요."
+    ],
+    "wrong": {
+      "A": "스팟 인스턴스는 회수될 수 있어 늘 돌아야 하는 앱에 맞지 않고, DB를 S3로 옮길 수도 없어요.",
+      "B": "늘 켜 둘 DB를 온디맨드로 쓰면 예약보다 비싸요.",
+      "D": "늘 도는 앱 계층을 온디맨드로 쓰면 예약보다 비싸요."
+    },
+    "services": ["예약 인스턴스", "Amazon Aurora"],
+    "sections": [5, 9]
+  },
+  "301": {
+    "answer": ["C"],
+    "correct": [
+      "DataSync는 Windows 파일 서버(SMB)에서 FSx for Windows File Server로 데이터를 빠르게 옮겨요.",
+      "작업마다 대역폭 한도를 정할 수 있어 다른 부서에 주는 영향을 줄여요. 1Gbps로 30TB는 5일 안에 옮길 수 있어요."
+    ],
+    "wrong": {
+      "A": "Snowcone은 용량이 작아 30TB를 담으려면 여러 대가 필요하고, 장치를 보내고 받는 시간도 걸려요.",
+      "B": "FSx 파일 게이트웨이는 온프레미스에서 FSx를 캐시해 쓰는 장치라 마이그레이션 도구가 아니에요.",
+      "D": "Transfer Family는 SFTP·FTP 서버 서비스라 FSx로 대량 데이터를 옮기는 데 맞지 않아요."
+    },
+    "notes": ["Snowcone은 2024년 11월부터 새 주문을 받지 않아요. 시험에는 여전히 나올 수 있어요."],
+    "services": ["AWS DataSync", "Amazon FSx for Windows File Server"],
+    "sections": [28, 16]
+  },
+  "302": {
+    "answer": ["A", "C"],
+    "correct": [
+      "Elastic Transcoder로 원시 영상을 모바일에 맞는 작은 형식으로 바꾸면 버퍼링이 줄어요.",
+      "CloudFront로 영상을 엣지에 캐시해 내보내면 성능과 확장성이 좋아지고, 둘 다 관리형이라 운영 오버헤드가 적어요."
+    ],
+    "wrong": {
+      "B": "리전마다 복제해도 큰 원시 파일 문제는 그대로이고, 사용자를 가까운 버킷으로 보내는 장치도 없어요.",
+      "D": "EC2 Auto Scaling 그룹으로 직접 캐시 서버를 운영하면 오버헤드가 커요.",
+      "E": "변환 서버를 EC2로 직접 운영하면 관리할 게 많아요."
+    },
+    "notes": [
+      "Amazon Elastic Transcoder는 2025년 11월에 서비스가 종료됐어요. 대신 AWS Elemental MediaConvert를 써요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "fixes": [
+      ["AW'S 지역", "AWS 지역"],
+      ["Auto Sealing", "Auto Scaling"]
+    ],
+    "services": ["Amazon CloudFront", "Amazon Elastic Transcoder"],
+    "sections": [15, 30]
+  },
+  "303": {
+    "answer": ["D"],
+    "correct": [
+      "ECS 서비스의 작업 수는 Application Auto Scaling으로 늘리고 줄여요.",
+      "대상 추적 정책으로 CPU·메모리 목표값을 정하면 트래픽이 많을 때 작업을 늘리고, 줄면 작업을 줄여 비용을 아껴요."
+    ],
+    "wrong": {
+      "A": "Fargate에는 관리할 EC2가 없어서 EC2 Auto Scaling이 맞지 않고, 과거 패턴 기반 예약은 예상 밖 트래픽을 놓쳐요.",
+      "B": "Lambda로 직접 조정 로직을 만들어야 해서 번거로워요.",
+      "C": "Fargate 작업은 EC2 Auto Scaling으로 조정하지 않아요."
+    },
+    "services": ["Amazon ECS", "AWS Fargate", "Application Auto Scaling"],
+    "sections": [18]
+  },
+  "304": {
+    "answer": ["A"],
+    "correct": [
+      "DataSync는 리전 사이의 NFS 파일 시스템(EFS 등) 간에 데이터를 자동으로 빠르고 안전하게 옮겨요.",
+      "일정을 걸어 정기적으로 동기화할 수 있어 운영 오버헤드가 적어요."
+    ],
+    "wrong": {
+      "B": "Snowball은 물리 장치라 정기적으로 리전 간 데이터를 주고받는 데 맞지 않아요.",
+      "C": "EC2 SFTP 서버를 직접 운영하고 전송을 챙겨야 해요.",
+      "D": "DMS는 데이터베이스를 옮기는 서비스라 NFS 파일 전송에 맞지 않아요."
+    },
+    "services": ["AWS DataSync"],
+    "sections": [28]
+  },
+  "305": {
+    "answer": ["C"],
+    "correct": [
+      "FSx for Windows File Server는 SMB 프로토콜을 지원하는 완전관리형 공유 파일 시스템이에요.",
+      "게임 애플리케이션 서버들이 같은 파일 시스템에 연결해 데이터를 함께 써요."
+    ],
+    "wrong": {
+      "A": "DataSync는 데이터를 옮기는 도구라 마운트할 공유 파일 시스템을 만들지 않아요.",
+      "B": "EC2에 Windows 파일 공유를 직접 설치하면 완전관리형이 아니에요.",
+      "D": "S3는 SMB로 마운트하는 파일 시스템이 아니에요."
+    },
+    "services": ["Amazon FSx for Windows File Server"],
+    "sections": [16]
+  },
+  "306": {
+    "answer": ["A"],
+    "correct": [
+      "클러스터 배치 그룹(Cluster placement group)은 인스턴스를 같은 AZ 안에서 가까이 붙여 지연 시간이 가장 짧고 네트워크 처리량이 높아요.",
+      "같은 AZ 안 통신이라 AZ 간 데이터 전송 요금도 없어요."
+    ],
+    "wrong": {
+      "B": "여러 AZ에 나누면 AZ 간 전송 요금이 생기고 지연도 늘어요. 파티션 배치 그룹은 장애 격리용이에요.",
+      "C": "여러 AZ로 띄우면 AZ 간 전송 요금이 생기고 지연이 늘어요.",
+      "D": "단계 조정도 여러 AZ에 띄워서 같은 문제가 있어요."
+    },
+    "services": ["배치 그룹"],
+    "sections": [6]
+  },
+  "307": {
+    "answer": ["D"],
+    "correct": [
+      "캐시 볼륨(Cached volumes) 게이트웨이는 데이터를 S3에 저장하고, 최근에 쓴 데이터만 로컬에 캐시해요.",
+      "iSCSI 볼륨으로 붙어서 앱은 그대로 쓰고, 온프레미스 스토리지를 늘릴 필요가 줄어요."
+    ],
+    "wrong": {
+      "A": "S3 파일 게이트웨이는 NFS·SMB 파일 공유라 iSCSI 블록 스토리지가 아니에요.",
+      "B": "테이프 게이트웨이는 백업용 가상 테이프라 앱 서버의 iSCSI 스토리지 대체가 아니에요.",
+      "C": "저장 볼륨은 모든 데이터를 로컬에 둬서 온프레미스 스토리지를 계속 늘려야 해요."
+    },
+    "services": ["AWS Storage Gateway", "볼륨 게이트웨이"],
+    "sections": [16]
+  },
+  "308": {
+    "answer": ["B", "D"],
+    "correct": [
+      "통합 결제 계정(관리 계정)에서 Trusted Advisor를 보면 조직 전체 계정의 RDS 권장 사항을 한 번에 확인할 수 있어요.",
+      "'RDS 유휴 DB 인스턴스' 검사는 거의 안 쓰는 DB를 찾아 줘서 꺼 두거나 지워 비용을 줄일 수 있어요."
+    ],
+    "wrong": {
+      "A": "계정마다 따로 들어가 확인하면 번거로워요.",
+      "C": "예약 인스턴스 최적화 검사는 오래 쓸 인스턴스에 맞는데, 90일만 쓰는 인스턴스는 예약(1~3년)이 맞지 않아요.",
+      "E": "Redshift 검사는 RDS 비용과 관계없어요."
+    },
+    "services": ["AWS Trusted Advisor", "AWS Organizations"],
+    "sections": [30]
+  },
+  "309": {
+    "answer": ["A"],
+    "correct": [
+      "S3 Storage Lens의 고급 활동 지표는 버킷별 요청 수 같은 접근 패턴을 대시보드로 보여 줘요.",
+      "켜기만 하면 되니 거의 안 쓰는 버킷을 찾는 데 운영 오버헤드가 가장 적어요."
+    ],
+    "wrong": {
+      "B": "S3 콘솔 대시보드만으로는 버킷 접근 패턴을 자세히 볼 수 없어요.",
+      "C": "BucketSizeBytes는 크기 지표라 얼마나 자주 접근하는지 알려 주지 않아요.",
+      "D": "CloudTrail 데이터 이벤트를 켜고 로그를 분석하는 건 비용과 작업이 많이 들어요."
+    },
+    "services": ["S3 Storage Lens"],
+    "sections": [13]
+  },
+  "310": {
+    "answer": ["B"],
+    "correct": [
+      "S3를 원본으로 CloudFront를 두면 북미·유럽 고객이 가까운 엣지에서 빠르게 받아요.",
+      "S3에서 CloudFront로 가는 전송은 무료이고 CloudFront 송신 요금이 S3 직접 송신보다 싸서 비용이 줄어요. 접근 제어는 CloudFront 서명된 URL로 해요."
+    ],
+    "wrong": {
+      "A": "Transfer Acceleration은 추가 요금이 붙어 비용이 오히려 늘어요.",
+      "C": "버킷을 하나 더 두면 복제와 저장 비용이 늘어요.",
+      "D": "웹 앱이 파일을 직접 흘려보내면 EC2와 전송 비용이 늘고 성능도 나빠져요."
+    },
+    "services": ["Amazon CloudFront", "서명된 URL"],
+    "sections": [15]
+  },
+  "311": {
+    "answer": ["C"],
+    "correct": [
+      "SNS 주제 하나에 견적 유형별 SQS 대기열을 구독시키고, 메시지 필터링(Message filtering)으로 유형에 맞는 대기열로만 보내요.",
+      "SQS는 메시지를 최대 14일 보관해서 24시간 안에 처리하는 동안 잃어버리지 않고, 둘 다 관리형이라 유지 보수가 적어요."
+    ],
+    "wrong": {
+      "A": "Kinesis 스트림을 여러 개 운영하고 KCL 애플리케이션을 관리해야 해서 유지 보수가 많아요.",
+      "B": "SNS는 메시지를 보관하지 않아 Lambda가 실패하면 견적을 잃을 수 있고, 유형마다 주제·함수를 만들어야 해요.",
+      "D": "OpenSearch는 검색 저장소라 메시지 처리 대기열로 쓰기에 맞지 않고 비용도 커요."
+    },
+    "services": ["Amazon SNS", "Amazon SQS", "메시지 필터링"],
+    "sections": [17]
+  },
+  "312": {
+    "answer": ["B"],
+    "correct": [
+      "AWS Backup 백업 계획에 EC2 인스턴스를 리소스로 넣으면 인스턴스 설정과 붙어 있는 모든 EBS 볼륨을 함께(AMI로) 백업해요.",
+      "백업 계획에 다른 리전 복사 규칙을 넣으면 다른 리전에서도 복구할 수 있어요."
+    ],
+    "wrong": {
+      "A": "Lambda 코드를 직접 만들고 관리해야 하고, EBS 스냅샷만으로는 인스턴스 구성이 백업되지 않아요.",
+      "C": "EBS 볼륨만 백업하면 데이터는 남지만 EC2 인스턴스 구성은 백업되지 않아요.",
+      "D": "다른 AZ로 복사하면 다른 리전 복구 요구를 못 맞추고, 직접 코드도 관리해야 해요."
+    },
+    "services": ["AWS Backup"],
+    "sections": [28]
+  },
+  "313": {
+    "answer": ["C"],
+    "correct": [
+      "CloudFront로 콘텐츠를 전 세계에 빠르게 전달해 수백만 사용자로 확장할 수 있어요.",
+      "서명된 URL(Signed URL)로 승인된 사용자만 콘텐츠를 볼 수 있게 제한해요."
+    ],
+    "wrong": {
+      "A": "퍼블릭 버킷이면 누구나 볼 수 있어 '승인된 사용자'로 제한하지 못해요. KMS 키로 스트리밍하는 방식도 아니에요.",
+      "B": "수백만 모바일 사용자와 IPsec VPN을 맺는 건 현실적이지 않아요.",
+      "D": "Client VPN도 수백만 사용자에게 콘텐츠를 나눠 주는 용도가 아니에요."
+    },
+    "services": ["Amazon CloudFront", "서명된 URL"],
+    "sections": [15]
+  },
+  "314": {
+    "answer": ["B"],
+    "correct": [
+      "Aurora Serverless(MySQL 호환)는 인스턴스 유형을 고르지 않아도 부하에 맞춰 용량이 자동으로 늘고 줄어요.",
+      "가끔만 쓰면 비용이 적고, 사용자가 늘어도 자동으로 따라가요."
+    ],
+    "wrong": {
+      "A": "일반 Aurora MySQL은 인스턴스 클래스를 골라야 해요.",
+      "C": "Redshift Spectrum은 S3 데이터를 분석하는 기능이라 영업용 MySQL DB를 대신하지 못해요.",
+      "D": "RDS for MySQL은 인스턴스 유형을 골라야 해요."
+    },
+    "services": ["Amazon Aurora Serverless"],
+    "sections": [9]
+  },
+  "315": {
+    "answer": ["D"],
+    "correct": [
+      "Amazon Inspector는 EC2의 소프트웨어 취약점과 네트워크 노출을 계속 스캔해서 결과(Findings)를 만들어요.",
+      "Lambda로 결과를 모아 보고서를 만들고 보내는 것을 자동화할 수 있어요."
+    ],
+    "wrong": {
+      "A": "AWS Shield는 DDoS 방어 서비스라 취약점을 스캔하지 않아요.",
+      "B": "Amazon Macie는 S3의 민감 데이터를 찾는 서비스예요.",
+      "C": "GuardDuty는 로그로 위협 활동을 감지하는 서비스라 소프트웨어 취약점을 스캔하지 않아요."
+    },
+    "notes": ["지금의 Amazon Inspector는 별도 Inspector 에이전트 대신 Systems Manager 에이전트(또는 에이전트 없는 스캔)를 써요."],
+    "services": ["Amazon Inspector"],
+    "sections": [26]
+  },
+  "316": {
+    "answer": ["C"],
+    "correct": [
+      "SQS 메시지를 Lambda가 처리하게 바꾸면 메시지가 있을 때만 실행되고 그만큼만 요금을 내요.",
+      "메시지가 늘면 Lambda가 동시 실행을 늘려 자동으로 따라가요."
+    ],
+    "wrong": {
+      "A": "인스턴스를 키우면 비용이 오히려 늘고, 메시지 증가에 자동으로 맞추지도 못해요.",
+      "B": "인스턴스를 꺼 버리면 메시지가 올 때 처리하지 못하고, 늘어나는 메시지에도 대응하지 못해요.",
+      "D": "Run Command는 EC2에서 명령을 실행하는 도구라 인스턴스 비용이 그대로이고 자동 확장도 아니에요."
+    },
+    "services": ["AWS Lambda", "Amazon SQS"],
+    "sections": [20, 17]
+  },
+  "317": {
+    "answer": ["A"],
+    "correct": [
+      "Glue ETL 작업은 서버 없이 CSV를 읽어 변환하고 Redshift에 넣어 줘요.",
+      "일정에 따라 자동으로 돌리면 COTS 앱이 Redshift에서 바로 SQL로 분석할 수 있어요."
+    ],
+    "wrong": {
+      "B": "EC2와 스크립트를 직접 운영해야 하고, .sql 파일은 COTS 앱이 분석하는 Redshift·S3 데이터 형식이 아니에요.",
+      "C": "COTS 앱은 Redshift와 S3만 쓸 수 있어서 DynamoDB에 넣으면 쓸 수 없어요.",
+      "D": "EMR 클러스터를 매주 띄우는 건 관리할 게 많고, 주 단위라 데이터가 늦게 반영돼요."
+    },
+    "services": ["AWS Glue", "Amazon Redshift"],
+    "sections": [22]
+  },
+  "318": {
+    "answer": ["A", "D"],
+    "correct": [
+      "CloudTrail은 누가 언제 인스턴스를 만들고 보안 그룹을 고쳤는지 API 호출을 기록해 감사할 수 있게 해요.",
+      "AWS Config는 리소스 구성과 변경 이력을 추적하고, 규칙으로 허용하지 않은 인스턴스 유형이나 보안 그룹 설정을 찾아 줘요."
+    ],
+    "wrong": {
+      "B": "Data Lifecycle Manager는 EBS 스냅샷·AMI를 관리하는 기능이라 변경 추적과 관계없어요.",
+      "C": "Trusted Advisor는 모범 사례 점검이라 누가 무엇을 바꿨는지 추적하지 않아요.",
+      "E": "CloudFormation으로 되돌리는 건 복구일 뿐 변경을 추적·감사하지 않아요."
+    },
+    "services": ["AWS CloudTrail", "AWS Config"],
+    "sections": [24]
+  },
+  "319": {
+    "answer": ["A"],
+    "correct": [
+      "Systems Manager Session Manager는 SSH 키 없이 IAM 권한으로 인스턴스에 접속하게 해 줘요.",
+      "인바운드 SSH 포트를 열 필요도 없고, 접속 기록도 남아 관리 오버헤드가 가장 적어요."
+    ],
+    "wrong": {
+      "B": "STS는 AWS 임시 자격 증명을 주는 서비스라 SSH 키를 만들지 않아요.",
+      "C": "배스천에 공유 SSH 키를 남기면 '모든 공유 키 제거' 지시를 어겨요.",
+      "D": "Cognito와 Lambda로 임시 키 시스템을 직접 만들면 관리할 게 많아요."
+    },
+    "services": ["AWS Systems Manager Session Manager"],
+    "sections": [30]
+  },
+  "320": {
+    "answer": ["A"],
+    "correct": [
+      "Kinesis Data Streams에 데이터를 넣으면 여러 AZ에 저장돼, EC2가 재부팅돼도 데이터가 사라지지 않아요.",
+      "Kinesis Data Analytics로 흘러가는 데이터를 거의 실시간으로 SQL 쿼리할 수 있어요."
+    ],
+    "wrong": {
+      "B": "Firehose는 데이터를 모아(버퍼링) 보내서 Redshift에 들어가기까지 시간이 걸리고, 이 문제의 정답 기준으로는 A가 더 실시간이에요.",
+      "C": "인스턴스 스토어는 인스턴스가 멈추면 데이터가 사라져서 손실을 막지 못해요.",
+      "D": "Redis 채널(Pub/Sub)은 메시지를 보관하지 않아서 구독자가 없으면 데이터가 사라지고 쿼리도 못 해요."
+    },
+    "notes": ["Kinesis Data Analytics는 지금 Amazon Managed Service for Apache Flink라는 이름으로 바뀌었어요."],
+    "services": ["Amazon Kinesis Data Streams", "Amazon Kinesis Data Analytics"],
+    "sections": [17]
+  },
+  "321": {
+    "answer": ["D"],
+    "correct": [
+      "버킷 정책으로 x-amz-server-side-encryption 헤더가 없는 PutObject 요청을 거부하면, 서버 측 암호화를 요청한 업로드만 받아요.",
+      "헤더가 없는 업로드는 거부되니 모든 객체가 암호화된 채로 저장돼요."
+    ],
+    "wrong": {
+      "A": "x-amz-acl은 객체 접근 권한(ACL) 헤더라 암호화와 관계없어요.",
+      "B": "ACL을 private로 강제해도 객체가 암호화되지는 않아요.",
+      "C": "aws:SecureTransport는 HTTPS(전송 중 암호화)만 강제하고, 저장된 객체의 암호화는 보장하지 않아요."
+    },
+    "notes": ["2023년 1월부터 S3는 새로 올라오는 모든 객체를 기본으로 SSE-S3로 암호화해요. 시험에서는 여전히 이 헤더 강제 방식이 정답으로 나와요."],
+    "services": ["S3 버킷 정책", "S3 서버 측 암호화"],
+    "sections": [14]
+  },
+  "322": {
+    "answer": ["C"],
+    "correct": [
+      "이미지가 올라오면 썸네일 작업을 SQS 대기열에 넣고, 사용자에게는 바로 '받았어요' 응답을 보내요.",
+      "썸네일 계층은 대기열에서 메시지를 꺼내 60초 걸려도 따로 처리하니, 계층끼리 비동기로 이어져요."
+    ],
+    "wrong": {
+      "A": "Lambda가 썸네일 생성과 알림을 한 번에 하면 사용자는 썸네일이 끝날 때까지 기다려야 해요.",
+      "B": "Step Functions가 썸네일 완료 뒤에 알리면 '원본 수신'을 빨리 알려 주지 못해요.",
+      "D": "썸네일이 끝난 뒤 푸시 알림을 보내면 사용자는 여전히 늦게 알림을 받아요."
+    },
+    "services": ["Amazon SQS"],
+    "sections": [17]
+  },
+  "323": {
+    "answer": ["B"],
+    "correct": [
+      "API Gateway가 배지 판독기의 HTTPS 메시지를 받는 엔드포인트가 되고, Lambda가 메시지를 처리해요.",
+      "결과를 DynamoDB에 저장하면 보안 팀이 분석할 수 있고, 모두 여러 AZ에서 도는 관리형이라 가용성이 높아요."
+    ],
+    "wrong": {
+      "A": "EC2 한 대는 단일 장애 지점이라 가용성이 낮고 서버 관리도 필요해요.",
+      "C": "Route 53은 DNS라 HTTPS 메시지를 Lambda로 전달하지 못해요.",
+      "D": "S3 게이트웨이 엔드포인트는 VPC 안에서만 쓰여서 온프레미스 센서가 VPN을 거쳐 직접 쓰는 경로로 쓰기 어렵고, 메시지 처리 단계도 없어요."
+    },
+    "services": ["Amazon API Gateway", "AWS Lambda", "Amazon DynamoDB"],
+    "sections": [19, 20]
+  },
+  "324": {
+    "answer": ["D"],
+    "correct": [
+      "저장 볼륨(Stored volumes) 게이트웨이는 모든 데이터를 온프레미스에 두어 사용자가 지연 없이 모든 파일에 접근해요.",
+      "iSCSI로 붙어서 기존 구조를 거의 바꾸지 않고, 예약된 스냅샷이 AWS에 백업돼요. 재해 때는 스냅샷을 EBS로 복원해 EC2에서 써요."
+    ],
+    "wrong": {
+      "A": "앱을 NFS로 바꿔야 하고, 10TB 캐시로는 수백 TB 중 캐시에 없는 파일을 열 때 지연이 생겨요.",
+      "B": "테이프 게이트웨이는 야간 백업이라 복구 지점이 하루 단위이고, 테이프에서 복원하는 데도 오래 걸려요.",
+      "C": "캐시 볼륨은 10TB만 로컬에 두어서 나머지 파일은 지연이 생겨요."
+    },
+    "services": ["AWS Storage Gateway", "볼륨 게이트웨이"],
+    "sections": [16, 28]
+  },
+  "325": {
+    "answer": ["A"],
+    "correct": [
+      "Cognito 자격 증명 풀(Identity pool)은 로그인한 사용자에게 IAM 역할을 맡겨 임시 AWS 자격 증명을 줘요.",
+      "그 역할에 보호된 S3 버킷을 읽을 권한을 주면 사용자가 콘텐츠에 접근할 수 있어요."
+    ],
+    "wrong": {
+      "B": "ACL로 버킷을 열면 인증되지 않은 사람도 접근할 수 있어 보호된 콘텐츠가 노출돼요.",
+      "C": "S3는 이제 강한 읽기 일관성을 주고, 재배포는 권한 문제를 해결하지 못해요.",
+      "D": "속성 매핑은 권한을 세밀하게 나눌 때 쓰지만, 기본적으로 필요한 건 접근 권한이 있는 IAM 역할이에요."
+    },
+    "services": ["Amazon Cognito", "IAM 역할"],
+    "sections": [19]
+  }
+}
