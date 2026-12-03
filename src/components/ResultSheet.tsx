@@ -2,15 +2,14 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import type { Question } from '../data/schema'
 import { cx } from '../lib/cx'
-import { grade } from '../logic/grade'
-import { ExplanationView, MismatchBox } from './Explanation'
+import { ExplanationView } from './Explanation'
 import { CheckIcon, XIcon } from './ui'
 
 /** 해설 위에 다시 보여 주는 문제와 보기 (정답 ✓, 내가 고른 오답 ✕) */
 function QuestionRecap({ q, picked }: { q: Question; picked: string[] }) {
   return (
     <section className="prose-q rounded-2xl bg-surface p-4" aria-label="문제와 보기">
-      <p className="text-sm font-bold text-muted">문제 · {q.numbers.map((n) => `Q${n}`).join(' = ')}</p>
+      <p className="text-sm font-bold text-muted">문제 다시 보기 · {q.numbers.map((n) => `Q${n}`).join(' = ')}</p>
       <p className="mt-1 whitespace-pre-line leading-relaxed">{q.stem}</p>
       <ul className="mt-3 space-y-1.5">
         {q.choices.map((c) => {
@@ -42,8 +41,8 @@ function QuestionRecap({ q, picked }: { q: Question; picked: string[] }) {
  * 확인 뒤 아래에서 올라오는 결과 시트.
  * - 맞음: 초록 + 칭찬 문구 + 정답 이유 + 오답 이유 + 계속
  * - 틀림: 빨강 + 격려 문구 + "정답은 ○예요" + 내가 고른 보기가 틀린 이유(맨 위) + 정답 이유 + 나머지 오답 + "오답노트에 넣었어요" + 계속
- * 좁은 화면: 처음엔 핵심만 보여 주고, "해설 자세히"를 누르면 문제·보기 + 전체 해설이 펼쳐진다.
- *   위로 쓸면 높이가 손가락을 따라 늘어나며 문제·보기 + 전체 해설로 바뀐다. 아래로 쓸면 줄어들다가 작은 바로 접힌다.
+ * 좁은 화면: 해설 + 문제·보기를 한 칸에 넣고, 처음엔 낮게 보여 준다. 내용은 그대로이고 높이만 바뀐다.
+ *   위로 쓸면 높이가 손가락을 따라 늘어나고(화면 절반쯤까지), 아래로 쓸면 줄어들다가 작은 바로 접힌다.
  *   바깥(어두운 부분)을 눌러도 접힌다. 작은 바를 누르면 다시 펼쳐진다.
  * 넓은 화면(compact): 해설은 옆 칸에 보여 주고 시트에는 머리글과 버튼만 둔다.
  */
@@ -72,8 +71,6 @@ export function ResultSheet({
 }) {
   const [open, setOpen] = useState(false)
   const [mini, setMini] = useState(false)
-  const g = grade(q.answer, picked)
-  const firstWrong = g.wrongPicks[0]
 
   // 손가락으로 끌기: 위로 쓸면 해설이 펼쳐지며 높이가 손가락을 따라 늘어나고, 아래로 쓸면 줄어들다가 접힌다.
   const boxRef = useRef<HTMLDivElement>(null)
@@ -84,7 +81,7 @@ export function ResultSheet({
   const onGestureStart = (e: RPointerEvent) => {
     if (compact || !boxRef.current) return
     gesture.current = { startY: e.clientY, startH: boxRef.current.getBoundingClientRect().height, wasOpen: open, moved: false }
-    const maxH = Math.min(window.innerHeight * 0.72, 44 * 16)
+    const maxH = Math.min(window.innerHeight * 0.5, 32 * 16) // 끝까지 올려도 위에 문제가 보이고 다시 쓸어 내릴 수 있게
     const minH = 96
     let lastDy = 0
     const move = (ev: PointerEvent) => {
@@ -249,39 +246,24 @@ export function ResultSheet({
               style={dragH !== null ? { height: dragH, maxHeight: 'none' } : undefined}
               className={cx(
                 'mt-2 overflow-y-auto overscroll-contain rounded-2xl bg-bg/85 p-4',
-                open ? 'max-h-[min(72dvh,44rem)]' : 'max-h-[30dvh] touch-none select-none',
+                open ? 'max-h-[min(50dvh,32rem)]' : 'max-h-[30dvh] touch-none select-none',
+                // 접혀 있을 때 아래쪽을 흐리게: 밑에 내용이 더 있다는 표시
+                !open && dragH === null && '[mask-image:linear-gradient(to_bottom,black_70%,transparent)]',
                 dragH === null && 'transition-[max-height] duration-200',
               )}
             >
-              {open ? (
-                <div className="space-y-4">
-                  <QuestionRecap q={q} picked={picked} />
-                  <ExplanationView q={q} picked={picked} showTags={false} />
-                </div>
-              ) : (
-                <div className="prose-q space-y-2">
-                  {q.mismatch && <MismatchBox q={q} />}
-                  {firstWrong ? (
-                    <p>
-                      <b className="text-bad-ink">✕ 내가 고른 {firstWrong}</b> → {q.explanation.wrong[firstWrong]}
-                    </p>
-                  ) : !correct && g.missed.length ? (
-                    <p className="font-semibold text-bad-ink">
-                      {g.hits.length ? `맞힌 정답 ${g.hits.join(', ')} · ` : ''}놓친 정답 {g.missed.join(', ')}
-                    </p>
-                  ) : null}
-                  <p>
-                    <b className="text-ok-ink">✓ 정답 {q.answer.join(', ')}</b> → {q.explanation.correct[0]}
-                  </p>
-                </div>
-              )}
+              {/* 접혀 있을 때도 펼쳤을 때도 같은 내용. 높이만 달라진다. 해설이 먼저, 그 아래 문제·보기 */}
+              <div className="space-y-4">
+                <ExplanationView q={q} picked={picked} showTags={false} />
+                <QuestionRecap q={q} picked={picked} />
+              </div>
             </div>
           )}
 
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             {!compact && (
               <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className={cx('min-h-11 rounded-xl bg-bg/70 px-3 font-semibold', correct ? 'text-ok-ink' : 'text-bad-ink')}>
-                {open ? '해설 접기 ▲' : '문제·해설 자세히 ▼'}
+                {open ? '작게 보기 ▼' : '크게 보기 ▲'}
               </button>
             )}
             {noteMsg ? (
