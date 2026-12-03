@@ -4,6 +4,8 @@ import { useBank } from '../data/bank'
 import { formatDuration, useWide } from '../lib/hooks'
 import { grade, togglePick } from '../logic/grade'
 import { bestComboOf } from '../logic/progress'
+import { dueWarnings, paceStatus } from '../logic/pace'
+import { AnimatePresence, motion } from 'motion/react'
 import { useProgress, type ActiveSession, type SessionRecord } from '../store/progress'
 import { ChoiceCard } from './ChoiceCard'
 import { QuestionBody } from './QuizScreen'
@@ -71,6 +73,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
   const [gridOpen, setGridOpen] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const [leave, setLeave] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
   const submitted = useRef(false)
   const isExam = which === 'exam'
 
@@ -115,6 +118,13 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
     nav(`/result/${rec.id}`, { replace: true })
   }, [which, byId, answerFn, isExam, addSession, setActive, nav])
 
+  // 남은 시간 경고 토스트는 6초 뒤 조용히 사라진다 (소리 없음)
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 6000)
+    return () => clearTimeout(t)
+  }, [toast])
+
   // 타이머: 1초마다 남은 시간을 저장 (앱이 닫혀 있던 시간은 빼지 않음 = 이어 풀기)
   useEffect(() => {
     if (!session) return
@@ -128,7 +138,9 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
       if (!cur) return
       if (isExam) {
         const remainingMs = Math.max(0, cur.remainingMs - delta)
-        patch({ remainingMs, elapsedMs: cur.elapsedMs + delta })
+        const due = dueWarnings(remainingMs, cur.totalMs, cur.warned ?? [])
+        patch({ remainingMs, elapsedMs: cur.elapsedMs + delta, ...(due.length ? { warned: [...(cur.warned ?? []), ...due] } : {}) })
+        if (due.length) setToast(`남은 시간 ${Math.min(...due)}분이에요. ${Math.min(...due) === 10 ? '안 푼 문제부터 답을 채워 두세요.' : '깃발 표시한 문제를 다시 볼 시간이에요.'}`)
         if (remainingMs <= 0) submit()
       } else {
         patch({ elapsedMs: cur.elapsedMs + delta })
@@ -162,6 +174,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
     setGridOpen(false)
     window.scrollTo({ top: 0 })
   }
+  const pace = isExam ? paceStatus(session.totalMs - session.remainingMs, answered, session.totalMs, session.qids.length) : null
   const title = session.kind === 'set' ? `실전 ${session.setNo}세트` : session.kind === 'random' ? '실전 랜덤 65문제' : '하루 30문항'
 
   return (
@@ -178,8 +191,16 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
             </div>
           </div>
           {isExam ? (
-            <span className={cx('shrink-0 rounded-xl px-3 py-1.5 font-mono text-lg font-bold tabular-nums', low ? 'bg-bad-soft text-bad-ink' : 'bg-surface text-ink')} role="timer" aria-label="남은 시간">
-              {formatDuration(session.remainingMs)}
+            <span className="flex shrink-0 flex-col items-end">
+              <span className={cx('rounded-xl px-3 py-1 font-mono text-lg font-bold tabular-nums', low ? 'bg-bad-soft text-bad-ink' : 'bg-surface text-ink')} role="timer" aria-label="남은 시간">
+                {formatDuration(session.remainingMs)}
+              </span>
+              {pace && (
+                <span className={cx('mt-0.5 text-xs font-semibold', pace.state === 'hurry' ? 'text-warn-ink' : 'text-muted')} aria-live="polite">
+                  {pace.state === 'hurry' ? '⏱ ' : pace.state === 'good' ? '✓ ' : ''}
+                  {pace.label}
+                </span>
+              )}
             </span>
           ) : (
             <span className="shrink-0 font-mono text-sm tabular-nums text-muted">{formatDuration(session.elapsedMs)}</span>
@@ -263,6 +284,23 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
           </div>
         </div>
       )}
+
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-x-0 top-[calc(env(safe-area-inset-top)+4.75rem)] z-[60] flex justify-center px-3"
+          >
+            <button type="button" onClick={() => setToast(null)} className="rounded-2xl bg-ink px-5 py-3 text-sm font-semibold text-bg shadow-xl">
+              {toast}
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <Modal
         open={confirm}

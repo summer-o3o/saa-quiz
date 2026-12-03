@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useBank } from '../data/bank'
 import { feedback } from '../lib/feedback'
+import { EXAM_MINUTE_OPTIONS, EXAM_MINUTES_DEFAULT } from '../logic/pace'
 import { formatDateTime, useNow } from '../lib/hooks'
 import { backupFileName, makeBackup, parseBackup } from '../store/backup'
 import { pickData, STORAGE_VERSION, useProgress, type Theme } from '../store/progress'
@@ -128,8 +129,21 @@ export function SettingsScreen() {
               <Row label="하루 목표" desc="목표를 채우면 +50 XP">
                 <Stepper value={settings.dailyGoal} onChange={(v) => set({ dailyGoal: v })} min={5} max={100} step={5} unit="문제" />
               </Row>
-              <Row label="실전 시간" desc="기본 160분 = 130분 + ESL 30분">
-                <Stepper value={settings.examMinutes} onChange={(v) => set({ examMinutes: v })} min={30} max={240} step={10} unit="분" />
+              <Row label="실전 시간" desc="한국어 시험은 130분 (ESL +30분은 영어로 볼 때만)">
+                <div className="flex gap-1 rounded-2xl bg-surface-2 p-1" role="radiogroup" aria-label="실전 시간">
+                  {EXAM_MINUTE_OPTIONS.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      role="radio"
+                      aria-checked={settings.examMinutes === m}
+                      onClick={() => set({ examMinutes: m })}
+                      className={cx('min-h-10 rounded-xl px-3 text-sm font-semibold', settings.examMinutes === m ? 'bg-bg shadow' : 'text-muted')}
+                    >
+                      {m === EXAM_MINUTES_DEFAULT ? `${m}분 (기본)` : `${m}분 (영어 시험 연습용)`}
+                    </button>
+                  ))}
+                </div>
               </Row>
               <Row label="합격 기준">
                 <Stepper value={settings.passPercent} onChange={(v) => set({ passPercent: v })} min={50} max={90} step={1} unit="%" />

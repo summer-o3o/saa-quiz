@@ -48,3 +48,20 @@ export function pickPhrase<T extends string>(list: readonly T[], last?: string, 
   while (p === last && guard++ < 10) p = list[Math.floor(rand() * list.length)]
   return p
 }
+
+/** 화면을 새로 열어도 직전 문구가 다시 나오지 않게 sessionStorage에 기억해 두고 고른다 */
+export function nextPhrase<T extends string>(list: readonly T[], key: string): T {
+  let last: string | undefined
+  try {
+    last = sessionStorage.getItem(`saa-quiz/phrase/${key}`) ?? undefined
+  } catch {
+    /* 저장소를 못 쓰면 매번 무작위 */
+  }
+  const p = pickPhrase(list, last)
+  try {
+    sessionStorage.setItem(`saa-quiz/phrase/${key}`, p)
+  } catch {
+    /* 무시 */
+  }
+  return p
+}

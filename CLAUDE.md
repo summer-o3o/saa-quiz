@@ -12,7 +12,7 @@
 ## 명령
 - `npm run dev` 개발 서버 · `npm run build` 빌드(데이터 합치기 포함) · `npm run verify` 데이터 검사+tsc+lint+테스트+빌드
 - `npm run extract` PDF 다시 뽑기 · `npm run shots` 반응형 스크린샷(shots/)
-- `tools/serve.sh` 서버 + tailscale serve · `tools/update.sh` 빌드→반영 · `tools/serve-on.sh` / `tools/serve-off.sh` (launchd)
+- `tools/serve.sh` 서버 + tailscale serve (dist를 `~/Library/Application Support/saa-quiz/`로 복사해서 서빙: launchd는 ~/Desktop을 못 읽음) · `tools/update.sh` 빌드→반영 · `tools/serve-on.sh` / `tools/serve-off.sh` (launchd)
 
 ## 해설 규칙 (aws-course/CLAUDE.md에서 가져옴)
 - 해설 형식: 정답 이유 2~3줄(문장마다 한 줄) + 오답마다 "→ 이 보기가 무엇을 하는데 문제 조건과 어디가 안 맞는지" 한 줄. PDF 해설의 공식 문서 링크는 살린다.
@@ -27,6 +27,10 @@
 ## 정답 판단
 - AWS 공식 문서 기준. PDF 정답과 다르면 `pdfMismatch` + 근거 링크, 확신이 낮으면 `ambiguous`.
 - 문제·보기 문장은 PDF에서 스크립트로 뽑고 `tools/normalize.ts`가 띄어쓰기·줄바꿈만 자동으로 다듬는다.
+
+## 실전 모드
+- 기본 130분 (한국어 시험은 ESL +30분 미적용). 설정 선택지는 130분 / 160분(영어 시험 연습용)만. 시간 배분: 문제당 약 2분, 100분 안에 1회독 + 30분 깃발 문제 다시 보기 (`src/logic/pace.ts`).
+- 저장 형식 v2: v1의 160분 설정을 130분으로 옮김 (`migrateProgress`). 기록은 지우지 않는다.
 
 ## 배포
 - 공개 배포 금지(GitHub Pages, Vercel, Tailscale Funnel X). 원격 저장소에 push 하지 않는다.

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
 import { pickDaily, sample } from '../logic/select'
+import { pacePlan } from '../logic/pace'
 import { useProgress } from '../store/progress'
 import { SessionCard } from './ExamResult'
 import { sessionTitle } from '../logic/stats'
@@ -11,6 +12,22 @@ import { newSession } from '../logic/session'
 import { QuizScreen, type QuizSummary } from './QuizScreen'
 import { Badge, Button, Card, ChevronRight, Empty, Modal, Page, PageHeader } from './ui'
 import { cx } from '../lib/cx'
+
+/** 시간 배분 안내 */
+function PacePlanCard({ minutes }: { minutes: number }) {
+  const p = pacePlan(minutes, 65)
+  return (
+    <Card className="prose-q mt-4">
+      <p className="font-bold">시간 배분</p>
+      <ul className="mt-1.5 space-y-1 text-ink-2">
+        <li>문제당 약 {p.perQuestionMin}분 ({minutes}분 ÷ 65문제)</li>
+        <li>목표: {p.firstPassMin}분 안에 1회독 끝</li>
+        <li>남은 {p.reviewMin}분은 깃발(나중에 다시 보기) 표시한 문제 다시 보기</li>
+      </ul>
+      <p className="mt-2 text-sm text-muted">푸는 동안 타이머 아래에 페이스(빠른지 느린지)를 보여 드려요. 30분·10분 남았을 때 한 번씩 알려 드려요.</p>
+    </Card>
+  )
+}
 
 /** 실전 모드: 세트 고르기 (순서대로 고정된 65문제 세트 + 랜덤 65문제) */
 export function ExamHome() {
@@ -41,8 +58,9 @@ export function ExamHome() {
       <PageHeader title="실전 모드" />
       <Page>
         <p className="prose-q text-ink-2">
-          65문항 · {minutes}분(설정에서 바꿀 수 있어요) · 푸는 동안에는 정답을 보여 주지 않아요. 중간에 닫아도 답과 남은 시간이 저장돼요.
+          65문항 · {minutes}분 · 푸는 동안에는 정답을 보여 주지 않아요. 중간에 닫아도 답과 남은 시간이 저장돼요.
         </p>
+        <PacePlanCard minutes={minutes} />
         {active && (
           <Link to="/exam/run" className="mt-4 flex items-center gap-3 rounded-card bg-primary p-card text-on-primary">
             <span className="flex-1 font-bold">{sessionTitle(active)} 이어 풀기</span>

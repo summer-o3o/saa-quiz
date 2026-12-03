@@ -19,7 +19,7 @@ beforeEach(() => {
 describe('실전 모드 이어 풀기 저장', () => {
   it('답·깃발·현재 위치·남은 시간이 localStorage에 저장되고 다시 읽힘', async () => {
     const st = useProgress.getState()
-    st.setActiveExam(newSession('set', ['q1', 'q2', 'q3'], 160, 1))
+    st.setActiveExam(newSession('set', ['q1', 'q2', 'q3'], 130, 1))
     useProgress.getState().patchActiveExam({ answers: { q1: ['A'], q2: ['B', 'D'] }, flags: ['q2'], index: 2, remainingMs: 5_000_000 })
 
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
@@ -33,7 +33,7 @@ describe('실전 모드 이어 풀기 저장', () => {
     expect(ex.index).toBe(2)
     expect(ex.flags).toEqual(['q2'])
     expect(ex.remainingMs).toBe(5_000_000)
-    expect(ex.totalMs).toBe(160 * 60 * 1000)
+    expect(ex.totalMs).toBe(130 * 60 * 1000)
   })
 })
 
@@ -83,7 +83,42 @@ describe('기록 내보내기·가져오기', () => {
     const m = migrateProgress({ xpTotal: 120, stats: { q1: { seen: 1, correct: 1, wrong: 0, lastAt: 'x', lastCorrect: true, lastPicked: ['A'] } } }, 0)
     expect(m.xpTotal).toBe(120)
     expect(m.note).toEqual({})
-    expect(m.settings.examMinutes).toBe(160)
+    expect(m.settings.examMinutes).toBe(130)
+  })
+  it('v1 → v2: 예전 160분 설정은 130분으로 바뀌고 기록·오답노트·진행 중 세트·끝난 세트는 그대로', () => {
+    const v1 = {
+      xpTotal: 900,
+      stats: { q1: { seen: 2, correct: 1, wrong: 1, lastAt: '2026-12-01T00:00:00.000Z', lastCorrect: false, lastPicked: ['B'] } },
+      note: { q1: { addedAt: 'a', wrongCount: 1, lastAt: 'b', wrongPicks: [['B']], streak: 0, manual: false } },
+      memos: { q1: '메모' },
+      days: { '2026-12-01': { answered: 2, correct: 1, xp: 10, goalBonus: false } },
+      sessions: [{ id: 'old', kind: 'set', setNo: 1, durationMs: 9_000_000, score: 70 }],
+      activeExam: { kind: 'set', totalMs: 160 * 60000, remainingMs: 5_000_000 },
+      settings: { examMinutes: 160, passPercent: 75, dailyGoal: 40 },
+    }
+    const m = migrateProgress(v1, 1)
+    expect(m.settings.examMinutes).toBe(130)
+    expect(m.settings.passPercent).toBe(75)
+    expect(m.settings.dailyGoal).toBe(40)
+    expect(m.stats).toEqual(v1.stats)
+    expect(m.note).toEqual(v1.note)
+    expect(m.memos).toEqual(v1.memos)
+    expect(m.days).toEqual(v1.days)
+    expect(m.xpTotal).toBe(900)
+    expect(m.sessions).toEqual(v1.sessions)
+    expect(m.activeExam).toEqual(v1.activeExam)
+  })
+  it('v2에서 160분(영어 시험 연습용)을 고른 건 그대로 둠', () => {
+    expect(migrateProgress({ settings: { examMinutes: 160 } }, 2).settings.examMinutes).toBe(160)
+  })
+  it('localStorage에 남은 v1 저장값도 앱을 열 때 130분으로 옮겨짐', async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, state: { xpTotal: 55, settings: { examMinutes: 160 }, note: { q3: { addedAt: 'a', wrongCount: 2, lastAt: 'b', wrongPicks: [], streak: 0, manual: false } } } }))
+    await useProgress.persist.rehydrate()
+    const s = useProgress.getState()
+    expect(s.settings.examMinutes).toBe(130)
+    expect(s.xpTotal).toBe(55)
+    expect(s.note.q3.wrongCount).toBe(2)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(2)
   })
   it('파일 이름', () => {
     expect(backupFileName(new Date(2026, 11, 3, 9, 5))).toBe('saa-quiz-기록-20261203-0905.json')

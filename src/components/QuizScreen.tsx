@@ -4,7 +4,7 @@ import type { Question } from '../data/schema'
 import { feedback } from '../lib/feedback'
 import { useWide } from '../lib/hooks'
 import { grade, markFor, togglePick, type GradeResult } from '../logic/grade'
-import { ENCOURAGE, GOAL_DONE, GRADUATE, pickPhrase, PRAISE } from '../logic/phrases'
+import { ENCOURAGE, GOAL_DONE, GRADUATE, nextPhrase, pickPhrase, PRAISE } from '../logic/phrases'
 import { isComboMilestone, nextCombo, type Mode } from '../logic/progress'
 import { todayStat, useProgress } from '../store/progress'
 import { ChoiceCard } from './ChoiceCard'
@@ -95,7 +95,6 @@ export function QuizScreen({
   const [celebrate, setCelebrate] = useState<null | { kind: 'goal' | 'graduate'; title: string; sub?: string }>(null)
   const summary = useRef<QuizSummary>({ answered: 0, correct: 0, bestCombo: 0, xp: 0, noteAdded: 0, graduated: 0, durationMs: 0, results: [], answers: {} })
   const startedAt = useRef(0)
-  const lastPhrase = useRef<string | undefined>(undefined)
   const lastStep = useRef<{ picked: string[]; correct: boolean; xp: number; addedToNote: boolean } | null>(null)
 
   useEffect(() => {
@@ -128,9 +127,7 @@ export function QuizScreen({
     const milestone = g.correct && isComboMilestone(c)
     setBurst(milestone)
 
-    const p = pickPhrase(g.correct ? PRAISE : ENCOURAGE, lastPhrase.current)
-    lastPhrase.current = p
-    setPhrase(p)
+    setPhrase(g.correct ? nextPhrase(PRAISE, 'praise') : nextPhrase(ENCOURAGE, 'encourage'))
     setNoteMsg(!g.correct ? '오답노트에 넣었어요' : events.graduated ? '오답노트에서 졸업했어요!' : undefined)
     setChecked(g)
     if (events.xp > 0) setXpFloat({ amount: events.xp, k: Date.now() })

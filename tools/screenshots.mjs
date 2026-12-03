@@ -71,9 +71,9 @@ function seed(extra = {}) {
     sessions: [
       { id: 'set-demo', kind: 'random', startedAt: now, finishedAt: now, durationMs: 98 * 60000, qids: examQ, answers, correct: Object.entries(answers).filter(([id, a]) => Q.find((q) => q.id === id).answer.join() === a.join()).length, total: examQ.length, score: 64.6, bestCombo: 7, xp: 0, noteAdded: 9 },
     ],
-    activeExam: { kind: 'random', qids: examQ, answers: Object.fromEntries(Object.entries(answers).slice(0, 8)), checked: {}, flags: [examQ[2], examQ[5]], index: 3, startedAt: now, remainingMs: 7_412_000, totalMs: 9_600_000, elapsedMs: 2_188_000, results: [], xp: 0, noteAdded: 0 },
+    activeExam: { kind: 'random', qids: examQ, answers: Object.fromEntries(Object.entries(answers).slice(0, 8)), checked: {}, flags: [examQ[2], examQ[5]], index: 3, startedAt: now, remainingMs: 5_612_000, totalMs: 7_800_000, elapsedMs: 2_188_000, results: [], xp: 0, noteAdded: 0 },
     singleCursor: 0,
-    settings: { examMinutes: 160, passPercent: 72, dailyGoal: 30, sound: false, vibration: false, theme: 'light', dailyImmediate: false },
+    settings: { examMinutes: 130, passPercent: 72, dailyGoal: 30, sound: false, vibration: false, theme: 'light', dailyImmediate: false },
     lastBackupAt: new Date(Date.now() - 2 * 86400000).toISOString(),
     seenDataVersion: bank.version,
     seenQuestionCount: Q.length,
@@ -93,7 +93,7 @@ async function newPage(browser, view, state) {
   await page.setViewport(view)
   // 앱이 뜨지 않는 같은 출처 주소에서 기록을 넣는다 (앱이 켜지면서 덮어쓰는 경쟁을 피함)
   await page.goto(`${BASE}/manifest.webmanifest`, { waitUntil: 'domcontentloaded' })
-  await page.evaluate((k, s) => localStorage.setItem(k, JSON.stringify({ state: s, version: 1 })), KEY, state)
+  await page.evaluate((k, s) => localStorage.setItem(k, JSON.stringify({ state: s, version: 2 })), KEY, state)
   return { ctx, page }
 }
 
@@ -386,7 +386,7 @@ async function main() {
         // 문제가 65개보다 적을 때: 진행 중 세트를 직접 만든다
         await page.evaluate((k, ids) => {
           const s = JSON.parse(localStorage.getItem(k))
-          s.state.activeExam = { kind: 'random', qids: ids, answers: {}, checked: {}, flags: [], index: 0, startedAt: new Date().toISOString(), remainingMs: 9600000, totalMs: 9600000, elapsedMs: 0, results: [], xp: 0, noteAdded: 0 }
+          s.state.activeExam = { kind: 'random', qids: ids, answers: {}, checked: {}, flags: [], index: 0, startedAt: new Date().toISOString(), remainingMs: 7800000, totalMs: 7800000, elapsedMs: 0, results: [], xp: 0, noteAdded: 0 }
           localStorage.setItem(k, JSON.stringify(s))
         }, KEY, Q.slice(0, 10).map((q) => q.id))
         await go(page, '/exam/run')
@@ -402,7 +402,7 @@ async function main() {
       const after = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.activeExam, KEY)
       const shown = await page.evaluate(() => document.querySelector('[role=timer]')?.textContent)
       const sameAnswers = JSON.stringify(before.answers) === JSON.stringify(after.answers) && Object.keys(after.answers).length === 2
-      const timeKept = after.remainingMs <= before.remainingMs && before.remainingMs - after.remainingMs < 3000 && after.remainingMs < 9600000
+      const timeKept = after.remainingMs <= before.remainingMs && before.remainingMs - after.remainingMs < 3000 && after.remainingMs < 7800000
       if (sameAnswers && timeKept && after.index === 1)
         ok(`실전 이어 풀기: 새로 고침 뒤 답 ${Object.keys(after.answers).length}개·${after.index + 1}번 문제·남은 시간 ${shown} 유지`)
       else

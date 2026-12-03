@@ -11,18 +11,19 @@ import {
   type NoteEntry,
   type QStat,
 } from '../logic/progress'
+import { EXAM_MINUTE_OPTIONS, EXAM_MINUTES_DEFAULT } from '../logic/pace'
 
 /**
  * 저장 형식 버전. 형식을 바꾸면 숫자를 올리고 migrateProgress에 옛 형식 → 새 형식 변환을 추가한다.
  * localStorage 키: STORAGE_KEY, 값: { state: ProgressData, version: STORAGE_VERSION }
  */
-export const STORAGE_VERSION = 1
+export const STORAGE_VERSION = 2
 export const STORAGE_KEY = 'saa-quiz/progress'
 
 export type Theme = 'system' | 'light' | 'dark'
 
 export interface Settings {
-  /** 실전 모드 시간 (분). 기본 160 = 130분 + ESL 30분 */
+  /** 실전 모드 시간 (분). 기본 130분 (한국어 시험은 ESL +30분이 적용되지 않음). 130 또는 160(영어 시험 연습용) */
   examMinutes: number
   /** 합격 기준 (%) */
   passPercent: number
@@ -35,7 +36,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  examMinutes: 160,
+  examMinutes: EXAM_MINUTES_DEFAULT,
   passPercent: 72,
   dailyGoal: 30,
   sound: false,
@@ -57,6 +58,8 @@ export interface ActiveSession {
   flags: string[]
   index: number
   startedAt: string
+  /** 이미 알린 남은 시간 경고(분): 30, 10 */
+  warned?: number[]
   /** 실전: 남은 시간(ms). 앱이 닫혀 있는 동안은 줄지 않는다. */
   remainingMs: number
   totalMs: number
@@ -120,13 +123,17 @@ export function migrateProgress(persisted: unknown, fromVersion: number): Progre
   const base = emptyProgress()
   if (!persisted || typeof persisted !== 'object') return base
   const p = persisted as Partial<ProgressData>
-  // v0(버전 표시 없던 형식)과 v1은 필드가 같아서 기본값만 채운다.
-  // 다음에 형식을 바꾸면 여기에 `if (fromVersion < 2) { ... }` 변환을 추가한다.
-  void fromVersion
+  const settings: Settings = { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) }
+  // v1 → v2: 실전 기본 시간 160분(130분 + ESL 30분) → 130분 (한국어 시험은 ESL 미적용).
+  // 설정 값만 바꾸고, 풀이 기록·오답노트·끝난 세트 기록·진행 중인 세트는 그대로 둔다.
+  if (fromVersion < 2 && (settings.examMinutes === 160 || !(EXAM_MINUTE_OPTIONS as readonly number[]).includes(settings.examMinutes))) {
+    settings.examMinutes = EXAM_MINUTES_DEFAULT
+  }
+  // 다음에 형식을 바꾸면 여기에 `if (fromVersion < 3) { ... }` 변환을 추가한다.
   return {
     ...base,
     ...p,
-    settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) },
+    settings,
     stats: p.stats ?? {},
     note: p.note ?? {},
     memos: p.memos ?? {},
