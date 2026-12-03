@@ -33,5 +33,6 @@
 - 저장 형식 v2: v1의 160분 설정을 130분으로 옮김 (`migrateProgress`). 기록은 지우지 않는다.
 
 ## 배포
-- 공개 배포 금지(GitHub Pages, Vercel, Tailscale Funnel X). 원격 저장소에 push 하지 않는다.
+- 웹 공개 배포 금지(GitHub Pages, Vercel, Tailscale Funnel X).
+- 원격 저장소: https://github.com/summer-o3o/SAA.git (origin, main)
 - Tailscale 기기끼리만: `tailscale serve` → https://<맥이름>.<tailnet>.ts.net (이 주소 하나만 쓴다. 주소가 바뀌면 localStorage 기록이 따로 저장됨)
