@@ -1,0 +1,222 @@
+import { create } from 'zustand'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import {
+  addToNote,
+  dayKey,
+  recordAnswer,
+  removeFromNote,
+  type AnswerEvents,
+  type DayStat,
+  type Mode,
+  type NoteEntry,
+  type QStat,
+} from '../logic/progress'
+
+/**
+ * 저장 형식 버전. 형식을 바꾸면 숫자를 올리고 migrateProgress에 옛 형식 → 새 형식 변환을 추가한다.
+ * localStorage 키: STORAGE_KEY, 값: { state: ProgressData, version: STORAGE_VERSION }
+ */
+export const STORAGE_VERSION = 1
+export const STORAGE_KEY = 'saa-quiz/progress'
+
+export type Theme = 'system' | 'light' | 'dark'
+
+export interface Settings {
+  /** 실전 모드 시간 (분). 기본 160 = 130분 + ESL 30분 */
+  examMinutes: number
+  /** 합격 기준 (%) */
+  passPercent: number
+  dailyGoal: number
+  sound: boolean
+  vibration: boolean
+  theme: Theme
+  /** 하루 30문항에서 문제마다 바로 정답 보기 (기본: 다 풀고 나서) */
+  dailyImmediate: boolean
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  examMinutes: 160,
+  passPercent: 72,
+  dailyGoal: 30,
+  sound: false,
+  vibration: false,
+  theme: 'system',
+  dailyImmediate: false,
+}
+
+export type SessionKind = 'set' | 'random' | 'daily'
+
+/** 진행 중인 실전/하루 30문항 세션. 앱을 닫아도 이어 풀 수 있게 저장한다. */
+export interface ActiveSession {
+  kind: SessionKind
+  setNo?: number
+  qids: string[]
+  answers: Record<string, string[]>
+  /** 하루 30문항(바로 확인)에서 이미 확인한 문제 */
+  checked: Record<string, boolean>
+  flags: string[]
+  index: number
+  startedAt: string
+  /** 실전: 남은 시간(ms). 앱이 닫혀 있는 동안은 줄지 않는다. */
+  remainingMs: number
+  totalMs: number
+  /** 걸린 시간(ms) */
+  elapsedMs: number
+  /** 순서대로 확인한 결과 (콤보 계산용) */
+  results: boolean[]
+  xp: number
+  noteAdded: number
+}
+
+export interface SessionRecord {
+  id: string
+  kind: SessionKind
+  setNo?: number
+  startedAt: string
+  finishedAt: string
+  durationMs: number
+  qids: string[]
+  answers: Record<string, string[]>
+  correct: number
+  total: number
+  /** 0~100 */
+  score: number
+  bestCombo: number
+  xp: number
+  noteAdded: number
+}
+
+export interface ProgressData {
+  stats: Record<string, QStat>
+  note: Record<string, NoteEntry>
+  memos: Record<string, string>
+  days: Record<string, DayStat>
+  xpTotal: number
+  sessions: SessionRecord[]
+  activeExam?: ActiveSession
+  activeDaily?: ActiveSession
+  /** 한 문제씩 모드에서 마지막으로 본 순서 */
+  singleCursor: number
+  settings: Settings
+  lastBackupAt?: string
+  /** 마지막으로 본 데이터 버전 (새 문제 알림용) */
+  seenDataVersion?: string
+  seenQuestionCount?: number
+}
+
+export const emptyProgress = (): ProgressData => ({
+  stats: {},
+  note: {},
+  memos: {},
+  days: {},
+  xpTotal: 0,
+  sessions: [],
+  singleCursor: 0,
+  settings: { ...DEFAULT_SETTINGS },
+})
+
+/** 예전 저장 형식을 지금 형식으로 옮긴다. 모르는 값은 기본값으로 채운다. */
+export function migrateProgress(persisted: unknown, fromVersion: number): ProgressData {
+  const base = emptyProgress()
+  if (!persisted || typeof persisted !== 'object') return base
+  const p = persisted as Partial<ProgressData>
+  // v0(버전 표시 없던 형식)과 v1은 필드가 같아서 기본값만 채운다.
+  // 다음에 형식을 바꾸면 여기에 `if (fromVersion < 2) { ... }` 변환을 추가한다.
+  void fromVersion
+  return {
+    ...base,
+    ...p,
+    settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) },
+    stats: p.stats ?? {},
+    note: p.note ?? {},
+    memos: p.memos ?? {},
+    days: p.days ?? {},
+    sessions: p.sessions ?? [],
+    xpTotal: p.xpTotal ?? 0,
+    singleCursor: p.singleCursor ?? 0,
+  }
+}
+
+interface Actions {
+  answer: (qid: string, picked: string[], correct: boolean, mode: Mode, now?: Date) => AnswerEvents
+  addNote: (qid: string) => void
+  removeNote: (qid: string) => void
+  setMemo: (qid: string, memo: string) => void
+  setSettings: (patch: Partial<Settings>) => void
+  setActiveExam: (s: ActiveSession | undefined) => void
+  patchActiveExam: (patch: Partial<ActiveSession>) => void
+  setActiveDaily: (s: ActiveSession | undefined) => void
+  patchActiveDaily: (patch: Partial<ActiveSession>) => void
+  addSession: (r: SessionRecord) => void
+  setSingleCursor: (n: number) => void
+  markBackup: (iso: string) => void
+  markDataSeen: (version: string, count: number) => void
+  replaceAll: (data: ProgressData) => void
+  resetAll: () => void
+}
+
+export type ProgressStore = ProgressData & Actions
+
+export const useProgress = create<ProgressStore>()(
+  persist(
+    (set, get) => ({
+      ...emptyProgress(),
+      answer: (qid, picked, correct, mode, now = new Date()) => {
+        const s = get()
+        const { state, events } = recordAnswer(s, { qid, picked, correct, mode, now, dailyGoal: s.settings.dailyGoal })
+        set({ stats: state.stats, note: state.note, days: state.days, xpTotal: state.xpTotal })
+        return events
+      },
+      addNote: (qid) => set((s) => ({ note: addToNote(s, qid, new Date()).note })),
+      removeNote: (qid) => set((s) => ({ note: removeFromNote(s, qid).note })),
+      setMemo: (qid, memo) =>
+        set((s) => {
+          const memos = { ...s.memos }
+          if (memo.trim()) memos[qid] = memo.slice(0, 200)
+          else delete memos[qid]
+          return { memos }
+        }),
+      setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
+      setActiveExam: (activeExam) => set({ activeExam }),
+      patchActiveExam: (patch) => set((s) => (s.activeExam ? { activeExam: { ...s.activeExam, ...patch } } : {})),
+      setActiveDaily: (activeDaily) => set({ activeDaily }),
+      patchActiveDaily: (patch) => set((s) => (s.activeDaily ? { activeDaily: { ...s.activeDaily, ...patch } } : {})),
+      addSession: (r) => set((s) => ({ sessions: [...s.sessions, r] })),
+      setSingleCursor: (singleCursor) => set({ singleCursor }),
+      markBackup: (lastBackupAt) => set({ lastBackupAt }),
+      markDataSeen: (seenDataVersion, seenQuestionCount) => set({ seenDataVersion, seenQuestionCount }),
+      replaceAll: (data) => set({ ...emptyProgress(), ...data }),
+      resetAll: () => set({ ...emptyProgress() }),
+    }),
+    {
+      name: STORAGE_KEY,
+      version: STORAGE_VERSION,
+      storage: createJSONStorage(() => localStorage),
+      migrate: (persisted, version) => migrateProgress(persisted, version),
+      partialize: (s) => pickData(s),
+      merge: (persisted, current) => ({ ...current, ...migrateProgress(persisted, STORAGE_VERSION) }),
+    },
+  ),
+)
+
+/** 저장소에서 함수(액션)를 빼고 데이터만 */
+export function pickData(s: ProgressData): ProgressData {
+  return {
+    stats: s.stats,
+    note: s.note,
+    memos: s.memos,
+    days: s.days,
+    xpTotal: s.xpTotal,
+    sessions: s.sessions,
+    activeExam: s.activeExam,
+    activeDaily: s.activeDaily,
+    singleCursor: s.singleCursor,
+    settings: s.settings,
+    lastBackupAt: s.lastBackupAt,
+    seenDataVersion: s.seenDataVersion,
+    seenQuestionCount: s.seenQuestionCount,
+  }
+}
+
+export const todayStat = (days: Record<string, DayStat>): DayStat =>
+  days[dayKey()] ?? { answered: 0, correct: 0, xp: 0, goalBonus: false }

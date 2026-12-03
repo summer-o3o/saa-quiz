@@ -1,0 +1,315 @@
+{
+  "_묶음": "1묶음 Q1~Q65 (실전 1세트)",
+  "1": {
+    "answer": ["A"],
+    "correct": [
+      "전송 가속(Transfer Acceleration)은 가까운 엣지 로케이션(Edge Location)으로 올린 데이터를 AWS 전용망으로 버킷까지 빠르게 보내요.",
+      "멀티파트 업로드로 큰 파일을 나눠 동시에 올리면 하루 500GB도 빨리 모여요.",
+      "버킷 설정 하나만 켜면 되니 운영 복잡성도 가장 낮아요."
+    ],
+    "wrong": {
+      "B": "가까운 리전에 올린 뒤 교차 리전 복제(Cross-Region Replication, CRR)로 옮기면 단계가 늘고 복제 지연도 생겨 '최대한 빨리·간단히'와 안 맞아요.",
+      "C": "Snowball Edge는 인터넷이 느리거나 없을 때 쓰는 물리 장치라, 고속 인터넷이 있는데 매일 장치를 주고받는 건 느리고 번거로워요.",
+      "D": "EC2·EBS 스냅샷을 거쳐 다시 복원하는 방식은 S3에 모으는 목표와 동떨어지고 관리할 것만 많아요."
+    },
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
+    "services": ["S3", "S3 Transfer Acceleration"],
+    "sections": [13]
+  },
+  "2": {
+    "answer": ["C"],
+    "correct": [
+      "Athena는 S3에 있는 파일(JSON 포함)을 옮기지 않고 바로 SQL로 조회하는 서버리스 서비스예요.",
+      "서버를 띄울 필요가 없고 쿼리한 만큼만 내니 '간단한 주문형 쿼리·최소 변경·최소 운영'에 딱 맞아요."
+    ],
+    "wrong": {
+      "A": "Redshift는 데이터 웨어하우스라 데이터를 적재하고 클러스터를 운영해야 해서 간단한 조회에는 과해요.",
+      "B": "로그를 CloudWatch Logs로 옮기면 기존 아키텍처를 바꿔야 하고, 이미 S3에 있는 로그를 다루는 방법이 아니에요.",
+      "D": "Glue로 분류하고 EMR Spark 클러스터를 띄우는 건 큰 배치 처리용이라 운영 부담이 커요."
+    },
+    "services": ["Athena", "S3"],
+    "sections": [22]
+  },
+  "3": {
+    "answer": ["A"],
+    "correct": [
+      "버킷 정책에 aws:PrincipalOrgID 조건 키를 넣으면 우리 조직(Organizations)에 속한 계정의 사용자·역할만 접근할 수 있어요.",
+      "계정이 늘거나 빠져도 정책을 고칠 필요가 없어 운영 오버헤드가 가장 적어요."
+    ],
+    "wrong": {
+      "B": "aws:PrincipalOrgPaths는 특정 조직 단위(OU) 경로로 좁힐 때 쓰는 키라, 부서마다 OU를 새로 만드는 일까지 생겨 더 번거로워요.",
+      "C": "CloudTrail로 계정 변동을 지켜보다 정책을 손으로 고치는 방식은 자동이 아니고 운영 부담이 커요.",
+      "D": "사용자마다 태그를 다는 aws:PrincipalTag 방식은 사람이 늘 때마다 작업해야 해서 최소 운영이 아니에요."
+    },
+    "services": ["Organizations", "S3", "IAM"],
+    "sections": [25, 14]
+  },
+  "4": {
+    "answer": ["A"],
+    "correct": [
+      "S3용 게이트웨이 엔드포인트(Gateway endpoint)를 만들고 라우팅 테이블에 연결하면 EC2가 인터넷을 거치지 않고 AWS 내부망으로 S3에 닿아요.",
+      "게이트웨이 엔드포인트는 추가 요금도 없어요."
+    ],
+    "wrong": {
+      "B": "CloudWatch Logs로 보내고 내보내기는 로그를 옮기는 방법일 뿐, EC2→S3 프라이빗 연결을 만들지 못해요.",
+      "C": "인스턴스 프로파일(Instance profile)은 S3에 접근할 '권한'을 줄 뿐, 인터넷 없이 가는 '길'은 만들지 않아요.",
+      "D": "API Gateway를 끼우는 건 불필요하게 복잡하고, S3로 가는 프라이빗 경로는 VPC 엔드포인트가 맡아요."
+    },
+    "services": ["VPC 엔드포인트", "S3"],
+    "sections": [27]
+  },
+  "5": {
+    "answer": ["C"],
+    "correct": [
+      "EBS 볼륨은 한 인스턴스(한 AZ)에 붙는 저장소라 서버마다 문서가 따로 쌓여 일부만 보였어요.",
+      "Amazon EFS는 여러 AZ의 여러 EC2가 동시에 탑재하는 공유 파일 시스템이라, 문서를 EFS로 모으면 어느 서버로 가도 전체가 보여요."
+    ],
+    "wrong": {
+      "A": "한 번 복사해도 그 뒤 새로 올라오는 문서는 다시 한쪽 볼륨에만 저장돼 문제가 반복돼요.",
+      "B": "로드 밸런서가 '문서가 있는 서버'를 알아서 찾아가는 기능은 없고, 저장소가 나뉜 근본 문제도 그대로예요.",
+      "D": "ALB는 요청 하나를 대상 하나로 보내며 두 서버에 동시에 보내 결과를 합치지 않아요."
+    },
+    "services": ["EFS", "EBS", "ALB"],
+    "sections": [7]
+  },
+  "6": {
+    "answer": ["B"],
+    "correct": [
+      "70TB를 네트워크 대역폭을 거의 쓰지 않고 빨리 옮기려면 데이터를 장치에 담아 택배로 보내는 Snowball Edge가 맞아요.",
+      "AWS가 장치를 받아 S3로 넣어 주니 회사 회선을 쓰지 않아요."
+    ],
+    "wrong": {
+      "A": "AWS CLI로 복사하면 70TB가 전부 회사 인터넷 회선을 지나가 '최소 대역폭' 조건과 반대예요.",
+      "C": "S3 파일 게이트웨이로 옮겨도 데이터는 결국 네트워크로 올라가서 대역폭을 많이 써요.",
+      "D": "Direct Connect는 회선을 새로 까는 데 시간이 걸리고, 이것도 네트워크로 70TB를 보내는 방식이에요."
+    },
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
+    "retired": "Snowball Edge",
+    "services": ["Snowball Edge", "S3"],
+    "sections": [16]
+  },
+  "7": {
+    "answer": ["D"],
+    "correct": [
+      "SNS 주제에 한 번 게시하면 구독한 여러 SQS 대기열로 똑같이 복사되는 팬아웃(Fan-out) 구조예요.",
+      "소비자마다 자기 대기열에서 자기 속도로 읽으니 서로 디커플링(Decoupling)되고, SNS·SQS 모두 초당 10만 건 같은 급증도 자동으로 받아 줘요."
+    ],
+    "wrong": {
+      "A": "Kinesis Data Analytics는 스트림을 SQL·Flink로 분석하는 서비스라 메시지를 보관하고 나눠 주는 용도가 아니에요.",
+      "B": "수집 서버만 늘리는 건 확장일 뿐, 수십 개 소비자와의 결합을 풀어 주지 못해요.",
+      "C": "샤드 하나는 초당 1,000건 쓰기가 한도라 초당 10만 건을 못 받고, DynamoDB를 거치는 구조도 복잡해요."
+    },
+    "services": ["SNS", "SQS"],
+    "sections": [17]
+  },
+  "8": {
+    "answer": ["B"],
+    "correct": [
+      "작업을 SQS 대기열에 넣고 컴퓨팅 노드(EC2 Auto Scaling 그룹)가 꺼내 처리하면 기본 서버 없이도 일을 나눌 수 있어요.",
+      "대기열에 쌓인 메시지 수(대기열 크기)를 기준으로 조정하면 일이 많을 때 늘고 적을 때 줄어 탄력성이 가장 커요."
+    ],
+    "wrong": {
+      "A": "예약된 조정(Scheduled scaling)은 정해진 시각에만 바뀌어서 들쭉날쭉한 작업량을 따라가지 못해요.",
+      "C": "CloudTrail은 API 호출 기록 서비스라 작업을 받는 곳이 될 수 없어요.",
+      "D": "EventBridge는 이벤트를 전달하는 라우터일 뿐 작업을 쌓아 두는 대기열이 아니고, 기본 서버도 그대로 남아요."
+    },
+    "services": ["SQS", "EC2 Auto Scaling"],
+    "sections": [17, 8]
+  },
+  "9": {
+    "answer": ["B"],
+    "correct": [
+      "S3 파일 게이트웨이는 사내에서 SMB 공유처럼 쓰면서 실제 데이터는 S3에 두고, 최근 파일은 로컬 캐시에 남겨 빠르게 열어 줘요.",
+      "S3 수명 주기 정책(Lifecycle policy)으로 7일 지난 파일을 S3 Glacier Deep Archive로 옮기면 공간 걱정도 자동으로 해결돼요."
+    ],
+    "wrong": {
+      "A": "DataSync는 데이터를 옮기는 도구라 한 번 복사만 할 뿐, 계속되는 공간 확장과 수명 주기 관리를 해 주지 않아요.",
+      "C": "FSx for Windows File Server로 공간은 늘지만 오래된 파일을 싼 저장소로 넘기는 수명 주기 관리가 없어요.",
+      "D": "사용자 PC마다 S3 도구를 깔면 기존 SMB 방식이 깨지고, 최근 파일을 빠르게 여는 캐시도 없어요."
+    },
+    "services": ["Storage Gateway", "S3 Glacier"],
+    "sections": [16, 13]
+  },
+  "10": {
+    "answer": ["B"],
+    "correct": [
+      "SQS FIFO 대기열은 들어온 순서대로 정확히 한 번 처리되도록 보장해요.",
+      "API Gateway가 주문을 FIFO 대기열에 넣고 Lambda가 꺼내 처리하면 접수 순서가 지켜져요."
+    ],
+    "wrong": {
+      "A": "SNS 표준 주제는 전달 순서를 보장하지 않아 주문 순서가 섞일 수 있어요.",
+      "C": "권한 부여자(Authorizer)는 누가 API를 부를 수 있는지 확인하는 기능이라 순서 처리와 상관없고 요청을 막으면 주문을 잃어요.",
+      "D": "SQS 표준 대기열은 순서를 최선을 다해 맞출 뿐 보장하지 않고 중복 전달도 있을 수 있어요."
+    },
+    "services": ["SQS FIFO", "API Gateway", "Lambda"],
+    "sections": [17, 19]
+  },
+  "11": {
+    "answer": ["A"],
+    "correct": [
+      "Secrets Manager는 DB 자격 증명을 안전하게 보관하고, Aurora 같은 RDS 계열 비밀번호를 자동 교체(로테이션)해 줘요.",
+      "앱은 실행할 때 Secrets Manager에서 값을 받아 쓰니 파일로 관리하던 부담이 사라져요."
+    ],
+    "wrong": {
+      "B": "Parameter Store에도 값을 저장할 수 있지만 자동 교체 기능은 기본으로 없어요.",
+      "C": "S3에 암호화해 두어도 비밀번호를 바꾸는 일은 여전히 사람이 해야 해요.",
+      "D": "EBS 볼륨을 암호화해도 파일 관리와 교체는 그대로 수작업이라 오버헤드가 줄지 않아요."
+    },
+    "services": ["Secrets Manager", "Aurora"],
+    "sections": [26]
+  },
+  "12": {
+    "answer": ["A"],
+    "correct": [
+      "CloudFront 배포 하나에 S3(정적)와 ALB(동적)를 둘 다 오리진으로 두고 경로별로 나눠 보내면 두 데이터 모두 엣지에서 빨라져요.",
+      "Route 53 별칭 레코드(Alias record)로 도메인을 CloudFront에 연결하면 끝이에요."
+    ],
+    "wrong": {
+      "B": "Global Accelerator는 S3 버킷을 엔드포인트로 둘 수 없고, 정적 콘텐츠 캐시는 CloudFront 몫이에요.",
+      "C": "CloudFront와 Global Accelerator를 겹쳐 쓰면 구성만 복잡해지고 얻는 이점이 없어요.",
+      "D": "도메인을 둘로 나누고 Global Accelerator에 S3를 붙이는 건 지원되지도 않고 관리만 어려워요."
+    },
+    "services": ["CloudFront", "S3", "ALB", "Route 53"],
+    "sections": [15]
+  },
+  "13": {
+    "answer": ["A"],
+    "correct": [
+      "Secrets Manager는 보안 암호(Secret)를 다른 리전으로 복제할 수 있고, 일정에 따라 RDS 비밀번호를 자동 교체해요.",
+      "여러 리전의 교체가 한곳 설정으로 끝나니 운영 오버헤드가 가장 적어요."
+    ],
+    "wrong": {
+      "B": "Systems Manager Parameter Store에는 다중 리전 복제와 자동 교체 기능이 없어요.",
+      "C": "S3·EventBridge·Lambda로 교체를 직접 만들면 코드를 짜고 관리해야 해서 오버헤드가 커요.",
+      "D": "KMS·DynamoDB·Lambda를 엮는 건 Secrets Manager가 이미 해 주는 일을 손으로 다시 만드는 셈이에요."
+    },
+    "services": ["Secrets Manager", "RDS"],
+    "sections": [26]
+  },
+  "14": {
+    "answer": ["C"],
+    "correct": [
+      "Aurora는 MySQL과 호환되고, 다중 AZ로 고가용성을 지켜요.",
+      "Aurora Auto Scaling이 읽기 부하에 맞춰 Aurora 읽기 전용 복제본(Read replica)을 자동으로 늘리고 줄여서 예측할 수 없는 읽기 수요를 받아 줘요."
+    ],
+    "wrong": {
+      "A": "Redshift는 분석용 데이터 웨어하우스라 트랜잭션 DB를 대신할 수 없고, 단일 노드는 고가용성도 아니에요.",
+      "B": "단일 AZ RDS는 고가용성이 아니고, 리더 인스턴스를 '자동으로' 늘리는 기능이 RDS에는 없어요.",
+      "D": "ElastiCache를 스팟 인스턴스로 띄우는 구성은 없고, 캐시는 DB를 자동 확장해 주지도 않아요."
+    },
+    "services": ["Aurora", "Aurora Auto Scaling"],
+    "sections": [9]
+  },
+  "15": {
+    "answer": ["C"],
+    "correct": [
+      "AWS Network Firewall은 VPC로 드나드는 트래픽을 상태 저장(Stateful) 방식으로 검사하고 규칙으로 걸러 주는 관리형 방화벽이에요.",
+      "사내 검사 서버가 하던 '흐름 검사 + 필터링'을 그대로 옮길 수 있어요."
+    ],
+    "wrong": {
+      "A": "GuardDuty는 로그를 분석해 위협을 '찾아 알려 주는' 서비스이고 트래픽을 막거나 걸러 주지 않아요.",
+      "B": "트래픽 미러링(Traffic Mirroring)은 트래픽을 복사해 분석 장비로 보낼 뿐 실제 트래픽을 필터링하지 못해요.",
+      "D": "Firewall Manager는 여러 계정의 방화벽 규칙을 한곳에서 관리하는 도구이지 검사 엔진 자체가 아니에요."
+    },
+    "services": ["Network Firewall", "VPC"],
+    "sections": [27, 26]
+  },
+  "16": {
+    "answer": ["B"],
+    "correct": [
+      "QuickSight는 S3와 RDS PostgreSQL을 데이터 원본으로 연결해 대시보드를 만드는 BI 서비스예요.",
+      "대시보드는 QuickSight의 사용자와 그룹 단위로 공유 권한을 줄 수 있어 관리 팀만 전체 권한을 주기 쉬워요."
+    ],
+    "wrong": {
+      "A": "QuickSight 대시보드는 QuickSight 사용자·그룹과 공유하는 것이지 IAM 역할과 직접 공유하는 기능이 아니에요.",
+      "C": "Glue ETL로 보고서를 만들면 시각화 대시보드가 없고 RDS 데이터도 빠져요.",
+      "D": "Athena로 보고서 파일을 만드는 방식은 시각화가 없고, S3 버킷 정책으로는 세밀한 대시보드 권한을 줄 수 없어요."
+    },
+    "services": ["QuickSight", "S3", "RDS"],
+    "sections": [22]
+  },
+  "17": {
+    "answer": ["A"],
+    "correct": [
+      "EC2가 AWS 서비스에 접근할 때는 권한을 담은 IAM 역할(Role)을 인스턴스에 연결해요.",
+      "역할은 임시 자격 증명을 자동으로 바꿔 주니 액세스 키를 서버에 둘 필요가 없어요."
+    ],
+    "wrong": {
+      "B": "정책은 역할·사용자·그룹에 붙이는 권한 문서라 EC2 인스턴스에 직접 붙일 수 없어요.",
+      "C": "사용자 그룹(User group)은 IAM 사용자를 묶는 것이라 EC2를 넣을 수 없어요.",
+      "D": "IAM 사용자의 액세스 키를 서버에 넣으면 유출 위험이 크고 AWS 권장 방식도 아니에요."
+    },
+    "services": ["IAM", "EC2", "S3"],
+    "sections": [4]
+  },
+  "18": {
+    "answer": ["A", "B"],
+    "correct": [
+      "S3 이벤트 알림(Event notifications)으로 업로드 소식을 SQS 대기열에 넣으면 메시지가 내구성 있게 보관돼요.",
+      "Lambda가 SQS를 이벤트 소스로 읽고, 처리에 성공한 메시지만 지우면 실패한 건 다시 처리돼요. 둘 다 상태를 따로 저장하지 않는 구성요소예요."
+    ],
+    "wrong": {
+      "C": "Lambda 메모리의 텍스트 파일은 함수가 끝나면 사라지는 상태 저장 방식이라 내구성이 없어요.",
+      "D": "EC2에서 대기열을 감시하고 파일에 기록하면 서버 관리가 생기고 상태를 서버에 저장하게 돼요.",
+      "E": "이메일로 알림만 보내면 사람이 처리해야 해서 '자동 처리'가 아니에요."
+    },
+    "services": ["S3 이벤트 알림", "SQS", "Lambda"],
+    "sections": [13, 17, 19]
+  },
+  "19": {
+    "answer": ["D"],
+    "correct": [
+      "게이트웨이 로드 밸런서(Gateway Load Balancer)는 방화벽 같은 서드파티 가상 어플라이언스로 트래픽을 투명하게 보내 주는 로드 밸런서예요.",
+      "애플리케이션 VPC에 게이트웨이 로드 밸런서 엔드포인트를 두면 들어오는 패킷이 검사 VPC의 어플라이언스를 거친 뒤 웹 서버로 가요."
+    ],
+    "wrong": {
+      "A": "NLB는 TCP·UDP 트래픽을 대상에 나눠 줄 뿐, 검사 어플라이언스를 거쳐 돌아오게 하는 구조가 아니에요.",
+      "B": "ALB는 HTTP 요청을 나누는 7계층 로드 밸런서라 IP 패킷 단위 검사 장비와 연결하는 용도가 아니에요.",
+      "C": "Transit Gateway로 라우팅을 직접 짜면 어플라이언스 확장·장애 조치를 손으로 관리해야 해서 운영 부담이 커요."
+    },
+    "services": ["Gateway Load Balancer", "VPC"],
+    "sections": [8, 27]
+  },
+  "20": {
+    "answer": ["D"],
+    "correct": [
+      "스냅샷에서 만든 EBS 볼륨은 처음 읽을 때 느린데, 빠른 스냅샷 복원(Fast Snapshot Restore, FSR)을 켜면 만들자마자 최대 성능이 나와요.",
+      "새 볼륨이라 고쳐도 프로덕션에 영향이 없고, 초기화를 기다릴 필요가 없어 복제 시간이 가장 짧아요."
+    ],
+    "wrong": {
+      "A": "EBS 스냅샷은 인스턴스 스토어(Instance store) 볼륨으로 복원할 수 없어요.",
+      "B": "다중 연결(Multi-Attach)로 프로덕션 볼륨을 테스트에 붙이면 테스트의 수정이 곧바로 프로덕션 데이터를 바꿔요.",
+      "C": "새 볼륨을 만들고 초기화하는 데 시간이 오래 걸려 '최소 시간' 조건에 안 맞아요."
+    },
+    "services": ["EBS", "EBS 스냅샷"],
+    "sections": [7]
+  },
+  "21": {
+    "answer": ["D"],
+    "correct": [
+      "정적 파일은 S3 + CloudFront로, API는 API Gateway + Lambda로, 데이터는 DynamoDB로 두면 모두 서버리스라 트래픽에 맞춰 자동 확장돼요.",
+      "DynamoDB는 한 자릿수 밀리초 응답을 내고, 서버를 관리할 일이 없어 운영 오버헤드가 가장 적어요."
+    ],
+    "wrong": {
+      "A": "S3는 주문 같은 동적 데이터를 처리하는 백엔드가 아니라서 주문 로직을 돌릴 수 없어요.",
+      "B": "EC2·ALB·RDS 구성은 서버 패치와 확장 설정을 직접 챙겨야 해서 운영 부담이 커요.",
+      "C": "EKS 클러스터와 RDS를 운영하는 건 하루 한 번 판매 사이트에 비해 관리가 무거워요."
+    },
+    "services": ["S3", "CloudFront", "API Gateway", "Lambda", "DynamoDB"],
+    "sections": [20]
+  },
+  "22": {
+    "answer": ["B"],
+    "correct": [
+      "S3 Intelligent-Tiering은 객체별 접근 빈도를 보고 자주 쓰는 계층과 덜 쓰는 계층 사이를 자동으로 옮겨요.",
+      "접근 패턴을 예측할 수 없을 때 가장 싸고, 여러 AZ에 저장돼 AZ 하나가 사라져도 버텨요."
+    ],
+    "wrong": {
+      "A": "S3 Standard는 거의 안 쓰는 파일에도 비싼 요금을 계속 내서 비용이 최소가 아니에요.",
+      "C": "Standard-IA는 꺼낼 때마다 검색 요금이 붙어 자주 쓰는 파일에는 오히려 비싸요.",
+      "D": "One Zone-IA는 AZ 하나에만 저장해 AZ 손실에 버티지 못해요."
+    },
+    "services": ["S3 Intelligent-Tiering", "S3 스토리지 클래스"],
+    "sections": [12]
+  }
+}

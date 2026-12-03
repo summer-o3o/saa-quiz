@@ -1,111 +1,199 @@
+@import 'tailwindcss';
+
+/* 다크 모드: <html class="dark"> 일 때 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * 디자인 토큰 한곳 모음.
+ * - 색: 라이트/다크 값은 :root / .dark 의 CSS 변수에서 바꾼다 (포인트·정답·오답·경고).
+ * - 글자·여백: clamp()로 화면 폭에 맞춰 부드럽게 커지고 작아진다.
+ */
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-on-primary: var(--c-on-primary);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-ok-ink: var(--c-ok-ink);
+  --color-bad: var(--c-bad);
+  --color-bad-soft: var(--c-bad-soft);
+  --color-bad-ink: var(--c-bad-ink);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-warn-ink: var(--c-warn-ink);
+  --color-flame: var(--c-flame);
+
+  /* 글자 크기 단계 (clamp) */
+  --text-2xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-xs: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
+  --text-sm: clamp(0.9rem, 0.86rem + 0.2vw, 0.98rem);
+  --text-base: clamp(1.02rem, 0.97rem + 0.25vw, 1.14rem);
+  --text-lg: clamp(1.12rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.28rem, 1.16rem + 0.6vw, 1.6rem);
+  --text-2xl: clamp(1.55rem, 1.35rem + 1vw, 2.1rem);
+  --text-3xl: clamp(1.9rem, 1.6rem + 1.6vw, 2.8rem);
+  --text-4xl: clamp(2.4rem, 1.9rem + 2.6vw, 3.8rem);
+
+  /* 여백 단계 (clamp): p-gutter, gap-card 처럼 쓴다 */
+  --spacing-gutter: clamp(1rem, 0.6rem + 2vw, 2.25rem);
+  --spacing-card: clamp(1rem, 0.85rem + 0.8vw, 1.6rem);
+  --spacing-stack: clamp(0.75rem, 0.6rem + 0.8vw, 1.25rem);
+  --spacing-tap: clamp(3.25rem, 3rem + 1vw, 3.75rem);
+
+  --radius-card: clamp(1rem, 0.9rem + 0.5vw, 1.4rem);
+
+  --animate-pop: pop 0.3s ease-out;
+  --animate-shake: shake 0.3s ease-in-out;
+  --animate-glow: glow 0.6s ease-out 0.3s 1;
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--c-ok) 55%, transparent); }
+    100% { box-shadow: 0 0 0 0.6rem transparent; }
+  }
+}
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --c-bg: #ffffff;
+  --c-surface: #f4f5f8;
+  --c-surface-2: #eceef3;
+  --c-line: #e1e4ea;
+  --c-ink: #17191f;
+  --c-ink-2: #3c414c;
+  --c-muted: #6c7280;
+  --c-primary: #5b4cf0;
+  --c-primary-soft: #ecebff;
+  --c-on-primary: #ffffff;
+  --c-ok: #12a150;
+  --c-ok-soft: #e3f7ea;
+  --c-ok-ink: #0b6e36;
+  --c-bad: #e5484d;
+  --c-bad-soft: #fde8e8;
+  --c-bad-ink: #a8262b;
+  --c-warn: #e8a600;
+  --c-warn-soft: #fff6d9;
+  --c-warn-ink: #7a5600;
+  --c-flame: #ff7a1a;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+.dark {
+  --c-bg: #101216;
+  --c-surface: #1b1e24;
+  --c-surface-2: #252932;
+  --c-line: #2f343e;
+  --c-ink: #f1f2f5;
+  --c-ink-2: #c9ccd4;
+  --c-muted: #9298a5;
+  --c-primary: #8b80ff;
+  --c-primary-soft: #262245;
+  --c-on-primary: #ffffff;
+  --c-ok: #34c574;
+  --c-ok-soft: #12301f;
+  --c-ok-ink: #8de3b1;
+  --c-bad: #ff6b6f;
+  --c-bad-soft: #3a1a1c;
+  --c-bad-ink: #ffb1b3;
+  --c-warn: #f5c443;
+  --c-warn-soft: #34290d;
+  --c-warn-ink: #f8dc8b;
+  --c-flame: #ff9a4d;
+  color-scheme: dark;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--c-primary) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* 아이폰 아래 홈 막대 영역 피하기 */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 넓은 화면에서 1단 → 2단: 고정 폭이 아니라 비율(auto-fit + minmax)로 전환 */
+.auto-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+  gap: var(--spacing-gutter);
+  align-items: start;
+}
+.auto-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--spacing-stack);
+}
+
+.prose-q {
+  max-width: 70ch;
+}
+
+/* 동작 줄이기: 움직임을 거의 없앤다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

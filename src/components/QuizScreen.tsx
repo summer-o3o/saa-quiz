@@ -1,0 +1,295 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useBank, imgUrl } from '../data/bank'
+import type { Question } from '../data/schema'
+import { feedback } from '../lib/feedback'
+import { useWide } from '../lib/hooks'
+import { grade, markFor, togglePick, type GradeResult } from '../logic/grade'
+import { ENCOURAGE, GOAL_DONE, GRADUATE, pickPhrase, PRAISE } from '../logic/phrases'
+import { isComboMilestone, nextCombo, type Mode } from '../logic/progress'
+import { todayStat, useProgress } from '../store/progress'
+import { ChoiceCard } from './ChoiceCard'
+import { ExplanationView, QuestionTags } from './Explanation'
+import { Celebration, ComboBadge, Confetti, XPFloat } from './Fun'
+import { MemoField } from './MemoField'
+import { ResultSheet } from './ResultSheet'
+import { BottomBar, Button, ProgressBar, XIcon } from './ui'
+import { cx } from '../lib/cx'
+
+export interface QuizSummary {
+  answered: number
+  correct: number
+  bestCombo: number
+  xp: number
+  noteAdded: number
+  graduated: number
+  durationMs: number
+  results: boolean[]
+  answers: Record<string, string[]>
+}
+
+export function QuestionBody({ q, index, total }: { q: Question; index?: number; total?: number }) {
+  return (
+    <div className="prose-q">
+      <p className="text-sm font-semibold text-muted">
+        {index !== undefined && total !== undefined ? `${index + 1} / ${total} · ` : ''}
+        {q.numbers.map((n) => `Q${n}`).join(' = ')}
+        {q.flags.legacy && ' · 예전 시험(SAA-C02)'}
+        {q.flags.retired && ` · 지금은 없는 서비스(${q.flags.retired})`}
+      </p>
+      <p className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">{q.stem}</p>
+      {q.images.map((img) => (
+        <img key={img.src} src={imgUrl(img.src)} width={img.w} height={img.h} alt="문제 그림" className="mt-3 rounded-xl bg-white" />
+      ))}
+      {q.pick > 1 && (
+        <p className="mt-3 inline-flex rounded-full bg-primary-soft px-3 py-1 text-sm font-bold text-primary" role="note">
+          {q.pick}개를 고르세요
+        </p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * 한 문제씩 풀기 화면 (한 문제씩·오답노트 다시 풀기·하루 30문항 바로 확인).
+ * 고르기 → 확인 → 결과 시트(정답·해설·오답 이유) → 계속.
+ */
+export function QuizScreen({
+  mode,
+  ids,
+  initialIndex = 0,
+  title,
+  onExit,
+  onFinish,
+  onStep,
+  endless,
+}: {
+  mode: Exclude<Mode, 'exam'>
+  ids: string[]
+  initialIndex?: number
+  title: string
+  onExit: (s: QuizSummary) => void
+  onFinish: (s: QuizSummary) => void
+  /** 문제 하나를 확인하고 "계속"을 눌렀을 때 (이어 풀기 저장용) */
+  onStep?: (info: { index: number; qid: string; picked: string[]; correct: boolean; xp: number; addedToNote: boolean }) => void
+  /** 한 문제씩 모드: 끝까지 가면 처음부터 다시 */
+  endless?: boolean
+}) {
+  const byId = useBank((s) => s.byId)
+  const settings = useProgress((s) => s.settings)
+  const note = useProgress((s) => s.note)
+  const days = useProgress((s) => s.days)
+  const answer = useProgress((s) => s.answer)
+  const addNote = useProgress((s) => s.addNote)
+  const wide = useWide()
+
+  const [index, setIndex] = useState(initialIndex)
+  const [picked, setPicked] = useState<string[]>([])
+  const [checked, setChecked] = useState<GradeResult | null>(null)
+  const [combo, setCombo] = useState(0)
+  const [burst, setBurst] = useState(false)
+  const [confetti, setConfetti] = useState(0)
+  const [xpFloat, setXpFloat] = useState({ amount: 0, k: 0 })
+  const [phrase, setPhrase] = useState('')
+  const [answeredCount, setAnsweredCount] = useState(0)
+  const [noteMsg, setNoteMsg] = useState<string | undefined>()
+  const [celebrate, setCelebrate] = useState<null | { kind: 'goal' | 'graduate'; title: string; sub?: string }>(null)
+  const summary = useRef<QuizSummary>({ answered: 0, correct: 0, bestCombo: 0, xp: 0, noteAdded: 0, graduated: 0, durationMs: 0, results: [], answers: {} })
+  const startedAt = useRef(0)
+  const lastPhrase = useRef<string | undefined>(undefined)
+  const lastStep = useRef<{ picked: string[]; correct: boolean; xp: number; addedToNote: boolean } | null>(null)
+
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
+
+  const q = byId.get(ids[index])
+  const fx = useMemo(() => ({ sound: settings.sound, vibration: settings.vibration }), [settings.sound, settings.vibration])
+  const today = todayStat(days)
+
+  const finishSummary = useCallback((): QuizSummary => ({ ...summary.current, durationMs: Date.now() - startedAt.current }), [])
+
+  const onCheck = useCallback(() => {
+    if (!q || picked.length !== q.pick) return
+    const g = grade(q.answer, picked)
+    const events = answer(q.id, picked, g.correct, mode)
+    const s = summary.current
+    s.answered += 1
+    setAnsweredCount(s.answered)
+    s.correct += g.correct ? 1 : 0
+    s.results.push(g.correct)
+    s.answers[q.id] = picked
+    s.xp += events.xp
+    if (events.addedToNote) s.noteAdded += 1
+    if (events.graduated) s.graduated += 1
+
+    const c = nextCombo(combo, g.correct)
+    s.bestCombo = Math.max(s.bestCombo, c)
+    setCombo(c)
+    const milestone = g.correct && isComboMilestone(c)
+    setBurst(milestone)
+
+    const p = pickPhrase(g.correct ? PRAISE : ENCOURAGE, lastPhrase.current)
+    lastPhrase.current = p
+    setPhrase(p)
+    setNoteMsg(!g.correct ? '오답노트에 넣었어요' : events.graduated ? '오답노트에서 졸업했어요!' : undefined)
+    setChecked(g)
+    if (events.xp > 0) setXpFloat({ amount: events.xp, k: Date.now() })
+    feedback(g.correct ? (milestone ? 'combo' : 'correct') : 'wrong', fx)
+    if (milestone) setConfetti(Date.now())
+    if (events.graduated) {
+      setConfetti(Date.now())
+      feedback('graduate', fx)
+      setCelebrate({ kind: 'graduate', title: pickPhrase(GRADUATE), sub: `${q.numbers.map((n) => `Q${n}`).join(' = ')} · 2번 연속 정답 · +20 XP` })
+    } else if (events.goalReached) {
+      setConfetti(Date.now())
+      feedback('goal', fx)
+      setCelebrate({ kind: 'goal', title: pickPhrase(GOAL_DONE), sub: `오늘 ${settings.dailyGoal}문제 달성 · +50 XP` })
+    }
+    lastStep.current = { picked, correct: g.correct, xp: events.xp, addedToNote: events.addedToNote }
+  }, [q, picked, answer, mode, combo, fx, settings.dailyGoal])
+
+  const onContinue = useCallback(() => {
+    if (!q) return
+    if (lastStep.current) onStep?.({ index, qid: q.id, ...lastStep.current })
+    lastStep.current = null
+    setPicked([])
+    setChecked(null)
+    setBurst(false)
+    setNoteMsg(undefined)
+    window.scrollTo({ top: 0 })
+    if (index + 1 >= ids.length) {
+      if (endless) setIndex(0)
+      else onFinish(finishSummary())
+      return
+    }
+    setIndex(index + 1)
+  }, [q, index, ids.length, endless, onFinish, onStep, finishSummary])
+
+  // 키보드: 1~6/A~F 고르기, Enter 확인·계속
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!q || celebrate) return
+      const t = e.target as HTMLElement
+      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        if (checked) onContinue()
+        else onCheck()
+        return
+      }
+      if (checked) return
+      const k = e.key.toUpperCase()
+      const i = /^[1-8]$/.test(k) ? Number(k) - 1 : /^[A-H]$/.test(k) ? k.charCodeAt(0) - 65 : -1
+      if (i >= 0 && i < q.choices.length) setPicked((p) => togglePick(p, q.choices[i].label, q.pick))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [q, checked, onCheck, onContinue, celebrate])
+
+  if (!q) {
+    return <p className="p-gutter text-muted">문제를 불러오는 중…</p>
+  }
+
+  const inNote = !!note[q.id] && !note[q.id].graduatedAt
+  const multi = q.pick > 1
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur pt-safe">
+        <div className="mx-auto flex w-full max-w-[min(100%,90rem)] items-center gap-3 px-gutter py-3">
+          <button type="button" onClick={() => onExit(finishSummary())} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface" aria-label="그만 풀기">
+            <XIcon className="size-6 text-muted" />
+          </button>
+          <div className="min-w-0 flex-1">
+            <ProgressBar value={endless ? answeredCount % 10 || (answeredCount > 0 ? 10 : 0) : index + (checked ? 1 : 0)} max={endless ? 10 : ids.length} tone={checked?.correct ? 'ok' : 'primary'} />
+          </div>
+          <ComboBadge combo={combo} burst={burst} />
+          <span className="hidden shrink-0 text-sm font-semibold text-muted min-[24rem]:inline" title="오늘 푼 문제">
+            오늘 {today.answered}
+          </span>
+        </div>
+        <p className="sr-only">{title}</p>
+      </header>
+
+      <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-[min(70dvh,40rem)] pt-2">
+        <div className="auto-cols">
+          <div className="min-w-0">
+            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} />
+            <div className="prose-q mt-5 space-y-3" role="group" aria-label="보기">
+              {q.choices.map((c) => (
+                <ChoiceCard
+                  key={c.label}
+                  choice={c}
+                  multi={multi}
+                  fun
+                  mark={markFor(c.label, q.answer, picked, !!checked)}
+                  disabled={!!checked}
+                  onClick={() => {
+                    setPicked((p) => togglePick(p, c.label, q.pick))
+                    feedback('tap', { sound: false, vibration: settings.vibration })
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          {wide && (
+            <aside className="sticky top-20 min-w-0 space-y-4" aria-label="해설과 정보">
+              {checked ? (
+                <div className="rounded-card bg-surface p-card">
+                  <ExplanationView q={q} picked={picked} />
+                </div>
+              ) : (
+                <div className="space-y-4 rounded-card bg-surface p-card text-sm text-ink-2">
+                  <p className="font-bold text-ink">{title}</p>
+                  <QuestionTags q={q} />
+                  <p>보기를 고르고 확인을 누르면 여기에 정답과 해설이 나와요. 키보드: 1~{q.choices.length} 고르기, Enter 확인</p>
+                </div>
+              )}
+              <MemoField qid={q.id} />
+            </aside>
+          )}
+        </div>
+        {!wide && checked && (
+          <div className="prose-q mt-6">
+            <MemoField qid={q.id} />
+          </div>
+        )}
+      </main>
+
+      {!checked && (
+        <BottomBar>
+          <Button big disabled={picked.length !== q.pick} onClick={onCheck} className={cx(picked.length === q.pick && 'shadow-lg shadow-primary/25')}>
+            {picked.length !== q.pick && multi ? `${q.pick}개를 고르세요 (${picked.length}/${q.pick})` : '확인'}
+          </Button>
+        </BottomBar>
+      )}
+      {checked && (
+        <ResultSheet
+          q={q}
+          picked={picked}
+          correct={checked.correct}
+          phrase={phrase}
+          noteMsg={noteMsg}
+          inNote={inNote}
+          onAddNote={() => {
+            addNote(q.id)
+            setNoteMsg('오답노트에 넣었어요')
+          }}
+          onContinue={onContinue}
+          compact={wide}
+          continueLabel={!endless && index + 1 >= ids.length ? '결과 보기' : '계속'}
+        />
+      )}
+      <XPFloat amount={xpFloat.amount} k={xpFloat.k} />
+      <Confetti fire={confetti} />
+      <Celebration
+        open={!!celebrate}
+        kind={celebrate?.kind ?? 'goal'}
+        title={celebrate?.title ?? ''}
+        sub={celebrate?.sub}
+        goal={{ value: today.answered, goal: settings.dailyGoal }}
+        onClose={() => setCelebrate(null)}
+      />
+    </div>
+  )
+}

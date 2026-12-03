@@ -1,0 +1,150 @@
+/**
+ * 데이터 검사. 오류가 하나도 없으면 마지막 줄에 "문제 없음"을 출력한다.
+ *
+ * - PDF 번호 1~725가 모두 뽑혔는지, 중복 묶음 번호가 올바른지
+ * - 문제마다: 보기 수, 정답이 보기 안에 있는지, 정답 개수와 "n개 선택" 문구 일치,
+ *   해설에 오답 이유가 빠짐없이 있는지, 정답 이유 2~3줄, 타입(zod) 검사, 그림 파일이 있는지
+ * - PDF 정답과 다르면 이유·근거 링크가 있는지
+ * - 해설 용어가 용어집의 "바꿀 다른 표기"를 쓰지 않았는지 (aws-course/notes/용어집.md, 읽기만)
+ *
+ * 사용: npm run check:data
+ */
+import { existsSync, readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { QuestionBankSchema } from '../src/data/schema.ts'
+import { SECTIONS } from '../src/data/sections.ts'
+import { buildBank, canonicalMap, canonicalNumbers, loadSources, PDF_TOTAL, ROOT } from './build-data.ts'
+
+const errors: string[] = []
+const warns: string[] = []
+const err = (m: string) => errors.push(m)
+
+const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4 }
+/** 문제 문장에서 "(2개 선택)", "(두 가지를 선택하세요)" 같은 문구를 찾아 개수를 돌려준다 */
+export function pickCountFromStem(stem: string): number | null {
+  const m = stem.match(/\(\s*(\d|두|세|네)\s*(?:개|가지)[^)]*?(?:선택|고르)/)
+  if (!m) return null
+  return KOR_NUM[m[1]] ?? Number(m[1])
+}
+
+function glossaryAlternatives(): Array<{ alt: string; official: string }> {
+  const p = join(homedir(), 'Desktop/workspace/aws-course/notes/용어집.md')
+  if (!existsSync(p)) {
+    warns.push('용어집.md를 찾지 못해 용어 검사를 건너뜀')
+    return []
+  }
+  const out: Array<{ alt: string; official: string }> = []
+  for (const line of readFileSync(p, 'utf8').split('\n')) {
+    if (!line.startsWith('|') || line.includes('---') || line.includes('한국어 표기')) continue
+    const cells = line.split('|').map((c) => c.trim())
+    const official = cells[1]
+    const alts = (cells[4] ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+    for (const alt of alts) {
+      // 공식 표기 안에 이미 들어 있는 다른 표기(예: "Elastic IP")나 영어 표기는 건너뛴다
+      if (/^[A-Za-z0-9 ]+$/.test(alt) || official.includes(alt)) continue
+      out.push({ alt, official })
+    }
+  }
+  return out
+}
+
+function main() {
+  const src = loadSources()
+
+  // 1) PDF 번호 검사
+  const nums = src.raw.map((q) => q.number)
+  if (src.raw.length !== PDF_TOTAL) err(`PDF에서 뽑은 문제 수 ${src.raw.length} ≠ ${PDF_TOTAL}`)
+  for (let n = 1; n <= PDF_TOTAL; n++) if (!nums.includes(n)) err(`PDF Q${n}이 빠짐`)
+  for (const q of src.raw) {
+    if (q.answer.length === 0) err(`PDF Q${q.number}: 정답을 못 찾음`)
+    if (q.choices.length < 3) err(`PDF Q${q.number}: 보기가 ${q.choices.length}개`)
+  }
+  const cm = canonicalMap(src.dup)
+  for (const g of src.dup.groups) {
+    if (g.length < 2) err(`중복 묶음 ${g}가 1개뿐`)
+    const choices = g.map((n) => src.raw[n - 1].choices.length)
+    if (new Set(choices).size > 1) err(`중복 묶음 ${g}의 보기 수가 다름 ${choices}`)
+  }
+  for (const n of src.authored.keys()) {
+    if ((cm.get(n) ?? n) !== n) err(`authored Q${n}: 중복으로 합쳐진 번호(대표 Q${cm.get(n)})에 해설을 씀`)
+    if (n < 1 || n > PDF_TOTAL) err(`authored Q${n}: 없는 번호`)
+  }
+
+  // 2) 합친 데이터 검사
+  let bank
+  try {
+    bank = buildBank(src)
+  } catch (e) {
+    err(`데이터 합치기 실패: ${(e as Error).message}`)
+    report()
+    return
+  }
+  const parsed = QuestionBankSchema.safeParse(bank)
+  if (!parsed.success) err(`타입 검사 실패: ${parsed.error.message}`)
+
+  const alts = glossaryAlternatives()
+  for (const q of bank.questions) {
+    const tag = `Q${q.numbers.join('=')}`
+    const labels = q.choices.map((c) => c.label)
+    labels.forEach((l, i) => {
+      if (l !== String.fromCharCode(65 + i)) err(`${tag}: 보기 순서가 A부터 차례대로가 아님 (${labels})`)
+    })
+    for (const c of q.choices) if (!c.text && !c.image) err(`${tag}: 보기 ${c.label}가 비어 있음`)
+    if (q.choices.length < 4) warns.push(`${tag}: 보기가 ${q.choices.length}개`)
+    for (const a of q.answer) if (!labels.includes(a)) err(`${tag}: 정답 ${a}가 보기에 없음`)
+    if (new Set(q.answer).size !== q.answer.length) err(`${tag}: 정답이 겹침`)
+    if (q.pick !== q.answer.length) err(`${tag}: pick ${q.pick} ≠ 정답 수 ${q.answer.length}`)
+    const said = pickCountFromStem(q.stem)
+    if (said !== null && said !== q.answer.length) err(`${tag}: 문제는 ${said}개 선택인데 정답은 ${q.answer.length}개`)
+    if (said === null && q.answer.length > 1) err(`${tag}: 정답이 ${q.answer.length}개인데 문제에 "n개 선택" 문구가 없음`)
+    const wrongLabels = labels.filter((l) => !q.answer.includes(l))
+    for (const l of wrongLabels) {
+      const why = q.explanation.wrong[l]
+      if (!why) err(`${tag}: 오답 ${l}의 이유가 없음`)
+      else if (why.length < 12) err(`${tag}: 오답 ${l}의 이유가 너무 짧음 ("${why}")`)
+    }
+    for (const l of Object.keys(q.explanation.wrong)) if (!wrongLabels.includes(l)) err(`${tag}: 정답이거나 없는 보기 ${l}에 오답 이유가 있음`)
+    const lines = q.explanation.correct.length
+    if (lines < 2 || lines > 3) err(`${tag}: 정답 이유가 ${lines}줄 (2~3줄이어야 함)`)
+    const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
+    if (pdfDiff && !q.mismatch) err(`${tag}: PDF 정답 ${q.pdfAnswer}와 다른데 mismatch 표시가 없음`)
+    if (q.mismatch && q.mismatch.links.length === 0) err(`${tag}: PDF 정답과 다름 — 근거 링크가 없음`)
+    for (const s of q.sections) if (!SECTIONS[s]) err(`${tag}: 없는 섹션 ${s}`)
+    for (const img of [...q.images.map((i) => i.src), ...q.choices.flatMap((c) => (c.image ? [c.image] : []))]) {
+      if (!existsSync(join(ROOT, 'public', img))) err(`${tag}: 그림 파일 없음 ${img}`)
+    }
+    const raw = src.raw[q.numbers[0] - 1]
+    for (const u of raw.links) if (!q.links.some((l) => l.url === u)) err(`${tag}: PDF 해설 링크가 빠짐 ${u}`)
+    const myText = [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes].join('\n')
+    for (const { alt, official } of alts) {
+      if (myText.includes(alt)) err(`${tag}: 해설에 "${alt}" → 용어집 표기 "${official}"로`)
+    }
+    if (/\bSMS\b/.test(myText) && /MFA/.test(myText) && !/지원(이)? 종료/.test(myText)) warns.push(`${tag}: SMS MFA는 지원 종료 안내 필요`)
+  }
+
+  // 3) 진행 상황
+  const canon = canonicalNumbers(src.dup)
+  const done = bank.questions.length
+  console.log(`PDF 문제 ${src.raw.length}개 (Q1~Q${PDF_TOTAL}) · 중복 합침 ${bank.mergedCount}개 → 고유 ${canon.length}개`)
+  console.log(`해설 완료 ${done}/${canon.length} · 실전 세트 준비 ${bank.sets.filter((s) => s.ready).length}/${bank.sets.length}`)
+  const mm = bank.questions.filter((q) => q.mismatch).map((q) => `Q${q.numbers.join('=')}`)
+  const amb = bank.questions.filter((q) => q.ambiguous).map((q) => `Q${q.numbers.join('=')}`)
+  console.log(`PDF 정답과 다름 (${mm.length}): ${mm.join(', ') || '없음'}`)
+  console.log(`애매함 (${amb.length}): ${amb.join(', ') || '없음'}`)
+  const remaining = canon.filter((n) => !src.authored.has(n))
+  if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
+  report()
+}
+
+function report() {
+  for (const w of warns) console.log(`  참고: ${w}`)
+  if (errors.length) {
+    for (const e of errors) console.log(`  ✕ ${e}`)
+    console.log(`오류 ${errors.length}개`)
+    process.exit(1)
+  }
+  console.log('문제 없음')
+}
+
+main()

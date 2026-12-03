@@ -1,0 +1,165 @@
+import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { useBank } from '../data/bank'
+import type { Question } from '../data/schema'
+import { formatDate } from '../lib/hooks'
+import { activeNoteIds, graduatedNoteIds, type NoteEntry } from '../logic/progress'
+import { useProgress } from '../store/progress'
+import { Badge, Button, Page, PageHeader } from './ui'
+import { cx } from '../lib/cx'
+
+type Sort = 'count' | 'recent' | 'service'
+
+function NoteRow({ q, e, memo }: { q: Question; e: NoteEntry; memo?: string }) {
+  const remove = useProgress((s) => s.removeNote)
+  return (
+    <li className="rounded-card bg-surface p-card">
+      <Link to={`/q/${q.id}`} className="block">
+        <div className="flex flex-wrap items-center gap-1.5 text-sm">
+          <span className="font-bold">{q.numbers.map((n) => `Q${n}`).join(' = ')}</span>
+          {e.graduatedAt ? (
+            <Badge tone="ok">🎓 {formatDate(e.graduatedAt)} 졸업</Badge>
+          ) : (
+            <>
+              <Badge tone="bad">✕ {e.wrongCount}번 틀림</Badge>
+              {e.streak > 0 && <Badge tone="ok">연속 정답 {e.streak}/2</Badge>}
+              {e.manual && <Badge tone="primary">직접 넣음</Badge>}
+            </>
+          )}
+          <span className="text-muted">마지막 {formatDate(e.lastAt)}</span>
+        </div>
+        <p className="mt-1.5 line-clamp-2">{q.stem}</p>
+        <div className="mt-1.5 flex flex-wrap gap-1 text-xs">
+          {q.services.slice(0, 4).map((s) => (
+            <Badge key={s}>{s}</Badge>
+          ))}
+        </div>
+        {e.wrongPicks.length > 0 && (
+          <p className="mt-1.5 text-sm text-bad-ink">
+            내가 고른 오답: {e.wrongPicks.filter((p) => p.length).map((p) => p.join('+')).join(', ') || '안 풂'} · 정답 {q.answer.join(', ')}
+          </p>
+        )}
+        {memo && <p className="mt-1.5 rounded-xl bg-bg px-3 py-2 text-sm">📝 {memo}</p>}
+      </Link>
+      {!e.graduatedAt && (
+        <button type="button" onClick={() => remove(q.id)} className="mt-2 min-h-11 text-sm font-semibold text-muted underline-offset-2 hover:underline">
+          오답노트에서 빼기
+        </button>
+      )}
+    </li>
+  )
+}
+
+/** 오답노트: 정렬(많이 틀린 순·최근 순·서비스별), 다시 풀기, 졸업한 문제 */
+export function WrongNote() {
+  const nav = useNavigate()
+  const byId = useBank((s) => s.byId)
+  const note = useProgress((s) => s.note)
+  const memos = useProgress((s) => s.memos)
+  const [tab, setTab] = useState<'active' | 'grad'>('active')
+  const [sort, setSort] = useState<Sort>('count')
+
+  const ids = (tab === 'active' ? activeNoteIds(note) : graduatedNoteIds(note)).filter((id) => byId.has(id))
+  const rows = useMemo(() => {
+    const r = ids.map((id) => ({ q: byId.get(id)!, e: note[id] }))
+    if (sort === 'count') r.sort((a, b) => b.e.wrongCount - a.e.wrongCount || b.e.lastAt.localeCompare(a.e.lastAt))
+    else r.sort((a, b) => b.e.lastAt.localeCompare(a.e.lastAt))
+    return r
+  }, [ids, byId, note, sort])
+
+  const groups = useMemo(() => {
+    if (sort !== 'service') return null
+    const m = new Map<string, typeof rows>()
+    for (const row of rows) {
+      const k = row.q.services[0] ?? '기타'
+      m.set(k, [...(m.get(k) ?? []), row])
+    }
+    return [...m.entries()].sort((a, b) => b[1].length - a[1].length)
+  }, [rows, sort])
+
+  const startReview = (list: string[]) => nav(`/review/run?ids=${list.join(',')}`)
+
+  return (
+    <>
+      <PageHeader title="오답노트" />
+      <Page>
+        <div className="flex gap-2" role="tablist">
+          {(
+            [
+              ['active', `풀 문제 ${activeNoteIds(note).length}`],
+              ['grad', `졸업 ${graduatedNoteIds(note).length}`],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              onClick={() => setTab(k)}
+              className={cx('min-h-11 flex-1 rounded-2xl text-sm font-bold', tab === k ? 'bg-ink text-bg' : 'bg-surface text-ink-2')}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted">정렬</span>
+          {(
+            [
+              ['count', '많이 틀린 순'],
+              ['recent', '최근 순'],
+              ['service', '서비스별'],
+            ] as const
+          ).map(([k, label]) => (
+            <button key={k} type="button" onClick={() => setSort(k)} aria-pressed={sort === k} className={cx('min-h-10 rounded-full px-3.5 font-semibold', sort === k ? 'bg-primary text-on-primary' : 'bg-surface text-ink-2')}>
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'active' && rows.length > 0 && (
+          <div className="prose-q mt-4">
+            <Button big onClick={() => startReview(rows.map((r) => r.q.id))}>
+              오답노트 {rows.length}문제 다시 풀기
+            </Button>
+            <p className="mt-2 text-center text-sm text-muted">다시 풀기에서 2번 연속 맞히면 졸업해요</p>
+          </div>
+        )}
+
+        {rows.length === 0 && (
+          <p className="mt-10 text-center text-muted">{tab === 'active' ? '오답노트가 비어 있어요. 틀린 문제는 자동으로 여기에 모여요.' : '아직 졸업한 문제가 없어요.'}</p>
+        )}
+
+        {groups ? (
+          <div className="mt-4 space-y-6">
+            {groups.map(([svc, list]) => (
+              <section key={svc}>
+                <div className="mb-2 flex items-center justify-between">
+                  <h2 className="font-bold">
+                    {svc} <span className="text-muted">{list.length}</span>
+                  </h2>
+                  {tab === 'active' && (
+                    <button type="button" className="min-h-10 text-sm font-semibold text-primary" onClick={() => startReview(list.map((r) => r.q.id))}>
+                      이것만 다시 풀기
+                    </button>
+                  )}
+                </div>
+                <ul className="auto-cards">
+                  {list.map(({ q, e }) => (
+                    <NoteRow key={q.id} q={q} e={e} memo={memos[q.id]} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <ul className="auto-cards mt-4">
+            {rows.map(({ q, e }) => (
+              <NoteRow key={q.id} q={q} e={e} memo={memos[q.id]} />
+            ))}
+          </ul>
+        )}
+      </Page>
+    </>
+  )
+}

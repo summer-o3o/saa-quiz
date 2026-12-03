@@ -1,0 +1,92 @@
+import { z } from 'zod'
+
+/** 보기 하나. label은 A~H, 그림 보기(Q477, Q710처럼)는 image가 있고 text가 빌 수 있다. */
+export const ChoiceSchema = z.object({
+  label: z.string().regex(/^[A-H]$/),
+  text: z.string(),
+  image: z.string().optional(),
+})
+
+export const QImageSchema = z.object({
+  src: z.string(),
+  w: z.number().int().positive(),
+  h: z.number().int().positive(),
+})
+
+export const LinkSchema = z.object({
+  url: z.url(),
+  title: z.string().optional(),
+})
+
+/** 내 정답지 형식 해설: 정답 이유 2~3줄 + 오답마다 이유 한 줄 */
+export const ExplanationSchema = z.object({
+  correct: z.array(z.string().min(4)).min(1).max(4),
+  wrong: z.record(z.string().regex(/^[A-H]$/), z.string().min(4)),
+  /** 서비스 종료 안내, 최근 바뀐 숫자 같은 참고 한 줄 */
+  notes: z.array(z.string()),
+})
+
+export const MismatchSchema = z.object({
+  pdfAnswer: z.array(z.string()),
+  reason: z.string().min(4),
+  links: z.array(LinkSchema),
+})
+
+export const QuestionSchema = z.object({
+  /** 저장 기록의 키. 처음 나온 PDF 번호로 만든다 (예: "q12"). 데이터가 늘어도 바뀌지 않는다. */
+  id: z.string().regex(/^q\d+$/),
+  /** 중복을 합친 뒤의 순서 (1부터). 실전 세트는 이 순서로 65문제씩 자른다. */
+  order: z.number().int().positive(),
+  /** 이 문제에 해당하는 PDF 번호들 (중복으로 합친 번호 포함, 첫 번째가 대표 번호) */
+  numbers: z.array(z.number().int().min(1).max(725)).min(1),
+  stem: z.string().min(10),
+  choices: z.array(ChoiceSchema).min(3).max(8),
+  images: z.array(QImageSchema),
+  /** 골라야 하는 보기 수 (= answer.length) */
+  pick: z.number().int().min(1).max(3),
+  /** 채점에 쓰는 정답 (AWS 공식 문서 기준으로 판단한 답) */
+  answer: z.array(z.string().regex(/^[A-H]$/)).min(1),
+  /** PDF에 적힌 정답 */
+  pdfAnswer: z.array(z.string().regex(/^[A-H]$/)),
+  mismatch: MismatchSchema.optional(),
+  ambiguous: z.string().optional(),
+  explanation: ExplanationSchema,
+  links: z.array(LinkSchema),
+  pdfExplanation: z.array(z.string()),
+  sourceUrl: z.string().optional(),
+  services: z.array(z.string()).min(1),
+  sections: z.array(z.number().int().min(1).max(33)).min(1),
+  flags: z.object({
+    /** 예전 시험(SAA-C02) 출처 문제 */
+    legacy: z.boolean(),
+    /** 지금은 없거나 새 고객이 쓸 수 없는 서비스가 나오는 문제 */
+    retired: z.string().optional(),
+  }),
+})
+
+export const ExamSetSchema = z.object({
+  no: z.number().int().positive(),
+  ids: z.array(z.string()),
+  /** 세트 문제가 전부 준비되었는지 */
+  ready: z.boolean(),
+})
+
+export const QuestionBankSchema = z.object({
+  /** 데이터 버전 (문제 수와 내용 해시). 새 묶음이 추가되면 바뀐다. */
+  version: z.string(),
+  generatedAt: z.string(),
+  pdfTotal: z.number().int(),
+  uniqueTotal: z.number().int(),
+  mergedCount: z.number().int(),
+  questions: z.array(QuestionSchema),
+  sets: z.array(ExamSetSchema),
+})
+
+export type Choice = z.infer<typeof ChoiceSchema>
+export type QImage = z.infer<typeof QImageSchema>
+export type Link = z.infer<typeof LinkSchema>
+export type Explanation = z.infer<typeof ExplanationSchema>
+export type Mismatch = z.infer<typeof MismatchSchema>
+export type Question = z.infer<typeof QuestionSchema>
+export type ExamSet = z.infer<typeof ExamSetSchema>
+export type QuestionBank = z.infer<typeof QuestionBankSchema>

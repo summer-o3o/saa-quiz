@@ -1,0 +1,40 @@
+/** aws-course 노트 섹션 번호 → 짧은 이름 (notes/src/secNN.html 머리말 기준) */
+export const SECTIONS: Record<number, string> = {
+  1: 'AWS 시작하기',
+  2: 'AWS 시작하기',
+  3: 'AWS 시작하기',
+  4: 'IAM과 AWS CLI',
+  5: 'EC2 기초',
+  6: 'EC2 심화',
+  7: 'EC2 인스턴스 스토리지',
+  8: '고가용성과 확장성',
+  9: 'RDS Aurora ElastiCache',
+  10: 'Route 53',
+  11: '클래식 솔루션 아키텍처',
+  12: 'S3 기초',
+  13: 'S3 고급',
+  14: 'S3 보안',
+  15: 'CloudFront와 Global Accelerator',
+  16: '스토리지 추가 서비스',
+  17: '디커플링 SQS SNS Kinesis MQ',
+  18: '컨테이너 ECS Fargate ECR EKS',
+  19: '서버리스 Lambda DynamoDB API Gateway Cognito',
+  20: '서버리스 아키텍처',
+  21: 'AWS 데이터베이스 고르기',
+  22: '데이터와 분석',
+  23: '머신 러닝',
+  24: '모니터링과 감사',
+  25: 'IAM 고급',
+  26: '보안과 암호화',
+  27: 'VPC',
+  28: '재해 복구와 마이그레이션',
+  29: '기타 솔루션 아키텍처',
+  30: '기타 서비스',
+  31: '백서와 아키텍처',
+  32: '시험 준비와 마무리',
+  33: '시험 준비와 마무리',
+}
+
+export function sectionLabel(n: number): string {
+  return `섹션 ${n} ${SECTIONS[n] ?? ''}`.trim()
+}
