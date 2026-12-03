@@ -33,6 +33,6 @@
 - 저장 형식 v2: v1의 160분 설정을 130분으로 옮김 (`migrateProgress`). 기록은 지우지 않는다.
 
 ## 배포
-- 웹 공개 배포 금지(GitHub Pages, Vercel, Tailscale Funnel X).
+- GitHub Pages: main에 push하면 `.github/workflows/pages.yml`이 빌드·배포 → https://summer-o3o.github.io/SAA/ (CI에는 raw.json이 없어서 커밋된 `public/data/questions.json`으로 빌드. 해설을 바꾸면 `npm run build` 후 questions.json까지 커밋)
 - 원격 저장소: https://github.com/summer-o3o/SAA.git (origin, main)
 - Tailscale 기기끼리만: `tailscale serve` → https://<맥이름>.<tailnet>.ts.net (이 주소 하나만 쓴다. 주소가 바뀌면 localStorage 기록이 따로 저장됨)
