@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": [
+      "/Users/sumi/Desktop/workspace/aws-course"
+    ],
+    "allow": [
+      "Edit",
+      "Write",
+      "Read",
+      "Bash(python3:*)",
+      "Bash(pdftotext:*)",
+      "Bash(pdftoppm:*)",
+      "Bash(pdfinfo:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(chmod:*)",
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(tailscale:*)",
+      "Bash(launchctl:*)",
+      "Bash(lsof:*)",
+      "Bash(curl:*)",
+      "Bash(timeout:*)"
+    ]
+  }
+}
