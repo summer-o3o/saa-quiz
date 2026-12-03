@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { normalizeText } from '../data/normalize'
 import { ENCOURAGE, pickPhrase, PRAISE } from './phrases'
-import { pickDaily } from './select'
+import { pickDaily, reviewOrder, singleOrder } from './select'
 import { searchQuestions } from './search'
 import type { Question } from '../data/schema'
 
@@ -25,7 +25,33 @@ describe('하루 30문항 고르기', () => {
       q1: { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-02', lastCorrect: true, lastPicked: [] },
       q3: { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-01', lastCorrect: true, lastPicked: [] },
     }
-    expect(pickDaily(ids, stats, 3)).toEqual(['q2', 'q4', 'q3'])
+    const picked = pickDaily(ids, stats, 3)
+    expect([...picked].sort()).toEqual(['q2', 'q3', 'q4'])
+  })
+  it('안 푼 문제가 넉넉하면 안 푼 문제에서만, 매번 다른 순서가 될 수 있다', () => {
+    const ids = Array.from({ length: 50 }, (_, i) => `q${i}`)
+    const picked = pickDaily(ids, { q0: { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-01', lastCorrect: true, lastPicked: [] } }, 30)
+    expect(picked).toHaveLength(30)
+    expect(new Set(picked).size).toBe(30)
+    expect(picked).not.toContain('q0')
+    expect(picked).not.toEqual(ids.slice(1, 31))
+  })
+})
+
+describe('문제 순서 섞기', () => {
+  const stat = { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-01', lastCorrect: true, lastPicked: [] }
+  it('한 문제씩: 처음엔 안 푼 문제가 먼저', () => {
+    const order = singleOrder(['a', 'b', 'c', 'd'], undefined, { a: stat, c: stat })
+    expect(order.slice(0, 2).sort()).toEqual(['b', 'd'])
+    expect(order.slice(2).sort()).toEqual(['a', 'c'])
+  })
+  it('한 문제씩: 저장된 순서는 유지, 없어진 문제는 빼고 새 문제는 뒤에', () => {
+    expect(singleOrder(['a', 'b', 'c', 'e'], ['c', 'x', 'a', 'b'], {})).toEqual(['c', 'a', 'b', 'e'])
+  })
+  it('오답노트: 고른 문제부터, 나머지는 섞임', () => {
+    const order = reviewOrder(['a', 'b', 'c', 'd'], 'c')
+    expect(order[0]).toBe('c')
+    expect([...order].sort()).toEqual(['a', 'b', 'c', 'd'])
   })
 })
 

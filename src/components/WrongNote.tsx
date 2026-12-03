@@ -4,17 +4,28 @@ import { useBank } from '../data/bank'
 import type { Question } from '../data/schema'
 import { formatDate } from '../lib/hooks'
 import { activeNoteIds, graduatedNoteIds, type NoteEntry } from '../logic/progress'
+import { reviewOrder } from '../logic/select'
 import { useProgress } from '../store/progress'
 import { Badge, Button, Page, PageHeader } from './ui'
 import { cx } from '../lib/cx'
 
 type Sort = 'count' | 'recent' | 'service'
 
-function NoteRow({ q, e, memo }: { q: Question; e: NoteEntry; memo?: string }) {
+function NoteRow({ q, e, memo, onStart }: { q: Question; e: NoteEntry; memo?: string; onStart?: () => void }) {
   const remove = useProgress((s) => s.removeNote)
   return (
     <li className="rounded-card bg-surface p-card">
-      <Link to={`/q/${q.id}?from=review`} className="block">
+      {/* 풀 문제: 누르면 이 문제부터 바로 오답노트 풀이. 졸업한 문제: 문제 보기 */}
+      <Link
+        to={onStart ? '#' : `/q/${q.id}?from=review`}
+        onClick={(ev) => {
+          if (!onStart) return
+          ev.preventDefault()
+          onStart()
+        }}
+        className="block"
+        aria-label={onStart ? `${q.numbers.map((n) => `Q${n}`).join(' = ')}부터 오답노트 풀기` : undefined}
+      >
         <div className="flex flex-wrap items-center gap-1.5 text-sm">
           <span className="font-bold">{q.numbers.map((n) => `Q${n}`).join(' = ')}</span>
           {e.graduatedAt ? (
@@ -77,7 +88,9 @@ export function WrongNote() {
     return [...m.entries()].sort((a, b) => b[1].length - a[1].length)
   }, [rows, sort])
 
-  const startReview = (list: string[]) => nav(`/review/run?ids=${list.join(',')}`)
+  const startReview = (list: string[], first?: string) => nav(`/review/run?ids=${reviewOrder(list, first).join(',')}`)
+  const activeIds = activeNoteIds(note).filter((id) => byId.has(id))
+  const startFrom = (qid: string) => (tab === 'active' ? () => startReview(activeIds, qid) : undefined)
 
   return (
     <>
@@ -122,7 +135,7 @@ export function WrongNote() {
             <Button big onClick={() => startReview(rows.map((r) => r.q.id))}>
               오답노트 {rows.length}문제 다시 풀기
             </Button>
-            <p className="mt-2 text-center text-sm text-muted">다시 풀기에서 2번 연속 맞히면 졸업해요</p>
+            <p className="mt-2 text-center text-sm text-muted">문제를 누르면 그 문제부터 바로 풀어요 · 2번 연속 맞히면 졸업해요</p>
           </div>
         )}
 
@@ -146,7 +159,7 @@ export function WrongNote() {
                 </div>
                 <ul className="auto-cards">
                   {list.map(({ q, e }) => (
-                    <NoteRow key={q.id} q={q} e={e} memo={memos[q.id]} />
+                    <NoteRow key={q.id} q={q} e={e} memo={memos[q.id]} onStart={startFrom(q.id)} />
                   ))}
                 </ul>
               </section>
@@ -155,7 +168,7 @@ export function WrongNote() {
         ) : (
           <ul className="auto-cards mt-4">
             {rows.map(({ q, e }) => (
-              <NoteRow key={q.id} q={q} e={e} memo={memos[q.id]} />
+              <NoteRow key={q.id} q={q} e={e} memo={memos[q.id]} onStart={startFrom(q.id)} />
             ))}
           </ul>
         )}

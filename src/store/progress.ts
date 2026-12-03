@@ -98,8 +98,10 @@ export interface ProgressData {
   sessions: SessionRecord[]
   activeExam?: ActiveSession
   activeDaily?: ActiveSession
-  /** 한 문제씩 모드에서 마지막으로 본 순서 */
+  /** 한 문제씩 모드에서 마지막으로 본 순서 (singleOrder 안의 위치) */
   singleCursor: number
+  /** 한 문제씩 모드의 섞인 문제 순서 (문제 id). 비어 있으면 처음 들어올 때 만든다 */
+  singleOrder?: string[]
   settings: Settings
   lastBackupAt?: string
   /** 마지막으로 본 데이터 버전 (새 문제 알림용) */
@@ -156,6 +158,7 @@ interface Actions {
   patchActiveDaily: (patch: Partial<ActiveSession>) => void
   addSession: (r: SessionRecord) => void
   setSingleCursor: (n: number) => void
+  setSingleOrder: (order: string[], cursor: number) => void
   markBackup: (iso: string) => void
   markDataSeen: (version: string, count: number) => void
   replaceAll: (data: ProgressData) => void
@@ -190,6 +193,7 @@ export const useProgress = create<ProgressStore>()(
       patchActiveDaily: (patch) => set((s) => (s.activeDaily ? { activeDaily: { ...s.activeDaily, ...patch } } : {})),
       addSession: (r) => set((s) => ({ sessions: [...s.sessions, r] })),
       setSingleCursor: (singleCursor) => set({ singleCursor }),
+      setSingleOrder: (singleOrder, singleCursor) => set({ singleOrder, singleCursor }),
       markBackup: (lastBackupAt) => set({ lastBackupAt }),
       markDataSeen: (seenDataVersion, seenQuestionCount) => set({ seenDataVersion, seenQuestionCount }),
       replaceAll: (data) => set({ ...emptyProgress(), ...data }),
@@ -218,6 +222,7 @@ export function pickData(s: ProgressData): ProgressData {
     activeExam: s.activeExam,
     activeDaily: s.activeDaily,
     singleCursor: s.singleCursor,
+    singleOrder: s.singleOrder,
     settings: s.settings,
     lastBackupAt: s.lastBackupAt,
     seenDataVersion: s.seenDataVersion,

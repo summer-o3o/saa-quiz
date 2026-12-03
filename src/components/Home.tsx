@@ -146,7 +146,7 @@ export function Home() {
             </ModeCard>
             <ModeCard
               title="하루 30문항"
-              desc={activeDaily ? '이어서 풀기' : '안 푼 문제부터 30개'}
+              desc={activeDaily ? '이어서 풀기' : '안 푼 문제 중 무작위 30개'}
               tone="bg-primary text-on-primary"
               onClick={() => nav(activeDaily ? '/daily/run' : '/daily')}
             >

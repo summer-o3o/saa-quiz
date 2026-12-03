@@ -15,13 +15,37 @@ export function sample<T>(arr: readonly T[], n: number, rand: () => number = Mat
 }
 
 /**
- * 하루 30문항: 아직 안 푼 문제부터(문제 순서대로), 모자라면 오래전에 푼 문제부터 채운다.
+ * 하루 30문항: 아직 안 푼 문제 중에서 무작위로 고르고, 모자라면 오래전에 푼 문제부터 채운 뒤 순서를 섞는다.
  */
-export function pickDaily(ids: readonly string[], stats: Record<string, QStat>, n = 30): string[] {
-  const unseen = ids.filter((id) => !stats[id])
+export function pickDaily(ids: readonly string[], stats: Record<string, QStat>, n = 30, rand: () => number = Math.random): string[] {
+  const unseen = shuffle(
+    ids.filter((id) => !stats[id]),
+    rand,
+  )
   if (unseen.length >= n) return unseen.slice(0, n)
   const seen = ids
     .filter((id) => stats[id])
     .sort((a, b) => stats[a].lastAt.localeCompare(stats[b].lastAt))
-  return [...unseen, ...seen].slice(0, n)
+  return shuffle([...unseen, ...seen.slice(0, n - unseen.length)], rand)
+}
+
+/**
+ * 한 문제씩 모드의 섞인 순서.
+ * - 저장된 순서가 없으면: 안 푼 문제(섞음) → 푼 문제(섞음)
+ * - 있으면: 그대로 쓰되, 없어진 문제는 빼고 새로 생긴 문제는 섞어서 뒤에 붙인다.
+ */
+export function singleOrder(ids: readonly string[], prev: readonly string[] | undefined, stats: Record<string, QStat>, rand: () => number = Math.random): string[] {
+  if (!prev?.length) {
+    return [...shuffle(ids.filter((id) => !stats[id]), rand), ...shuffle(ids.filter((id) => stats[id]), rand)]
+  }
+  const all = new Set(ids)
+  const kept = prev.filter((id) => all.has(id))
+  const had = new Set(kept)
+  return [...kept, ...shuffle(ids.filter((id) => !had.has(id)), rand)]
+}
+
+/** 오답노트 다시 풀기 순서: first가 있으면 그 문제부터, 나머지는 섞는다 */
+export function reviewOrder(ids: readonly string[], first?: string, rand: () => number = Math.random): string[] {
+  if (!first || !ids.includes(first)) return shuffle(ids, rand)
+  return [first, ...shuffle(ids.filter((id) => id !== first), rand)]
 }

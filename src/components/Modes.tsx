@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
-import { pickDaily, sample } from '../logic/select'
+import { pickDaily, sample, singleOrder } from '../logic/select'
 import { pacePlan } from '../logic/pace'
 import { useProgress } from '../store/progress'
 import { SessionCard } from './ExamResult'
@@ -147,14 +147,16 @@ export function DailyStart() {
   const immediate = useProgress((s) => s.settings.dailyImmediate)
   const setActive = useProgress((s) => s.setActiveDaily)
   const active = useProgress((s) => s.activeDaily)
-  const ids = useMemo(() => pickDaily((questions ?? []).map((q) => q.id), stats, 30), [questions, stats])
+  // 들어올 때 한 번만 고른다 (안 푼 문제 중 무작위 30개, 순서도 섞음)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const ids = useMemo(() => pickDaily((questions ?? []).map((q) => q.id), stats, 30), [questions])
   const unseen = (questions ?? []).filter((q) => !stats[q.id]).length
   return (
     <>
       <PageHeader title="하루 30문항" />
       <Page>
         <Card className="prose-q space-y-2">
-          <p className="text-lg font-bold">안 푼 문제부터 30개</p>
+          <p className="text-lg font-bold">안 푼 문제 중 무작위 30개</p>
           <p className="text-ink-2">
             아직 안 푼 문제 {unseen}개. {immediate ? '문제마다 바로 정답과 해설을 보여 줘요.' : '30문제를 다 풀고 나서 정답·해설을 한꺼번에 봐요 (결과 화면은 실전 모드와 같아요).'}
           </p>
@@ -272,14 +274,26 @@ function SummaryScreen({ title, s, onAgain, again }: { title: string; s: QuizSum
   )
 }
 
-/** 한 문제씩 모드. 처음 오면 이어서(마지막 순서부터), ?q=id로 특정 문제부터 */
+/** 한 문제씩 모드. 문제 순서는 섞어서 저장해 두고, 처음 오면 이어서(마지막 위치부터), ?q=id로 특정 문제부터 */
 export function SingleRun() {
   const questions = useBank((s) => s.bank?.questions)
   const cursor = useProgress((s) => s.singleCursor)
+  const order = useProgress((s) => s.singleOrder)
   const setCursor = useProgress((s) => s.setSingleCursor)
+  const setOrder = useProgress((s) => s.setSingleOrder)
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   const [runKey, setRunKey] = useState(0)
-  const ids = useMemo(() => (questions ?? []).map((q) => q.id), [questions])
+  const allIds = useMemo(() => (questions ?? []).map((q) => q.id), [questions])
+  const ready = !!order && order.length === allIds.length && allIds.every((id) => order.includes(id))
+
+  // 섞인 순서가 없거나 문제 목록이 바뀌었으면 순서를 (다시) 만든다. 처음 만들 때는 처음부터.
+  useEffect(() => {
+    if (!allIds.length || ready) return
+    const prev = useProgress.getState().singleOrder
+    setOrder(singleOrder(allIds, prev, useProgress.getState().stats), prev?.length ? useProgress.getState().singleCursor : 0)
+  }, [allIds, ready, setOrder])
+
+  const ids = ready ? order : []
   const [params] = useSearchParams()
   const startQ = params.get('q')
   const startIndex = startQ && ids.includes(startQ) ? ids.indexOf(startQ) : Math.min(cursor, Math.max(0, ids.length - 1))

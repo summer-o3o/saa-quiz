@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { activeNoteIds } from '../logic/progress'
 import { searchQuestions } from '../logic/search'
+import { reviewOrder } from '../logic/select'
 import { useProgress } from '../store/progress'
 import { ChoiceCard } from './ChoiceCard'
 import { ExplanationView } from './Explanation'
@@ -89,12 +90,8 @@ export function QuestionDetail() {
               {note && !note.graduatedAt && (
                 <Button
                   onClick={() => {
-                    // 오답노트 문제만, 많이 틀린 순으로 이 문제부터 (전체 문제로 넘어가지 않음)
-                    const list = activeNoteIds(allNote)
-                      .filter((x) => byId.has(x))
-                      .sort((a, b) => allNote[b].wrongCount - allNote[a].wrongCount || allNote[b].lastAt.localeCompare(allNote[a].lastAt))
-                    const i = list.indexOf(q.id)
-                    const ordered = i > 0 ? [...list.slice(i), ...list.slice(0, i)] : list
+                    // 오답노트 문제만, 이 문제부터 시작하고 나머지는 섞어서 (전체 문제로 넘어가지 않음)
+                    const ordered = reviewOrder(activeNoteIds(allNote).filter((x) => byId.has(x)), q.id)
                     nav(`/review/run?ids=${ordered.join(',')}`)
                   }}
                 >
