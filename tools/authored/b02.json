@@ -169,7 +169,9 @@
       "B": "EC2를 관리해야 하고, 소스/대상 확인 중지는 NAT 인스턴스용 설정이라 전혀 관계없어요. Glue는 실시간 스트림 변환에도 맞지 않아요.",
       "D": "API Gateway는 Glue로 데이터를 직접 보내지 않아요. Glue는 주로 일괄 ETL용이라 실시간 수집에 맞지 않아요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": [
       "Amazon API Gateway",
       "Amazon Kinesis Data Streams",
@@ -316,11 +318,12 @@
     ],
     "wrong": {
       "A": "RDS 프록시(RDS Proxy)는 연결을 모아 쓰고 장애 조치 시간을 줄이지만, DB가 업그레이드로 내려가 있는 동안 데이터를 보관해 주지 못해요.",
-      "B": "Lambda는 최대 15분까지만 돌아요. 업그레이드가 그보다 길면 데이터를 잃고, 기다리는 시간만큼 비용도 나와요.",
+      "B": "Lambda는 최대 15분(시험 기준)까지만 돌아요. 업그레이드가 그보다 길면 데이터를 잃고, 기다리는 시간만큼 비용도 나와요.",
       "C": "Lambda 로컬 스토리지(/tmp)는 실행 환경이 끝나면 사라지는 임시 공간이라 데이터를 보관할 수 없어요."
     },
     "services": ["Amazon SQS", "AWS Lambda"],
-    "sections": [17, 20]
+    "sections": [17, 20],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "88": {
     "answer": ["A"],
@@ -601,7 +604,9 @@
       "C": "QuickSight는 대시보드(시각화) 도구라 REST API를 제공하지 않아요.",
       "D": "Kinesis Data Analytics는 스트림을 실시간 분석하는 서비스라 데이터를 저장하고 꺼내 주는 저장소가 아니에요."
     },
-    "notes": ["Kinesis Data Analytics는 지금 Amazon Managed Service for Apache Flink라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon API Gateway", "AWS Lambda"],
     "sections": [19]
   },
@@ -710,7 +715,10 @@
       "D": "EC2 3대로 고정하면 수요 변화에 자동으로 맞추지 못하고, EBS는 인스턴스끼리 공유도 어려워요."
     },
     "services": ["AWS Lambda", "Amazon S3", "Amazon DynamoDB"],
-    "sections": [20]
+    "sections": [20],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "115": {
     "answer": ["C"],
@@ -752,7 +760,10 @@
       "D": "모든 서버에 에이전트를 깔아야 하고, Kinesis Data Streams는 OpenSearch로 직접 전달하지도 못해요."
     },
     "services": ["Amazon CloudWatch Logs", "Amazon OpenSearch Service"],
-    "sections": [24]
+    "sections": [24],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "118": {
     "answer": ["D"],
@@ -852,10 +863,11 @@
     "wrong": {
       "B": "예약 인스턴스는 1~3년 약정이라 들쭉날쭉한 일괄 작업에는 낭비예요.",
       "C": "온디맨드는 쓸 수는 있지만 스팟보다 훨씬 비싸요.",
-      "D": "Lambda는 한 번에 최대 15분만 돌아서 60분 넘는 작업을 그대로 돌릴 수 없어요."
+      "D": "Lambda는 한 번에 최대 15분(시험 기준)만 돌아서 60분 넘는 작업을 그대로 돌릴 수 없어요."
     },
     "services": ["스팟 인스턴스"],
-    "sections": [5]
+    "sections": [5],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "125": {
     "answer": ["A", "E"],

@@ -18,6 +18,7 @@ import { buildBank, canonicalMap, canonicalNumbers, loadSources, PDF_TOTAL, ROOT
 
 const errors: string[] = []
 const warns: string[] = []
+import { choiceProblems } from './choice-check.ts'
 const err = (m: string) => errors.push(m)
 
 const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4 }
@@ -90,7 +91,7 @@ function main() {
     labels.forEach((l, i) => {
       if (l !== String.fromCharCode(65 + i)) err(`${tag}: 보기 순서가 A부터 차례대로가 아님 (${labels})`)
     })
-    for (const c of q.choices) if (!c.text && !c.image) err(`${tag}: 보기 ${c.label}가 비어 있음`)
+    for (const msg of choiceProblems(q.choices)) err(`${tag}: ${msg}`)
     if (q.choices.length < 4) warns.push(`${tag}: 보기가 ${q.choices.length}개`)
     for (const a of q.answer) if (!labels.includes(a)) err(`${tag}: 정답 ${a}가 보기에 없음`)
     if (new Set(q.answer).size !== q.answer.length) err(`${tag}: 정답이 겹침`)

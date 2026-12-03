@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useBank, imgUrl } from '../data/bank'
+import { useBank } from '../data/bank'
+import { ZoomImage } from './ZoomImage'
 import type { Question } from '../data/schema'
 import { feedback } from '../lib/feedback'
 import { useWide } from '../lib/hooks'
@@ -38,7 +39,7 @@ export function QuestionBody({ q, index, total }: { q: Question; index?: number;
       </p>
       <p className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">{q.stem}</p>
       {q.images.map((img) => (
-        <img key={img.src} src={imgUrl(img.src)} width={img.w} height={img.h} alt="문제 그림" className="mt-3 rounded-xl bg-white" />
+        <ZoomImage key={img.src} src={img.src} w={img.w} h={img.h} alt="문제 그림" className="mt-3" />
       ))}
       {q.pick > 1 && (
         <p className="mt-3 inline-flex rounded-full bg-primary-soft px-3 py-1 text-sm font-bold text-primary" role="note">

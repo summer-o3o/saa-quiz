@@ -51,10 +51,11 @@
     "wrong": {
       "A": "EKS 컨테이너는 서비스형 워크로드에 맞고, 노드 간 긴밀한 통신이 필요한 HPC 분산 계산에는 ParallelCluster+MPI가 더 맞아요.",
       "C": "ALB는 웹 요청을 나눠 주는 것이라 하나의 계산 작업을 분산 처리하지 않아요.",
-      "D": "Lambda는 15분 제한과 노드 간 통신 부재로 HPC 분산 계산에 맞지 않아요."
+      "D": "Lambda는 15분(시험 기준) 제한과 노드 간 통신 부재로 HPC 분산 계산에 맞지 않아요."
     },
     "services": ["AWS ParallelCluster"],
-    "sections": [30]
+    "sections": [30],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "658": {
     "answer": ["A", "C"],
@@ -206,12 +207,15 @@
       "서비스 자동 조정으로 확장되고, 롤링 배포로 패치할 때도 가동 중지가 거의 없어요."
     ],
     "wrong": {
-      "A": "Lambda 하나에 몰아넣으면 여전히 모놀리스이고, 20분 작업은 15분 제한을 넘어요.",
+      "A": "Lambda 하나에 몰아넣으면 여전히 모놀리스이고, 20분 작업은 15분(시험 기준) 제한을 넘어요.",
       "B": "스팟 인스턴스는 회수되면 20분 보고서가 처음부터 다시 시작돼 문제가 커져요.",
       "D": "단일 애플리케이션 환경과 일괄(All at once) 배포는 배포 때 가동 중지가 생기고 모놀리스 문제도 그대로예요."
     },
     "services": ["Amazon ECS", "마이크로서비스"],
-    "sections": [18]
+    "sections": [18],
+    "notes": [
+      "Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 지금 기준으로는 20분 작업이 30분 안에 들어가서 Lambda로도 돌릴 수 있어요. 하지만 시험 문제는 15분 기준이라 답(C)은 그대로예요."
+    ]
   },
   "671": {
     "answer": ["A"],
@@ -566,7 +570,9 @@
       "C": "DataSync는 파일·객체를 주기적으로 옮기는 도구라 실시간 스트림 수집에 맞지 않아요.",
       "D": "타사 앱과 Direct Connect를 만들 필요가 없고, 전용선 비용만 늘어요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon Kinesis Data Streams", "Amazon Kinesis Data Firehose"],
     "sections": [17]
   },
@@ -784,7 +790,13 @@
       "D": "거부에 AdminTools/*가 들어가 있어 AdminTools 객체 읽기·쓰기까지 막혀요."
     },
     "services": ["IAM 정책", "Amazon S3"],
-    "sections": [4, 14]
+    "sections": [4, 14],
+    "choiceCode": {
+      "A": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::AdminTools\"\n    },\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [ \"s3:GetObject\", \"s3:PutObject\" ],\n      \"Resource\": \"arn:aws:s3:::AdminTools/*\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::CompanyConfidential/*\",\n        \"arn:aws:s3:::CompanyConfidential\"\n      ]\n    }\n  ]\n}",
+      "B": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": [\n        \"arn:aws:s3:::AdminTools\",\n        \"arn:aws:s3:::CompanyConfidential/*\"\n      ]\n    },\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [ \"s3:GetObject\", \"s3:PutObject\", \"s3:DeleteObject\" ],\n      \"Resource\": \"arn:aws:s3:::AdminTools/*\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": \"arn:aws:s3:::CompanyConfidential\"\n    }\n  ]\n}",
+      "C": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [ \"s3:GetObject\", \"s3:PutObject\" ],\n      \"Resource\": \"arn:aws:s3:::AdminTools/*\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::CompanyConfidential/*\",\n        \"arn:aws:s3:::CompanyConfidential\"\n      ]\n    }\n  ]\n}",
+      "D": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::AdminTools/*\"\n    },\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [ \"s3:GetObject\", \"s3:PutObject\", \"s3:DeleteObject\" ],\n      \"Resource\": \"arn:aws:s3:::AdminTools/\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::CompanyConfidential\",\n        \"arn:aws:s3:::CompanyConfidential/*\",\n        \"arn:aws:s3:::AdminTools/*\"\n      ]\n    }\n  ]\n}"
+    }
   },
   "711": {
     "answer": ["A"],

@@ -100,7 +100,10 @@
       "C": "샤드 하나는 초당 1,000건 쓰기가 한도라 초당 10만 건을 못 받고, DynamoDB를 거치는 구조도 복잡해요."
     },
     "services": ["SNS", "SQS"],
-    "sections": [17]
+    "sections": [17],
+    "notes": [
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "8": {
     "answer": ["B"],
@@ -473,7 +476,9 @@
       "B": "Firehose는 DynamoDB를 대상으로 지원하지 않고, 다른 앱이 S3 파일을 읽으면 거의 실시간 공유도 안 돼요.",
       "D": "S3에 일괄 파일로 모으는 방식은 거의 실시간이 아니에요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon Kinesis Data Streams", "AWS Lambda", "Amazon DynamoDB"],
     "sections": [17]
   },
@@ -569,7 +574,9 @@
       "C": "OpenSearch 클러스터는 계속 켜져 있어 비싸고, 스냅샷·삭제를 직접 챙겨야 해요.",
       "D": "SQS는 저장소가 아니라 메시지 통로예요. 소비자를 직접 만들어 나이를 확인하고 옮겨야 해서 운영 부담이 커요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon Kinesis Data Firehose", "S3 수명 주기", "S3 Glacier"],
     "sections": [17, 13]
   },
@@ -733,7 +740,10 @@
       "E": "SNS 이메일은 일반 텍스트만 보내서 읽기 쉬운 HTML 보고서를 보낼 수 없어요."
     },
     "services": ["Amazon SES", "Amazon EventBridge", "AWS Lambda"],
-    "sections": [30, 20]
+    "sections": [30, 20],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "52": {
     "answer": ["C"],
@@ -847,8 +857,8 @@
       "C": "CloudFront는 콘텐츠를 사용자에게 내보내는 캐시라 데이터를 수집하는 용도가 아니에요."
     },
     "notes": [
-      "Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요.",
-      "AWS Data Pipeline은 2024년 7월부터 새 고객이 쓸 수 없어요. 대신 AWS Glue, Step Functions 등을 써요. 시험에는 여전히 나올 수 있어요."
+      "AWS Data Pipeline은 2024년 7월부터 새 고객이 쓸 수 없어요. 대신 AWS Glue, Step Functions 등을 써요. 시험에는 여전히 나올 수 있어요.",
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
     ],
     "services": ["Amazon Kinesis Data Streams", "Amazon Kinesis Data Firehose", "Amazon Redshift"],
     "sections": [17, 22]

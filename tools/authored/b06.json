@@ -496,7 +496,10 @@
       "D": "Kinesis 스트림과 Firehose를 따로 운영해야 하고, DAX가 없어 1밀리초 미만 읽기도 어려워요."
     },
     "services": ["Amazon DynamoDB Accelerator", "Amazon Athena"],
-    "sections": [19, 22]
+    "sections": [19, 22],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "362": {
     "answer": ["B", "E"],
@@ -605,11 +608,12 @@
     ],
     "wrong": {
       "B": "App Runner는 웹 서비스·API를 계속 띄워 두는 서비스라 예약된 일괄 작업에 맞지 않아요.",
-      "C": "Lambda는 최대 15분까지만 돌아서 1시간 작업을 실행할 수 없어요.",
+      "C": "Lambda는 최대 15분(시험 기준)까지만 돌아서 1시간 작업을 실행할 수 없어요.",
       "D": "같은 인스턴스를 여러 개 띄우면 같은 작업이 중복 실행되고, 작업별 확장도 안 돼요."
     },
     "services": ["AWS Batch", "Amazon EventBridge"],
-    "sections": [30]
+    "sections": [30],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "370": {
     "answer": ["C"],
@@ -674,7 +678,10 @@
       ]
     ],
     "services": ["S3 수명 주기", "S3 Standard-IA", "S3 Glacier Deep Archive"],
-    "sections": [13]
+    "sections": [13],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "374": {
     "answer": ["D"],
@@ -853,7 +860,10 @@
       "D": "Firehose는 데이터를 저장소로 흘려보내는 서비스라 DB 조회 성능과 관계없어요."
     },
     "services": ["Amazon ElastiCache"],
-    "sections": [9]
+    "sections": [9],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "387": {
     "answer": ["D", "E"],

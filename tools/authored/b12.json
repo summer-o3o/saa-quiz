@@ -31,7 +31,10 @@
     "mismatch": "PDF 정답(C, E)의 C는 파일을 큰 단일 객체로 저장한다고 하는데, AWS의 Athena 성능 가이드는 데이터를 파티션하고(B) 열 형식으로 바꾸라고(E) 안내해요. 큰 단일 객체는 병렬 처리를 막아서 B, E로 했어요.",
     "mismatchLinks": ["https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html"],
     "services": ["Amazon Athena", "AWS Glue", "Apache Parquet"],
-    "sections": [22]
+    "sections": [22],
+    "notes": [
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "718": {
     "answer": ["C"],

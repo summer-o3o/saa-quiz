@@ -397,7 +397,10 @@
       "D": "OpenSearch 클러스터를 여러 개 운영하면 비용과 관리 부담이 크고, S3에 준비한다는 요구와도 맞지 않아요."
     },
     "services": ["AWS Lake Formation", "AWS Glue", "Amazon Athena", "Amazon QuickSight"],
-    "sections": [22]
+    "sections": [22],
+    "notes": [
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "157": {
     "answer": ["D", "E"],

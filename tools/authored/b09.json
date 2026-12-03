@@ -102,7 +102,7 @@
     "answer": ["D"],
     "correct": [
       "Transfer Family로 FTP 서버를 만들고 파일을 S3에 저장하면 FTP 클라이언트는 그대로 써요.",
-      "파일이 도착할 때마다 S3 이벤트 알림이 Lambda를 불러 바로 처리하고(3~8분이라 15분 제한 안), 처리 후 파일을 지워요. 서버 관리가 없어 가장 효율적이에요."
+      "파일이 도착할 때마다 S3 이벤트 알림이 Lambda를 불러 바로 처리하고(3~8분이라 15분(시험 기준) 제한 안), 처리 후 파일을 지워요. 서버 관리가 없어 가장 효율적이에요."
     ],
     "wrong": {
       "A": "Glacier Flexible Retrieval은 꺼내는 데 시간이 걸리고, 야간 일괄 처리라 '가능한 한 빨리'가 아니에요.",
@@ -112,7 +112,8 @@
     "mismatch": "PDF 정답(C)은 Transfer Family가 EBS 볼륨에 저장하고 S3 이벤트로 작업을 부른다고 하는데, Transfer Family의 저장소는 S3와 EFS뿐이에요. S3에 저장하고 S3 이벤트로 Lambda를 부르는 D가 문서와 맞고 운영도 가장 효율적이라 D로 했어요.",
     "mismatchLinks": ["https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"],
     "services": ["AWS Transfer Family", "AWS Lambda", "S3 이벤트 알림"],
-    "sections": [16, 20]
+    "sections": [16, 20],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "529": {
     "answer": ["B"],
@@ -391,7 +392,9 @@
       "C": "Lambda로 수집·저장을 직접 만들면 확장과 오류 처리를 직접 챙겨야 해요.",
       "D": "DMS는 데이터베이스 마이그레이션 도구라 센서 스트리밍 데이터를 받지 않아요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon Kinesis Data Firehose"],
     "sections": [17]
   },

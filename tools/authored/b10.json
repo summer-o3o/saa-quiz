@@ -22,7 +22,9 @@
       "B": "Kinesis Data Streams는 S3에 직접 저장하지 못하고, 'Lambda로 인증'은 API Gateway 권한 부여자로 붙여야 맞아요.",
       "D": "Gateway Load Balancer는 이런 웹 데이터 수집 용도가 아니고, 서버 관리도 필요해요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon API Gateway", "Amazon Kinesis Data Firehose", "Lambda 권한 부여자"],
     "sections": [19, 17]
   },
@@ -648,12 +650,12 @@
   "630": {
     "answer": ["C"],
     "correct": [
-      "작업이 최대 2시간이라 Lambda(최대 15분)로는 돌릴 수 없어요.",
+      "작업이 최대 2시간이라 Lambda(최대 15분, 시험 기준)로는 돌릴 수 없어요.",
       "EventBridge 일정으로 ECS Fargate 작업을 매일 한 번 실행하면, 실행되는 2시간 동안만 요금이 나와 가장 싸요."
     ],
     "wrong": {
       "A": "예약 인스턴스는 하루 2시간만 쓰는데 24시간 비용을 내요.",
-      "B": "Lambda는 15분 제한이 있어서 2시간 작업을 끝내지 못해요.",
+      "B": "Lambda는 15분(시험 기준) 제한이 있어서 2시간 작업을 끝내지 못해요.",
       "D": "EC2에서 ECS 작업을 돌리면 컨테이너를 올릴 EC2 인스턴스를 계속 켜 둬야 해서 비용이 더 들어요."
     },
     "mismatch": "PDF 정답(D)은 ECS 작업을 EC2 위에서 돌리는데, 하루 한 번 2시간 작업을 위해 EC2 인스턴스를 늘 켜 두면 Fargate보다 비싸요. Fargate는 작업이 도는 시간만 요금을 내고 EventBridge 예약 작업을 지원해서 C로 했어요.",
@@ -662,7 +664,8 @@
       "https://aws.amazon.com/fargate/pricing/"
     ],
     "services": ["Amazon ECS", "AWS Fargate", "Amazon EventBridge"],
-    "sections": [18]
+    "sections": [18],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "631": {
     "answer": ["B"],
@@ -707,7 +710,10 @@
       "D": "Firehose는 데이터를 저장소로 흘려보내는 서비스라 DB 쿼리 성능을 높이지 못해요."
     },
     "services": ["Amazon RDS", "읽기 전용 복제본"],
-    "sections": [9]
+    "sections": [9],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "634": {
     "answer": ["C"],

@@ -303,7 +303,8 @@
   "477": {
     "answer": ["D"],
     "correct": [
-      "s3:DeleteObject는 객체에 대한 작업이라 리소스를 버킷 ARN이 아닌 객체 ARN(arn:aws:s3:::bucket-name/*)으로 줘야 해요.",
+      "지금 정책은 s3:ListBucket과 s3:DeleteObject를 둘 다 버킷 ARN(arn:aws:s3:::bucket-name)에만 줘서, 목록은 보이지만 객체 삭제는 거부돼요.",
+      "s3:DeleteObject는 객체에 대한 작업이라 객체 ARN(arn:aws:s3:::bucket-name/*)을 리소스로 줘야 해요.",
       "D는 그 작업만 그 객체 범위로 추가해서 최소 권한을 지켜요."
     ],
     "wrong": {
@@ -312,7 +313,13 @@
       "C": "리소스가 bucket-name*(슬래시 없음)이라 다른 버킷 이름까지 맞을 수 있고, 객체 경로 지정도 정확하지 않아요."
     },
     "services": ["IAM 정책", "Amazon S3"],
-    "sections": [4, 14]
+    "sections": [4, 14],
+    "choiceCode": {
+      "A": "\"Action\": [\n    \"s3:*Object\"\n],\n\"Resource\": [\n    \"arn:aws:s3:::bucket-name/*\"\n],\n\"Effect\": \"Allow\"",
+      "B": "\"Action\": [\n    \"s3:*\"\n],\n\"Resource\": [\n    \"arn:aws:s3:::bucket-name/*\"\n],\n\"Effect\": \"Allow\"",
+      "C": "\"Action\": [\n    \"s3:DeleteObject\"\n],\n\"Resource\": [\n    \"arn:aws:s3:::bucket-name*\"\n],\n\"Effect\": \"Allow\"",
+      "D": "\"Action\": [\n    \"s3:DeleteObject\"\n],\n\"Resource\": [\n    \"arn:aws:s3:::bucket-name/*\"\n],\n\"Effect\": \"Allow\""
+    }
   },
   "478": {
     "answer": ["B"],
@@ -653,7 +660,8 @@
       "D": "API Gateway와 Lambda로 수집·분석을 직접 만들면 S3 전달도 따로 구현해야 해요."
     },
     "notes": [
-      "Kinesis Data Firehose는 지금 Amazon Data Firehose, Kinesis Data Analytics는 Amazon Managed Service for Apache Flink라는 이름으로 바뀌었어요."
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요.",
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
     ],
     "services": ["Amazon Kinesis Data Firehose", "Amazon Kinesis Data Analytics"],
     "sections": [17, 22]
@@ -890,7 +898,10 @@
       "D": "에이전트, 구독 필터, Firehose까지 구성해야 해서 복잡해요."
     },
     "services": ["AWS Systems Manager Session Manager", "Amazon S3"],
-    "sections": [30]
+    "sections": [30],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "518": {
     "answer": ["A"],

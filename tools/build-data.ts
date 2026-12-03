@@ -43,6 +43,8 @@ export const AuthoredSchema = z.object({
   legacy: z.boolean().optional(),
   links: z.array(z.string()).optional(),
   fixes: z.array(z.tuple([z.string(), z.string()])).optional(),
+  /** 보기가 그림이라 글자로 안 뽑힐 때, 그림에서 옮겨 적은 코드(JSON 등). 화면에서 코드 블록으로 보인다. */
+  choiceCode: z.record(z.string(), z.string()).optional(),
 })
 export type Authored = z.infer<typeof AuthoredSchema>
 
@@ -126,6 +128,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
   const choices = r.choices.map((c) => ({
     label: c.label,
     text: fix(c.text),
+    ...(a.choiceCode?.[c.label] ? { code: a.choiceCode[c.label] } : {}),
     ...(choiceImages.has(c.label) ? { image: choiceImages.get(c.label) } : {}),
   }))
   const images = r.images.filter((i) => !i.choice).map((i) => ({ src: i.src, w: i.w, h: i.h }))

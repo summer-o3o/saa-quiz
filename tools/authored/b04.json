@@ -427,7 +427,9 @@
       "C": "Lambda로 무엇을 할지 정해져 있지 않고, SQL 분석 방법도 없어요.",
       "D": "EC2 수집 서비스를 직접 운영해야 하고, RDS는 페타바이트 분석에 맞지 않아요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon Kinesis Data Firehose", "Amazon Redshift"],
     "sections": [17, 22]
   },
@@ -442,7 +444,9 @@
       "C": "EC2를 더 넣는 건 사람이 계속 늘려야 해서 운영 오버헤드가 커요.",
       "D": "SQS는 좋지만 처리를 여전히 EC2에서 해서 서버 관리가 남아요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": [
       "Amazon API Gateway",
       "Amazon Kinesis Data Streams",
@@ -854,7 +858,10 @@
       "C": "SNS는 폴링할 수 없고(밀어 보내는 방식) 중복을 막아 주지도 않아요."
     },
     "services": ["Amazon SQS FIFO"],
-    "sections": [17]
+    "sections": [17],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "256": {
     "answer": ["B", "D"],
@@ -881,7 +888,9 @@
       "C": "일정에 따라 실행하면 거의 실시간이 아니에요.",
       "D": "시작할 때마다 에이전트를 설치하면 인스턴스 시작이 느려져요."
     },
-    "notes": ["Kinesis Data Firehose는 지금 Amazon Data Firehose라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon CloudWatch 지표 스트림", "Amazon Kinesis Data Firehose"],
     "sections": [24, 17]
   },
@@ -892,12 +901,13 @@
       "S3 PUT 이벤트마다 Lambda가 Glue 작업을 시작하게 하면 파일이 올라올 때마다 변환돼요. 1GB 파일도 Glue가 처리해요."
     ],
     "wrong": {
-      "A": "Lambda는 메모리·실행 시간(최대 15분) 제한이 있어 1GB 파일을 변환하기 어렵고, 변환 코드도 직접 만들어야 해요.",
+      "A": "Lambda는 메모리·실행 시간(최대 15분, 시험 기준) 제한이 있어 1GB 파일을 변환하기 어렵고, 변환 코드도 직접 만들어야 해요.",
       "B": "Spark 작업을 돌릴 클러스터(EMR 등)를 따로 운영해야 해서 오버헤드가 커요.",
       "C": "주기적으로 실행하면 업로드될 때마다 바로 바꾸지 못하고, 구성도 복잡해요."
     },
     "services": ["AWS Glue", "AWS Lambda"],
-    "sections": [22]
+    "sections": [22],
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
   },
   "259": {
     "answer": ["A"],

@@ -96,7 +96,8 @@
       "C": "EMR 클러스터는 관리할 게 많아 Data Analytics보다 운영 오버헤드가 커요."
     },
     "notes": [
-      "Kinesis Data Firehose는 지금 Amazon Data Firehose, Kinesis Data Analytics는 Amazon Managed Service for Apache Flink라는 이름으로 바뀌었어요."
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요.",
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
     ],
     "services": ["Amazon Kinesis Data Firehose", "Amazon Kinesis Data Analytics"],
     "sections": [17, 22]
@@ -454,7 +455,8 @@
       "E": "RDS 쿼리 편집기로는 S3 데이터를 쿼리할 수 없어요."
     },
     "notes": [
-      "Kinesis Data Analytics는 지금 Amazon Managed Service for Apache Flink, Kinesis Data Firehose는 Amazon Data Firehose라는 이름으로 바뀌었어요."
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요.",
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
     ],
     "services": ["Amazon Kinesis Data Streams", "Amazon MSK", "AWS Glue", "Amazon Athena"],
     "sections": [17, 22]
@@ -740,7 +742,10 @@
       "D": "OpenSearch는 검색 저장소라 메시지 처리 대기열로 쓰기에 맞지 않고 비용도 커요."
     },
     "services": ["Amazon SNS", "Amazon SQS", "메시지 필터링"],
-    "sections": [17]
+    "sections": [17],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ]
   },
   "312": {
     "answer": ["B"],
@@ -866,7 +871,10 @@
       "C": "인스턴스 스토어는 인스턴스가 멈추면 데이터가 사라져서 손실을 막지 못해요.",
       "D": "Redis 채널(Pub/Sub)은 메시지를 보관하지 않아서 구독자가 없으면 데이터가 사라지고 쿼리도 못 해요."
     },
-    "notes": ["Kinesis Data Analytics는 지금 Amazon Managed Service for Apache Flink라는 이름으로 바뀌었어요."],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요.",
+      "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
     "services": ["Amazon Kinesis Data Streams", "Amazon Kinesis Data Analytics"],
     "sections": [17]
   },

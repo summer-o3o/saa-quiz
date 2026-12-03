@@ -1,9 +1,10 @@
 import { z } from 'zod'
 
-/** 보기 하나. label은 A~H, 그림 보기(Q477, Q710처럼)는 image가 있고 text가 빌 수 있다. */
+/** 보기 하나. label은 A~H. 그림 보기(Q477, Q710처럼)는 image(원본 그림)와 code(그림에서 옮겨 적은 JSON 등)가 있고 text는 빌 수 있다. */
 export const ChoiceSchema = z.object({
   label: z.string().regex(/^[A-H]$/),
   text: z.string(),
+  code: z.string().optional(),
   image: z.string().optional(),
 })
 
