@@ -69,8 +69,8 @@
     80% { transform: translateX(5px); }
   }
   @keyframes glow {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--c-ok) 55%, transparent); }
-    100% { box-shadow: 0 0 0 0.6rem transparent; }
+    0% { outline: 3px solid color-mix(in oklab, var(--c-ok) 75%, transparent); outline-offset: 0; }
+    100% { outline: 3px solid transparent; outline-offset: 0.6rem; }
   }
 }
 

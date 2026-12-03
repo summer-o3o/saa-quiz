@@ -146,6 +146,11 @@ export function QuizScreen({
       setCelebrate({ kind: 'goal', title: pickPhrase(GOAL_DONE), sub: `오늘 ${settings.dailyGoal}문제 달성 · +50 XP` })
     }
     lastStep.current = { picked, correct: g.correct, xp: events.xp, addedToNote: events.addedToNote }
+    // 좁은 화면: 결과 시트 위로 내가 고른 보기와 정답 보기가 보이게 스크롤
+    requestAnimationFrame(() => {
+      const el = document.querySelector('[data-mark="wrong"], [data-mark="correct"]')
+      el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    })
   }, [q, picked, answer, mode, combo, fx, settings.dailyGoal])
 
   const onContinue = useCallback(() => {
@@ -211,7 +216,7 @@ export function QuizScreen({
         <p className="sr-only">{title}</p>
       </header>
 
-      <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-[min(70dvh,40rem)] pt-2">
+      <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-[60dvh] pt-2">
         <div className="auto-cols">
           <div className="min-w-0">
             <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} />

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { searchQuestions } from '../logic/search'
 import { useProgress } from '../store/progress'
@@ -12,7 +12,8 @@ import { Badge, Button, Empty, Page, PageHeader } from './ui'
 
 export function Search() {
   const questions = useBank((s) => s.bank?.questions ?? [])
-  const [query, setQuery] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('q') ?? '')
+  const [params] = useSearchParams()
+  const [query, setQuery] = useState(() => params.get('q') ?? '')
   const results = useMemo(() => searchQuestions(questions, query), [questions, query])
   const stats = useProgress((s) => s.stats)
   return (

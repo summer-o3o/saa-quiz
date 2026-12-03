@@ -78,32 +78,36 @@ export function Home() {
 
       <div className="auto-cols">
         <div className="space-y-4">
-          <Card className="flex flex-wrap items-center gap-card">
-            <GoalRing value={today.answered} goal={settings.dailyGoal} size="clamp(6.5rem, 5rem + 6vw, 8.5rem)">
-              <span className="block text-2xl font-extrabold tabular-nums">{today.answered}</span>
-              <span className="text-xs text-muted">/ {settings.dailyGoal}문제</span>
-            </GoalRing>
-            <div className="min-w-[12rem] flex-1 space-y-3">
-              <p className="font-bold">{today.answered >= settings.dailyGoal ? '오늘 목표 달성! 🎉' : `오늘 목표까지 ${settings.dailyGoal - today.answered}문제`}</p>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2">
-                <div className="rounded-2xl bg-bg p-3">
-                  <p className="text-xs text-muted">연속 공부</p>
-                  <p className="inline-flex items-center gap-1 text-lg font-extrabold text-flame">
-                    <FlameIcon className="size-5" />
-                    {streak}일
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-bg p-3">
-                  <p className="text-xs text-muted">오늘 XP</p>
-                  <p className="inline-flex items-center gap-1 text-lg font-extrabold text-primary">
-                    <BoltIcon className="size-5" />
-                    {today.xp}
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-bg p-3">
-                  <p className="text-xs text-muted">누적 XP</p>
-                  <p className="text-lg font-extrabold tabular-nums">{xpTotal.toLocaleString()}</p>
-                </div>
+          <Card>
+            <div className="flex items-center gap-card">
+              <GoalRing value={today.answered} goal={settings.dailyGoal} size="clamp(6rem, 4.8rem + 5vw, 8.5rem)">
+                <span className="block text-2xl font-extrabold tabular-nums">{today.answered}</span>
+                <span className="text-xs text-muted">/ {settings.dailyGoal}문제</span>
+              </GoalRing>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-muted">오늘 목표</p>
+                <p className="text-xl font-extrabold">{today.answered >= settings.dailyGoal ? '달성했어요! 🎉' : `${settings.dailyGoal - today.answered}문제 남았어요`}</p>
+                <p className="mt-1 text-sm text-ink-2">정답률 {today.answered ? Math.round((today.correct / today.answered) * 100) : 0}%</p>
+              </div>
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="rounded-2xl bg-bg p-3">
+                <p className="text-xs text-muted">연속 공부</p>
+                <p className="inline-flex items-center gap-1 text-lg font-extrabold text-flame">
+                  <FlameIcon className="size-5" />
+                  {streak}일
+                </p>
+              </div>
+              <div className="rounded-2xl bg-bg p-3">
+                <p className="text-xs text-muted">오늘 XP</p>
+                <p className="inline-flex items-center gap-1 text-lg font-extrabold text-primary">
+                  <BoltIcon className="size-5" />
+                  {today.xp}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-bg p-3">
+                <p className="text-xs text-muted">누적 XP</p>
+                <p className="text-lg font-extrabold tabular-nums">{xpTotal.toLocaleString()}</p>
               </div>
             </div>
           </Card>

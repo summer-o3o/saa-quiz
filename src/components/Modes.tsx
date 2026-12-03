@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
 import { pickDaily, sample } from '../logic/select'
@@ -262,13 +262,14 @@ export function SingleRun() {
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   const [runKey, setRunKey] = useState(0)
   const ids = useMemo(() => (questions ?? []).map((q) => q.id), [questions])
-  const startQ = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('q')
+  const [params] = useSearchParams()
+  const startQ = params.get('q')
   const startIndex = startQ && ids.includes(startQ) ? ids.indexOf(startQ) : Math.min(cursor, Math.max(0, ids.length - 1))
   if (!ids.length) return <Empty title="문제를 불러오는 중이에요" />
   if (summary) return <SummaryScreen title="한 문제씩 결과" s={summary} again="계속 풀기" onAgain={() => { setSummary(null); setRunKey((k) => k + 1) }} />
   return (
     <QuizScreen
-      key={runKey}
+      key={`${runKey}-${startQ ?? ''}`}
       mode="single"
       ids={ids}
       initialIndex={startIndex}
@@ -284,12 +285,11 @@ export function SingleRun() {
 /** 오답노트 다시 풀기 (한 문제씩처럼) */
 export function ReviewRun() {
   const nav = useNavigate()
-  const [ids] = useState(() => {
-    const p = new URLSearchParams(window.location.hash.split('?')[1] ?? '')
-    return (p.get('ids') ?? '').split(',').filter(Boolean)
-  })
+  const [params] = useSearchParams()
+  const idsParam = params.get('ids') ?? ''
+  const ids = useMemo(() => idsParam.split(',').filter(Boolean), [idsParam])
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   if (!ids.length) return <Empty title="다시 풀 문제가 없어요" to="/review" cta="오답노트로" />
   if (summary) return <SummaryScreen title="오답노트 결과" s={summary} again="오답노트로" onAgain={() => nav('/review')} />
-  return <QuizScreen mode="review" ids={ids} title="오답노트 다시 풀기" onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))} onFinish={setSummary} />
+  return <QuizScreen key={idsParam} mode="review" ids={ids} title="오답노트 다시 풀기" onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))} onFinish={setSummary} />
 }

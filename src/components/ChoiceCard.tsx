@@ -10,7 +10,7 @@ const STYLE: Record<ChoiceMark, string> = {
   correct: 'bg-ok-soft ring-[3px] ring-ok',
   wrong: 'bg-bad-soft ring-[3px] ring-bad',
   answer: 'bg-bg ring-[3px] ring-ok',
-  missed: 'bg-bg outline-[3px] outline-dashed outline-ok',
+  missed: 'bg-bg !border-dashed !border-ok',
 }
 
 /** 색만으로 구분하지 않도록 상태마다 글자도 붙인다 */
@@ -82,7 +82,7 @@ export function ChoiceCard({
       data-mark={mark}
       className={cx(
         'group flex w-full items-start gap-3 rounded-card p-card text-left transition-[background-color,box-shadow] duration-150 disabled:cursor-default',
-        'min-h-tap',
+        'min-h-tap border-[3px] border-transparent',
         STYLE[mark],
         anim,
       )}
