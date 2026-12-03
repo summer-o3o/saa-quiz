@@ -329,7 +329,10 @@
       "C": "SQS로 데이터를 주고받으려면 두 앱 코드를 고쳐야 해요."
     },
     "services": ["Amazon FSx for NetApp ONTAP"],
-    "sections": [16]
+    "sections": [16],
+    "notes": [
+      "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "284": {
     "answer": ["B"],
@@ -385,7 +388,10 @@
       "D": "RDS는 일부 SQL Server 기능을 못 쓰고, EBS 볼륨은 여러 인스턴스가 파일을 공유하는 용도가 아니에요."
     },
     "services": ["Amazon EC2", "Amazon FSx for Windows File Server"],
-    "sections": [16]
+    "sections": [16],
+    "notes": [
+      "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "288": {
     "answer": ["C"],
@@ -593,7 +599,10 @@
       "B": "FSx 파일 게이트웨이는 온프레미스에서 FSx를 캐시해 쓰는 장치라 마이그레이션 도구가 아니에요.",
       "D": "Transfer Family는 SFTP·FTP 서버 서비스라 FSx로 대량 데이터를 옮기는 데 맞지 않아요."
     },
-    "notes": ["Snowcone은 2024년 11월부터 새 주문을 받지 않아요. 시험에는 여전히 나올 수 있어요."],
+    "notes": [
+      "Snowcone은 2024년 11월부터 새 주문을 받지 않아요. 시험에는 여전히 나올 수 있어요.",
+      "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ],
     "services": ["AWS DataSync", "Amazon FSx for Windows File Server"],
     "sections": [28, 16]
   },
@@ -644,7 +653,8 @@
       "D": "DMS는 데이터베이스를 옮기는 서비스라 NFS 파일 전송에 맞지 않아요."
     },
     "services": ["AWS DataSync"],
-    "sections": [28]
+    "sections": [28],
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."]
   },
   "305": {
     "answer": ["C"],

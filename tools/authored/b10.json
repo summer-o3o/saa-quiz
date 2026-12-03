@@ -181,7 +181,10 @@
       "E": "Redshift 클러스터도 계속 켜 두면 비싸요. 가끔 하는 쿼리에는 Athena가 맞아요."
     },
     "services": ["AWS Storage Gateway", "AWS Glue", "Amazon Athena"],
-    "sections": [16, 22]
+    "sections": [16, 22],
+    "notes": [
+      "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "599": {
     "answer": ["A", "C", "F"],
@@ -432,7 +435,10 @@
       "C": "CloudTrail은 API 호출 기록이라 애플리케이션 지표와 로그를 모으지 않아요."
     },
     "services": ["CloudWatch Container Insights", "Amazon EKS"],
-    "sections": [24, 18]
+    "sections": [24, 18],
+    "notes": [
+      "AWS App Mesh는 2024년 9월부터 새 고객이 쓸 수 없고 2026년 9월에 지원이 끝났어요. 대신 Amazon ECS Service Connect 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ]
   },
   "616": {
     "answer": ["C"],
@@ -595,7 +601,8 @@
       ["AWS Snowball Edge 디바이스 주문 S3", "AWS Snowball Edge 디바이스를 주문합니다. S3"]
     ],
     "services": ["AWS DataSync"],
-    "sections": [28]
+    "sections": [28],
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."]
   },
   "627": {
     "answer": ["A"],
@@ -617,7 +624,10 @@
       ["영역 타일을", "영역 파일을"]
     ],
     "services": ["Amazon Route 53"],
-    "sections": [10]
+    "sections": [10],
+    "notes": [
+      "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요. 대신 AWS Application Migration Service(MGN, 2026년 6월부터 이름이 AWS Transform MGN)를 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "628": {
     "answer": ["C"],
@@ -696,7 +706,10 @@
       "D": "io2 다중 연결도 같은 AZ 안에서만 되고, 크기를 직접 늘려야 해요."
     },
     "services": ["Amazon EFS"],
-    "sections": [7]
+    "sections": [7],
+    "notes": [
+      "단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 10월부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."
+    ]
   },
   "633": {
     "answer": ["C"],
@@ -758,7 +771,10 @@
       ["SOS 대기열을", "SQS 대기열을"]
     ],
     "services": ["Amazon SNS", "Amazon SQS", "AWS Lambda"],
-    "sections": [17, 20]
+    "sections": [17, 20],
+    "notes": [
+      "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요. 대신 AWS Application Migration Service(MGN, 2026년 6월부터 이름이 AWS Transform MGN)를 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "637": {
     "answer": ["B", "C"],

@@ -26,7 +26,10 @@
       "E": "App Mesh는 서비스 간 통신 관리 도구라 확장과 관계없어요."
     },
     "services": ["Amazon EKS", "Horizontal Pod Autoscaler", "Cluster Autoscaler"],
-    "sections": [18]
+    "sections": [18],
+    "notes": [
+      "AWS App Mesh는 2024년 9월부터 새 고객이 쓸 수 없고 2026년 9월에 지원이 끝났어요. 대신 Amazon ECS Service Connect 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ]
   },
   "523": {
     "answer": ["D"],

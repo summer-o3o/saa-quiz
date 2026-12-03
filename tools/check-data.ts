@@ -19,6 +19,7 @@ import { buildBank, canonicalMap, canonicalNumbers, loadSources, PDF_TOTAL, ROOT
 const errors: string[] = []
 const warns: string[] = []
 import { choiceProblems } from './choice-check.ts'
+import { missingRetiredNotes, type RetiredService } from './retired-check.ts'
 import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-check.ts'
 const err = (m: string) => errors.push(m)
 
@@ -131,6 +132,8 @@ function main() {
   const canon = canonicalNumbers(src.dup)
   const allow = (JSON.parse(readFileSync(join(ROOT, 'tools/duplicate-choices.json'), 'utf8')) as { allow: DupAllow[] }).allow
   for (const msg of crossQuestionDuplicates(bank.questions, allow)) err(msg)
+  const retired = (JSON.parse(readFileSync(join(ROOT, 'tools/retired-services.json'), 'utf8')) as { services: RetiredService[] }).services
+  for (const msg of missingRetiredNotes(bank.questions, retired)) err(msg)
   const done = bank.questions.length
   console.log(`PDF 문제 ${src.raw.length}개 (Q1~Q${PDF_TOTAL}) · 중복 합침 ${bank.mergedCount}개 → 고유 ${canon.length}개`)
   console.log(`해설 완료 ${done}/${canon.length} · 실전 세트 준비 ${bank.sets.filter((s) => s.ready).length}/${bank.sets.length}`)

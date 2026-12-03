@@ -518,7 +518,8 @@
       "D": "관리 이벤트는 버킷 설정 변경 같은 것만 기록하고, 데이터 접근은 기록하지 않아요."
     },
     "services": ["AWS DataSync", "AWS CloudTrail"],
-    "sections": [28, 24]
+    "sections": [28, 24],
+    "notes": ["Snowcone은 2024년 11월부터 새 주문을 받지 않아요. 시험에는 여전히 나올 수 있어요."]
   },
   "427": {
     "answer": ["B"],
@@ -664,7 +665,10 @@
     },
     "services": ["Amazon RDS", "예약 DB 인스턴스"],
     "sections": [9],
-    "notes": ["PDF 원문 오류: 보기 C가 앞 문제(Q435) 보기와 같아요. 정답(A)에는 영향 없어요."]
+    "notes": [
+      "PDF 원문 오류: 보기 C가 앞 문제(Q435) 보기와 같아요. 정답(A)에는 영향 없어요.",
+      "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ]
   },
   "437": {
     "answer": ["B"],
@@ -797,7 +801,8 @@
       ["데이터 전송 작업 생성 Amazon S3", "데이터 전송 작업을 생성합니다. Amazon S3"]
     ],
     "services": ["AWS DataSync", "AWS Direct Connect"],
-    "sections": [28, 27]
+    "sections": [28, 27],
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."]
   },
   "446": {
     "answer": ["D"],

@@ -234,7 +234,9 @@
       "B": "SQS는 맞지만 네트워크 사용량은 처리할 작업 수와 직접 관계가 없어요. 시작 구성도 이제 쓰지 않는 방식이에요.",
       "D": "SNS는 메시지를 쌓아 두지 않아서 작업이 보관되지 않아요."
     },
-    "notes": ["시작 구성(Launch configuration)은 2023년부터 새 계정에서 만들 수 없어요. 대신 시작 템플릿을 써요. 시험에는 여전히 나올 수 있어요."],
+    "notes": [
+      "Auto Scaling 시작 구성(Launch configuration)은 2024년 10월 1일 이후 만든 계정에서는 새로 만들 수 없어요. 대신 시작 템플릿(Launch template)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ],
     "services": ["Amazon SQS", "EC2 Auto Scaling"],
     "sections": [17, 8]
   },

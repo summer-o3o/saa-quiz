@@ -121,6 +121,9 @@
       "D": "용량 예약은 용량을 확보할 뿐 네트워크 성능을 높이지 않아요."
     },
     "services": ["배치 그룹"],
-    "sections": [6]
+    "sections": [6],
+    "notes": [
+      "Amazon Elastic Inference는 2023년 4월 15일부터 새 고객이 쓸 수 없었고, 지금은 서비스가 끝났어요. 대신 SageMaker나 Inferentia 인스턴스를 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   }
 }

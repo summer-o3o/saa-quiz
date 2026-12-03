@@ -1,32 +1,114 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<img src="public/icons/icon-192.png" width="96" alt="SAA 기출 연습 아이콘" />
 
-Currently, two official plugins are available:
+# SAA 기출 연습
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**AWS Certified Solutions Architect – Associate (SAA-C03) 기출 715문제를 폰에서 바로 푸는 개인 공부용 웹앱**
 
-## React Compiler
+[**▶ 바로 풀어 보기**](https://summer-o3o.github.io/SAA/) · 설치 없이 브라우저로 열고, 홈 화면에 추가하면 앱처럼 써요
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![문제](https://img.shields.io/badge/문제-715개-5b4cf0)
+![실전 세트](https://img.shields.io/badge/실전_세트-11개-1a1a2e)
+![해설](https://img.shields.io/badge/한국어_해설-715%2F715-16a34a)
+![PWA](https://img.shields.io/badge/PWA-오프라인_지원-0ea5e9)
 
-## Expanding the Oxlint configuration
+</div>
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+<p align="center">
+  <img src="docs/screenshots/01-home-phone.png" width="200" alt="홈 화면" />
+  <img src="docs/screenshots/02-correct-phone.png" width="200" alt="정답 화면" />
+  <img src="docs/screenshots/06-exam-phone.png" width="200" alt="실전 모드" />
+  <img src="docs/screenshots/09a-dark-home-phone.png" width="200" alt="다크 모드" />
+</p>
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+---
+
+## 이런 걸 할 수 있어요
+
+| | 기능 | 설명 |
+|:-:|---|---|
+| 🎯 | **실전 모드** | 65문항 · 130분(한국어 시험 기준). 남은 시간과 페이스("페이스 좋아요" / "조금 서둘러요")를 보여 주고, 깃발 표시 문제만 다시 볼 수 있어요. 새로 고침해도 이어서 풀려요 |
+| 📅 | **하루 30문항** | 아직 안 푼 문제부터 30개씩. 오늘 목표·연속 공부일·XP가 쌓여요 |
+| ⚡ | **한 문제씩** | 고르면 바로 정답과 해설이 나와요 |
+| 📒 | **오답노트** | 틀린 문제가 자동으로 모이고, 연속으로 맞히면 "졸업"해요 |
+| 🔎 | **검색** | 서비스 이름·키워드·문제 번호로 찾기 |
+| 📊 | **기록** | 섹션(강의 단원)별 정답률, 실전 세트 결과 |
+| 🌙 | **다크 모드 · 오프라인** | 한 번 열면 데이터가 저장돼서 비행기 모드에서도 풀 수 있어요 |
+
+## 해설은 이렇게 썼어요
+
+- **정답 이유 2~3줄 + 오답마다 한 줄**: "이 보기가 무엇을 하는데 문제 조건과 어디가 안 맞는지"를 적었어요.
+- **쉬운 한국어**: AWS를 처음 배우는 사람을 기준으로, 용어는 AWS 한국어 공식 표기 "한국어(영어)"로 썼어요.
+- **PDF 정답이 틀린 19문제**는 AWS 공식 문서를 근거로 바로잡고, 화면에 근거 링크를 달았어요.
+- **의견이 갈리는 20문제**에는 "애매함" 표시를 했어요.
+- **최근 바뀐 한도**는 최신 값과 예전 값을 함께 적었어요. (예: gp3 최대 80,000 IOPS, 예전 16,000 · SQS 메시지 1,024KB, 예전 256KB · Lambda 최대 30분, 시험 기준 15분)
+- **종료되거나 이름이 바뀐 서비스**(Snowball Edge, FSx File Gateway, Kinesis Data Firehose → Amazon Data Firehose 등)는 문제에서 빼지 않고 참고 줄을 달았어요.
+- **그림으로만 된 보기**(IAM 정책 JSON)는 글자로 옮겨 코드 블록으로 보여 주고, 원본 그림은 눌러서 크게 볼 수 있어요.
+- **영어 원문으로 남아 있던 문제**는 번역하고 "영어 원문 보기"로 원문도 볼 수 있어요.
+
+<p align="center">
+  <img src="docs/screenshots/03-wrong-phone.png" width="200" alt="오답 해설" />
+  <img src="docs/screenshots/q477-phone.png" width="200" alt="코드 블록 보기" />
+  <img src="docs/screenshots/07-result-phone.png" width="200" alt="실전 결과" />
+  <img src="docs/screenshots/08a-note-phone.png" width="200" alt="오답노트" />
+</p>
+
+## 폰에 설치하기
+
+1. 아이폰 사파리(안드로이드는 크롬)에서 **https://summer-o3o.github.io/SAA/** 를 열어요.
+2. 공유 버튼 → **홈 화면에 추가**를 눌러요.
+3. 이제 앱처럼 전체 화면으로 열리고, 인터넷이 없어도 풀 수 있어요.
+
+> 풀이 기록은 그 기기의 브라우저에만 저장돼요(서버로 보내지 않아요). 주소가 달라지면 기록도 따로 저장되니 한 주소만 쓰세요. 설정 화면에서 기록을 파일로 내보내고 가져올 수 있어요.
+
+## 직접 실행하기
+
+```bash
+npm install
+npm run dev        # 개발 서버 (http://localhost:5173)
+npm run verify     # 데이터 검사 + 타입 검사 + lint + 테스트 + 빌드
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| 명령 | 하는 일 |
+|---|---|
+| `npm run build` | 데이터 합치기 + 빌드 (`dist/`) |
+| `npm run check:data` | 데이터 검사. "문제 없음"이 나와야 해요 |
+| `npm run shots` | 여러 화면 크기로 스크린샷 + 반응형·흐름 검사 (`shots/`) |
+| `npm run extract` | PDF에서 문제·보기·그림 다시 뽑기 (원본 PDF 필요) |
+
+`main`에 push하면 GitHub Actions(`.github/workflows/pages.yml`)가 빌드해서 GitHub Pages에 자동으로 배포해요.
+
+## 데이터는 이렇게 만들어져요
+
+```
+자격증 기출.pdf ──extract_pdf.py──▶ tools/raw/raw.json (원문, git 제외)
+                                    public/data/img/   (그림)
+                                          │
+tools/authored/b01~b12.json ──────────────┤  정답 판단·해설·태그·번역·문장 수정
+(문제별로 직접 쓴 해설, 65문제씩)          │
+                                          ▼
+                              tools/build-data.ts (zod 검사)
+                                          │
+                                          ▼
+                              public/data/questions.json ──▶ 웹앱
+```
+
+`npm run verify`의 데이터 검사는 이런 것들을 잡아요.
+
+- 정답·보기 형식, PDF 정답과 다른데 근거 링크가 없는 경우
+- 빈 보기 · 3자 미만 보기 · 같은 문제 안의 중복 보기
+- 다른 문제의 보기와 똑같은 문장 (확인한 예외: `tools/duplicate-choices.json`)
+- 한글 비율 10% 미만인 문제 문장 (번역 누락)
+- 종료·이름 변경 서비스가 나오는데 참고 줄이 없는 경우 (목록: `tools/retired-services.json`)
+- 용어집과 다른 표기, 해설 줄 수
+
+## 기술 스택
+
+React 19 · TypeScript · Vite · Tailwind CSS v4 · zustand(localStorage) · motion · vite-plugin-pwa · zod · Vitest · oxlint
+
+## 알아 두기
+
+- 개인 공부용으로 만든 비공식 앱이에요. AWS와 관련이 없고, 시험 합격을 보장하지 않아요.
+- 문제 원문은 공개 기출 자료(examtopics 등)를 번역한 PDF에서 가져왔어요. 정답과 해설은 AWS 공식 문서를 기준으로 다시 판단했지만, 틀린 곳이 있을 수 있어요.
+- AWS 서비스와 한도는 자주 바뀌어요. 해설에 적힌 날짜를 기준으로 봐 주세요.

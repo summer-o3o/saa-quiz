@@ -297,7 +297,10 @@
       "C": "FSx 파일 게이트웨이는 데이터를 FSx for Windows에 저장해서 S3 수명 주기 정책을 쓸 수 없고, NFS도 지원하지 않아요."
     },
     "services": ["AWS Storage Gateway", "S3 파일 게이트웨이"],
-    "sections": [16]
+    "sections": [16],
+    "notes": [
+      "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "347": {
     "answer": ["A"],
@@ -746,7 +749,10 @@
       "D": "Auto Scaling 그룹이 인스턴스 OS 안의 스크립트를 직접 불러 주는 기능은 없어요."
     },
     "services": ["EC2 Auto Scaling", "수명 주기 후크"],
-    "sections": [8]
+    "sections": [8],
+    "notes": [
+      "Auto Scaling 시작 구성(Launch configuration)은 2024년 10월 1일 이후 만든 계정에서는 새로 만들 수 없어요. 대신 시작 템플릿(Launch template)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "378": {
     "answer": ["B"],

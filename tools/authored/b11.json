@@ -83,7 +83,10 @@
       "D": "온디맨드만 쓰면 스팟보다 비싸요."
     },
     "services": ["Amazon EKS", "관리형 노드 그룹", "스팟 인스턴스"],
-    "sections": [18, 5]
+    "sections": [18, 5],
+    "notes": [
+      "Auto Scaling 시작 구성(Launch configuration)은 2024년 10월 1일 이후 만든 계정에서는 새로 만들 수 없어요. 대신 시작 템플릿(Launch template)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "660": {
     "answer": ["B"],
@@ -97,7 +100,10 @@
       "D": "사용자마다 S3 접근을 설정하면 기존 SMB 방식이 바뀌고, Flexible Retrieval은 Deep Archive보다 비싸요."
     },
     "services": ["S3 파일 게이트웨이", "S3 수명 주기", "S3 Glacier Deep Archive"],
-    "sections": [16, 13]
+    "sections": [16, 13],
+    "notes": [
+      "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "661": {
     "answer": ["A"],
@@ -321,7 +327,11 @@
       "D": "SCT와 DMS는 데이터베이스 마이그레이션 도구라 서버 사용량 데이터를 모으지 않아요."
     },
     "services": ["AWS Migration Hub", "AWS Application Discovery Service"],
-    "sections": [28]
+    "sections": [28],
+    "notes": [
+      "AWS Migration Hub는 2025년 11월 7일부터 새 고객을 받지 않아요(기존 고객은 계속 사용). 대신 AWS Transform을 권장해요. 시험에는 그대로 나올 수 있어서 답은 그대로예요.",
+      "AWS Application Discovery Service도 2025년 11월 7일부터 새 고객을 받지 않아요(기존 고객은 계속 사용). 대신 AWS Transform으로 서버를 찾고 평가해요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+    ]
   },
   "678": {
     "answer": ["C"],
@@ -349,7 +359,10 @@
       "D": "Direct Connect 비용이 추가되고, 데이터를 로컬에 두면 저장 공간 문제도 그대로예요."
     },
     "services": ["AWS Storage Gateway", "볼륨 게이트웨이"],
-    "sections": [16]
+    "sections": [16],
+    "notes": [
+      "단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 10월부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."
+    ]
   },
   "681": {
     "answer": ["D"],
@@ -810,7 +823,8 @@
       "D": "EC2·EBS 스냅샷 복사·복원은 단계가 많고 느려요."
     },
     "services": ["S3 Transfer Acceleration", "멀티파트 업로드"],
-    "sections": [13]
+    "sections": [13],
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."]
   },
   "712": {
     "answer": ["A"],

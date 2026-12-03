@@ -393,7 +393,8 @@
     },
     "ambiguous": "100GB 한 번 이전이라 AWS CLI s3 sync(A)가 더 간단하다는 의견도 많아요. 이 문제는 PDF 정답(B)을 따랐어요.",
     "services": ["AWS DataSync"],
-    "sections": [28]
+    "sections": [28],
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."]
   },
   "483": {
     "answer": ["C"],
@@ -575,7 +576,10 @@
       "D": "S3 Select로 직접 검색하려면 패턴을 일일이 만들어야 하고, 지금은 새 고객이 쓸 수도 없어요."
     },
     "services": ["Amazon Macie"],
-    "sections": [26]
+    "sections": [26],
+    "notes": [
+      "S3 Select와 S3 Glacier Select는 2024년 7월부터 새 고객이 쓸 수 없어요. 대신 Athena 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ]
   },
   "496": {
     "answer": ["B", "D"],
@@ -589,7 +593,8 @@
       "E": "EFS를 온프레미스에서 쓰려면 VPN·Direct Connect가 필요하고 로컬 캐시가 없어요. 블록 스토리지도 대신하지 못해요."
     },
     "services": ["AWS Storage Gateway", "S3 파일 게이트웨이", "볼륨 게이트웨이"],
-    "sections": [16]
+    "sections": [16],
+    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."]
   },
   "497": {
     "answer": ["C"],
@@ -644,7 +649,10 @@
       "C": "드라이브를 직접 배송하는 기능은 없고, S3를 거치면 권한도 사라져요.",
       "E": "CLI로 Snowball에 복사해 S3로 가져오면 Windows 파일 권한이 보존되지 않아요."
     },
-    "notes": ["Snowcone은 2024년 11월부터 새 주문을 받지 않아요. 시험에는 여전히 나올 수 있어요."],
+    "notes": [
+      "Snowcone은 2024년 11월부터 새 주문을 받지 않아요. 시험에는 여전히 나올 수 있어요.",
+      "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
     "services": ["AWS DataSync", "Amazon FSx for Windows File Server"],
     "sections": [28, 16]
   },
