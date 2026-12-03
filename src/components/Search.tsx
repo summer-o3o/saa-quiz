@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
+import { activeNoteIds } from '../logic/progress'
 import { searchQuestions } from '../logic/search'
 import { useProgress } from '../store/progress'
 import { ChoiceCard } from './ChoiceCard'
@@ -65,11 +66,15 @@ export function QuestionDetail() {
   const note = useProgress((s) => (id ? s.note[id] : undefined))
   const addNote = useProgress((s) => s.addNote)
   const removeNote = useProgress((s) => s.removeNote)
+  const allNote = useProgress((s) => s.note)
+  const byId = useBank((s) => s.byId)
+  const [params] = useSearchParams()
+  const fromReview = params.get('from') === 'review'
   const [show, setShow] = useState(false)
   if (!q) return <Empty title="문제를 찾을 수 없어요" to="/search" cta="검색으로" />
   return (
     <>
-      <PageHeader title={q.numbers.map((n) => `Q${n}`).join(' = ')} back="/search" />
+      <PageHeader title={q.numbers.map((n) => `Q${n}`).join(' = ')} back={fromReview ? '/review' : '/search'} />
       <Page>
         <div className="auto-cols">
           <div className="space-y-4">
@@ -81,8 +86,23 @@ export function QuestionDetail() {
             </div>
             <div className="prose-q flex flex-wrap gap-2">
               <Button onClick={() => setShow(!show)}>{show ? '정답 숨기기' : '정답과 해설 보기'}</Button>
+              {note && !note.graduatedAt && (
+                <Button
+                  onClick={() => {
+                    // 오답노트 문제만, 많이 틀린 순으로 이 문제부터 (전체 문제로 넘어가지 않음)
+                    const list = activeNoteIds(allNote)
+                      .filter((x) => byId.has(x))
+                      .sort((a, b) => allNote[b].wrongCount - allNote[a].wrongCount || allNote[b].lastAt.localeCompare(allNote[a].lastAt))
+                    const i = list.indexOf(q.id)
+                    const ordered = i > 0 ? [...list.slice(i), ...list.slice(0, i)] : list
+                    nav(`/review/run?ids=${ordered.join(',')}`)
+                  }}
+                >
+                  오답노트 여기서부터 다시 풀기
+                </Button>
+              )}
               <Button tone="soft" onClick={() => nav(`/single?q=${q.id}`)}>
-                여기서부터 한 문제씩 풀기
+                전체 문제에서 여기서부터 풀기
               </Button>
               {note && !note.graduatedAt ? (
                 <Button tone="soft" onClick={() => removeNote(q.id)}>

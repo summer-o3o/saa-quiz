@@ -221,6 +221,11 @@ export function QuizScreen({
           <div className="min-w-0 flex-1">
             <ProgressBar value={endless ? answeredCount % 10 || (answeredCount > 0 ? 10 : 0) : index + (checked ? 1 : 0)} max={endless ? 10 : ids.length} tone={checked?.correct ? 'ok' : 'primary'} />
           </div>
+          {!endless && (
+            <span className="shrink-0 text-sm font-bold tabular-nums text-ink-2" aria-label={`${ids.length}문제 중 ${index + (checked ? 1 : 0)}문제 풂`}>
+              {index + (checked ? 1 : 0)}/{ids.length}
+            </span>
+          )}
           <ComboBadge combo={combo} burst={burst} />
           <span className="hidden shrink-0 text-sm font-semibold text-muted min-[24rem]:inline" title="오늘 푼 문제">
             오늘 {today.answered}

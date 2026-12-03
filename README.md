@@ -6,7 +6,7 @@
 
 **AWS Certified Solutions Architect – Associate (SAA-C03) 기출 715문제를 폰에서 바로 푸는 개인 공부용 웹앱**
 
-[**▶ 바로 풀어 보기**](https://summer-o3o.github.io/SAA/) · 설치 없이 브라우저로 열고, 홈 화면에 추가하면 앱처럼 써요
+[**▶ 바로 풀어 보기**](https://summer-o3o.github.io/saa-quiz/) · 설치 없이 브라우저로 열고, 홈 화면에 추가하면 앱처럼 써요
 
 ![문제](https://img.shields.io/badge/문제-715개-5b4cf0)
 ![실전 세트](https://img.shields.io/badge/실전_세트-11개-1a1a2e)
@@ -56,7 +56,7 @@
 
 ## 폰에 설치하기
 
-1. 아이폰 사파리(안드로이드는 크롬)에서 **https://summer-o3o.github.io/SAA/** 를 열어요.
+1. 아이폰 사파리(안드로이드는 크롬)에서 **https://summer-o3o.github.io/saa-quiz/** 를 열어요.
 2. 공유 버튼 → **홈 화면에 추가**를 눌러요.
 3. 이제 앱처럼 전체 화면으로 열리고, 인터넷이 없어도 풀 수 있어요.
 

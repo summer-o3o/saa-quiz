@@ -14,7 +14,7 @@ function NoteRow({ q, e, memo }: { q: Question; e: NoteEntry; memo?: string }) {
   const remove = useProgress((s) => s.removeNote)
   return (
     <li className="rounded-card bg-surface p-card">
-      <Link to={`/q/${q.id}`} className="block">
+      <Link to={`/q/${q.id}?from=review`} className="block">
         <div className="flex flex-wrap items-center gap-1.5 text-sm">
           <span className="font-bold">{q.numbers.map((n) => `Q${n}`).join(' = ')}</span>
           {e.graduatedAt ? (
