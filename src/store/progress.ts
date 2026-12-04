@@ -17,7 +17,7 @@ import { EXAM_MINUTE_OPTIONS, EXAM_MINUTES_DEFAULT } from '../logic/pace'
  * 저장 형식 버전. 형식을 바꾸면 숫자를 올리고 migrateProgress에 옛 형식 → 새 형식 변환을 추가한다.
  * localStorage 키: STORAGE_KEY, 값: { state: ProgressData, version: STORAGE_VERSION }
  */
-export const STORAGE_VERSION = 2
+export const STORAGE_VERSION = 3
 export const STORAGE_KEY = 'saa-quiz/progress'
 
 export type Theme = 'system' | 'light' | 'dark'
@@ -31,7 +31,7 @@ export interface Settings {
   sound: boolean
   vibration: boolean
   theme: Theme
-  /** 모드별 문제 범위: 전체 또는 새 기출(NEW)만. 마지막에 고른 값을 기억한다 */
+  /** 모드별 문제 범위: 전체 또는 새 기출(NEW)만. 기본은 새 기출만, 버튼으로 고른 값을 모드마다 기억한다(앱을 껐다 켜도 유지) */
   scope: Record<ScopeMode, Scope>
 }
 
@@ -45,7 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: false,
   vibration: false,
   theme: 'system',
-  scope: { exam: 'all', topic: 'all', single: 'all', review: 'all' },
+  scope: { exam: 'new', topic: 'new', single: 'new', review: 'new' },
 }
 
 /** daily: 예전 하루 30문항 기록 (지금은 새로 만들지 않음, 지난 기록 보기용) */
@@ -144,7 +144,10 @@ export function migrateProgress(persisted: unknown, fromVersion: number): Progre
   if (fromVersion < 2 && (settings.examMinutes === 160 || !(EXAM_MINUTE_OPTIONS as readonly number[]).includes(settings.examMinutes))) {
     settings.examMinutes = EXAM_MINUTES_DEFAULT
   }
-  // 다음에 형식을 바꾸면 여기에 `if (fromVersion < 3) { ... }` 변환을 추가한다.
+  // v2 → v3: 범위 기본값이 "새 기출만"으로 바뀜. 예전에는 기본값 'all'이 저장돼 있어서 한 번 새 기출만으로 맞춘다.
+  // 이후로는 사용자가 누른 값을 그대로 둔다.
+  if (fromVersion < 3) settings.scope = { ...DEFAULT_SETTINGS.scope }
+  // 다음에 형식을 바꾸면 여기에 `if (fromVersion < 4) { ... }` 변환을 추가한다.
   // 하루 30문항은 없어졌다: 진행 중이던 하루 30문항(activeDaily)은 버린다 (끝난 기록은 sessions에 남음)
   const { activeDaily: _ad, ...rest } = p as Partial<ProgressData> & { activeDaily?: unknown }
   return {
@@ -252,7 +255,7 @@ export const todayStat = (days: Record<string, DayStat>): DayStat =>
 
 /** 모드별 문제 범위(전체 / 새 기출만)와 바꾸는 함수 */
 export function useScope(mode: ScopeMode): [Scope, (v: Scope) => void] {
-  const scope = useProgress((s) => s.settings.scope?.[mode] ?? 'all')
+  const scope = useProgress((s) => s.settings.scope?.[mode] ?? DEFAULT_SETTINGS.scope[mode])
   const setSettings = useProgress((s) => s.setSettings)
   return [scope, (v) => setSettings({ scope: { ...DEFAULT_SETTINGS.scope, ...useProgress.getState().settings.scope, [mode]: v } })]
 }

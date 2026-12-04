@@ -94,7 +94,7 @@ async function newPage(browser, view, state) {
   await page.setViewport(view)
   // 앱이 뜨지 않는 같은 출처 주소에서 기록을 넣는다 (앱이 켜지면서 덮어쓰는 경쟁을 피함)
   await page.goto(`${BASE}/manifest.webmanifest`, { waitUntil: 'domcontentloaded' })
-  await page.evaluate((k, s) => localStorage.setItem(k, JSON.stringify({ state: s, version: 2 })), KEY, state)
+  await page.evaluate((k, s) => localStorage.setItem(k, JSON.stringify({ state: s, version: 3 })), KEY, state)
   return { ctx, page }
 }
 
@@ -262,6 +262,25 @@ async function main() {
         await page.evaluate(() => document.querySelector('[data-points]')?.scrollIntoView({ block: 'center' }))
         await sleep(200)
         await shot(page, `14-highlight-${vname}`)
+        // 해설을 읽느라 내리면 문제 글이 한 줄로 따라오고, 누르면 전체 펼침
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+        await sleep(400)
+        const bar = await page.evaluate(() => {
+          const el = document.querySelector('[data-sticky-stem] button')
+          if (!el) return null
+          const r = el.getBoundingClientRect()
+          return { top: Math.round(r.top), h: Math.round(r.height), expanded: el.getAttribute('aria-expanded') }
+        })
+        await shot(page, `15a-sticky-stem-${vname}`)
+        await page.click('[data-sticky-stem] button')
+        await sleep(250)
+        const open = await page.evaluate(() => {
+          const el = document.querySelector('[data-sticky-stem] button')
+          return { h: Math.round(el.getBoundingClientRect().height), expanded: el.getAttribute('aria-expanded') }
+        })
+        await shot(page, `15b-sticky-stem-open-${vname}`)
+        if (bar && bar.top < 160 && bar.h < 70 && bar.expanded === 'false' && open.expanded === 'true' && open.h > bar.h) ok(`문제 글 따라오기: 내리면 위에 한 줄(${bar.h}px), 누르면 펼침(${open.h}px)`)
+        else fail(`문제 글 따라오기 이상: ${JSON.stringify({ bar, open })}`)
       }
       // ③ 오답 시트
       await go(page, `/single?q=${single.id}`)
@@ -397,6 +416,30 @@ async function main() {
       const b = await answerOne()
       if (a.osc > 0 && a.vib > 0 && b.osc > before.osc && b.vib > before.vib) ok(`효과음·진동: 다시 들어와서도 남 (처음 소리 ${a.osc}·진동 ${a.vib}, 다시 소리 ${b.osc - before.osc}·진동 ${b.vib - before.vib})`)
       else fail(`효과음·진동이 다시 들어온 뒤 안 남: 처음 ${JSON.stringify(a)}, 전 ${JSON.stringify(before)}, 뒤 ${JSON.stringify(b)}`)
+      await ctx.close()
+    }
+
+    // 범위 기본값·고정: 처음엔 새 기출만, 전체를 누르고 껐다 켜면 전체, 새 기출만을 누르고 껐다 켜면 새 기출만
+    {
+      const st = seed()
+      // 오답노트에도 범위 버튼이 보이게 새 기출 문제 하나를 넣는다
+      const nq = Q.find((q) => q.flags.new)
+      st.note[nq.id] = { addedAt: new Date().toISOString(), wrongCount: 1, lastAt: new Date().toISOString(), wrongPicks: [['A']], streak: 0, manual: false }
+      const { ctx, page } = await newPage(browser, VIEWS.phone, st)
+      const selected = () => page.evaluate(() => document.querySelector('[role=radiogroup] [aria-checked="true"]')?.textContent?.trim() ?? '')
+      const bad = []
+      for (const [path, name] of [['/exam', '실전 모드'], ['/topic', '유형별 풀기'], ['/single', '한 문제씩'], ['/review', '오답노트']]) {
+        await go(page, path)
+        if (!(await selected()).includes('새 기출만')) bad.push(`${name} 기본값`)
+        await clickText(page, '전체')
+        await go(page, path) // 껐다 켜기 (새로 고침)
+        if (!(await selected()).startsWith('전체')) bad.push(`${name} 전체 고정`)
+        await clickText(page, 'NEW새 기출만')
+        await go(page, path)
+        if (!(await selected()).includes('새 기출만')) bad.push(`${name} 새 기출만 고정`)
+      }
+      if (bad.length) fail(`범위 기본값·고정 이상: ${bad.join(', ')}`)
+      else ok('범위: 4개 모드 모두 기본 새 기출만, 누른 탭(전체/새 기출만)이 껐다 켜도 유지')
       await ctx.close()
     }
 

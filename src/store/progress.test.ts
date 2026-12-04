@@ -118,7 +118,7 @@ describe('기록 내보내기·가져오기', () => {
     expect(s.settings.examMinutes).toBe(130)
     expect(s.xpTotal).toBe(55)
     expect(s.note.q3.wrongCount).toBe(2)
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(2)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(STORAGE_VERSION)
   })
   it('파일 이름', () => {
     expect(backupFileName(new Date(2026, 11, 3, 9, 5))).toBe('saa-quiz-기록-20261203-0905.json')

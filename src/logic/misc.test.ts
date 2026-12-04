@@ -23,10 +23,17 @@ describe('문구', () => {
 })
 
 describe('유형별 풀기', () => {
-  it('섹션으로 유형을 정하고, 여러 섹션이면 여러 유형 (중복 없음)', () => {
-    expect(topicsOf({ sections: [12] })).toEqual(['s3'])
-    expect(topicsOf({ sections: [13, 14, 27] })).toEqual(['s3', 'network'])
-    expect(topicsOf({ sections: [99] })).toEqual(['etc'])
+  it('유형 순서는 새 기출 분류 순서로 고정', () => {
+    expect(TOPICS.map((t) => t.name)).toEqual(['S3', '스토리지', '데이터 전송', '데이터베이스', '컴퓨팅 1 · EC2와 확장', '컴퓨팅 2 · 서버리스와 컨테이너', '컴퓨팅 3 · 메시징과 자동화', '네트워크', '데이터 분석', '보안', '비용 관리'])
+  })
+  it('새 기출은 원래 분류 하나로', () => {
+    expect(topicsOf({ sections: [12, 27], source: '기출2 컴퓨팅 - 2 문제 3' })).toEqual(['compute2'])
+    expect(topicsOf({ sections: [5], source: '기출2 비용 관리 문제 1' })).toEqual(['cost'])
+  })
+  it('첫 PDF 문제는 섹션으로 (여러 섹션이면 여러 유형, 순서는 유형 순서), 비용 서비스면 비용 관리에도', () => {
+    expect(topicsOf({ sections: [27, 13, 14] })).toEqual(['s3', 'network'])
+    expect(topicsOf({ sections: [5], services: ['스팟 인스턴스'] })).toEqual(['compute1', 'cost'])
+    expect(topicsOf({ sections: [99] })).toEqual(['compute3'])
   })
   it('모든 섹션(1~33)이 유형 하나에만 들어감', () => {
     const all = TOPICS.flatMap((t) => t.sections)
@@ -108,13 +115,17 @@ describe('새 기출만 범위', () => {
     expect(sessionTitle({ kind: 'daily', onlyNew: true })).toBe('하루 30문항 (새 기출) (예전 기록)')
   })
   it('예전 저장 기록에는 범위 설정이 없어도 전체로 채워짐', () => {
-    const m = migrateProgress({ settings: { examMinutes: 130, scope: { topic: 'new' } } }, 2)
-    expect(m.settings.scope).toEqual({ exam: 'all', topic: 'new', single: 'all', review: 'all' })
+    const m = migrateProgress({ settings: { examMinutes: 130, scope: { topic: 'all' } } }, 3)
+    expect(m.settings.scope).toEqual({ exam: 'new', topic: 'all', single: 'new', review: 'new' })
+  })
+  it('기본 범위는 새 기출만, v2 기록은 한 번 새 기출만으로 맞춤', () => {
+    expect(migrateProgress({}, 3).settings.scope).toEqual({ exam: 'new', topic: 'new', single: 'new', review: 'new' })
+    expect(migrateProgress({ settings: { scope: { exam: 'all', topic: 'all', single: 'all', review: 'all' } } }, 2).settings.scope).toEqual({ exam: 'new', topic: 'new', single: 'new', review: 'new' })
   })
   it('하루 30문항이 없어져서 예전 설정·진행 중 세션은 버림', () => {
     const m = migrateProgress({ settings: { dailyImmediate: true, scope: { daily: 'new' } }, activeDaily: { kind: 'daily' } }, 2) as unknown as Record<string, unknown> & { settings: Record<string, unknown> }
     expect(m.activeDaily).toBeUndefined()
     expect(m.settings.dailyImmediate).toBeUndefined()
-    expect(m.settings.scope).toEqual({ exam: 'all', topic: 'all', single: 'all', review: 'all' })
+    expect(m.settings.scope).toEqual({ exam: 'new', topic: 'new', single: 'new', review: 'new' })
   })
 })

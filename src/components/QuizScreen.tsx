@@ -29,7 +29,7 @@ export interface QuizSummary {
   answers: Record<string, string[]>
 }
 
-export function QuestionBody({ q, index, total, marks }: { q: Question; index?: number; total?: number; marks?: readonly string[] }) {
+export function QuestionBody({ q, index, total, marks, stemRef }: { q: Question; index?: number; total?: number; marks?: readonly string[]; stemRef?: React.Ref<HTMLParagraphElement> }) {
   return (
     <div className="prose-q">
       <p className="text-sm font-semibold text-muted">
@@ -40,7 +40,7 @@ export function QuestionBody({ q, index, total, marks }: { q: Question; index?: 
         {q.flags.legacy && ' · 예전 시험(SAA-C02)'}
         {q.flags.retired && ` · 지금은 없는 서비스(${q.flags.retired})`}
       </p>
-      <p className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">
+      <p ref={stemRef} className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">
         <Marked text={q.stem} marks={marks} />
       </p>
       {q.images.map((img) => (
@@ -116,6 +116,10 @@ export function QuizScreen({
   const [phrase, setPhrase] = useState('')
   const [answeredCount, setAnsweredCount] = useState(0)
   const [noteMsg, setNoteMsg] = useState<string | undefined>()
+  // 해설을 읽느라 문제 글이 화면 위로 사라지면, 머리 아래에 한 줄로 따라오게 한다 (누르면 전체 펼침)
+  const stemEl = useRef<HTMLParagraphElement>(null)
+  const [stemGone, setStemGone] = useState(false)
+  const [stemOpen, setStemOpen] = useState(false)
   const [celebrate, setCelebrate] = useState<null | { kind: 'goal' | 'graduate'; title: string; sub?: string }>(null)
   const summary = useRef<QuizSummary>({ answered: 0, correct: 0, bestCombo: 0, xp: 0, noteAdded: 0, graduated: 0, durationMs: 0, results: [], answers: {} })
   const startedAt = useRef(0)
@@ -191,6 +195,18 @@ export function QuizScreen({
     setIndex(index + 1)
   }, [q, index, ids.length, endless, onFinish, onStep, finishSummary])
 
+  useEffect(() => {
+    const el = stemEl.current
+    if (!checked || !el) return
+    const io = new IntersectionObserver(([e]) => setStemGone(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-64px 0px 0px 0px' })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      setStemGone(false)
+      setStemOpen(false)
+    }
+  }, [checked, q])
+
   // 키보드: 1~6/A~F 고르기, Enter 확인·계속
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -242,13 +258,30 @@ export function QuizScreen({
           </span>
         </div>
         <p className="sr-only">{title}</p>
+        {checked && stemGone && (
+          <div className="mx-auto w-full max-w-[min(100%,90rem)] px-gutter pb-2" data-sticky-stem>
+            <button
+              type="button"
+              onClick={() => setStemOpen((o) => !o)}
+              aria-expanded={stemOpen}
+              aria-label={stemOpen ? '문제 글 접기' : '문제 글 전체 보기'}
+              className="prose-q flex w-full items-start gap-2 rounded-2xl bg-surface px-3.5 py-2.5 text-left shadow-sm"
+            >
+              <span className="shrink-0 text-xs font-bold text-muted leading-6">문제</span>
+              <span className={cx('min-w-0 flex-1 text-[0.95rem] leading-6', stemOpen ? 'max-h-[45dvh] overflow-y-auto whitespace-pre-line' : 'line-clamp-1')}>
+                <Marked text={q.stem} marks={hl?.stem} />
+              </span>
+              <span className="shrink-0 text-xs font-bold leading-6 text-primary">{stemOpen ? '접기' : '펼치기'}</span>
+            </button>
+          </div>
+        )}
       </header>
 
       <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-48 pt-2">
         <div className="auto-cols">
           <div className="min-w-0">
             {top}
-            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} marks={hl?.stem} />
+            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} marks={hl?.stem} stemRef={stemEl} />
             <div className="prose-q mt-5 space-y-3" role="group" aria-label="보기">
               {q.choices.map((c) => (
                 <ChoiceCard

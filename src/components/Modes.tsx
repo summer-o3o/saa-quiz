@@ -239,9 +239,7 @@ export function SingleRun() {
   const newCount = (questions ?? []).filter((q) => q.flags.new).length
   // ?q=로 새 기출이 아닌 문제를 열면 전체 범위로
   const effective = scope === 'new' && (newCount === 0 || (startQ && byId.get(startQ) && !byId.get(startQ)!.flags.new)) ? 'all' : scope
-  useEffect(() => {
-    if (effective !== scope) setScope(effective)
-  }, [effective, scope, setScope])
+  // 이때 바뀐 범위는 이번 화면에서만 쓴다 (저장된 기본 범위는 사용자가 버튼을 눌러야만 바뀜)
   const top = <ScopeToggle className="mb-3" value={effective} onChange={setScope} allCount={questions?.length ?? 0} newCount={newCount} />
   return <OneByOne key={effective} onlyNew={effective === 'new'} top={top} />
 }

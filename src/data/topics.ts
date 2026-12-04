@@ -1,42 +1,55 @@
 import type { Question } from './schema'
 
 /**
- * 유형별 풀기의 문제 유형. 강의 섹션(sections) 번호를 묶었다.
- * 한 문제가 여러 섹션에 걸치면 여러 유형에 들어간다.
+ * 유형별 풀기의 문제 유형. 순서는 새 기출(기출2) 분류 순서로 고정한다.
+ * - 새 기출 문제: 원래 분류(source, 예: "기출2 컴퓨팅 - 2 문제 3")를 그대로 쓴다 → 유형 하나
+ * - 첫 PDF 문제: 강의 섹션(sections)으로 정한다 (여러 섹션이면 여러 유형) + 비용 관련 서비스가 있으면 비용 관리에도
  */
 export interface Topic {
   key: string
   name: string
   /** 카드에 보일 대표 서비스 */
   desc: string
+  /** 첫 PDF 문제를 넣을 강의 섹션 */
   sections: number[]
+  /** 새 기출 분류 이름 ("기출2 ○○ 문제 N"의 ○○) */
+  source: string
 }
 
 export const TOPICS: Topic[] = [
-  { key: 'compute', name: '컴퓨팅', desc: 'EC2 · Auto Scaling · 로드 밸런서', sections: [5, 6, 8] },
-  { key: 'storage', name: '스토리지', desc: 'EBS · EFS · FSx · Storage Gateway · Snow', sections: [7, 16] },
-  { key: 's3', name: 'S3', desc: 'S3 스토리지 클래스 · 수명 주기 · 암호화 · 복제', sections: [12, 13, 14] },
-  { key: 'database', name: '데이터베이스', desc: 'RDS · Aurora · ElastiCache · DynamoDB 고르기', sections: [9, 21] },
-  { key: 'network', name: '네트워크', desc: 'VPC · Route 53 · CloudFront · Global Accelerator', sections: [10, 15, 27] },
-  { key: 'decouple', name: '디커플링 · 컨테이너', desc: 'SQS · SNS · Kinesis · ECS · EKS · Fargate', sections: [17, 18] },
-  { key: 'serverless', name: '서버리스', desc: 'Lambda · DynamoDB · API Gateway · Cognito', sections: [19, 20] },
-  { key: 'analytics', name: '데이터 분석 · 머신 러닝', desc: 'Athena · Redshift · Glue · EMR · SageMaker', sections: [22, 23] },
-  { key: 'security', name: '보안 · IAM', desc: 'IAM · Organizations · KMS · WAF · Shield', sections: [4, 25, 26] },
-  { key: 'monitoring', name: '모니터링 · 감사', desc: 'CloudWatch · CloudTrail · Config', sections: [24] },
-  { key: 'migration', name: '재해 복구 · 마이그레이션', desc: 'DataSync · DMS · Backup · 재해 복구 전략', sections: [28] },
-  { key: 'etc', name: '아키텍처 · 기타', desc: '솔루션 아키텍처 · 비용 · 기타 서비스', sections: [1, 2, 3, 11, 29, 30, 31, 32, 33] },
+  { key: 's3', name: 'S3', desc: '스토리지 클래스 · 수명 주기 · 버킷 정책 · 복제', sections: [12, 13, 14], source: 'AWS S3' },
+  { key: 'storage', name: '스토리지', desc: 'EBS · EFS · FSx · 인스턴스 스토어', sections: [7, 16], source: '스토리지' },
+  { key: 'transfer', name: '데이터 전송', desc: 'DataSync · Snow · Storage Gateway · DMS · 마이그레이션', sections: [28], source: '데이터 전송' },
+  { key: 'database', name: '데이터베이스', desc: 'RDS · Aurora · DynamoDB · ElastiCache', sections: [9, 21], source: '데이터베이스' },
+  { key: 'compute1', name: '컴퓨팅 1 · EC2와 확장', desc: 'EC2 · Auto Scaling · 로드 밸런서 · 배치 그룹', sections: [5, 6, 8, 11], source: '컴퓨팅 - 1' },
+  { key: 'compute2', name: '컴퓨팅 2 · 서버리스와 컨테이너', desc: 'Lambda · API Gateway · ECS · EKS · Fargate', sections: [18, 19, 20], source: '컴퓨팅 - 2' },
+  { key: 'compute3', name: '컴퓨팅 3 · 메시징과 자동화', desc: 'SQS · SNS · Kinesis · CloudFormation · 기타 아키텍처', sections: [1, 2, 3, 17, 29, 30, 31, 32, 33], source: '컴퓨팅 - 3' },
+  { key: 'network', name: '네트워크', desc: 'VPC · Route 53 · CloudFront · Direct Connect', sections: [10, 15, 27], source: '네트워크' },
+  { key: 'analytics', name: '데이터 분석', desc: 'Athena · Redshift · Glue · Kinesis 분석 · ML', sections: [22, 23], source: '데이터 분석' },
+  { key: 'security', name: '보안', desc: 'IAM · Organizations · KMS · WAF · CloudTrail', sections: [4, 24, 25, 26], source: '보안' },
+  { key: 'cost', name: '비용 관리', desc: 'Savings Plans · 예약 · 스팟 · 비용 도구', sections: [], source: '비용 관리' },
 ]
 
 const BY_SECTION = new Map<number, string>(TOPICS.flatMap((t) => t.sections.map((s) => [s, t.key] as const)))
+const BY_SOURCE = new Map<string, string>(TOPICS.map((t) => [t.source, t.key]))
+/** 첫 PDF 문제 중 비용 관리에도 넣을 서비스 */
+const COST_SERVICE = /Savings Plans|절감형 플랜|예약 인스턴스|Reserved|스팟|Spot|Cost Explorer|Budgets|Compute Optimizer|Trusted Advisor|비용/
 
-/** 문제가 들어가는 유형 key 목록 */
-export function topicsOf(q: Pick<Question, 'sections'>): string[] {
-  const out: string[] = []
-  for (const s of q.sections) {
-    const k = BY_SECTION.get(s) ?? 'etc'
-    if (!out.includes(k)) out.push(k)
+/** "기출2 컴퓨팅 - 2 문제 3" → "컴퓨팅 - 2" */
+export function sourceCategory(source: string): string {
+  return source.replace(/^기출\d+\s*/, '').replace(/\s*문제\s*\d+$/, '')
+}
+
+/** 문제가 들어가는 유형 key 목록 (TOPICS 순서) */
+export function topicsOf(q: Pick<Question, 'sections'> & Partial<Pick<Question, 'source' | 'services'>>): string[] {
+  if (q.source) {
+    const k = BY_SOURCE.get(sourceCategory(q.source))
+    if (k) return [k]
   }
-  return out
+  const keys = new Set<string>()
+  for (const s of q.sections) keys.add(BY_SECTION.get(s) ?? 'compute3')
+  if (q.services?.some((s) => COST_SERVICE.test(s))) keys.add('cost')
+  return TOPICS.map((t) => t.key).filter((k) => keys.has(k))
 }
 
 export function topicByKey(key: string | null | undefined): Topic | undefined {

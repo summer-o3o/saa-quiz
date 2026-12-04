@@ -5,10 +5,10 @@
 - 문제 원본: `~/Desktop/workspace/aws-course/test/자격증 기출.pdf` (Q1~Q725) + 새 기출 `자격증 기출2.pdf`(200문제, Q726~Q925). `자격증 기출3.pdf`는 강사가 직접 만든 문제라 넣지 않는다(저장소·커밋 기록에도 남기지 않음). `자격증 기출4.pdf`는 서비스 요약 노트라 문제 없음. **aws-course 폴더는 읽기만 한다. 옮기거나 고치지 않는다.**
 - `tools/extract_pdf.py` → `tools/raw/raw.json`(PDF 원문, git 제외) + `public/data/img/`(그림)
 - `tools/extract_new.py` → `tools/raw/raw2.json` (새 기출 슬라이드형 PDF: 분류 표지 → "문제 N" → "해설", 분류마다 번호가 1부터라 전체 번호는 Q726부터 이어 붙임. 원래 위치는 `source` 예: "기출2 AWS S3 문제 1")
-- 새 기출 문제는 `flags.new` → 화면에 NEW 뱃지, 실전 모드·유형별 풀기·한 문제씩·오답노트마다 "전체 / 새 기출만" 범위 버튼(`ScopeToggle`, 선택은 `settings.scope`에 모드별 저장). 새 기출 실전 세트는 NEW 문제를 순서대로 65개씩(나머지는 랜덤), 세션 기록에 `onlyNew`. 한 문제씩의 새 기출 순서·위치는 `newOrder`·`newCursor`로 따로 저장. 예전 주소 `/new`는 한 문제씩 새 기출 범위로 연결. 실전 모드·무작위 65문제는 그대로 무작위
+- 새 기출 문제는 `flags.new` → 화면에 NEW 뱃지, 실전 모드·유형별 풀기·한 문제씩·오답노트마다 "전체 / 새 기출만" 범위 버튼(`ScopeToggle`, 기본값 새 기출만, 누른 값은 `settings.scope`에 모드별 저장돼 껐다 켜도 유지. 저장 형식 v3에서 예전 기본값 'all'을 'new'로 한 번 맞춤. `?q=`로 새 기출이 아닌 문제를 열 때처럼 자동으로 바뀌는 범위는 저장하지 않음). 새 기출 실전 세트는 NEW 문제를 순서대로 65개씩(나머지는 랜덤), 세션 기록에 `onlyNew`. 한 문제씩의 새 기출 순서·위치는 `newOrder`·`newCursor`로 따로 저장. 예전 주소 `/new`는 한 문제씩 새 기출 범위로 연결. 실전 모드·무작위 65문제는 그대로 무작위
 - 이어 풀기 카드(홈·실전 모드)는 `src/components/SwipeResume.tsx`: 왼쪽으로 밀면 휴지통 → 확인 모달 → `setActiveExam(undefined)`. `npm run shots`가 터치로 쓸어서 검사
-- 하루 30문항은 없앴다 (`/daily`는 `/topic`으로 연결, 진행 중이던 `activeDaily`·`dailyImmediate`는 migrateProgress에서 버림, 끝난 기록은 "예전 기록"으로 보임). 대신 유형별 풀기: `src/data/topics.ts`(강의 섹션 → 12가지 유형, 여러 섹션이면 여러 유형) · `/topic`에서 유형 고르기 → `/topic/run?t=key` 무작위 순서 · 오답노트 정렬 "유형별"
-- 해설: 오답 이유는 그 보기 카드 아래, 정답 이유는 첫 정답 보기 카드 아래(`ChoiceCard`의 `reason`). 형광펜 학습 포인트는 `src/logic/keywords.ts` 규칙(문제 글 키워드 cue ↔ 정답 보기 답 키워드 answer, 둘 다 맞을 때만, 최대 4개). 형광펜은 문제 글과 정답 보기에만 (오답 보기에는 칠하지 않음)
+- 하루 30문항은 없앴다 (`/daily`는 `/topic`으로 연결, 진행 중이던 `activeDaily`·`dailyImmediate`는 migrateProgress에서 버림, 끝난 기록은 "예전 기록"으로 보임). 대신 유형별 풀기: `src/data/topics.ts`(11가지 유형, 순서는 기출2 분류 순서로 고정: S3·스토리지·데이터 전송·데이터베이스·컴퓨팅 1~3·네트워크·데이터 분석·보안·비용 관리. 새 기출은 source 분류 그대로, 첫 PDF 문제는 강의 섹션으로(여러 섹션이면 여러 유형) + 비용 서비스면 비용 관리에도) · `/topic`에서 유형 고르기 → `/topic/run?t=key` 무작위 순서 · 오답노트 정렬 "유형별"
+- 확인 뒤 문제 글이 화면 위로 사라지면 머리 아래에 한 줄로 따라온다(`data-sticky-stem`, 누르면 펼침). 해설: 오답 이유는 그 보기 카드 아래, 정답 이유는 첫 정답 보기 카드 아래(`ChoiceCard`의 `reason`). 형광펜 학습 포인트는 `src/logic/keywords.ts` 규칙(문제 글 키워드 cue ↔ 정답 보기 답 키워드 answer, 둘 다 맞을 때만, 최대 4개). 형광펜은 문제 글과 정답 보기에만 (오답 보기에는 칠하지 않음)
 - 효과음·진동은 `src/lib/feedback.ts`: 화면을 벗어나면 AudioContext를 닫고 다음 탭에서 새로 만든다(아이폰이 돌아온 뒤 소리 없는 상태에 머무는 문제). navigator.vibrate가 없으면(아이폰) 숨긴 `<input switch>` 눌러 햅틱
 - `tools/authored/batch-NN.json` : 문제별로 직접 쓴 정답 판단·해설·태그 (65문제 묶음)
 - `tools/build-data.ts` → `public/data/questions.json` (raw + authored 합치기, zod 검사)
@@ -36,7 +36,7 @@
 
 ## 실전 모드
 - 기본 130분 (한국어 시험은 ESL +30분 미적용). 설정 선택지는 130분 / 160분(영어 시험 연습용)만. 시간 배분: 문제당 약 2분, 100분 안에 1회독 + 30분 깃발 문제 다시 보기 (`src/logic/pace.ts`).
-- 저장 형식 v2: v1의 160분 설정을 130분으로 옮김 (`migrateProgress`). 기록은 지우지 않는다.
+- 저장 형식 v2: v1의 160분 설정을 130분으로 옮김. v3: 범위 기본값을 새 기출만으로 (`migrateProgress`). 기록은 지우지 않는다.
 
 ## 배포
 - 배포는 GitHub Pages만 한다 (Tailscale `tools/update.sh`는 따로 말하지 않으면 안 돌림)
