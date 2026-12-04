@@ -8,7 +8,8 @@ import { grade, markFor, togglePick, type GradeResult } from '../logic/grade'
 import { ENCOURAGE, GOAL_DONE, GRADUATE, nextPhrase, pickPhrase, PRAISE } from '../logic/phrases'
 import { isComboMilestone, nextCombo, type Mode } from '../logic/progress'
 import { todayStat, useProgress } from '../store/progress'
-import { ChoiceCard } from './ChoiceCard'
+import { ChoiceCard, Marked } from './ChoiceCard'
+import { findHighlights } from '../logic/keywords'
 import { ExplanationView, QuestionTags } from './Explanation'
 import { Celebration, ComboBadge, Confetti, XPFloat } from './Fun'
 import { MemoField } from './MemoField'
@@ -28,7 +29,7 @@ export interface QuizSummary {
   answers: Record<string, string[]>
 }
 
-export function QuestionBody({ q, index, total }: { q: Question; index?: number; total?: number }) {
+export function QuestionBody({ q, index, total, marks }: { q: Question; index?: number; total?: number; marks?: readonly string[] }) {
   return (
     <div className="prose-q">
       <p className="text-sm font-semibold text-muted">
@@ -39,7 +40,9 @@ export function QuestionBody({ q, index, total }: { q: Question; index?: number;
         {q.flags.legacy && ' · 예전 시험(SAA-C02)'}
         {q.flags.retired && ` · 지금은 없는 서비스(${q.flags.retired})`}
       </p>
-      <p className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">{q.stem}</p>
+      <p className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">
+        <Marked text={q.stem} marks={marks} />
+      </p>
       {q.images.map((img) => (
         <ZoomImage key={img.src} src={img.src} w={img.w} h={img.h} alt="문제 그림" className="mt-3" />
       ))}
@@ -68,7 +71,7 @@ export function QuestionBody({ q, index, total }: { q: Question; index?: number;
 }
 
 /**
- * 한 문제씩 풀기 화면 (한 문제씩·오답노트 다시 풀기·하루 30문항 바로 확인).
+ * 한 문제씩 풀기 화면 (한 문제씩·유형별 풀기·오답노트 다시 풀기).
  * 고르기 → 확인 → 결과 시트(정답·해설·오답 이유) → 계속.
  */
 export function QuizScreen({
@@ -215,6 +218,8 @@ export function QuizScreen({
 
   const inNote = !!note[q.id] && !note[q.id].graduatedAt
   const multi = q.pick > 1
+  // 확인한 뒤에만: 문제 글 키워드 ↔ 정답 보기 답 키워드 형광펜 + 학습 포인트
+  const hl = checked ? findHighlights(q) : null
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -243,7 +248,7 @@ export function QuizScreen({
         <div className="auto-cols">
           <div className="min-w-0">
             {top}
-            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} />
+            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} marks={hl?.stem} />
             <div className="prose-q mt-5 space-y-3" role="group" aria-label="보기">
               {q.choices.map((c) => (
                 <ChoiceCard
@@ -252,8 +257,17 @@ export function QuizScreen({
                   multi={multi}
                   fun
                   mark={markFor(c.label, q.answer, picked, !!checked)}
+                  marks={hl?.choices[c.label]}
                   disabled={!!checked}
-                  reason={checked && !q.answer.includes(c.label) ? q.explanation.wrong[c.label] : undefined}
+                  reason={
+                    !checked
+                      ? undefined
+                      : !q.answer.includes(c.label)
+                        ? q.explanation.wrong[c.label]
+                        : c.label === q.answer[0]
+                          ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, points: hl?.points }
+                          : undefined
+                  }
                   onClick={() => {
                     setPicked((p) => togglePick(p, c.label, q.pick))
                     feedback('tap', { sound: false, vibration: settings.vibration })

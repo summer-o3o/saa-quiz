@@ -59,15 +59,15 @@ export function NumberGrid({ s, onJump }: { s: ActiveSession; onJump: (i: number
 }
 
 /**
- * 실전 모드(정답을 안 보여 줌, 타이머, 깃발, 번호표) + 하루 30문항(다 풀고 나서 확인).
+ * 실전 모드(정답을 안 보여 줌, 타이머, 깃발, 번호표).
  * 재미 요소는 모두 끈다. 상태는 저장소에 바로 저장되어 새로 고침해도 이어진다.
  */
-export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
+export function ExamScreen() {
   const nav = useNavigate()
   const byId = useBank((s) => s.byId)
-  const session = useProgress((s) => (which === 'exam' ? s.activeExam : s.activeDaily))
-  const patch = useProgress((s) => (which === 'exam' ? s.patchActiveExam : s.patchActiveDaily))
-  const setActive = useProgress((s) => (which === 'exam' ? s.setActiveExam : s.setActiveDaily))
+  const session = useProgress((s) => s.activeExam)
+  const patch = useProgress((s) => s.patchActiveExam)
+  const setActive = useProgress((s) => s.setActiveExam)
   const answerFn = useProgress((s) => s.answer)
   const addSession = useProgress((s) => s.addSession)
   const wide = useWide()
@@ -76,10 +76,9 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
   const [leave, setLeave] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const submitted = useRef(false)
-  const isExam = which === 'exam'
 
   const submit = useCallback(() => {
-    const s = which === 'exam' ? useProgress.getState().activeExam : useProgress.getState().activeDaily
+    const s = useProgress.getState().activeExam
     if (!s || submitted.current) return
     submitted.current = true
     let correct = 0
@@ -93,7 +92,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
       const g = grade(q.answer, picked)
       results.push(g.correct)
       if (g.correct) correct += 1
-      const ev = answerFn(id, picked, g.correct, isExam ? 'exam' : 'daily')
+      const ev = answerFn(id, picked, g.correct, 'exam')
       xp += ev.xp
       if (ev.addedToNote) noteAdded += 1
     }
@@ -105,7 +104,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
       ...(s.onlyNew ? { onlyNew: true } : {}),
       startedAt: s.startedAt,
       finishedAt: now.toISOString(),
-      durationMs: isExam ? s.totalMs - s.remainingMs : s.elapsedMs,
+      durationMs: s.totalMs - s.remainingMs,
       qids: s.qids,
       answers: s.answers,
       correct,
@@ -118,7 +117,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
     addSession(rec)
     setActive(undefined)
     nav(`/result/${rec.id}`, { replace: true })
-  }, [which, byId, answerFn, isExam, addSession, setActive, nav])
+  }, [byId, answerFn, addSession, setActive, nav])
 
   // 남은 시간 경고 토스트는 6초 뒤 조용히 사라진다 (소리 없음)
   useEffect(() => {
@@ -136,27 +135,23 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
       const delta = Math.min(now - last, 5000)
       last = now
       if (document.visibilityState !== 'visible') return
-      const cur = which === 'exam' ? useProgress.getState().activeExam : useProgress.getState().activeDaily
+      const cur = useProgress.getState().activeExam
       if (!cur) return
-      if (isExam) {
-        const remainingMs = Math.max(0, cur.remainingMs - delta)
-        const due = dueWarnings(remainingMs, cur.totalMs, cur.warned ?? [])
-        patch({ remainingMs, elapsedMs: cur.elapsedMs + delta, ...(due.length ? { warned: [...(cur.warned ?? []), ...due] } : {}) })
-        if (due.length) setToast(`남은 시간 ${Math.min(...due)}분이에요. ${Math.min(...due) === 10 ? '안 푼 문제부터 답을 채워 두세요.' : '깃발 표시한 문제를 다시 볼 시간이에요.'}`)
-        if (remainingMs <= 0) submit()
-      } else {
-        patch({ elapsedMs: cur.elapsedMs + delta })
-      }
+      const remainingMs = Math.max(0, cur.remainingMs - delta)
+      const due = dueWarnings(remainingMs, cur.totalMs, cur.warned ?? [])
+      patch({ remainingMs, elapsedMs: cur.elapsedMs + delta, ...(due.length ? { warned: [...(cur.warned ?? []), ...due] } : {}) })
+      if (due.length) setToast(`남은 시간 ${Math.min(...due)}분이에요. ${Math.min(...due) === 10 ? '안 푼 문제부터 답을 채워 두세요.' : '깃발 표시한 문제를 다시 볼 시간이에요.'}`)
+      if (remainingMs <= 0) submit()
     }, 1000)
     return () => clearInterval(t)
-  }, [session?.startedAt, which, isExam, patch, submit]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [session?.startedAt, patch, submit]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!session) {
     return (
       <div className="grid min-h-dvh place-items-center p-gutter text-center">
         <div>
           <p className="text-lg font-bold">진행 중인 세트가 없어요</p>
-          <Button className="mt-4" onClick={() => nav(isExam ? '/exam' : '/')}>
+          <Button className="mt-4" onClick={() => nav('/exam')}>
             돌아가기
           </Button>
         </div>
@@ -169,14 +164,14 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
   const flagged = q ? session.flags.includes(q.id) : false
   const answered = session.qids.filter((id) => (session.answers[id]?.length ?? 0) > 0).length
   const unanswered = session.qids.length - answered
-  const low = isExam && session.remainingMs < 10 * 60 * 1000
+  const low = session.remainingMs < 10 * 60 * 1000
   const last = session.index === session.qids.length - 1
   const go = (i: number) => {
     patch({ index: Math.max(0, Math.min(session.qids.length - 1, i)) })
     setGridOpen(false)
     window.scrollTo({ top: 0 })
   }
-  const pace = isExam ? paceStatus(session.totalMs - session.remainingMs, answered, session.totalMs, session.qids.length) : null
+  const pace = paceStatus(session.totalMs - session.remainingMs, answered, session.totalMs, session.qids.length)
   const title = sessionTitle(session)
 
   return (
@@ -192,8 +187,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
               <ProgressBar value={answered} max={session.qids.length} />
             </div>
           </div>
-          {isExam ? (
-            <span className="flex shrink-0 flex-col items-end">
+          <span className="flex shrink-0 flex-col items-end">
               <span className={cx('rounded-xl px-3 py-1 font-mono text-lg font-bold tabular-nums', low ? 'bg-bad-soft text-bad-ink' : 'bg-surface text-ink')} role="timer" aria-label="남은 시간">
                 {formatDuration(session.remainingMs)}
               </span>
@@ -204,9 +198,6 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
                 </span>
               )}
             </span>
-          ) : (
-            <span className="shrink-0 font-mono text-sm tabular-nums text-muted">{formatDuration(session.elapsedMs)}</span>
-          )}
           {!wide && (
             <button type="button" onClick={() => setGridOpen(true)} className="shrink-0 rounded-xl bg-surface px-3 py-2 text-sm font-semibold" aria-label="문제 번호표 열기">
               번호표
@@ -338,7 +329,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
           </>
         }
       >
-        답{isExam ? '과 남은 시간' : ''}은 저장돼요. 홈의 이어 풀기 카드에서 계속할 수 있어요.
+        답과 남은 시간은 저장돼요. 홈의 이어 풀기 카드에서 계속할 수 있어요.
       </Modal>
     </div>
   )

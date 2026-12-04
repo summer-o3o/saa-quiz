@@ -74,7 +74,7 @@ function seed(extra = {}) {
     activeExam: { kind: 'random', qids: examQ, answers: Object.fromEntries(Object.entries(answers).slice(0, 8)), checked: {}, flags: [examQ[2], examQ[5]], index: 3, startedAt: now, remainingMs: 5_612_000, totalMs: 7_800_000, elapsedMs: 2_188_000, results: [], xp: 0, noteAdded: 0 },
     singleCursor: 0,
     newCursor: 0,
-    settings: { examMinutes: 130, passPercent: 72, dailyGoal: 30, sound: false, vibration: false, theme: 'light', dailyImmediate: false },
+    settings: { examMinutes: 130, passPercent: 72, dailyGoal: 30, sound: false, vibration: false, theme: 'light' },
     lastBackupAt: new Date(Date.now() - 2 * 86400000).toISOString(),
     seenDataVersion: bank.version,
     seenQuestionCount: Q.length,
@@ -172,6 +172,8 @@ async function main() {
       ['/', '홈'],
       ['/new', '새 기출만(예전 주소)'],
       ['/exam', '실전 세트'],
+      ['/topic', '유형별 풀기'],
+      ['/topic/run?t=s3', '유형별 풀기 문제'],
       ['/exam/run', '실전 풀기'],
       ['/result/set-demo', '실전 결과'],
       ['/review', '오답노트'],
@@ -218,6 +220,16 @@ async function main() {
       await sleep(200)
       await shot(page, `01c-exam-new-${vname}`)
       await clickText(page, '전체')
+      // ①-3 유형별 풀기: 유형 목록(새 기출만) → 한 유형 풀기
+      await go(page, '/topic')
+      await clickText(page, 'NEW새 기출만')
+      await sleep(200)
+      await shot(page, `01d-topic-new-${vname}`)
+      await clickText(page, '전체')
+      await sleep(150)
+      await shot(page, `01d-topic-${vname}`)
+      await go(page, '/topic/run?t=network')
+      await shot(page, `01e-topic-run-${vname}`)
       await go(page, '/single')
       await clickText(page, '전체')
       // ② 정답 시트
@@ -227,6 +239,30 @@ async function main() {
       await clickText(page, '확인')
       await sleep(450)
       await shot(page, `02-correct-${vname}`)
+      if (vname === 'phone') {
+        const why = await page.evaluate(() => !!document.querySelector('[data-mark="correct"] [data-why="correct"]'))
+        if (why) ok('정답 이유가 정답 보기 카드 바로 아래에 나옴')
+        else fail('정답 이유가 정답 보기 카드 아래에 없음')
+      }
+      // 형광펜·학습 포인트: Q2(S3 JSON + 운영 오버헤드 → Athena)
+      if (vname === 'phone' && Q.some((x) => x.id === 'q2')) {
+        const q2 = Q.find((x) => x.id === 'q2')
+        await go(page, '/single?q=q2')
+        await clickChoice(page, wrongOf(q2))
+        await clickText(page, '확인')
+        await sleep(700)
+        const hl = await page.evaluate(() => ({
+          stem: document.querySelectorAll('main .prose-q > p mark.hl').length,
+          answer: document.querySelectorAll('[data-mark="answer"] mark.hl, [data-mark="correct"] mark.hl, [data-mark="missed"] mark.hl').length,
+          wrong: document.querySelectorAll('[data-mark="wrong"] mark.hl, [data-mark="none"] mark.hl').length,
+          points: !!document.querySelector('[data-points]'),
+        }))
+        if (hl.stem > 0 && hl.answer > 0 && hl.wrong === 0 && hl.points) ok(`형광펜: 문제 글 ${hl.stem}곳 · 정답 보기 ${hl.answer}곳 · 오답 보기 0곳, 학습 포인트 나옴`)
+        else fail(`형광펜 이상: ${JSON.stringify(hl)}`)
+        await page.evaluate(() => document.querySelector('[data-points]')?.scrollIntoView({ block: 'center' }))
+        await sleep(200)
+        await shot(page, `14-highlight-${vname}`)
+      }
       // ③ 오답 시트
       await go(page, `/single?q=${single.id}`)
       await clickChoice(page, wrongOf(single))
@@ -264,6 +300,9 @@ async function main() {
       // ⑧ 오답노트 목록
       await go(page, '/review')
       await shot(page, `08a-note-${vname}`)
+      await clickText(page, '유형별')
+      await sleep(200)
+      await shot(page, `08e-note-topic-${vname}`)
       await ctx.close()
     }
 
@@ -309,6 +348,55 @@ async function main() {
       await page.click('button[aria-label="그만 풀기"]')
       await sleep(400)
       await shot(page, `10b-session-card-phone`)
+      await ctx.close()
+    }
+
+    // 효과음·진동: 문제를 나갔다가 다시 들어와도 나는지 (소리 장치·진동 호출 수 세기)
+    {
+      const st = seed()
+      st.settings.sound = true
+      st.settings.vibration = true
+      const { ctx, page } = await newPage(browser, VIEWS.phone, st)
+      await page.evaluateOnNewDocument(() => {
+        window.__osc = 0
+        window.__vib = 0
+        const start = OscillatorNode.prototype.start
+        OscillatorNode.prototype.start = function (...a) {
+          window.__osc++
+          return start.apply(this, a)
+        }
+        Object.defineProperty(navigator, 'vibrate', { value: () => ++window.__vib > 0, configurable: true })
+      })
+      const answerOne = async () => {
+        const cur = await page.evaluate(() => document.querySelector('main p')?.textContent ?? '')
+        const qq = Q.find((x) => x.numbers[0] === Number(cur.match(/Q(\d+)/)?.[1]))
+        for (const l of qq.answer) await clickChoice(page, l)
+        await clickText(page, '확인')
+        await sleep(400)
+        return page.evaluate(() => ({ osc: window.__osc, vib: window.__vib }))
+      }
+      await go(page, '/single')
+      const a = await answerOne()
+      await page.click('button[aria-label="그만 풀기"]')
+      await sleep(300)
+      await clickText(page, '홈으로')
+      await sleep(200)
+      // 앱이 뒤로 갔다 돌아온 것처럼 (소리 장치를 닫았다가 다시 만드는지)
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })
+        document.dispatchEvent(new Event('visibilitychange'))
+        Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true })
+        document.dispatchEvent(new Event('visibilitychange'))
+      })
+      // 새로 고침 없이 앱 안에서 다시 들어감
+      await page.evaluate(() => {
+        location.hash = '#/single'
+      })
+      await sleep(500)
+      const before = await page.evaluate(() => ({ osc: window.__osc, vib: window.__vib }))
+      const b = await answerOne()
+      if (a.osc > 0 && a.vib > 0 && b.osc > before.osc && b.vib > before.vib) ok(`효과음·진동: 다시 들어와서도 남 (처음 소리 ${a.osc}·진동 ${a.vib}, 다시 소리 ${b.osc - before.osc}·진동 ${b.vib - before.vib})`)
+      else fail(`효과음·진동이 다시 들어온 뒤 안 남: 처음 ${JSON.stringify(a)}, 전 ${JSON.stringify(before)}, 뒤 ${JSON.stringify(b)}`)
       await ctx.close()
     }
 

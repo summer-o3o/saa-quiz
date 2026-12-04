@@ -31,14 +31,12 @@ export interface Settings {
   sound: boolean
   vibration: boolean
   theme: Theme
-  /** 하루 30문항에서 문제마다 바로 정답 보기 (기본: 다 풀고 나서) */
-  dailyImmediate: boolean
   /** 모드별 문제 범위: 전체 또는 새 기출(NEW)만. 마지막에 고른 값을 기억한다 */
   scope: Record<ScopeMode, Scope>
 }
 
 export type Scope = 'all' | 'new'
-export type ScopeMode = 'exam' | 'daily' | 'single' | 'review'
+export type ScopeMode = 'exam' | 'topic' | 'single' | 'review'
 
 export const DEFAULT_SETTINGS: Settings = {
   examMinutes: EXAM_MINUTES_DEFAULT,
@@ -47,21 +45,21 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: false,
   vibration: false,
   theme: 'system',
-  dailyImmediate: false,
-  scope: { exam: 'all', daily: 'all', single: 'all', review: 'all' },
+  scope: { exam: 'all', topic: 'all', single: 'all', review: 'all' },
 }
 
+/** daily: 예전 하루 30문항 기록 (지금은 새로 만들지 않음, 지난 기록 보기용) */
 export type SessionKind = 'set' | 'random' | 'daily'
 
-/** 진행 중인 실전/하루 30문항 세션. 앱을 닫아도 이어 풀 수 있게 저장한다. */
+/** 진행 중인 실전 세션. 앱을 닫아도 이어 풀 수 있게 저장한다. */
 export interface ActiveSession {
   kind: SessionKind
   setNo?: number
-  /** 새 기출(NEW)만으로 만든 세트·랜덤·하루 30문항 */
+  /** 새 기출(NEW)만으로 만든 세트·랜덤 */
   onlyNew?: boolean
   qids: string[]
   answers: Record<string, string[]>
-  /** 하루 30문항(바로 확인)에서 이미 확인한 문제 */
+  /** 이미 확인한 문제 (예전 하루 30문항용, 지금은 비어 있음) */
   checked: Record<string, boolean>
   flags: string[]
   index: number
@@ -106,7 +104,6 @@ export interface ProgressData {
   xpTotal: number
   sessions: SessionRecord[]
   activeExam?: ActiveSession
-  activeDaily?: ActiveSession
   /** 한 문제씩 모드에서 마지막으로 본 순서 (singleOrder 안의 위치) */
   singleCursor: number
   /** 한 문제씩 모드의 섞인 문제 순서 (문제 id). 비어 있으면 처음 들어올 때 만든다 */
@@ -138,17 +135,21 @@ export function migrateProgress(persisted: unknown, fromVersion: number): Progre
   const base = emptyProgress()
   if (!persisted || typeof persisted !== 'object') return base
   const p = persisted as Partial<ProgressData>
-  const settings: Settings = { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) }
-  settings.scope = { ...DEFAULT_SETTINGS.scope, ...(p.settings?.scope ?? {}) }
+  const { dailyImmediate: _di, ...savedSettings } = (p.settings ?? {}) as Partial<Settings> & { dailyImmediate?: boolean }
+  const { daily: _d, ...savedScope } = (p.settings?.scope ?? {}) as Partial<Record<ScopeMode | 'daily', Scope>>
+  const settings: Settings = { ...DEFAULT_SETTINGS, ...savedSettings }
+  settings.scope = { ...DEFAULT_SETTINGS.scope, ...savedScope }
   // v1 → v2: 실전 기본 시간 160분(130분 + ESL 30분) → 130분 (한국어 시험은 ESL 미적용).
   // 설정 값만 바꾸고, 풀이 기록·오답노트·끝난 세트 기록·진행 중인 세트는 그대로 둔다.
   if (fromVersion < 2 && (settings.examMinutes === 160 || !(EXAM_MINUTE_OPTIONS as readonly number[]).includes(settings.examMinutes))) {
     settings.examMinutes = EXAM_MINUTES_DEFAULT
   }
   // 다음에 형식을 바꾸면 여기에 `if (fromVersion < 3) { ... }` 변환을 추가한다.
+  // 하루 30문항은 없어졌다: 진행 중이던 하루 30문항(activeDaily)은 버린다 (끝난 기록은 sessions에 남음)
+  const { activeDaily: _ad, ...rest } = p as Partial<ProgressData> & { activeDaily?: unknown }
   return {
     ...base,
-    ...p,
+    ...rest,
     settings,
     stats: p.stats ?? {},
     note: p.note ?? {},
@@ -169,8 +170,6 @@ interface Actions {
   setSettings: (patch: Partial<Settings>) => void
   setActiveExam: (s: ActiveSession | undefined) => void
   patchActiveExam: (patch: Partial<ActiveSession>) => void
-  setActiveDaily: (s: ActiveSession | undefined) => void
-  patchActiveDaily: (patch: Partial<ActiveSession>) => void
   addSession: (r: SessionRecord) => void
   setSingleCursor: (n: number) => void
   setSingleOrder: (order: string[], cursor: number) => void
@@ -206,8 +205,6 @@ export const useProgress = create<ProgressStore>()(
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
       setActiveExam: (activeExam) => set({ activeExam }),
       patchActiveExam: (patch) => set((s) => (s.activeExam ? { activeExam: { ...s.activeExam, ...patch } } : {})),
-      setActiveDaily: (activeDaily) => set({ activeDaily }),
-      patchActiveDaily: (patch) => set((s) => (s.activeDaily ? { activeDaily: { ...s.activeDaily, ...patch } } : {})),
       addSession: (r) => set((s) => ({ sessions: [...s.sessions, r] })),
       setSingleCursor: (singleCursor) => set({ singleCursor }),
       setSingleOrder: (singleOrder, singleCursor) => set({ singleOrder, singleCursor }),
@@ -239,7 +236,6 @@ export function pickData(s: ProgressData): ProgressData {
     xpTotal: s.xpTotal,
     sessions: s.sessions,
     activeExam: s.activeExam,
-    activeDaily: s.activeDaily,
     singleCursor: s.singleCursor,
     singleOrder: s.singleOrder,
     newCursor: s.newCursor,

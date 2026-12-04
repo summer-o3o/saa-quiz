@@ -38,7 +38,7 @@ export function AccuracyBars({ rows, limit }: { rows: Accuracy[]; limit?: number
   )
 }
 
-/** 세션 결과 카드 (하루 30문항·한 문제씩·오답노트) */
+/** 세션 결과 카드 (한 문제씩·유형별·오답노트) */
 export function SessionCard({
   correct,
   total,
@@ -140,7 +140,7 @@ export function ReviewItem({ q, picked, n }: { q: Question; picked: string[]; n:
 }
 
 
-/** 실전·하루 30문항 결과 화면 */
+/** 실전 결과 화면 (예전 하루 30문항 기록도 같은 화면) */
 export function ExamResult() {
   const { id } = useParams()
   const nav = useNavigate()

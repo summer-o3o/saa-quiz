@@ -197,3 +197,16 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+/* 학습 포인트 형광펜: 글자 아래쪽 절반만 칠한다 (다크 모드에서는 어둡게) */
+mark.hl {
+  color: inherit;
+  background: linear-gradient(transparent 38%, #ffe866 38%);
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark mark.hl {
+  background: linear-gradient(transparent 38%, rgba(250, 204, 21, 0.38) 38%);
+}

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
-import { pickDaily, sample, singleOrder } from '../logic/select'
+import { topicByKey, topicsOf, TOPICS } from '../data/topics'
+import { sample, shuffle, singleOrder } from '../logic/select'
 import { pacePlan } from '../logic/pace'
 import { useProgress, useScope } from '../store/progress'
 import { SessionCard } from './ExamResult'
@@ -153,131 +154,10 @@ export function ExamHome() {
 }
 
 export function ExamRun() {
-  return <ExamScreen which="exam" />
+  return <ExamScreen />
 }
 
-/** 하루 30문항 시작 */
-export function DailyStart() {
-  const nav = useNavigate()
-  const questions = useBank((s) => s.bank?.questions)
-  const stats = useProgress((s) => s.stats)
-  const immediate = useProgress((s) => s.settings.dailyImmediate)
-  const setActive = useProgress((s) => s.setActiveDaily)
-  const active = useProgress((s) => s.activeDaily)
-  const [scope, setScope] = useScope('daily')
-  const onlyNew = scope === 'new'
-  const all = questions ?? []
-  const newCount = all.filter((q) => q.flags.new).length
-  const pool = onlyNew ? all.filter((q) => q.flags.new) : all
-  // 들어올 때(범위를 바꿀 때) 한 번만 고른다 (안 푼 문제 중 무작위 30개, 순서도 섞음)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const ids = useMemo(() => pickDaily(pool.map((q) => q.id), stats, 30), [questions, scope])
-  const unseen = pool.filter((q) => !stats[q.id]).length
-  return (
-    <>
-      <PageHeader title="하루 30문항" />
-      <Page>
-        {active ? (
-          <p className="prose-q mb-4 text-sm text-muted">진행 중인 {sessionTitle(active)}을 먼저 끝내면 범위를 바꿀 수 있어요.</p>
-        ) : (
-          <ScopeToggle className="mb-4" value={scope} onChange={setScope} allCount={all.length} newCount={newCount} />
-        )}
-        <Card className="prose-q space-y-2">
-          <p className="text-lg font-bold">{onlyNew ? '안 푼 새 기출 중 무작위 30개' : '안 푼 문제 중 무작위 30개'}</p>
-          <p className="text-ink-2">
-            아직 안 푼 {onlyNew ? '새 기출' : '문제'} {unseen}개. {immediate ? '문제마다 바로 정답과 해설을 보여 줘요.' : '30문제를 다 풀고 나서 정답·해설을 한꺼번에 봐요 (결과 화면은 실전 모드와 같아요).'}
-          </p>
-          <p className="text-sm text-muted">설정에서 "문제마다 바로 정답 보기"를 바꿀 수 있어요.</p>
-        </Card>
-        <div className="prose-q mt-4">
-          <Button
-            big
-            disabled={ids.length === 0}
-            onClick={() => {
-              if (!active) setActive(newSession('daily', ids, 0, undefined, onlyNew))
-              nav('/daily/run', { replace: true })
-            }}
-          >
-            {active ? '이어서 풀기' : '시작하기'}
-          </Button>
-        </div>
-      </Page>
-    </>
-  )
-}
-
-export function DailyRun() {
-  const nav = useNavigate()
-  const immediate = useProgress((s) => s.settings.dailyImmediate)
-  const active = useProgress((s) => s.activeDaily)
-  const patch = useProgress((s) => s.patchActiveDaily)
-  const setActive = useProgress((s) => s.setActiveDaily)
-  const addSession = useProgress((s) => s.addSession)
-  if (!active) return <Empty title="진행 중인 하루 30문항이 없어요" to="/daily" cta="시작하기" />
-  if (!immediate) return <ExamScreen which="daily" />
-
-  const finish = (s: QuizSummary) => {
-    const cur = useProgress.getState().activeDaily
-    if (!cur) return
-    const answers = { ...cur.answers, ...s.answers }
-    const results = cur.results
-    const correct = results.filter(Boolean).length
-    const now = new Date()
-    let best = 0
-    let run = 0
-    for (const r of results) {
-      run = r ? run + 1 : 0
-      best = Math.max(best, run)
-    }
-    const rec = {
-      id: `daily-${now.getTime()}`,
-      kind: 'daily' as const,
-      ...(cur.onlyNew ? { onlyNew: true } : {}),
-      startedAt: cur.startedAt,
-      finishedAt: now.toISOString(),
-      durationMs: cur.elapsedMs + s.durationMs,
-      qids: cur.qids,
-      answers,
-      correct,
-      total: cur.qids.length,
-      score: Math.round((correct / Math.max(1, cur.qids.length)) * 1000) / 10,
-      bestCombo: best,
-      xp: cur.xp,
-      noteAdded: cur.noteAdded,
-    }
-    addSession(rec)
-    setActive(undefined)
-    nav(`/result/${rec.id}`, { replace: true })
-  }
-
-  return (
-    <QuizScreen
-      mode="daily"
-      ids={active.qids}
-      initialIndex={active.index}
-      title="하루 30문항"
-      onStep={({ index, qid, picked, correct, xp, addedToNote }) => {
-        const cur = useProgress.getState().activeDaily
-        if (!cur) return
-        patch({
-          index: index + 1,
-          answers: { ...cur.answers, [qid]: picked },
-          checked: { ...cur.checked, [qid]: true },
-          results: [...cur.results, correct],
-          xp: cur.xp + xp,
-          noteAdded: cur.noteAdded + (addedToNote ? 1 : 0),
-        })
-      }}
-      onExit={(s) => {
-        patch({ elapsedMs: (useProgress.getState().activeDaily?.elapsedMs ?? 0) + s.durationMs })
-        nav('/')
-      }}
-      onFinish={finish}
-    />
-  )
-}
-
-/** 세션이 끝난 뒤 결과 카드 (한 문제씩·오답노트) */
+/** 세션이 끝난 뒤 결과 카드 (한 문제씩·유형별·오답노트) */
 function SummaryScreen({ title, s, onAgain, again }: { title: string; s: QuizSummary; onAgain?: () => void; again?: string }) {
   const nav = useNavigate()
   return (
@@ -387,4 +267,108 @@ export function ReviewRun() {
   if (!ids.length) return <Empty title="다시 풀 문제가 없어요" to="/review" cta="오답노트로" />
   if (summary) return <SummaryScreen title="오답노트 결과" s={summary} again="오답노트로" onAgain={() => nav('/review')} />
   return <QuizScreen key={idsParam} mode="review" ids={ids} title="오답노트 다시 풀기" onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))} onFinish={setSummary} />
+}
+
+/** 유형별 풀기: 유형 고르기. "전체 / 새 기출만"으로 범위를 바꾼다 */
+export function TopicHome() {
+  const questions = useBank((s) => s.bank?.questions)
+  const stats = useProgress((s) => s.stats)
+  const [scope, setScope] = useScope('topic')
+  const all = questions ?? []
+  const newCount = all.filter((q) => q.flags.new).length
+  const onlyNew = scope === 'new' && newCount > 0
+  const pool = onlyNew ? all.filter((q) => q.flags.new) : all
+  const rows = TOPICS.map((t) => {
+    const qs = pool.filter((q) => topicsOf(q).includes(t.key))
+    const seen = qs.filter((q) => stats[q.id])
+    const seenCount = seen.reduce((n, q) => n + stats[q.id].seen, 0)
+    const correct = seen.reduce((n, q) => n + stats[q.id].correct, 0)
+    return { t, total: qs.length, unseen: qs.length - seen.length, acc: seenCount ? Math.round((correct / seenCount) * 100) : null }
+  })
+  return (
+    <>
+      <PageHeader title="유형별 풀기" />
+      <Page>
+        <p className="prose-q text-ink-2">유형을 고르면 그 유형 문제를 무작위 순서로 풀어요. 고르면 바로 정답과 해설이 나와요.</p>
+        <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={all.length} newCount={newCount} />
+        <ul className="auto-cards mt-4">
+          {rows.map(({ t, total, unseen, acc }) => (
+            <li key={t.key}>
+              <Link
+                to={total ? `/topic/run?t=${t.key}` : '#'}
+                aria-disabled={!total}
+                onClick={(e) => {
+                  if (!total) e.preventDefault()
+                }}
+                className={cx('flex min-h-tap items-center gap-3 rounded-card bg-surface p-card transition active:scale-[0.99]', total ? 'hover:bg-surface-2' : 'opacity-55')}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="text-lg font-bold">{t.name}</span>
+                    <span className="text-sm font-semibold text-muted">{total}문제</span>
+                  </span>
+                  <span className="block text-sm text-muted">{t.desc}</span>
+                  <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
+                    <Badge>안 푼 문제 {unseen}</Badge>
+                    {acc !== null && <Badge tone={acc >= 72 ? 'ok' : 'bad'}>정답률 {acc}%</Badge>}
+                  </span>
+                </span>
+                <ChevronRight className="size-5 shrink-0 text-muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="prose-q mt-4 text-sm text-muted">한 문제가 여러 유형에 걸치면 각 유형에 다 들어가요. 유형은 강의 섹션 기준으로 묶었어요.</p>
+      </Page>
+    </>
+  )
+}
+
+/** 유형별 풀기: 고른 유형의 문제를 섞어서 한 문제씩. 다시 풀면 순서를 새로 섞는다 */
+export function TopicRun() {
+  const nav = useNavigate()
+  const questions = useBank((s) => s.bank?.questions)
+  const [scope] = useScope('topic')
+  const [params] = useSearchParams()
+  const topic = topicByKey(params.get('t'))
+  const [round, setRound] = useState(0)
+  const [summary, setSummary] = useState<QuizSummary | null>(null)
+  const newCount = (questions ?? []).filter((q) => q.flags.new).length
+  const onlyNew = scope === 'new' && newCount > 0
+  // 들어올 때와 "다시 풀기"를 누를 때마다 순서를 새로 섞는다
+  const ids = useMemo(
+    () => (topic ? shuffle((questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).includes(topic.key)).map((q) => q.id)) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [questions, topic, onlyNew, round],
+  )
+  if (!topic || !ids.length) return <Empty title="풀 문제가 없어요" to="/topic" cta="유형 고르기" />
+  const title = `${topic.name}${onlyNew ? ' (새 기출)' : ''}`
+  if (summary)
+    return (
+      <SummaryScreen
+        title={`${title} 결과`}
+        s={summary}
+        again="다시 섞어서 풀기"
+        onAgain={() => {
+          setSummary(null)
+          setRound((r) => r + 1)
+        }}
+      />
+    )
+  return (
+    <QuizScreen
+      key={`${topic.key}-${onlyNew}-${round}`}
+      mode="topic"
+      ids={ids}
+      title={`유형별 풀기 · ${title}`}
+      top={
+        <p className="prose-q mb-3 flex flex-wrap items-center gap-1.5 text-sm font-bold text-primary">
+          <span className="rounded-full bg-primary-soft px-3 py-1">{topic.name}</span>
+          {onlyNew && <span className="rounded-full bg-primary-soft px-3 py-1">새 기출만</span>}
+        </p>
+      }
+      onExit={(s) => (s.answered ? setSummary(s) : nav('/topic'))}
+      onFinish={setSummary}
+    />
+  )
 }

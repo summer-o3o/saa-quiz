@@ -3,13 +3,14 @@ import { Link, useNavigate } from 'react-router'
 import { useBank } from '../data/bank'
 import type { Question } from '../data/schema'
 import { formatDate } from '../lib/hooks'
+import { topicsOf, TOPICS } from '../data/topics'
 import { activeNoteIds, graduatedNoteIds, type NoteEntry } from '../logic/progress'
 import { reviewOrder } from '../logic/select'
 import { useProgress, useScope } from '../store/progress'
 import { Badge, Button, NewBadge, Page, PageHeader, ScopeToggle } from './ui'
 import { cx } from '../lib/cx'
 
-type Sort = 'count' | 'recent' | 'service'
+type Sort = 'count' | 'recent' | 'topic' | 'service'
 
 function NoteRow({ q, e, memo, onStart }: { q: Question; e: NoteEntry; memo?: string; onStart?: () => void }) {
   const remove = useProgress((s) => s.removeNote)
@@ -62,7 +63,7 @@ function NoteRow({ q, e, memo, onStart }: { q: Question; e: NoteEntry; memo?: st
   )
 }
 
-/** 오답노트: 정렬(많이 틀린 순·최근 순·서비스별), 다시 풀기, 졸업한 문제 */
+/** 오답노트: 정렬(많이 틀린 순·최근 순·유형별·서비스별), 다시 풀기, 졸업한 문제 */
 export function WrongNote() {
   const nav = useNavigate()
   const byId = useBank((s) => s.byId)
@@ -84,6 +85,10 @@ export function WrongNote() {
   else rows.sort((a, b) => b.e.lastAt.localeCompare(a.e.lastAt))
 
   const groups = (() => {
+    // 유형별: 유형 순서대로 묶음 (여러 유형에 걸친 문제는 각 묶음에 다 들어감)
+    if (sort === 'topic') {
+      return TOPICS.map((t) => [t.name, rows.filter((row) => topicsOf(row.q).includes(t.key))] as [string, typeof rows]).filter(([, list]) => list.length > 0)
+    }
     if (sort !== 'service') return null
     const m = new Map<string, typeof rows>()
     for (const row of rows) {
@@ -127,6 +132,7 @@ export function WrongNote() {
             [
               ['count', '많이 틀린 순'],
               ['recent', '최근 순'],
+              ['topic', '유형별'],
               ['service', '서비스별'],
             ] as const
           ).map(([k, label]) => (
@@ -159,7 +165,7 @@ export function WrongNote() {
                   </h2>
                   {tab === 'active' && (
                     <button type="button" className="min-h-10 text-sm font-semibold text-primary" onClick={() => startReview(list.map((r) => r.q.id))}>
-                      이것만 다시 풀기
+                      {sort === 'topic' ? '이 유형만 다시 풀기' : '이것만 다시 풀기'}
                     </button>
                   )}
                 </div>

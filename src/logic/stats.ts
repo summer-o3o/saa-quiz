@@ -25,5 +25,5 @@ export function accuracyBy(items: Array<{ keys: string[]; correct: boolean }>): 
 
 export function sessionTitle(r: Pick<SessionRecord, 'kind' | 'setNo' | 'onlyNew'>): string {
   const n = r.onlyNew ? '새 기출 ' : ''
-  return r.kind === 'set' ? `실전 ${n}${r.setNo}세트` : r.kind === 'random' ? `실전 ${n}랜덤 65문제` : `하루 30문항${r.onlyNew ? ' (새 기출)' : ''}`
+  return r.kind === 'set' ? `실전 ${n}${r.setNo}세트` : r.kind === 'random' ? `실전 ${n}랜덤 65문제` : `하루 30문항${r.onlyNew ? ' (새 기출)' : ''} (예전 기록)`
 }

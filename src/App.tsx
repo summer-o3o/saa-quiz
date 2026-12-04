@@ -1,10 +1,10 @@
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
+import { HashRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router'
 import { useBank } from './data/bank'
 import { ExamResult } from './components/ExamResult'
 import { Home } from './components/Home'
-import { DailyRun, DailyStart, ExamHome, ExamRun, NewRun, ReviewRun, SingleRun } from './components/Modes'
+import { ExamHome, ExamRun, NewRun, ReviewRun, SingleRun, TopicHome, TopicRun } from './components/Modes'
 import { QuestionDetail, Search } from './components/Search'
 import { SettingsScreen } from './components/Settings'
 import { Stats } from './components/Stats'
@@ -125,8 +125,9 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/exam" element={<ExamHome />} />
               <Route path="/exam/run" element={<ExamRun />} />
-              <Route path="/daily" element={<DailyStart />} />
-              <Route path="/daily/run" element={<DailyRun />} />
+              <Route path="/topic" element={<TopicHome />} />
+              <Route path="/topic/run" element={<TopicRun />} />
+              <Route path="/daily/*" element={<Navigate to="/topic" replace />} />
               <Route path="/single" element={<SingleRun />} />
               <Route path="/new" element={<NewRun />} />
               <Route path="/review" element={<WrongNote />} />

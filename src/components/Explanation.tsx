@@ -84,7 +84,7 @@ export function ExplanationView({
   q: Question
   picked?: string[]
   showTags?: boolean
-  /** 오답 이유를 보기 카드 아래에 이미 붙였으면 true: 여기서는 정답 이유·참고·문서만 */
+  /** 오답 이유·정답 이유를 보기 카드 아래에 이미 붙였으면 true: 여기서는 놓친 정답·참고·문서만 */
   reasonsInline?: boolean
 }) {
   const g = picked ? grade(q.answer, picked) : null
@@ -121,6 +121,7 @@ export function ExplanationView({
         </p>
       )}
 
+      {!reasonsInline && (
       <section aria-label="정답 이유">
         <p className="font-bold text-ok-ink">✓ 정답 {q.answer.join(', ')}</p>
         <ul className="mt-1.5 space-y-1">
@@ -131,6 +132,7 @@ export function ExplanationView({
           ))}
         </ul>
       </section>
+      )}
 
       {!reasonsInline && restWrong.length > 0 && (
         <section aria-label="오답 이유">

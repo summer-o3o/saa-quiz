@@ -13,13 +13,12 @@ export const BackupSchema = z.object({
 })
 
 export function makeBackup(data: ProgressData, now: Date = new Date()): string {
-  const { activeExam, activeDaily, ...rest } = data
   return JSON.stringify(
     {
       app: 'saa-quiz',
       format: STORAGE_VERSION,
       exportedAt: now.toISOString(),
-      data: { ...rest, activeExam, activeDaily, lastBackupAt: now.toISOString() },
+      data: { ...data, lastBackupAt: now.toISOString() },
     },
     null,
     1,

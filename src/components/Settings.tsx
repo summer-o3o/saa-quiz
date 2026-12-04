@@ -149,9 +149,6 @@ export function SettingsScreen() {
               <Row label="합격 기준">
                 <Stepper value={settings.passPercent} onChange={(v) => set({ passPercent: v })} min={50} max={90} step={1} unit="%" />
               </Row>
-              <Row label="하루 30문항: 문제마다 바로 정답 보기" desc="끄면 30문제를 다 풀고 나서 정답·해설을 봐요">
-                <Toggle on={settings.dailyImmediate} onChange={(v) => set({ dailyImmediate: v })} label="문제마다 바로 정답 보기" />
-              </Row>
             </Card>
           </div>
 
@@ -183,8 +180,15 @@ export function SettingsScreen() {
                   label="효과음"
                 />
               </Row>
-              <Row label="진동" desc="지원하는 기기에서만 (아이폰 사파리는 지원 안 함)">
-                <Toggle on={settings.vibration} onChange={(v) => set({ vibration: v })} label="진동" />
+              <Row label="진동" desc="안드로이드는 진동, 아이폰(iOS 18 이상)은 짧은 햅틱">
+                <Toggle
+                  on={settings.vibration}
+                  onChange={(v) => {
+                    set({ vibration: v })
+                    if (v) feedback('correct', { sound: false, vibration: true })
+                  }}
+                  label="진동"
+                />
               </Row>
             </Card>
 

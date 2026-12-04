@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { normalizeText } from '../data/normalize'
 import { ENCOURAGE, pickPhrase, PRAISE } from './phrases'
-import { pickDaily, reviewOrder, singleOrder } from './select'
+import { reviewOrder, singleOrder } from './select'
+import { topicsOf, TOPICS } from '../data/topics'
+import { findHighlights, splitMarks } from './keywords'
 import { searchQuestions } from './search'
 import { sessionTitle } from './stats'
 import { migrateProgress } from '../store/progress'
@@ -20,23 +22,44 @@ describe('문구', () => {
   })
 })
 
-describe('하루 30문항 고르기', () => {
-  it('안 푼 문제부터, 모자라면 오래전에 푼 문제', () => {
-    const ids = ['q1', 'q2', 'q3', 'q4']
-    const stats = {
-      q1: { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-02', lastCorrect: true, lastPicked: [] },
-      q3: { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-01', lastCorrect: true, lastPicked: [] },
-    }
-    const picked = pickDaily(ids, stats, 3)
-    expect([...picked].sort()).toEqual(['q2', 'q3', 'q4'])
+describe('유형별 풀기', () => {
+  it('섹션으로 유형을 정하고, 여러 섹션이면 여러 유형 (중복 없음)', () => {
+    expect(topicsOf({ sections: [12] })).toEqual(['s3'])
+    expect(topicsOf({ sections: [13, 14, 27] })).toEqual(['s3', 'network'])
+    expect(topicsOf({ sections: [99] })).toEqual(['etc'])
   })
-  it('안 푼 문제가 넉넉하면 안 푼 문제에서만, 매번 다른 순서가 될 수 있다', () => {
-    const ids = Array.from({ length: 50 }, (_, i) => `q${i}`)
-    const picked = pickDaily(ids, { q0: { seen: 1, correct: 1, wrong: 0, lastAt: '2026-12-01', lastCorrect: true, lastPicked: [] } }, 30)
-    expect(picked).toHaveLength(30)
-    expect(new Set(picked).size).toBe(30)
-    expect(picked).not.toContain('q0')
-    expect(picked).not.toEqual(ids.slice(1, 31))
+  it('모든 섹션(1~33)이 유형 하나에만 들어감', () => {
+    const all = TOPICS.flatMap((t) => t.sections)
+    expect(new Set(all).size).toBe(all.length)
+    for (let n = 1; n <= 33; n++) expect(all).toContain(n)
+  })
+})
+
+describe('학습 포인트 형광펜', () => {
+  const q = {
+    stem: '회사는 S3의 JSON 로그를 SQL로 분석하려고 합니다. 최소한의 운영 오버헤드로 충족하는 솔루션은?',
+    answer: ['B'],
+    choices: [
+      { label: 'A', text: 'EC2에 Athena 비슷한 도구를 직접 설치합니다.' },
+      { label: 'B', text: 'Amazon Athena로 S3를 바로 쿼리합니다.' },
+      { label: 'C', text: 'Amazon Redshift 클러스터에 넣습니다.' },
+    ],
+  }
+  it('문제 글 키워드와 정답 보기 키워드를 짝지음, 오답 보기에는 칠하지 않음', () => {
+    const h = findHighlights(q)
+    expect(h.stem).toContain('운영 오버헤드')
+    expect(h.points.map((p) => p.answer)).toContain('Athena')
+    expect(Object.keys(h.choices)).toEqual(['B'])
+  })
+  it('정답 보기에 짝이 없으면 학습 포인트 없음', () => {
+    expect(findHighlights({ ...q, answer: ['C'] }).points.filter((p) => p.answer === 'Athena')).toEqual([])
+  })
+  it('글을 칠할 조각으로 나눔 (긴 키워드 먼저)', () => {
+    expect(splitMarks('S3 Glacier Deep Archive로', ['Glacier', 'Glacier Deep Archive'])).toEqual([
+      { text: 'S3 ', mark: false },
+      { text: 'Glacier Deep Archive', mark: true },
+      { text: '로', mark: false },
+    ])
   })
 })
 
@@ -82,10 +105,16 @@ describe('새 기출만 범위', () => {
     expect(sessionTitle({ kind: 'set', setNo: 2 })).toBe('실전 2세트')
     expect(sessionTitle({ kind: 'set', setNo: 2, onlyNew: true })).toBe('실전 새 기출 2세트')
     expect(sessionTitle({ kind: 'random', onlyNew: true })).toBe('실전 새 기출 랜덤 65문제')
-    expect(sessionTitle({ kind: 'daily', onlyNew: true })).toBe('하루 30문항 (새 기출)')
+    expect(sessionTitle({ kind: 'daily', onlyNew: true })).toBe('하루 30문항 (새 기출) (예전 기록)')
   })
   it('예전 저장 기록에는 범위 설정이 없어도 전체로 채워짐', () => {
-    const m = migrateProgress({ settings: { examMinutes: 130, scope: { daily: 'new' } } }, 2)
-    expect(m.settings.scope).toEqual({ exam: 'all', daily: 'new', single: 'all', review: 'all' })
+    const m = migrateProgress({ settings: { examMinutes: 130, scope: { topic: 'new' } } }, 2)
+    expect(m.settings.scope).toEqual({ exam: 'all', topic: 'new', single: 'all', review: 'all' })
+  })
+  it('하루 30문항이 없어져서 예전 설정·진행 중 세션은 버림', () => {
+    const m = migrateProgress({ settings: { dailyImmediate: true, scope: { daily: 'new' } }, activeDaily: { kind: 'daily' } }, 2) as unknown as Record<string, unknown> & { settings: Record<string, unknown> }
+    expect(m.activeDaily).toBeUndefined()
+    expect(m.settings.dailyImmediate).toBeUndefined()
+    expect(m.settings.scope).toEqual({ exam: 'all', topic: 'all', single: 'all', review: 'all' })
   })
 })

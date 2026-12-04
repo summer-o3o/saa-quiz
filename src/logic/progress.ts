@@ -9,7 +9,7 @@ export const XP_DAILY_GOAL = 50
 export const GRADUATE_STREAK = 2
 export const COMBO_MILESTONES = [3, 5, 10] as const
 
-export type Mode = 'exam' | 'daily' | 'single' | 'review'
+export type Mode = 'exam' | 'topic' | 'single' | 'review'
 
 export interface QStat {
   seen: number

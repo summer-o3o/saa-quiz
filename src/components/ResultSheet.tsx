@@ -5,7 +5,7 @@ import { CheckIcon, XIcon } from './ui'
 
 /**
  * 확인 뒤 화면 아래에 붙는 결과 바.
- * 해설은 여기 넣지 않는다: 오답 이유는 보기 카드 바로 아래, 정답 이유·참고는 보기들 밑에 페이지 흐름대로 나온다.
+ * 해설은 여기 넣지 않는다: 오답 이유는 그 보기 카드 아래, 정답 이유는 정답 보기 카드 아래, 참고·공식 문서는 보기들 밑에 나온다.
  * 바에는 맞음/틀림 한 줄 + 오답노트 안내 + 계속 버튼만 둔다.
  */
 export function ResultSheet({
@@ -48,7 +48,7 @@ export function ResultSheet({
               {phrase}
             </p>
             <p className={cx('text-sm font-semibold', correct ? 'text-ok-ink' : 'text-bad-ink')}>
-              {!correct && `정답은 ${q.answer.join(', ')}예요 · `}해설은 아래로 내려서 읽어요
+              {!correct && `정답은 ${q.answer.join(', ')}예요 · `}해설은 보기 바로 아래에 있어요
             </p>
           </div>
           {noteMsg ? (

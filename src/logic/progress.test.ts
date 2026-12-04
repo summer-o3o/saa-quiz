@@ -17,7 +17,7 @@ import {
 
 const empty = (): ProgressCore => ({ stats: {}, note: {}, days: {}, xpTotal: 0 })
 const at = (iso: string) => new Date(iso)
-const ans = (s: ProgressCore, qid: string, correct: boolean, mode: 'single' | 'review' | 'exam' | 'daily', when = '2026-12-03T10:00:00', goal = 30) =>
+const ans = (s: ProgressCore, qid: string, correct: boolean, mode: 'single' | 'review' | 'exam' | 'topic', when = '2026-12-03T10:00:00', goal = 30) =>
   recordAnswer(s, { qid, picked: correct ? ['A'] : ['B'], correct, mode, now: at(when), dailyGoal: goal })
 
 describe('오답노트', () => {
@@ -63,7 +63,7 @@ describe('오답노트', () => {
   it('다른 모드에서 맞히는 건 졸업 횟수에 들어가지 않음', () => {
     let s = ans(empty(), 'q1', false, 'single').state
     s = ans(s, 'q1', true, 'single').state
-    s = ans(s, 'q1', true, 'daily').state
+    s = ans(s, 'q1', true, 'topic').state
     expect(s.note.q1.streak).toBe(0)
   })
   it('졸업한 문제를 다시 틀리면 오답노트로 돌아옴', () => {

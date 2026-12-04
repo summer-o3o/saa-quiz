@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { useBank } from '../data/bank'
+import { TOPICS } from '../data/topics'
 import { formatDuration, useNow } from '../lib/hooks'
 import { activeNoteIds, streakDays } from '../logic/progress'
 import { todayStat, useProgress } from '../store/progress'
@@ -36,7 +37,6 @@ function ModeCard({ to, title, desc, tone, onClick, children }: { to?: string; t
 }
 
 export function Home() {
-  const nav = useNavigate()
   const bank = useBank((s) => s.bank)
   const byId = useBank((s) => s.byId)
   const days = useProgress((s) => s.days)
@@ -45,9 +45,7 @@ export function Home() {
   const note = useProgress((s) => s.note)
   const stats = useProgress((s) => s.stats)
   const activeExam = useProgress((s) => s.activeExam)
-  const activeDaily = useProgress((s) => s.activeDaily)
   const setActiveExam = useProgress((s) => s.setActiveExam)
-  const setActiveDaily = useProgress((s) => s.setActiveDaily)
   const today = todayStat(days)
   const streak = streakDays(days)
   const noteCount = activeNoteIds(note).length
@@ -117,31 +115,18 @@ export function Home() {
             </div>
           </Card>
 
-          {(activeExam || activeDaily) && (
+          {activeExam && (
             <section aria-label="이어 풀기" className="space-y-2">
-              {activeExam && (
-                <SwipeResume to="/exam/run" name={sessionTitle(activeExam)} onDelete={() => setActiveExam(undefined)} className="bg-primary text-on-primary">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm opacity-80">이어 풀기</span>
-                    <span className="block text-lg font-bold">
-                      {sessionTitle(activeExam)} · {Object.values(activeExam.answers).filter((a) => a.length).length}/{activeExam.qids.length}
-                    </span>
-                    <span className="block text-sm opacity-80">남은 시간 {formatDuration(activeExam.remainingMs)}</span>
+              <SwipeResume to="/exam/run" name={sessionTitle(activeExam)} onDelete={() => setActiveExam(undefined)} className="bg-primary text-on-primary">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm opacity-80">이어 풀기</span>
+                  <span className="block text-lg font-bold">
+                    {sessionTitle(activeExam)} · {Object.values(activeExam.answers).filter((a) => a.length).length}/{activeExam.qids.length}
                   </span>
-                  <ChevronRight className="size-6" />
-                </SwipeResume>
-              )}
-              {activeDaily && (
-                <SwipeResume to="/daily/run" name={sessionTitle(activeDaily)} onDelete={() => setActiveDaily(undefined)} className="bg-primary-soft text-primary">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm opacity-80">이어 풀기</span>
-                    <span className="block text-lg font-bold">
-                      하루 30문항 · {settings.dailyImmediate ? activeDaily.index : Object.values(activeDaily.answers).filter((a) => a.length).length}/{activeDaily.qids.length}
-                    </span>
-                  </span>
-                  <ChevronRight className="size-6" />
-                </SwipeResume>
-              )}
+                  <span className="block text-sm opacity-80">남은 시간 {formatDuration(activeExam.remainingMs)}</span>
+                </span>
+                <ChevronRight className="size-6" />
+              </SwipeResume>
               <p className="text-center text-xs text-muted">이어 풀기 카드를 왼쪽으로 밀면 지울 수 있어요</p>
             </section>
           )}
@@ -150,13 +135,8 @@ export function Home() {
             <ModeCard to="/exam" title="실전 모드" desc={`65문항 · ${settings.examMinutes}분 · 세트 ${setsReady}개`} tone="bg-ink text-bg">
               65
             </ModeCard>
-            <ModeCard
-              title="하루 30문항"
-              desc={activeDaily ? '이어서 풀기' : '안 푼 문제 중 무작위 30개'}
-              tone="bg-primary text-on-primary"
-              onClick={() => nav(activeDaily ? '/daily/run' : '/daily')}
-            >
-              30
+            <ModeCard to="/topic" title="유형별 풀기" desc={`S3·네트워크·보안 등 ${TOPICS.length}가지 유형 · 무작위`} tone="bg-primary text-on-primary">
+              {TOPICS.length}
             </ModeCard>
             <ModeCard to="/single" title="한 문제씩" desc="고르고 바로 정답·해설" tone="bg-ok text-white">
               1
