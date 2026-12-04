@@ -13,7 +13,7 @@ import { ExplanationView, QuestionTags } from './Explanation'
 import { Celebration, ComboBadge, Confetti, XPFloat } from './Fun'
 import { MemoField } from './MemoField'
 import { ResultSheet } from './ResultSheet'
-import { BottomBar, Button, ProgressBar, XIcon } from './ui'
+import { BottomBar, Button, NewBadge, ProgressBar, XIcon } from './ui'
 import { cx } from '../lib/cx'
 
 export interface QuizSummary {
@@ -32,8 +32,10 @@ export function QuestionBody({ q, index, total }: { q: Question; index?: number;
   return (
     <div className="prose-q">
       <p className="text-sm font-semibold text-muted">
+        {q.flags.new && <NewBadge source={q.source} className="mr-1.5 align-[1px]" />}
         {index !== undefined && total !== undefined ? `${index + 1} / ${total} · ` : ''}
         {q.numbers.map((n) => `Q${n}`).join(' = ')}
+        {q.source && ` · ${q.source}`}
         {q.flags.legacy && ' · 예전 시험(SAA-C02)'}
         {q.flags.retired && ` · 지금은 없는 서비스(${q.flags.retired})`}
       </p>
@@ -78,6 +80,7 @@ export function QuizScreen({
   onFinish,
   onStep,
   endless,
+  top,
 }: {
   mode: Exclude<Mode, 'exam'>
   ids: string[]
@@ -89,6 +92,8 @@ export function QuizScreen({
   onStep?: (info: { index: number; qid: string; picked: string[]; correct: boolean; xp: number; addedToNote: boolean }) => void
   /** 한 문제씩 모드: 끝까지 가면 처음부터 다시 */
   endless?: boolean
+  /** 문제 위에 놓을 것 (한 문제씩의 범위 고르기) */
+  top?: React.ReactNode
 }) {
   const byId = useBank((s) => s.byId)
   const settings = useProgress((s) => s.settings)
@@ -237,6 +242,7 @@ export function QuizScreen({
       <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-48 pt-2">
         <div className="auto-cols">
           <div className="min-w-0">
+            {top}
             <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} />
             <div className="prose-q mt-5 space-y-3" role="group" aria-label="보기">
               {q.choices.map((c) => (

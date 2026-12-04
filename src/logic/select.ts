@@ -30,7 +30,7 @@ export function pickDaily(ids: readonly string[], stats: Record<string, QStat>, 
 }
 
 /**
- * 한 문제씩 모드의 섞인 순서.
+ * 한 문제씩·새 기출만 모드의 섞인 순서.
  * - 저장된 순서가 없으면: 안 푼 문제(섞음) → 푼 문제(섞음)
  * - 있으면: 그대로 쓰되, 없어진 문제는 빼고 새로 생긴 문제는 섞어서 뒤에 붙인다.
  */

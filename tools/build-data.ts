@@ -1,5 +1,5 @@
 /**
- * tools/raw/raw.json(PDF 원문) + tools/duplicates.json + tools/authored/*.json(직접 쓴 정답 판단·해설)
+ * tools/raw/raw.json(첫 PDF 원문 Q1~Q725) + tools/raw/raw2.json(새 기출 PDF 원문 Q726~) + tools/duplicates.json + tools/authored/*.json(직접 쓴 정답 판단·해설)
  * → public/data/questions.json
  *
  * 사용: npm run data
@@ -14,7 +14,11 @@ import { normalizeText } from '../src/data/normalize.ts'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const SET_SIZE = 65
-export const PDF_TOTAL = 725
+/** 첫 PDF(자격증 기출.pdf)의 문제 수 */
+export const FIRST_PDF_TOTAL = 725
+/** 새 기출 PDF(기출2 200문제)까지 합친 PDF 번호 끝 (Q726~Q925는 새 문제) */
+export const PDF_TOTAL = 925
+export const NEW_FROM = FIRST_PDF_TOTAL + 1
 
 export interface RawQuestion {
   number: number
@@ -27,6 +31,8 @@ export interface RawQuestion {
   pdfExplanation: string[]
   links: string[]
   images: { src: string; where: string; page: number; w: number; h: number; choice?: string }[]
+  /** 새 기출 PDF 문제만: 원래 위치 (예: "기출2 AWS S3 문제 1") */
+  source?: string
 }
 
 export const AuthoredSchema = z.object({
@@ -67,7 +73,14 @@ export function loadSources(): Sources {
   if (!existsSync(rawPath)) {
     throw new Error('tools/raw/raw.json 이 없어요. 먼저 `npm run extract` 를 실행하세요.')
   }
-  const raw = JSON.parse(readFileSync(rawPath, 'utf8')) as RawQuestion[]
+  const raw2Path = join(ROOT, 'tools/raw/raw2.json')
+  if (!existsSync(raw2Path)) {
+    throw new Error('tools/raw/raw2.json 이 없어요. 먼저 `npm run extract` 를 실행하세요.')
+  }
+  const raw = [
+    ...(JSON.parse(readFileSync(rawPath, 'utf8')) as RawQuestion[]),
+    ...(JSON.parse(readFileSync(raw2Path, 'utf8')) as RawQuestion[]),
+  ]
   const dup = JSON.parse(readFileSync(join(ROOT, 'tools/duplicates.json'), 'utf8')) as Duplicates
   const authored = new Map<number, Authored>()
   const authoredFiles: Record<string, number[]> = {}
@@ -168,6 +181,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     order,
     numbers: members,
     stem: a.translation ? a.translation.stem : fix(r.stem),
+    ...(r.source ? { source: r.source } : {}),
     ...(a.translation
       ? { original: { stem: fix(r.stem), choices: r.choices.map((c) => ({ label: c.label, text: fix(c.text) })) } }
       : {}),
@@ -184,7 +198,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     ...(r.sourceUrl ? { sourceUrl: r.sourceUrl } : {}),
     services: a.services,
     sections: a.sections,
-    flags: { legacy, ...(a.retired ? { retired: a.retired } : {}) },
+    flags: { legacy, ...(a.retired ? { retired: a.retired } : {}), ...(n >= NEW_FROM ? { new: true } : {}) },
   }
 }
 

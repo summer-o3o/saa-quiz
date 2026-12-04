@@ -11,6 +11,7 @@ import { ChoiceCard } from './ChoiceCard'
 import { QuestionBody } from './QuizScreen'
 import { BottomBar, Button, ChevronLeft, ChevronRight, FlagIcon, Modal, ProgressBar, XIcon } from './ui'
 import { cx } from '../lib/cx'
+import { sessionTitle } from '../logic/stats'
 
 /** 문제 번호표: 푼 것·안 푼 것·깃발·현재 문제를 구분 (색 + 모양 + 글자) */
 export function NumberGrid({ s, onJump }: { s: ActiveSession; onJump: (i: number) => void }) {
@@ -101,6 +102,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
       id: `${s.kind}-${now.getTime()}`,
       kind: s.kind,
       setNo: s.setNo,
+      ...(s.onlyNew ? { onlyNew: true } : {}),
       startedAt: s.startedAt,
       finishedAt: now.toISOString(),
       durationMs: isExam ? s.totalMs - s.remainingMs : s.elapsedMs,
@@ -175,7 +177,7 @@ export function ExamScreen({ which }: { which: 'exam' | 'daily' }) {
     window.scrollTo({ top: 0 })
   }
   const pace = isExam ? paceStatus(session.totalMs - session.remainingMs, answered, session.totalMs, session.qids.length) : null
-  const title = session.kind === 'set' ? `실전 ${session.setNo}세트` : session.kind === 'random' ? '실전 랜덤 65문제' : '하루 30문항'
+  const title = sessionTitle(session)
 
   return (
     <div className="flex min-h-dvh flex-col">

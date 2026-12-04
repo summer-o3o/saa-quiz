@@ -3,6 +3,8 @@ import { normalizeText } from '../data/normalize'
 import { ENCOURAGE, pickPhrase, PRAISE } from './phrases'
 import { pickDaily, reviewOrder, singleOrder } from './select'
 import { searchQuestions } from './search'
+import { sessionTitle } from './stats'
+import { migrateProgress } from '../store/progress'
 import type { Question } from '../data/schema'
 
 describe('문구', () => {
@@ -72,5 +74,18 @@ describe('검색', () => {
   })
   it('서비스 이름으로', () => {
     expect(searchQuestions(list, 'sqs').map((x) => x.id)).toEqual(['q1'])
+  })
+})
+
+describe('새 기출만 범위', () => {
+  it('세션 제목에 새 기출 표시', () => {
+    expect(sessionTitle({ kind: 'set', setNo: 2 })).toBe('실전 2세트')
+    expect(sessionTitle({ kind: 'set', setNo: 2, onlyNew: true })).toBe('실전 새 기출 2세트')
+    expect(sessionTitle({ kind: 'random', onlyNew: true })).toBe('실전 새 기출 랜덤 65문제')
+    expect(sessionTitle({ kind: 'daily', onlyNew: true })).toBe('하루 30문항 (새 기출)')
+  })
+  it('예전 저장 기록에는 범위 설정이 없어도 전체로 채워짐', () => {
+    const m = migrateProgress({ settings: { examMinutes: 130, scope: { daily: 'new' } } }, 2)
+    expect(m.settings.scope).toEqual({ exam: 'all', daily: 'new', single: 'all', review: 'all' })
   })
 })

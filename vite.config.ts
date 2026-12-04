@@ -46,5 +46,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.ts', 'tools/**/*.test.ts'],
+    // Node 25+는 자체 localStorage(웹 스토리지)를 켜 두어서 jsdom의 localStorage를 가린다. 꺼서 jsdom 것을 쓰게 한다.
+    execArgv: ['--no-experimental-webstorage'],
   },
 })

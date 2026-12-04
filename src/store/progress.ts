@@ -33,7 +33,12 @@ export interface Settings {
   theme: Theme
   /** 하루 30문항에서 문제마다 바로 정답 보기 (기본: 다 풀고 나서) */
   dailyImmediate: boolean
+  /** 모드별 문제 범위: 전체 또는 새 기출(NEW)만. 마지막에 고른 값을 기억한다 */
+  scope: Record<ScopeMode, Scope>
 }
+
+export type Scope = 'all' | 'new'
+export type ScopeMode = 'exam' | 'daily' | 'single' | 'review'
 
 export const DEFAULT_SETTINGS: Settings = {
   examMinutes: EXAM_MINUTES_DEFAULT,
@@ -43,6 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   vibration: false,
   theme: 'system',
   dailyImmediate: false,
+  scope: { exam: 'all', daily: 'all', single: 'all', review: 'all' },
 }
 
 export type SessionKind = 'set' | 'random' | 'daily'
@@ -51,6 +57,8 @@ export type SessionKind = 'set' | 'random' | 'daily'
 export interface ActiveSession {
   kind: SessionKind
   setNo?: number
+  /** 새 기출(NEW)만으로 만든 세트·랜덤·하루 30문항 */
+  onlyNew?: boolean
   qids: string[]
   answers: Record<string, string[]>
   /** 하루 30문항(바로 확인)에서 이미 확인한 문제 */
@@ -75,6 +83,7 @@ export interface SessionRecord {
   id: string
   kind: SessionKind
   setNo?: number
+  onlyNew?: boolean
   startedAt: string
   finishedAt: string
   durationMs: number
@@ -102,6 +111,9 @@ export interface ProgressData {
   singleCursor: number
   /** 한 문제씩 모드의 섞인 문제 순서 (문제 id). 비어 있으면 처음 들어올 때 만든다 */
   singleOrder?: string[]
+  /** 새 기출만 모드: 마지막으로 본 위치와 섞인 문제 순서 (한 문제씩과 따로 저장) */
+  newCursor: number
+  newOrder?: string[]
   settings: Settings
   lastBackupAt?: string
   /** 마지막으로 본 데이터 버전 (새 문제 알림용) */
@@ -117,6 +129,7 @@ export const emptyProgress = (): ProgressData => ({
   xpTotal: 0,
   sessions: [],
   singleCursor: 0,
+  newCursor: 0,
   settings: { ...DEFAULT_SETTINGS },
 })
 
@@ -126,6 +139,7 @@ export function migrateProgress(persisted: unknown, fromVersion: number): Progre
   if (!persisted || typeof persisted !== 'object') return base
   const p = persisted as Partial<ProgressData>
   const settings: Settings = { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) }
+  settings.scope = { ...DEFAULT_SETTINGS.scope, ...(p.settings?.scope ?? {}) }
   // v1 → v2: 실전 기본 시간 160분(130분 + ESL 30분) → 130분 (한국어 시험은 ESL 미적용).
   // 설정 값만 바꾸고, 풀이 기록·오답노트·끝난 세트 기록·진행 중인 세트는 그대로 둔다.
   if (fromVersion < 2 && (settings.examMinutes === 160 || !(EXAM_MINUTE_OPTIONS as readonly number[]).includes(settings.examMinutes))) {
@@ -143,6 +157,7 @@ export function migrateProgress(persisted: unknown, fromVersion: number): Progre
     sessions: p.sessions ?? [],
     xpTotal: p.xpTotal ?? 0,
     singleCursor: p.singleCursor ?? 0,
+    newCursor: p.newCursor ?? 0,
   }
 }
 
@@ -159,6 +174,8 @@ interface Actions {
   addSession: (r: SessionRecord) => void
   setSingleCursor: (n: number) => void
   setSingleOrder: (order: string[], cursor: number) => void
+  setNewCursor: (n: number) => void
+  setNewOrder: (order: string[], cursor: number) => void
   markBackup: (iso: string) => void
   markDataSeen: (version: string, count: number) => void
   replaceAll: (data: ProgressData) => void
@@ -194,6 +211,8 @@ export const useProgress = create<ProgressStore>()(
       addSession: (r) => set((s) => ({ sessions: [...s.sessions, r] })),
       setSingleCursor: (singleCursor) => set({ singleCursor }),
       setSingleOrder: (singleOrder, singleCursor) => set({ singleOrder, singleCursor }),
+      setNewCursor: (newCursor) => set({ newCursor }),
+      setNewOrder: (newOrder, newCursor) => set({ newOrder, newCursor }),
       markBackup: (lastBackupAt) => set({ lastBackupAt }),
       markDataSeen: (seenDataVersion, seenQuestionCount) => set({ seenDataVersion, seenQuestionCount }),
       replaceAll: (data) => set({ ...emptyProgress(), ...data }),
@@ -223,6 +242,8 @@ export function pickData(s: ProgressData): ProgressData {
     activeDaily: s.activeDaily,
     singleCursor: s.singleCursor,
     singleOrder: s.singleOrder,
+    newCursor: s.newCursor,
+    newOrder: s.newOrder,
     settings: s.settings,
     lastBackupAt: s.lastBackupAt,
     seenDataVersion: s.seenDataVersion,
@@ -232,3 +253,10 @@ export function pickData(s: ProgressData): ProgressData {
 
 export const todayStat = (days: Record<string, DayStat>): DayStat =>
   days[dayKey()] ?? { answered: 0, correct: 0, xp: 0, goalBonus: false }
+
+/** 모드별 문제 범위(전체 / 새 기출만)와 바꾸는 함수 */
+export function useScope(mode: ScopeMode): [Scope, (v: Scope) => void] {
+  const scope = useProgress((s) => s.settings.scope?.[mode] ?? 'all')
+  const setSettings = useProgress((s) => s.setSettings)
+  return [scope, (v) => setSettings({ scope: { ...DEFAULT_SETTINGS.scope, ...useProgress.getState().settings.scope, [mode]: v } })]
+}

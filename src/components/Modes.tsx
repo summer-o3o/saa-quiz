@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
 import { pickDaily, sample, singleOrder } from '../logic/select'
 import { pacePlan } from '../logic/pace'
-import { useProgress } from '../store/progress'
+import { useProgress, useScope } from '../store/progress'
 import { SessionCard } from './ExamResult'
 import { sessionTitle } from '../logic/stats'
 import { ExamScreen } from './ExamScreen'
+import { SwipeResume } from './SwipeResume'
 import { newSession } from '../logic/session'
 import { QuizScreen, type QuizSummary } from './QuizScreen'
-import { Badge, Button, Card, ChevronRight, Empty, Modal, Page, PageHeader } from './ui'
+import { Badge, Button, Card, ChevronRight, Empty, Modal, Page, PageHeader, ScopeToggle } from './ui'
 import { cx } from '../lib/cx'
 
 /** 시간 배분 안내 */
@@ -39,19 +40,31 @@ export function ExamHome() {
   const active = useProgress((s) => s.activeExam)
   const setActive = useProgress((s) => s.setActiveExam)
   const [pending, setPending] = useState<null | (() => void)>(null)
+  const [scope, setScope] = useScope('exam')
+  const onlyNew = scope === 'new'
+  const newQs = useMemo(() => (bank?.questions ?? []).filter((q) => q.flags.new), [bank])
+  const pool = onlyNew ? newQs : questions
+  // 새 기출 세트: 새 문제를 순서대로 65문제씩 (65개가 안 되는 나머지는 랜덤 65문제에서 나와요)
+  const sets = useMemo(() => {
+    if (!onlyNew) return bank?.sets ?? []
+    const out = []
+    for (let i = 0; i + 65 <= newQs.length; i += 65) out.push({ no: out.length + 1, ids: newQs.slice(i, i + 65).map((q) => q.id), ready: true })
+    return out
+  }, [onlyNew, bank, newQs])
 
   const start = (fn: () => void) => (active ? setPending(() => fn) : fn())
   const startSet = (no: number) =>
     start(() => {
-      const set = bank!.sets.find((s) => s.no === no)!
-      setActive(newSession('set', set.ids, minutes, no))
+      const set = sets.find((s) => s.no === no)!
+      setActive(newSession('set', set.ids, minutes, no, onlyNew))
       nav('/exam/run')
     })
   const startRandom = () =>
     start(() => {
-      setActive(newSession('random', sample(questions.map((q) => q.id), 65), minutes))
+      setActive(newSession('random', sample(pool.map((q) => q.id), 65), minutes, undefined, onlyNew))
       nav('/exam/run')
     })
+  const mine = (r: { onlyNew?: boolean }) => !!r.onlyNew === onlyNew
 
   return (
     <>
@@ -60,18 +73,22 @@ export function ExamHome() {
         <p className="prose-q text-ink-2">
           65문항 · {minutes}분 · 푸는 동안에는 정답을 보여 주지 않아요. 중간에 닫아도 답과 남은 시간이 저장돼요.
         </p>
+        <ScopeToggle className="mt-4" value={scope} onChange={setScope} allCount={questions.length} newCount={newQs.length} />
+        {onlyNew && <p className="mt-2 text-sm text-muted">새 기출 {newQs.length}문제를 순서대로 65문제씩 묶은 세트예요. 남는 {newQs.length % 65}문제는 랜덤 65문제에서 나와요.</p>}
         <PacePlanCard minutes={minutes} />
         {active && (
-          <Link to="/exam/run" className="mt-4 flex items-center gap-3 rounded-card bg-primary p-card text-on-primary">
-            <span className="flex-1 font-bold">{sessionTitle(active)} 이어 풀기</span>
-            <ChevronRight className="size-6" />
-          </Link>
+          <div className="mt-4">
+            <SwipeResume to="/exam/run" name={sessionTitle(active)} onDelete={() => setActive(undefined)} className="bg-primary text-on-primary">
+              <span className="flex-1 font-bold">{sessionTitle(active)} 이어 풀기</span>
+              <ChevronRight className="size-6" />
+            </SwipeResume>
+          </div>
         )}
         <div className="auto-cards mt-4">
-          {bank?.sets.map((s) => {
-            const recs = sessions.filter((r) => r.kind === 'set' && r.setNo === s.no)
+          {sets.map((s) => {
+            const recs = sessions.filter((r) => r.kind === 'set' && r.setNo === s.no && mine(r))
             const lastRec = recs[recs.length - 1]
-            const ready = s.ids.filter((id) => bank.questions.some((q) => q.id === id)).length
+            const ready = s.ids.filter((id) => questions.some((q) => q.id === id)).length
             return (
               <button
                 key={s.no}
@@ -80,7 +97,7 @@ export function ExamHome() {
                 onClick={() => startSet(s.no)}
                 className={cx('rounded-card p-card text-left transition active:scale-[0.99]', s.ready ? 'bg-surface hover:bg-surface-2' : 'bg-surface opacity-55')}
               >
-                <p className="text-lg font-bold">{s.no}세트</p>
+                <p className="text-lg font-bold">{onlyNew ? `새 기출 ${s.no}세트` : `${s.no}세트`}</p>
                 <p className="text-sm text-muted">
                   {s.ready ? `${s.ids.length}문제` : `준비 중 (${ready}/65)`}
                 </p>
@@ -95,11 +112,11 @@ export function ExamHome() {
               </button>
             )
           })}
-          <button type="button" disabled={questions.length < 65} onClick={startRandom} className="rounded-card bg-ink p-card text-left text-bg disabled:opacity-50">
-            <p className="text-lg font-bold">랜덤 65문제</p>
-            <p className="text-sm opacity-75">준비된 {questions.length}문제에서 무작위</p>
+          <button type="button" disabled={pool.length < 65} onClick={startRandom} className="rounded-card bg-ink p-card text-left text-bg disabled:opacity-50">
+            <p className="text-lg font-bold">{onlyNew ? '새 기출 랜덤 65문제' : '랜덤 65문제'}</p>
+            <p className="text-sm opacity-75">{onlyNew ? `새 기출 ${pool.length}문제에서 무작위` : `준비된 ${pool.length}문제에서 무작위`}</p>
             {(() => {
-              const recs = sessions.filter((r) => r.kind === 'random')
+              const recs = sessions.filter((r) => r.kind === 'random' && mine(r))
               const l = recs[recs.length - 1]
               return l ? <p className="mt-2 text-sm opacity-90">최근 {l.score}% · {formatDate(l.finishedAt)}</p> : null
             })()}
@@ -147,18 +164,28 @@ export function DailyStart() {
   const immediate = useProgress((s) => s.settings.dailyImmediate)
   const setActive = useProgress((s) => s.setActiveDaily)
   const active = useProgress((s) => s.activeDaily)
-  // 들어올 때 한 번만 고른다 (안 푼 문제 중 무작위 30개, 순서도 섞음)
+  const [scope, setScope] = useScope('daily')
+  const onlyNew = scope === 'new'
+  const all = questions ?? []
+  const newCount = all.filter((q) => q.flags.new).length
+  const pool = onlyNew ? all.filter((q) => q.flags.new) : all
+  // 들어올 때(범위를 바꿀 때) 한 번만 고른다 (안 푼 문제 중 무작위 30개, 순서도 섞음)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const ids = useMemo(() => pickDaily((questions ?? []).map((q) => q.id), stats, 30), [questions])
-  const unseen = (questions ?? []).filter((q) => !stats[q.id]).length
+  const ids = useMemo(() => pickDaily(pool.map((q) => q.id), stats, 30), [questions, scope])
+  const unseen = pool.filter((q) => !stats[q.id]).length
   return (
     <>
       <PageHeader title="하루 30문항" />
       <Page>
+        {active ? (
+          <p className="prose-q mb-4 text-sm text-muted">진행 중인 {sessionTitle(active)}을 먼저 끝내면 범위를 바꿀 수 있어요.</p>
+        ) : (
+          <ScopeToggle className="mb-4" value={scope} onChange={setScope} allCount={all.length} newCount={newCount} />
+        )}
         <Card className="prose-q space-y-2">
-          <p className="text-lg font-bold">안 푼 문제 중 무작위 30개</p>
+          <p className="text-lg font-bold">{onlyNew ? '안 푼 새 기출 중 무작위 30개' : '안 푼 문제 중 무작위 30개'}</p>
           <p className="text-ink-2">
-            아직 안 푼 문제 {unseen}개. {immediate ? '문제마다 바로 정답과 해설을 보여 줘요.' : '30문제를 다 풀고 나서 정답·해설을 한꺼번에 봐요 (결과 화면은 실전 모드와 같아요).'}
+            아직 안 푼 {onlyNew ? '새 기출' : '문제'} {unseen}개. {immediate ? '문제마다 바로 정답과 해설을 보여 줘요.' : '30문제를 다 풀고 나서 정답·해설을 한꺼번에 봐요 (결과 화면은 실전 모드와 같아요).'}
           </p>
           <p className="text-sm text-muted">설정에서 "문제마다 바로 정답 보기"를 바꿀 수 있어요.</p>
         </Card>
@@ -167,7 +194,7 @@ export function DailyStart() {
             big
             disabled={ids.length === 0}
             onClick={() => {
-              if (!active) setActive(newSession('daily', ids, 0))
+              if (!active) setActive(newSession('daily', ids, 0, undefined, onlyNew))
               nav('/daily/run', { replace: true })
             }}
           >
@@ -205,6 +232,7 @@ export function DailyRun() {
     const rec = {
       id: `daily-${now.getTime()}`,
       kind: 'daily' as const,
+      ...(cur.onlyNew ? { onlyNew: true } : {}),
       startedAt: cur.startedAt,
       finishedAt: now.toISOString(),
       durationMs: cur.elapsedMs + s.durationMs,
@@ -274,44 +302,79 @@ function SummaryScreen({ title, s, onAgain, again }: { title: string; s: QuizSum
   )
 }
 
-/** 한 문제씩 모드. 문제 순서는 섞어서 저장해 두고, 처음 오면 이어서(마지막 위치부터), ?q=id로 특정 문제부터 */
-export function SingleRun() {
+/**
+ * 한 문제씩 풀기 화면. 문제 순서는 섞어서 저장해 두고, 처음 오면 이어서(마지막 위치부터), ?q=id로 특정 문제부터.
+ * onlyNew면 새 기출(NEW) 문제만, 순서·위치도 전체와 따로 저장한다.
+ */
+function OneByOne({ onlyNew, top }: { onlyNew: boolean; top: React.ReactNode }) {
   const questions = useBank((s) => s.bank?.questions)
-  const cursor = useProgress((s) => s.singleCursor)
-  const order = useProgress((s) => s.singleOrder)
-  const setCursor = useProgress((s) => s.setSingleCursor)
-  const setOrder = useProgress((s) => s.setSingleOrder)
+  const cursor = useProgress((s) => (onlyNew ? s.newCursor : s.singleCursor))
+  const order = useProgress((s) => (onlyNew ? s.newOrder : s.singleOrder))
+  const setCursor = useProgress((s) => (onlyNew ? s.setNewCursor : s.setSingleCursor))
+  const setOrder = useProgress((s) => (onlyNew ? s.setNewOrder : s.setSingleOrder))
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   const [runKey, setRunKey] = useState(0)
-  const allIds = useMemo(() => (questions ?? []).map((q) => q.id), [questions])
+  const allIds = useMemo(() => (questions ?? []).filter((q) => !onlyNew || q.flags.new).map((q) => q.id), [questions, onlyNew])
   const ready = !!order && order.length === allIds.length && allIds.every((id) => order.includes(id))
+  const title = onlyNew ? '한 문제씩 (새 기출)' : '한 문제씩'
 
   // 섞인 순서가 없거나 문제 목록이 바뀌었으면 순서를 (다시) 만든다. 처음 만들 때는 처음부터.
   useEffect(() => {
     if (!allIds.length || ready) return
-    const prev = useProgress.getState().singleOrder
-    setOrder(singleOrder(allIds, prev, useProgress.getState().stats), prev?.length ? useProgress.getState().singleCursor : 0)
-  }, [allIds, ready, setOrder])
+    const st = useProgress.getState()
+    const prev = onlyNew ? st.newOrder : st.singleOrder
+    const prevCursor = onlyNew ? st.newCursor : st.singleCursor
+    setOrder(singleOrder(allIds, prev, st.stats), prev?.length ? prevCursor : 0)
+  }, [allIds, ready, setOrder, onlyNew])
 
   const ids = ready ? order : []
   const [params] = useSearchParams()
   const startQ = params.get('q')
   const startIndex = startQ && ids.includes(startQ) ? ids.indexOf(startQ) : Math.min(cursor, Math.max(0, ids.length - 1))
   if (!ids.length) return <Empty title="문제를 불러오는 중이에요" />
-  if (summary) return <SummaryScreen title="한 문제씩 결과" s={summary} again="계속 풀기" onAgain={() => { setSummary(null); setRunKey((k) => k + 1) }} />
+  if (summary) return <SummaryScreen title={`${title} 결과`} s={summary} again="계속 풀기" onAgain={() => { setSummary(null); setRunKey((k) => k + 1) }} />
   return (
     <QuizScreen
       key={`${runKey}-${startQ ?? ''}`}
       mode="single"
       ids={ids}
       initialIndex={startIndex}
-      title="한 문제씩"
+      title={title}
       endless
+      top={top}
       onStep={({ index }) => setCursor((index + 1) % ids.length)}
       onExit={(s) => (s.answered > 0 ? setSummary(s) : window.history.back())}
       onFinish={(s) => setSummary(s)}
     />
   )
+}
+
+/** 한 문제씩 모드. 문제 위의 "전체 / 새 기출만"으로 범위를 바꾼다 (범위마다 순서·위치 따로 저장) */
+export function SingleRun() {
+  const questions = useBank((s) => s.bank?.questions)
+  const byId = useBank((s) => s.byId)
+  const [scope, setScope] = useScope('single')
+  const [params] = useSearchParams()
+  const startQ = params.get('q')
+  const newCount = (questions ?? []).filter((q) => q.flags.new).length
+  // ?q=로 새 기출이 아닌 문제를 열면 전체 범위로
+  const effective = scope === 'new' && (newCount === 0 || (startQ && byId.get(startQ) && !byId.get(startQ)!.flags.new)) ? 'all' : scope
+  useEffect(() => {
+    if (effective !== scope) setScope(effective)
+  }, [effective, scope, setScope])
+  const top = <ScopeToggle className="mb-3" value={effective} onChange={setScope} allCount={questions?.length ?? 0} newCount={newCount} />
+  return <OneByOne key={effective} onlyNew={effective === 'new'} top={top} />
+}
+
+/** 예전 주소(/new): 한 문제씩을 새 기출 범위로 연다 */
+export function NewRun() {
+  const nav = useNavigate()
+  const [, setScope] = useScope('single')
+  useEffect(() => {
+    setScope('new')
+    nav('/single', { replace: true })
+  }, [nav, setScope])
+  return null
 }
 
 /** 오답노트 다시 풀기 (한 문제씩처럼) */

@@ -2,8 +2,11 @@
 
 ## 구조
 - 정적 사이트: Vite + React + TypeScript + Tailwind CSS v4, 해시 라우터, zustand(+localStorage), motion, vite-plugin-pwa
-- 문제 원본: `~/Desktop/workspace/aws-course/test/자격증 기출.pdf` (Q1~Q725). **aws-course 폴더는 읽기만 한다. 옮기거나 고치지 않는다.**
+- 문제 원본: `~/Desktop/workspace/aws-course/test/자격증 기출.pdf` (Q1~Q725) + 새 기출 `자격증 기출2.pdf`(200문제, Q726~Q925). `자격증 기출3.pdf`는 강사가 직접 만든 문제라 넣지 않는다(저장소·커밋 기록에도 남기지 않음). `자격증 기출4.pdf`는 서비스 요약 노트라 문제 없음. **aws-course 폴더는 읽기만 한다. 옮기거나 고치지 않는다.**
 - `tools/extract_pdf.py` → `tools/raw/raw.json`(PDF 원문, git 제외) + `public/data/img/`(그림)
+- `tools/extract_new.py` → `tools/raw/raw2.json` (새 기출 슬라이드형 PDF: 분류 표지 → "문제 N" → "해설", 분류마다 번호가 1부터라 전체 번호는 Q726부터 이어 붙임. 원래 위치는 `source` 예: "기출2 AWS S3 문제 1")
+- 새 기출 문제는 `flags.new` → 화면에 NEW 뱃지, 실전 모드·하루 30문항·한 문제씩·오답노트마다 "전체 / 새 기출만" 범위 버튼(`ScopeToggle`, 선택은 `settings.scope`에 모드별 저장). 새 기출 실전 세트는 NEW 문제를 순서대로 65개씩(나머지는 랜덤), 세션 기록에 `onlyNew`. 한 문제씩의 새 기출 순서·위치는 `newOrder`·`newCursor`로 따로 저장. 예전 주소 `/new`는 한 문제씩 새 기출 범위로 연결. 실전 모드·무작위 65문제는 그대로 무작위
+- 이어 풀기 카드(홈·실전 모드)는 `src/components/SwipeResume.tsx`: 왼쪽으로 밀면 휴지통 → 확인 모달 → `setActiveExam/Daily(undefined)`. `npm run shots`가 터치로 쓸어서 검사
 - `tools/authored/batch-NN.json` : 문제별로 직접 쓴 정답 판단·해설·태그 (65문제 묶음)
 - `tools/build-data.ts` → `public/data/questions.json` (raw + authored 합치기, zod 검사)
 - `tools/check-data.ts` : 데이터 검사 ("문제 없음"이 나와야 함)
@@ -19,7 +22,7 @@
 - 용어는 AWS 한국어 공식 문서 표기 "한국어(영어)"로, 줄임말은 "한국어(영어 전체, 줄임말)". 표기는 `aws-course/notes/용어집.md`를 따른다. 원래 영어로 부르는 서비스 이름은 영어 그대로.
 - 쉬운 한국어, 짧은 문장. 독자는 AWS를 처음 배우는 프론트엔드 개발자.
 - 최근 바뀐 숫자 규칙: 최근 2년 안에 바뀐 한도는 최신 값과 예전 값을 함께 쓴다. "최대 50TB (2025년 12월 변경, 예전 5TB). 시험 보기에 50TB가 없으면 5TB를 골라요."
-  - S3 객체 50TB(예전 5TB), SQS 메시지 1,024KB(2025-08, 예전 256KB), Kinesis 레코드 10MiB(2025-10, 예전 1MiB), Aurora 256TB(2025-07, 예전 128TB), Aurora Global Database 보조 리전 10개(2025-05, 예전 5개), gp3 80,000 IOPS·2,000MiB/s·64TiB(2025-09, 예전 16,000·1,000·16TiB)
+  - Lambda 최대 실행 시간 30분(2026-11, 예전 15분),  S3 객체 50TB(예전 5TB), SQS 메시지 1,024KB(2025-08, 예전 256KB), Kinesis 레코드 10MiB(2025-10, 예전 1MiB), Aurora 256TB(2025-07, 예전 128TB), Aurora Global Database 보조 리전 10개(2025-05, 예전 5개), gp3 80,000 IOPS·2,000MiB/s·64TiB(2025-09, 예전 16,000·1,000·16TiB)
 - 서비스 종료·신규 가입 중단 규칙: 문제에서 빼지 않고 "참고: 언제부터 새 고객이 쓸 수 없음, 대신 쓰는 서비스" 한 줄 + "시험에는 여전히 나올 수 있음".
   - Snowball Edge(2025-11 새 주문 불가 → DataSync 등), S3 Object Lambda(2025-10), 단독형 S3 Glacier 볼트·볼트 잠금(2025-10 → S3 Glacier 스토리지 클래스·객체 잠금)
 - SMS MFA는 지원 종료(보기에 나오면 오답).

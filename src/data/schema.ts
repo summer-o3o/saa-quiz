@@ -39,7 +39,9 @@ export const QuestionSchema = z.object({
   /** 중복을 합친 뒤의 순서 (1부터). 실전 세트는 이 순서로 65문제씩 자른다. */
   order: z.number().int().positive(),
   /** 이 문제에 해당하는 PDF 번호들 (중복으로 합친 번호 포함, 첫 번째가 대표 번호) */
-  numbers: z.array(z.number().int().min(1).max(725)).min(1),
+  numbers: z.array(z.number().int().min(1)).min(1),
+  /** 새 기출 PDF(기출2)에서 온 문제의 원래 위치 (예: "기출2 AWS S3 문제 1"). 첫 PDF(Q1~Q725) 문제는 없음. */
+  source: z.string().optional(),
   stem: z.string().min(10),
   choices: z.array(ChoiceSchema).min(3).max(8),
   /** PDF가 영어 원문이라 번역해서 보여 줄 때, 번역 전 원문 (화면의 "영어 원문 보기") */
@@ -69,6 +71,8 @@ export const QuestionSchema = z.object({
     legacy: z.boolean(),
     /** 지금은 없거나 새 고객이 쓸 수 없는 서비스가 나오는 문제 */
     retired: z.string().optional(),
+    /** 새로 추가된 기출 문제 (화면에 NEW 뱃지) */
+    new: z.boolean().optional(),
   }),
 })
 

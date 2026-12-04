@@ -9,7 +9,7 @@ import { ChoiceCard } from './ChoiceCard'
 import { ExplanationView } from './Explanation'
 import { MemoField } from './MemoField'
 import { QuestionBody } from './QuizScreen'
-import { Badge, Button, Empty, Page, PageHeader } from './ui'
+import { Badge, Button, Empty, NewBadge, Page, PageHeader } from './ui'
 
 
 export function Search() {
@@ -39,6 +39,7 @@ export function Search() {
               <li key={q.id}>
                 <Link to={`/q/${q.id}`} className="block h-full rounded-card bg-surface p-card hover:bg-surface-2">
                   <div className="flex flex-wrap items-center gap-1.5 text-sm">
+                    {q.flags.new && <NewBadge source={q.source} />}
                     <b>{q.numbers.map((n) => `Q${n}`).join(' = ')}</b>
                     {st && <Badge tone={st.lastCorrect ? 'ok' : 'bad'}>{st.lastCorrect ? '✓ 맞힘' : '✕ 틀림'}</Badge>}
                     {q.mismatch && <Badge tone="warn">PDF 정답과 다름</Badge>}

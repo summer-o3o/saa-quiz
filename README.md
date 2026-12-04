@@ -4,19 +4,21 @@
 
 # SAA 기출 연습
 
-**AWS Certified Solutions Architect – Associate (SAA-C03) 기출 715문제를 폰에서 바로 푸는 개인 공부용 웹앱**
+**AWS Certified Solutions Architect – Associate (SAA-C03) 기출 915문제를 폰에서 바로 푸는 개인 공부용 웹앱**
 
 [**▶ 바로 풀어 보기**](https://summer-o3o.github.io/saa-quiz/) · 설치 없이 브라우저로 열고, 홈 화면에 추가하면 앱처럼 써요
 
-![문제](https://img.shields.io/badge/문제-715개-5b4cf0)
-![실전 세트](https://img.shields.io/badge/실전_세트-11개-1a1a2e)
-![해설](https://img.shields.io/badge/한국어_해설-715%2F715-16a34a)
+![문제](https://img.shields.io/badge/문제-915개-5b4cf0)
+![새 기출](https://img.shields.io/badge/NEW_새_기출-200개-5b4cf0)
+![실전 세트](https://img.shields.io/badge/실전_세트-14개-1a1a2e)
+![해설](https://img.shields.io/badge/한국어_해설-915%2F915-16a34a)
 ![PWA](https://img.shields.io/badge/PWA-오프라인_지원-0ea5e9)
 
 </div>
 
 <p align="center">
   <img src="docs/screenshots/01-home-phone.png" width="200" alt="홈 화면" />
+  <img src="docs/screenshots/01c-exam-new-phone.png" width="200" alt="실전 모드 새 기출만" />
   <img src="docs/screenshots/02-correct-phone.png" width="200" alt="정답 화면" />
   <img src="docs/screenshots/06-exam-phone.png" width="200" alt="실전 모드" />
   <img src="docs/screenshots/09a-dark-home-phone.png" width="200" alt="다크 모드" />
@@ -28,10 +30,13 @@
 
 | | 기능 | 설명 |
 |:-:|---|---|
-| 🎯 | **실전 모드** | 65문항 · 130분(한국어 시험 기준). 남은 시간과 페이스("페이스 좋아요" / "조금 서둘러요")를 보여 주고, 깃발 표시 문제만 다시 볼 수 있어요. 새로 고침해도 이어서 풀려요 |
+| 🎯 | **실전 모드** | 65문항 · 130분(한국어 시험 기준). 남은 시간과 페이스("페이스 좋아요" / "조금 서둘러요")를 보여 주고, 깃발 표시 문제만 다시 볼 수 있어요. 새로 고침해도 이어서 풀려요. 새 기출만 고르면 새 기출 1~3세트와 새 기출 랜덤 65문제가 나와요 |
 | 📅 | **하루 30문항** | 아직 안 푼 문제 중 무작위 30개씩. 오늘 목표·연속 공부일·XP가 쌓여요 |
-| ⚡ | **한 문제씩** | 고르면 바로 정답과 해설이 나와요. 문제 순서는 섞여 나오고, 이어서 풀 수 있어요 |
-| 📒 | **오답노트** | 틀린 문제가 자동으로 모이고, 누르면 그 문제부터 섞어서 풀어요. 연속으로 맞히면 "졸업"해요 |
+| ⚡ | **한 문제씩** | 고르면 바로 정답과 해설이 나와요. 문제 순서는 섞여 나오고, 이어서 풀 수 있어요. 전체와 새 기출만은 순서·이어 풀기 위치가 따로 저장돼요 |
+| 🆕 | **새 기출만 풀기** | 실전 모드·하루 30문항·한 문제씩·오답노트 위의 **전체 / 새 기출만** 버튼으로 새로 추가된 기출 200문제(Q726~Q925)만 풀 수 있어요. 모드마다 마지막 선택을 기억해요 |
+| 📒 | **오답노트** | 틀린 문제가 자동으로 모이고, 누르면 그 문제부터 섞어서 풀어요. 연속으로 맞히면 "졸업"해요. 새 기출만 골라 새 문제 오답만 다시 풀 수도 있어요 |
+| 🏷️ | **NEW 뱃지** | 새 기출 문제에는 문제 화면·해설·검색·오답노트에 NEW 뱃지와 원래 위치(예: "기출2 스토리지 문제 7")가 붙어요 |
+| 🗑️ | **이어 풀기 지우기** | 홈·실전 모드의 이어 풀기 카드를 오른쪽에서 왼쪽으로 밀면 휴지통이 나와요. 누르면 "지우면 이어서 풀 수 없어요" 확인 창이 뜨고, 지우기를 눌러야 지워져요 |
 | 🔎 | **검색** | 서비스 이름·키워드·문제 번호로 찾기 |
 | 📊 | **기록** | 섹션(강의 단원)별 정답률, 실전 세트 결과 |
 | 🌙 | **다크 모드 · 오프라인** | 한 번 열면 데이터가 저장돼서 비행기 모드에서도 풀 수 있어요 |
@@ -42,7 +47,7 @@
 - **쉬운 한국어**: AWS를 처음 배우는 사람을 기준으로, 용어는 AWS 한국어 공식 표기 "한국어(영어)"로 썼어요.
 - **PDF 정답이 틀린 19문제**는 AWS 공식 문서를 근거로 바로잡고, 화면에 근거 링크를 달았어요.
 - **의견이 갈리는 20문제**에는 "애매함" 표시를 했어요.
-- **최근 바뀐 한도**는 최신 값과 예전 값을 함께 적었어요. (예: gp3 최대 80,000 IOPS, 예전 16,000 · SQS 메시지 1,024KB, 예전 256KB · Lambda 최대 30분, 시험 기준 15분)
+- **최근 바뀐 한도**는 최신 값과 예전 값을 함께 적었어요. (예: gp3 최대 80,000 IOPS, 예전 16,000 · SQS 메시지 1,024KB, 예전 256KB · Lambda 최대 30분, 2026년 11월 변경, 예전 15분)
 - **종료되거나 이름이 바뀐 서비스**(Snowball Edge, FSx File Gateway, Kinesis Data Firehose → Amazon Data Firehose 등)는 문제에서 빼지 않고 참고 줄을 달았어요.
 - **그림으로만 된 보기**(IAM 정책 JSON)는 글자로 옮겨 코드 블록으로 보여 주고, 원본 그림은 눌러서 크게 볼 수 있어요.
 - **영어 원문으로 남아 있던 문제**는 번역하고 "영어 원문 보기"로 원문도 볼 수 있어요.
@@ -52,6 +57,11 @@
   <img src="docs/screenshots/q477-phone.png" width="200" alt="코드 블록 보기" />
   <img src="docs/screenshots/07-result-phone.png" width="200" alt="실전 결과" />
   <img src="docs/screenshots/08a-note-phone.png" width="200" alt="오답노트" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/13a-resume-swipe-phone.png" width="200" alt="이어 풀기 카드를 밀어서 휴지통 보기" />
+  <img src="docs/screenshots/13b-resume-delete-modal-phone.png" width="200" alt="이어 풀기 지우기 확인 창" />
 </p>
 
 ## 폰에 설치하기
@@ -82,10 +92,11 @@ npm run verify     # 데이터 검사 + 타입 검사 + lint + 테스트 + 빌�
 ## 데이터는 이렇게 만들어져요
 
 ```
-자격증 기출.pdf ──extract_pdf.py──▶ tools/raw/raw.json (원문, git 제외)
-                                    public/data/img/   (그림)
+자격증 기출.pdf  ──extract_pdf.py──▶ tools/raw/raw.json  (Q1~Q725, git 제외)
+                                     public/data/img/    (그림)
+자격증 기출2.pdf ──extract_new.py──▶ tools/raw/raw2.json (Q726~Q925 새 기출, git 제외)
                                           │
-tools/authored/b01~b12.json ──────────────┤  정답 판단·해설·태그·번역·문장 수정
+tools/authored/b01~b16.json ──────────────┤  정답 판단·해설·태그·번역·문장 수정
 (문제별로 직접 쓴 해설, 65문제씩)          │
                                           ▼
                               tools/build-data.ts (zod 검사)

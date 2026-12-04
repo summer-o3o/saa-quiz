@@ -5,8 +5,9 @@ import { formatDuration, useNow } from '../lib/hooks'
 import { activeNoteIds, streakDays } from '../logic/progress'
 import { todayStat, useProgress } from '../store/progress'
 import { AccuracyBars } from './ExamResult'
-import { accuracyBy } from '../logic/stats'
-import { BoltIcon, Card, ChevronRight, FlameIcon, GoalRing } from './ui'
+import { SwipeResume } from './SwipeResume'
+import { accuracyBy, sessionTitle } from '../logic/stats'
+import { BoltIcon, Card, ChevronRight, FlameIcon, GoalRing, NewBadge } from './ui'
 import { cx } from '../lib/cx'
 
 function ModeCard({ to, title, desc, tone, onClick, children }: { to?: string; title: string; desc: string; tone: string; onClick?: () => void; children?: React.ReactNode }) {
@@ -45,6 +46,8 @@ export function Home() {
   const stats = useProgress((s) => s.stats)
   const activeExam = useProgress((s) => s.activeExam)
   const activeDaily = useProgress((s) => s.activeDaily)
+  const setActiveExam = useProgress((s) => s.setActiveExam)
+  const setActiveDaily = useProgress((s) => s.setActiveDaily)
   const today = todayStat(days)
   const streak = streakDays(days)
   const noteCount = activeNoteIds(note).length
@@ -60,6 +63,8 @@ export function Home() {
 
   const ready = bank?.questions.length ?? 0
   const setsReady = bank?.sets.filter((s) => s.ready).length ?? 0
+  const newQs = bank?.questions.filter((q) => q.flags.new) ?? []
+  const newLeft = newQs.filter((q) => !stats[q.id]).length
   const d = new Date(useNow())
 
   return (
@@ -115,19 +120,19 @@ export function Home() {
           {(activeExam || activeDaily) && (
             <section aria-label="이어 풀기" className="space-y-2">
               {activeExam && (
-                <Link to="/exam/run" className="flex items-center gap-3 rounded-card bg-primary p-card text-on-primary">
+                <SwipeResume to="/exam/run" name={sessionTitle(activeExam)} onDelete={() => setActiveExam(undefined)} className="bg-primary text-on-primary">
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm opacity-80">이어 풀기</span>
                     <span className="block text-lg font-bold">
-                      {activeExam.kind === 'set' ? `실전 ${activeExam.setNo}세트` : '실전 랜덤 65문제'} · {Object.values(activeExam.answers).filter((a) => a.length).length}/{activeExam.qids.length}
+                      {sessionTitle(activeExam)} · {Object.values(activeExam.answers).filter((a) => a.length).length}/{activeExam.qids.length}
                     </span>
                     <span className="block text-sm opacity-80">남은 시간 {formatDuration(activeExam.remainingMs)}</span>
                   </span>
                   <ChevronRight className="size-6" />
-                </Link>
+                </SwipeResume>
               )}
               {activeDaily && (
-                <Link to="/daily/run" className="flex items-center gap-3 rounded-card bg-primary-soft p-card text-primary">
+                <SwipeResume to="/daily/run" name={sessionTitle(activeDaily)} onDelete={() => setActiveDaily(undefined)} className="bg-primary-soft text-primary">
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm opacity-80">이어 풀기</span>
                     <span className="block text-lg font-bold">
@@ -135,8 +140,9 @@ export function Home() {
                     </span>
                   </span>
                   <ChevronRight className="size-6" />
-                </Link>
+                </SwipeResume>
               )}
+              <p className="text-center text-xs text-muted">이어 풀기 카드를 왼쪽으로 밀면 지울 수 있어요</p>
             </section>
           )}
 
@@ -176,6 +182,12 @@ export function Home() {
             <p className="mt-1">
               {ready}/{bank?.uniqueTotal ?? 715}문제 (PDF Q1~Q{bank?.pdfTotal ?? 725}, 중복 {bank?.mergedCount ?? 10}개 합침) · 실전 세트 {setsReady}/{bank?.sets.length ?? 11}
             </p>
+            {newQs.length > 0 && (
+              <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <NewBadge />
+                새 기출 {newQs.length}문제 (Q726~) · 모드마다 "새 기출만"을 고르면 새 문제만 풀 수 있어요 (안 푼 문제 {newLeft}개)
+              </p>
+            )}
           </Card>
         </div>
       </div>

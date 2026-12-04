@@ -73,6 +73,7 @@ function seed(extra = {}) {
     ],
     activeExam: { kind: 'random', qids: examQ, answers: Object.fromEntries(Object.entries(answers).slice(0, 8)), checked: {}, flags: [examQ[2], examQ[5]], index: 3, startedAt: now, remainingMs: 5_612_000, totalMs: 7_800_000, elapsedMs: 2_188_000, results: [], xp: 0, noteAdded: 0 },
     singleCursor: 0,
+    newCursor: 0,
     settings: { examMinutes: 130, passPercent: 72, dailyGoal: 30, sound: false, vibration: false, theme: 'light', dailyImmediate: false },
     lastBackupAt: new Date(Date.now() - 2 * 86400000).toISOString(),
     seenDataVersion: bank.version,
@@ -169,6 +170,7 @@ async function main() {
     const sizes = [...widths.map((w) => ({ width: w, height: w < 700 ? 800 : 1000, label: `${w}` })), { width: 844, height: 390, label: '폰 가로 844x390' }, { width: 932, height: 430, label: '폰 가로 932x430' }]
     const routes = [
       ['/', '홈'],
+      ['/new', '새 기출만(예전 주소)'],
       ['/exam', '실전 세트'],
       ['/exam/run', '실전 풀기'],
       ['/result/set-demo', '실전 결과'],
@@ -206,6 +208,18 @@ async function main() {
       // ① 홈
       await go(page, '/')
       await shot(page, `01-home-${vname}`)
+      // ①-2 새 기출만: 한 문제씩·실전 모드에서 범위를 "새 기출만"으로
+      await go(page, '/single')
+      await clickText(page, 'NEW새 기출만')
+      await sleep(300)
+      await shot(page, `01b-new-only-${vname}`)
+      await go(page, '/exam')
+      await clickText(page, 'NEW새 기출만')
+      await sleep(200)
+      await shot(page, `01c-exam-new-${vname}`)
+      await clickText(page, '전체')
+      await go(page, '/single')
+      await clickText(page, '전체')
       // ② 정답 시트
       await go(page, `/single?q=${single.id}`)
       await clickChoice(page, single.answer[0])
@@ -280,7 +294,9 @@ async function main() {
       await go(page, `/single?q=${ids[0]}`)
       for (let i = 0; i < 3; i++) {
         const cur = await page.evaluate(() => document.querySelector('main p')?.textContent ?? '')
-        const qq = Q.find((x) => cur.includes(x.numbers.map((n) => `Q${n}`).join(' = ')))
+        // "Q1"이 "Q12"에도 걸리지 않게 앞의 번호를 정확히 맞춘다
+        const num = Number(cur.match(/Q(\d+)/)?.[1])
+        const qq = Q.find((x) => x.numbers[0] === num)
         for (const l of qq.answer) await clickChoice(page, l)
         await clickText(page, '확인')
         await sleep(i === 2 ? 350 : 200)
@@ -407,6 +423,42 @@ async function main() {
         ok(`실전 이어 풀기: 새로 고침 뒤 답 ${Object.keys(after.answers).length}개·${after.index + 1}번 문제·남은 시간 ${shown} 유지`)
       else
         fail(`실전 이어 풀기 실패 ${JSON.stringify({ before: [before.answers, before.remainingMs, before.index], after: [after.answers, after.remainingMs, after.index] })}`)
+      await ctx.close()
+    }
+
+    // 5) 이어 풀기 카드 밀어서 지우기 (폰 터치)
+    console.log('\n[이어 풀기 지우기]')
+    {
+      const { ctx, page } = await newPage(browser, VIEWS.phone, seed())
+      await go(page, '/')
+      const card = await page.$('a[href="#/exam/run"]')
+      const box = await card.boundingBox()
+      const y = box.y + box.height / 2
+      // 오른쪽에서 왼쪽으로 쓸기
+      const cdp = await page.createCDPSession()
+      const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] })
+      await touch('touchStart', box.x + box.width - 30)
+      for (let i = 1; i <= 10; i++) {
+        await touch('touchMove', box.x + box.width - 30 - i * 15)
+        await sleep(16)
+      }
+      await touch('touchEnd')
+      await sleep(500)
+      const trash = await page.$('button[aria-label$="이어 풀기 지우기"]:not([aria-hidden="true"])')
+      await shot(page, '13a-resume-swipe-phone')
+      if (!trash) fail('이어 풀기: 왼쪽으로 쓸어도 휴지통이 안 보임')
+      else {
+        await trash.click()
+        await sleep(300)
+        const modal = await page.evaluate(() => document.querySelector('[role=dialog]')?.textContent ?? '')
+        await shot(page, '13b-resume-delete-modal-phone')
+        await page.evaluate(() => [...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent.trim() === '지우기').click())
+        await sleep(300)
+        const left = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.activeExam, KEY)
+        const stillCard = await page.$('a[href="#/exam/run"]')
+        if (modal.includes('이어서 풀 수 없어요') && !left && !stillCard) ok('이어 풀기: 왼쪽으로 쓸기 → 휴지통 → "이어서 풀 수 없어요" 모달 → 지우기')
+        else fail(`이어 풀기 지우기 실패 ${JSON.stringify({ modal, left: !!left, stillCard: !!stillCard })}`)
+      }
       await ctx.close()
     }
   } finally {

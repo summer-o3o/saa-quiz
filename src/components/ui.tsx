@@ -62,6 +62,45 @@ export function Badge({ children, tone = 'soft', className }: { children: ReactN
   return <span className={cx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold', t, className)}>{children}</span>
 }
 
+/** 새로 추가된 기출 문제 표시 (기출2에서 온 문제). source가 있으면 원래 위치를 툴팁·스크린리더로 알려 준다. */
+export function NewBadge({ source, className }: { source?: string; className?: string }) {
+  return (
+    <span
+      className={cx('inline-flex items-center rounded-full bg-primary px-2 py-0.5 text-[0.7rem] leading-none font-extrabold tracking-wide text-on-primary', className)}
+      title={source ? `새 기출 · ${source}` : '새 기출'}
+      aria-label={source ? `새 문제, ${source}` : '새 문제'}
+    >
+      NEW
+    </span>
+  )
+}
+
+/** 문제 범위 고르기: 전체 / 새 기출만 (모드마다 하나씩, 마지막 선택을 기억) */
+export function ScopeToggle({ value, onChange, allCount, newCount, className }: { value: 'all' | 'new'; onChange: (v: 'all' | 'new') => void; allCount: number; newCount: number; className?: string }) {
+  if (newCount === 0) return null
+  const items = [
+    ['all', `전체 ${allCount.toLocaleString()}`],
+    ['new', `새 기출만 ${newCount.toLocaleString()}`],
+  ] as const
+  return (
+    <div role="radiogroup" aria-label="문제 범위" className={cx('inline-flex rounded-full bg-surface p-1 text-sm', className)}>
+      {items.map(([k, label]) => (
+        <button
+          key={k}
+          type="button"
+          role="radio"
+          aria-checked={value === k}
+          onClick={() => onChange(k)}
+          className={cx('inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 font-bold transition', value === k ? 'bg-ink text-bg' : 'text-ink-2')}
+        >
+          {k === 'new' && <span className={cx('rounded-full px-1.5 py-px text-[0.65rem] leading-tight font-extrabold', value === k ? 'bg-primary text-on-primary' : 'bg-primary-soft text-primary')}>NEW</span>}
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 /** ✓ 아이콘. draw=true면 선이 그려지는 움직임 (0.3초) */
 export function CheckIcon({ className, draw }: { className?: string; draw?: boolean }) {
   return (

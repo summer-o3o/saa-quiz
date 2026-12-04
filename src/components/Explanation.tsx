@@ -1,7 +1,7 @@
 import type { Question } from '../data/schema'
 import { sectionLabel } from '../data/sections'
 import { grade } from '../logic/grade'
-import { Badge } from './ui'
+import { Badge, NewBadge } from './ui'
 import { cx } from '../lib/cx'
 
 function shortUrl(u: string): string {
@@ -51,7 +51,9 @@ export function MismatchBox({ q }: { q: Question }) {
 export function QuestionTags({ q }: { q: Question }) {
   return (
     <div className="flex flex-wrap gap-1.5">
+      {q.flags.new && <NewBadge source={q.source} />}
       <Badge>{q.numbers.map((n) => `Q${n}`).join(' = ')}</Badge>
+      {q.source && <Badge>{q.source}</Badge>}
       {q.sections.map((s) => (
         <Badge key={s} tone="primary">
           {sectionLabel(s)}

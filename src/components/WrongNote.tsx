@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useBank } from '../data/bank'
 import type { Question } from '../data/schema'
 import { formatDate } from '../lib/hooks'
 import { activeNoteIds, graduatedNoteIds, type NoteEntry } from '../logic/progress'
 import { reviewOrder } from '../logic/select'
-import { useProgress } from '../store/progress'
-import { Badge, Button, Page, PageHeader } from './ui'
+import { useProgress, useScope } from '../store/progress'
+import { Badge, Button, NewBadge, Page, PageHeader, ScopeToggle } from './ui'
 import { cx } from '../lib/cx'
 
 type Sort = 'count' | 'recent' | 'service'
@@ -27,6 +27,7 @@ function NoteRow({ q, e, memo, onStart }: { q: Question; e: NoteEntry; memo?: st
         aria-label={onStart ? `${q.numbers.map((n) => `Q${n}`).join(' = ')}부터 오답노트 풀기` : undefined}
       >
         <div className="flex flex-wrap items-center gap-1.5 text-sm">
+          {q.flags.new && <NewBadge source={q.source} />}
           <span className="font-bold">{q.numbers.map((n) => `Q${n}`).join(' = ')}</span>
           {e.graduatedAt ? (
             <Badge tone="ok">🎓 {formatDate(e.graduatedAt)} 졸업</Badge>
@@ -69,16 +70,20 @@ export function WrongNote() {
   const memos = useProgress((s) => s.memos)
   const [tab, setTab] = useState<'active' | 'grad'>('active')
   const [sort, setSort] = useState<Sort>('count')
+  const [savedScope, setScope] = useScope('review')
+  // 범위: 전체 또는 새 기출(NEW)만
+  const inScope = (id: string) => byId.has(id) && (scope === 'all' || !!byId.get(id)!.flags.new)
+  const activeAll = activeNoteIds(note).filter((id) => byId.has(id))
+  const gradAll = graduatedNoteIds(note).filter((id) => byId.has(id))
+  const newInNote = [...activeAll, ...gradAll].filter((id) => byId.get(id)!.flags.new).length
 
-  const ids = (tab === 'active' ? activeNoteIds(note) : graduatedNoteIds(note)).filter((id) => byId.has(id))
-  const rows = useMemo(() => {
-    const r = ids.map((id) => ({ q: byId.get(id)!, e: note[id] }))
-    if (sort === 'count') r.sort((a, b) => b.e.wrongCount - a.e.wrongCount || b.e.lastAt.localeCompare(a.e.lastAt))
-    else r.sort((a, b) => b.e.lastAt.localeCompare(a.e.lastAt))
-    return r
-  }, [ids, byId, note, sort])
+  const scope = newInNote === 0 ? 'all' : savedScope
+  const ids = (tab === 'active' ? activeAll : gradAll).filter(inScope)
+  const rows = ids.map((id) => ({ q: byId.get(id)!, e: note[id] }))
+  if (sort === 'count') rows.sort((a, b) => b.e.wrongCount - a.e.wrongCount || b.e.lastAt.localeCompare(a.e.lastAt))
+  else rows.sort((a, b) => b.e.lastAt.localeCompare(a.e.lastAt))
 
-  const groups = useMemo(() => {
+  const groups = (() => {
     if (sort !== 'service') return null
     const m = new Map<string, typeof rows>()
     for (const row of rows) {
@@ -86,21 +91,22 @@ export function WrongNote() {
       m.set(k, [...(m.get(k) ?? []), row])
     }
     return [...m.entries()].sort((a, b) => b[1].length - a[1].length)
-  }, [rows, sort])
+  })()
 
   const startReview = (list: string[], first?: string) => nav(`/review/run?ids=${reviewOrder(list, first).join(',')}`)
-  const activeIds = activeNoteIds(note).filter((id) => byId.has(id))
+  const activeIds = activeAll.filter(inScope)
   const startFrom = (qid: string) => (tab === 'active' ? () => startReview(activeIds, qid) : undefined)
 
   return (
     <>
       <PageHeader title="오답노트" />
       <Page>
+        <ScopeToggle className="mb-3" value={scope} onChange={setScope} allCount={activeAll.length + gradAll.length} newCount={newInNote} />
         <div className="flex gap-2" role="tablist">
           {(
             [
-              ['active', `풀 문제 ${activeNoteIds(note).length}`],
-              ['grad', `졸업 ${graduatedNoteIds(note).length}`],
+              ['active', `풀 문제 ${activeIds.length}`],
+              ['grad', `졸업 ${gradAll.filter(inScope).length}`],
             ] as const
           ).map(([k, label]) => (
             <button
@@ -133,7 +139,7 @@ export function WrongNote() {
         {tab === 'active' && rows.length > 0 && (
           <div className="prose-q mt-4">
             <Button big onClick={() => startReview(rows.map((r) => r.q.id))}>
-              오답노트 {rows.length}문제 다시 풀기
+              {scope === 'new' ? '새 기출 오답' : '오답노트'} {rows.length}문제 다시 풀기
             </Button>
             <p className="mt-2 text-center text-sm text-muted">문제를 누르면 그 문제부터 바로 풀어요 · 2번 연속 맞히면 졸업해요</p>
           </div>

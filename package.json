@@ -11,7 +11,7 @@
     "test": "vitest run",
     "data": "tsx tools/build-data.ts",
     "check:data": "tsx tools/check-data.ts",
-    "extract": "python3 tools/extract_pdf.py",
+    "extract": "python3 tools/extract_pdf.py && python3 tools/extract_new.py",
     "shots": "node tools/screenshots.mjs",
     "verify": "npm run check:data && npm run typecheck && npm run lint && npm test && npm run build",
     "preview": "vite preview --host"

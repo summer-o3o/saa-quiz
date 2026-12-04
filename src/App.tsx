@@ -4,7 +4,7 @@ import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
 import { useBank } from './data/bank'
 import { ExamResult } from './components/ExamResult'
 import { Home } from './components/Home'
-import { DailyRun, DailyStart, ExamHome, ExamRun, ReviewRun, SingleRun } from './components/Modes'
+import { DailyRun, DailyStart, ExamHome, ExamRun, NewRun, ReviewRun, SingleRun } from './components/Modes'
 import { QuestionDetail, Search } from './components/Search'
 import { SettingsScreen } from './components/Settings'
 import { Stats } from './components/Stats'
@@ -17,7 +17,7 @@ import { useProgress } from './store/progress'
 function TabBar() {
   const { pathname } = useLocation()
   const noteCount = useProgress((s) => activeNoteIds(s.note).length)
-  const hide = /\/(run|result)|^\/single|^\/q\//.test(pathname)
+  const hide = /\/(run|result)|^\/single|^\/new|^\/q\//.test(pathname)
   if (hide) return null
   const tabs = [
     ['/', '홈'],
@@ -128,6 +128,7 @@ export default function App() {
               <Route path="/daily" element={<DailyStart />} />
               <Route path="/daily/run" element={<DailyRun />} />
               <Route path="/single" element={<SingleRun />} />
+              <Route path="/new" element={<NewRun />} />
               <Route path="/review" element={<WrongNote />} />
               <Route path="/review/run" element={<ReviewRun />} />
               <Route path="/result/:id" element={<ExamResult />} />
