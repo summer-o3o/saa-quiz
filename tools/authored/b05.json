@@ -98,7 +98,7 @@
     ],
     "wrong": {
       "A": "EC2가 퍼블릭 서브넷에 있으면 인터넷에 노출돼요.",
-      "B": "이 보기는 ALB 없이 EC2를 바로 오리진으로 써요. 여러 인스턴스로 나누고 장애 인스턴스를 빼 주는 ALB의 고가용성을 못 써요.",
+      "B": "ALB를 만들어 놓고도 오리진을 프라이빗 서브넷의 EC2로 지정해요. CloudFront가 프라이빗 EC2에 닿지 못하고 ALB도 쓰이지 않아요.",
       "D": "퍼블릭 EC2를 오리진으로 쓰면 인스턴스가 노출되고 ALB의 고가용성도 못 써요."
     },
     "services": ["Amazon CloudFront", "Application Load Balancer"],
@@ -260,7 +260,7 @@
     ],
     "wrong": {
       "A": "동적 웹사이트는 S3 정적 호스팅으로 옮길 수 없어요.",
-      "C": "API Gateway는 한 리전에서 동작해 먼 사용자의 지연을 줄이지 못해요.",
+      "C": "API 캐시와 백엔드가 us-west-1 한 곳에 있어서, 캐시되지 않은 요청은 먼 리전까지 가야 해요. 여러 지역 사용자의 지연이 충분히 줄지 않아요.",
       "D": "지역마다 EC2를 띄우면 아키텍처를 여러 지역에 다시 만드는 셈이에요."
     },
     "services": ["Amazon CloudFront", "Application Load Balancer"],
@@ -705,6 +705,7 @@
   "292": {
     "answer": ["A", "B"],
     "correct": [
+      "Kinesis Data Streams로 받고 Kinesis Data Analytics로 변환한 뒤 Firehose로 S3에 써요.",
       "또는 Amazon MSK로 받아 AWS Glue로 변환한 뒤 S3에 써요. 두 방법 모두 실시간 스트리밍 데이터를 쓰기 전에 바꿔요.",
       "S3 결과는 Amazon Athena로 'SQL을 사용하여' 쿼리해요."
     ],

@@ -151,7 +151,7 @@
       "stem": ["리전 전체가 멈춰도", "사람이 개입하지 않고"],
       "A": ["가용 영역마다 Amazon Route 53 지연 시간"],
       "B": ["단순 라우팅 레코드"],
-      "C": ["두 리전"],
+      "C": ["두 리전", "상태 확인을 연결한 레코드"],
       "D": ["같은 리전의 여러 가용 영역"]
     }
   },
@@ -517,7 +517,7 @@
   "879": {
     "answer": ["B"],
     "correct": [
-      "DynamoDB용 Kinesis Data Streams와 Firehose로 항목 변경을 S3에 쌓아 두면 TTL로 지워진 기간의 데이터도 남아요.",
+      "DynamoDB용 Kinesis Data Streams와 Firehose로 항목 변경을 S3에 쌓아 두면, 30일이 지나 테이블에서 지운 기간의 데이터도 S3에 남아요.",
       "Amazon Athena로 데이터를 조회하고 QuickSight로 그리면 '한 달에 몇 번' 쓴 만큼만 내 가장 비용 효율적이에요."
     ],
     "wrong": {

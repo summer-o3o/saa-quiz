@@ -142,7 +142,7 @@
     ],
     "wrong": {
       "A": "Lambda는 최대 실행 시간이 30분(2026년 11월 변경, 예전 15분)이라 1시간 작업을 끝내지 못해요.",
-      "B": "Lambda 시간 제한은 그대로이고, API Gateway 통합은 기본 29초 제한이 있어요.",
+      "B": "Lambda 실행 시간 제한은 그대로이고, HTTP API는 통합 최대 시간이 30초라 1시간 작업을 기다리지 못해요.",
       "D": "EC2 시작 유형은 클러스터 인스턴스를 직접 관리해야 해요."
     },
     "services": ["Amazon ECS", "AWS Fargate", "Amazon EventBridge"],
@@ -688,7 +688,7 @@
     "wrong": {
       "A": "Transfer Family는 EBS를 저장소로 쓸 수 없어요.",
       "C": "퍼블릭 엔드포인트에는 보안 그룹을 붙일 수 없어 IP 제한이 어렵고, S3로는 Linux 사용자 권한(UID·GID)을 그대로 지키기 어려워요.",
-      "D": "내부 전용 VPC 엔드포인트라 인터넷에 있는 파트너가 접속하지 못해요."
+      "D": "내부 전용 VPC 엔드포인트라 인터넷에 있는 신뢰할 수 있는 IP에서 접속하지 못해요."
     },
     "services": ["AWS Transfer Family", "Amazon EFS"],
     "sections": [16, 7],
@@ -1029,7 +1029,10 @@
     },
     "services": ["Amazon RDS", "예약 DB 인스턴스"],
     "sections": [9],
-    "notes": ["PDF 원문 오류: 보기 C가 앞 문제(Q435) 보기와 같아요. 정답(A)에는 영향 없어요.", "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
+    "notes": [
+      "PDF 원문 오류: 보기 C가 앞 문제(사이트 434번째, PDF Q435)의 보기 C와 같아요. 정답(A)에는 영향 없어요.",
+      "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
     "key": "RDS 워크로드 증가 + '인프라를 추가하지 않고' + 가장 비용 효율적 → 더 큰 인스턴스 + 예약 DB 인스턴스",
     "marks": {
       "stem": ["인프라를 추가하지 않고", "가장 비용 효율적"],
@@ -1113,7 +1116,7 @@
     "answer": ["A", "C"],
     "correct": [
       "RDS for MySQL 스냅샷은 Aurora MySQL로 바로 복원할 수 있어요. 최종 DB 스냅샷을 그대로 가져와요.",
-      "mysqldump로 만든 덤프 파일은 S3에 올린 뒤 Aurora로 가져올 수 있어요."
+      "mysqldump 덤프 파일은 S3에 올려 두고 mysql 클라이언트로 Aurora에 불러와요. Aurora의 S3에서 가져오기 기능은 XtraBackup 물리 백업만 받아요."
     ],
     "wrong": {
       "B": "RDS 스냅샷은 S3에 올리는 파일이 아니에요. 콘솔에서 Aurora로 바로 복원해요.",

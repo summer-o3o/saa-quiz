@@ -26,7 +26,7 @@
     "answer": ["C"],
     "correct": [
       "AWS Transfer Family는 AS2(Applicability Statement 2) 프로토콜을 지원하는 관리형 파일 전송 서비스예요.",
-      "Lambda를 사용자 지정 IdP로 붙이면 '자체 ID 공급자(IdP)'로 사용자를 인증해요."
+      "Lambda 사용자 지정 IdP로 '자체 ID 공급자(IdP)' 인증을 붙여요. 이 방식은 SFTP·FTPS·FTP 사용자용이고, AS2 연결은 파트너 인증서로 상대를 확인해요."
     ],
     "wrong": {
       "A": "DataSync는 스토리지 사이에서 파일을 옮기는 서비스예요. AS2 프로토콜은 지원하지 않아요.",
