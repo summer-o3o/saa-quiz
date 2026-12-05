@@ -86,7 +86,7 @@
       "A": ["Amazon EKS"],
       "B": ["AWS ParallelCluster", "MPI(Message Passing Interface)"],
       "C": ["Application Load Balancer 및"],
-      "D": ["AWS Lambda 함수를 사용"]
+      "D": ["AWS Lambda 함수"]
     }
   },
   "658": {
@@ -96,7 +96,7 @@
       "단일 노드 MySQL 데이터베이스를 Amazon RDS 다중 AZ 배포로 옮기면 자동 장애 조치로 '복원성을 개선'해요."
     ],
     "wrong": {
-      "B": "MySQL 서버를 여러 대로 늘리면 서버마다 데이터를 따로 가져서 데이터가 서로 달라져요. 복제 설정도 직접 해야 해요.",
+      "B": "NLB 뒤에 MySQL 서버를 여러 대 두면 서버마다 데이터를 따로 가져서 데이터가 서로 달라져요. 복제 설정도 직접 해야 해요.",
       "D": "Lambda로 옮기면 웹 계층을 크게 다시 만들어야 해요.",
       "E": "DynamoDB로 옮기면 앱과 데이터 모델을 크게 고쳐야 해요."
     },
@@ -108,8 +108,8 @@
       "A": ["Application Load Balancer 뒤에"],
       "B": ["Network Load Balancer 뒤에"],
       "C": ["Amazon RDS 다중 AZ 배포"],
-      "D": ["AWS Lambda 함수로 마이그레이션"],
-      "E": ["Amazon DynamoDB 테이블로 마이그레이션"]
+      "D": ["AWS Lambda 함수"],
+      "E": ["Amazon DynamoDB 테이블"]
     }
   },
   "659": {
@@ -154,7 +154,7 @@
     "key": "SMB 파일 서버 + '최대 7일' 자주 접근 + 이후 '최대 24시간의 검색 시간' → S3 파일 게이트웨이 + 7일 뒤 Glacier Deep Archive",
     "marks": {
       "stem": ["SMB 파일 서버", "최대 7일", "최대 24시간의 검색 시간"],
-      "A": ["AWS DataSync를 사용하여"],
+      "A": ["AWS DataSync"],
       "B": ["Amazon S3 파일 게이트웨이", "S3 Glacier Deep Archive로 전환"],
       "C": ["Amazon FSx 파일 게이트웨이"],
       "D": ["각 사용자에 대해 Amazon S3에 대한 액세스"]
@@ -177,9 +177,9 @@
     "marks": {
       "stem": ["계속해서 복사", "원본 파일이 변경된 경우에만 덮어써야", "최소한의 운영 오버헤드"],
       "A": ["변경된 데이터만 전송하도록 전송 모드"],
-      "B": ["AWS Lambda 함수를 생성"],
+      "B": ["AWS Lambda 함수"],
       "C": ["모든 데이터를 전송하려면 전송 모드"],
-      "D": ["Amazon EC2 인스턴스를 시작"]
+      "D": ["Amazon EC2 인스턴스"]
     }
   },
   "662": {
@@ -245,7 +245,7 @@
     "key": "특정 계정의 모든 리소스에 태그 + '리소스를 생성한 사용자의 비용 센터 ID' → CloudTrail 이벤트 → EventBridge → Lambda(RDS 조회 후 태그)",
     "marks": {
       "stem": ["모든 리소스에 태그를 지정", "리소스를 생성한 사용자의 비용 센터 ID"],
-      "A": ["서비스 제어 정책(SCP)을 생성"],
+      "A": ["서비스 제어 정책(SCP)"],
       "B": ["RDS 데이터베이스에서 적절한 비용 센터를 조회한 후", "AWS CloudTrail 이벤트에 반응"],
       "C": ["Amazon EventBridge 예약 규칙"],
       "D": ["기본값으로 리소스에 태그를 지정"]
@@ -360,7 +360,7 @@
       "A": ["Amazon ECS", "가용 영역 속성을 사용하여 분산"],
       "B": ["자체 관리형 노드"],
       "C": ["Amazon EC2 예약 인스턴스"],
-      "D": ["AWS Lambda 함수를 사용"]
+      "D": ["AWS Lambda 함수"]
     }
   },
   "672": {
@@ -379,10 +379,10 @@
     "key": "높은 동시성 Lambda + 'CPU 집약적인 코드' + '컴퓨팅 비용을 줄이고' '서비스 대기 시간을 유지' → 프로비저닝된 동시성 + Compute Optimizer대로 메모리 늘리기",
     "marks": {
       "stem": ["CPU 집약적인 코드", "컴퓨팅 비용을 줄이고", "서비스 대기 시간을 유지"],
-      "A": ["예약된 동시성을 구성"],
-      "B": ["예약된 동시성을 구성", "메모리를 늘리십시오"],
-      "C": ["할당된 메모리를 줄입니다"],
-      "D": ["프로비저닝된 동시성을 구성", "메모리를 늘리십시오"]
+      "A": ["예약된 동시성"],
+      "B": ["예약된 동시성", "메모리를 늘리십시오"],
+      "C": ["할당된 메모리"],
+      "D": ["프로비저닝된 동시성", "메모리를 늘리십시오"]
     }
   },
   "673": {
@@ -404,9 +404,9 @@
     "key": "S3 과거 값으로 매달 리소스 예측 + ML 경험이 없으며 관리형 → Forecast 예측기 학습 + Lambda 함수 URL로 예측",
     "marks": {
       "stem": ["기계 학습(ML) 경험이 없으며", "리소스를 예측", "관리형 서비스"],
-      "A": ["Amazon SageMaker 모델을 배포"],
-      "B": ["Amazon SageMaker를 사용하여"],
-      "C": ["Amazon SageMaker 엔드포인트를 사용하여"],
+      "A": ["Amazon SageMaker 모델"],
+      "B": ["Amazon SageMaker"],
+      "C": ["Amazon SageMaker 엔드포인트"],
       "D": ["Forecast 예측기를 사용하여 입력을"],
       "E": ["Amazon Forecast 예측기를 교육"]
     }
@@ -444,7 +444,7 @@
     "wrong": {
       "A": "멈춘 인스턴스에도 EBS 요금이 나오고, ASG는 중지된 인스턴스를 켜는 방식으로 늘지 않아요.",
       "B": "최소 크기를 최대 트래픽에 맞추면 평소에도 최대 용량 요금을 내요.",
-      "C": "동적 콘텐츠는 캐시가 잘 안 돼서, 급증을 처리한다고 보장하지 못해요."
+      "C": "CloudFront와 ElastiCache로 동적 콘텐츠를 캐시해도 잘 맞지 않아서, 급증을 처리한다고 보장하지 못해요."
     },
     "fixes": [
       ["CIoudFront", "CloudFront"]
@@ -456,7 +456,7 @@
       "stem": ["급격한 트래픽 증가", "가장 비용 효율적"],
       "A": ["EC2 인스턴스의 절반을 중지"],
       "B": ["확장할 필요 없이 높은 트래픽 볼륨을 처리"],
-      "C": ["Amazon ElastiCache를 사용하여"],
+      "C": ["Amazon ElastiCache"],
       "D": ["트래픽 증가에 따라 확장", "사전 구성된 Amazon 머신 이미지(AMI)"]
     }
   },
@@ -477,7 +477,7 @@
     "marks": {
       "stem": ["SQL 주입 및 기타 웹 기반 공격", "최소한의 운영 오버헤드"],
       "A": ["보안 그룹과 네트워크 ACL"],
-      "B": ["AWS WAF를 사용하여", "RDS 매개변수 그룹"],
+      "B": ["AWS WAF", "RDS 매개변수 그룹"],
       "C": ["AWS 네트워크 방화벽"],
       "D": ["다양한 데이터베이스 계정"]
     }
@@ -502,9 +502,9 @@
     "key": "마이그레이션 계획용 온프레미스 서버 '사용량 및 구성 데이터를 수집' → Migration Hub 홈 리전 + Application Discovery Service",
     "marks": {
       "stem": ["사용량 및 구성 데이터를 수집"],
-      "A": ["AWS Systems Manager를 사용하여"],
+      "A": ["AWS Systems Manager"],
       "B": ["Application Discovery Service"],
-      "C": ["AWS Trusted Advisor를 사용하여"],
+      "C": ["AWS Trusted Advisor"],
       "D": ["Database Migration Service"]
     }
   },
@@ -524,9 +524,9 @@
     "key": "다른 회사가 SQS 대기열을 '자신의 계정 권한을 포기하지 않고' 폴링 → SQS 액세스 정책(리소스 기반)",
     "marks": {
       "stem": ["자신의 계정 권한을 포기하지 않고", "대기열을 폴링"],
-      "A": ["인스턴스 프로필을 생성"],
-      "B": ["IAM 정책을 생성"],
-      "C": ["SQS 액세스 정책을 만듭니다"],
+      "A": ["인스턴스 프로필"],
+      "B": ["IAM 정책"],
+      "C": ["SQS 액세스 정책"],
       "D": ["Amazon SNS", "액세스 정책"]
     }
   },
@@ -548,9 +548,9 @@
     "marks": {
       "stem": ["스토리지 용량이 부족", "대역폭 비용을 최소화", "추가 비용 없이 데이터를 즉시 검색"],
       "A": ["Amazon S3 Glacier Vault"],
-      "B": ["캐시된 볼륨을 사용하여"],
-      "C": ["저장된 볼륨을 사용하여"],
-      "D": ["AWS Direct Connect를 배포"]
+      "B": ["캐시된 볼륨"],
+      "C": ["저장된 볼륨"],
+      "D": ["AWS Direct Connect"]
     }
   },
   "681": {
@@ -592,7 +592,7 @@
     "marks": {
       "stem": ["위도와 경도", "신속한 업데이트와 위치 검색"],
       "A": ["다중 AZ가 활성화된 스냅샷을 복원"],
-      "B": ["OpenSearch Service로 마이그레이션"],
+      "B": ["OpenSearch Service"],
       "C": ["DynamoDB Accelerator(DAX)"],
       "D": ["Redis용 Amazon ElastiCache 클러스터"]
     }
@@ -613,10 +613,10 @@
     "key": "보안 그룹 '0.0.0.0/0의 SSH' 금지 규정 자동화 + '회사에 통보' + 빠르게·최소 운영 → Config restricted-ssh 관리형 규칙 + SNS",
     "marks": {
       "stem": ["0.0.0.0/0의 SSH", "회사에 통보", "최소한의 운영 오버헤드"],
-      "A": ["AWS Lambda 스크립트를 작성"],
+      "A": ["AWS Lambda 스크립트"],
       "B": ["제한된 SSH AWS Config 관리형 규칙"],
-      "C": ["IAM 역할을 생성"],
-      "D": ["서비스 제어 정책(SCP)을 구성"]
+      "C": ["IAM 역할"],
+      "D": ["서비스 제어 정책(SCP)"]
     }
   },
   "684": {
@@ -637,8 +637,8 @@
     "marks": {
       "stem": ["SFTP", "가용성과 복원력이 높아야", "운영 노력을 최소화"],
       "A": ["Amazon EFS", "파일 시스템을 배포"],
-      "B": ["SFTP 서비스를 실행하는", "Amazon EBS"],
-      "C": ["SFTP 서비스를 실행하는"],
+      "B": ["SFTP 서비스", "Amazon EBS"],
+      "C": ["SFTP 서비스"],
       "D": ["SFTP용 AWS 전송과 저장용 Amazon S3 버킷"]
     }
   },
@@ -658,9 +658,9 @@
     "key": "게임 서버 '매우 낮은 대기 시간' + 초당 수백만 건의 UDP + 가장 비용 효율적 → NLB",
     "marks": {
       "stem": ["매우 낮은 대기 시간", "초당 수백만 건의 UDP 인터넷 트래픽", "가장 비용 효율적"],
-      "A": ["Application Load Balancer를 구성"],
+      "A": ["Application Load Balancer"],
       "B": ["게이트웨이 로드 밸런서"],
-      "C": ["Network Load Balancer를 구성"],
+      "C": ["Network Load Balancer"],
       "D": ["별도의 AWS 지역에 있는 EC2 인스턴스"]
     }
   },
@@ -681,8 +681,8 @@
     "marks": {
       "stem": ["원치 않는 콘텐츠가 포함된 사진", "기계 학습(ML) 모델 교육이 포함되어서는 안 됩니다"],
       "A": ["Amazon SageMaker Autopilot"],
-      "B": ["Amazon Rekognition을 사용하여"],
-      "C": ["Amazon Comprehend를 사용하여"],
+      "B": ["Amazon Rekognition"],
+      "C": ["Amazon Comprehend"],
       "D": ["Amazon Rekognition Video"]
     }
   },
@@ -702,7 +702,7 @@
     "key": "DynamoDB 요청이 '최신 데이터를 반환하지 않는다' + 지연은 괜찮음 → 강력하게 일관된 읽기",
     "marks": {
       "stem": ["최신 데이터를 반환하지 않는다", "지연 시간이 허용 가능한 범위"],
-      "A": ["읽기 전용 복제본을 추가"],
+      "A": ["읽기 전용 복제본"],
       "B": ["글로벌 보조 인덱스(GSI)"],
       "C": ["강력하게 일관된 읽기"],
       "D": ["최종적 일관된 읽기"]
@@ -727,7 +727,7 @@
       "A": ["AWS Glue Studio 시각적 캔버스"],
       "B": ["Amazon EMR Serverless"],
       "C": ["AWS Glue DataBrew", "DataBrew 레시피"],
-      "D": ["Athena SQL 쿼리를 작성"]
+      "D": ["Athena SQL 쿼리"]
     }
   },
   "689": {
@@ -769,9 +769,9 @@
     "marks": {
       "stem": ["무작위 IP 주소에서 발생하는 DDoS", "구성 변경을 최소화", "DDoS 소스에 대한 감사 추적"],
       "A": ["알 수 없는 소스의 트래픽을 차단하는 규칙"],
-      "B": ["Amazon Inspector를 구독"],
-      "C": ["AWS Shield Advanced를 구독"],
-      "D": ["Amazon CloudFront 배포를 생성"]
+      "B": ["Amazon Inspector"],
+      "C": ["AWS Shield Advanced"],
+      "D": ["Amazon CloudFront 배포"]
     }
   },
   "691": {
@@ -792,7 +792,7 @@
       "stem": ["가용성이 높고 내결함성", "여러 애플리케이션 컨테이너 간에 공유", "AWS Fargate"],
       "A": ["EBS 다중 연결"],
       "B": ["Amazon EFS", "파일 시스템을 생성", "모든 컨테이너에 동일한 파일 시스템"],
-      "C": ["모든 용기에 동일한 용량"],
+      "C": ["Amazon EBS"],
       "D": ["데이터를 동기화하는 AWS Lambda"]
     }
   },
@@ -856,7 +856,7 @@
     "key": "온프레미스 'NFS 서버'의 소량의 데이터를 S3에 '정기적으로 백업' + 가장 비용 효율적 → DataSync 에이전트",
     "marks": {
       "stem": ["NFS 서버", "정기적으로 백업", "가장 비용 효율적"],
-      "A": ["AWS Glue를 설정"],
+      "A": ["AWS Glue"],
       "B": ["AWS DataSync 에이전트"],
       "C": ["AWS Transfer for SFTP"],
       "D": ["AWS Direct Connect 연결"]
@@ -936,10 +936,10 @@
     "key": "RDS MySQL 복제본 지연 '1초 이상 뒤처져서는 안 됩니다' + '복제 지연을 최대한 줄여야' + 코드 변경·오버헤드 최소 → Aurora MySQL 복제본 + Aurora Auto Scaling",
     "marks": {
       "stem": ["1초 이상 뒤처져서는 안 됩니다", "복제 지연을 최대한 줄여야", "애플리케이션 코드 변경을 최소화"],
-      "A": ["Amazon Aurora MySQL로 마이그레이션", "Aurora Auto Scaling"],
+      "A": ["Amazon Aurora MySQL", "Aurora Auto Scaling"],
       "B": ["Redis용 Amazon ElastiCache 클러스터"],
       "C": ["Amazon EC2 인스턴스에서 실행되는 MySQL"],
-      "D": ["Amazon DynamoDB로 마이그레이션"]
+      "D": ["Amazon DynamoDB"]
     }
   },
   "698": {
@@ -961,7 +961,7 @@
       "A": ["기존 VPC에서 퍼블릭 서브넷을 구성", "상호 TLS 인증"],
       "B": ["퍼블릭 서브넷이 있는 새 VPC를 생성"],
       "C": ["Application Load Balancer"],
-      "D": ["NLB(Network Load Balancer)를 배포"]
+      "D": ["NLB(Network Load Balancer)"]
     }
   },
   "699": {
@@ -1002,10 +1002,10 @@
     "key": "앱이 주말·피크에 확장 → DB 연결하는 애플리케이션에 대해 확장 + 최소 운영 → RDS Proxy",
     "marks": {
       "stem": ["데이터베이스에 연결하는 애플리케이션", "최소한의 운영 오버헤드"],
-      "A": ["Amazon DynamoDB를 사용"],
+      "A": ["Amazon DynamoDB"],
       "B": ["Amazon RDS Proxy"],
       "C": ["사용자 지정 프록시"],
-      "D": ["AWS Lambda 함수를 사용하여"]
+      "D": ["AWS Lambda 함수"]
     }
   },
   "701": {
@@ -1024,7 +1024,7 @@
     "key": "25GB 이상의 파일 + 'EC2 인스턴스 간에 파일을 전송할 필요가 없는' + '여러 EC2 인스턴스와 여러 가용 영역' → EFS 탑재",
     "marks": {
       "stem": ["EC2 인스턴스 간에 파일을 전송할 필요가 없는", "여러 EC2 인스턴스와 여러 가용 영역"],
-      "A": ["Amazon S3 버킷으로 마이그레이션"],
+      "A": ["Amazon S3 버킷"],
       "B": ["스냅샷을 EBS 볼륨으로 탑재"],
       "C": ["Amazon EFS", "파일 시스템을 탑재"],
       "D": ["인스턴스 스토어 볼륨"]
@@ -1074,9 +1074,9 @@
       "stem": ["단일 가용 영역", "고가용성", "가장 비용 효율적"],
       "A": ["다른 가용 영역에서 새 EC2 인스턴스를 구성"],
       "B": ["EC2 인스턴스 앞에 Network Load"],
-      "C": ["Application Load Balancer를 구성"],
-      "D": ["여러 가용 영역을 사용하도록"],
-      "E": ["Amazon CloudWatch 경보를 생성"]
+      "C": ["Application Load Balancer"],
+      "D": ["여러 가용 영역"],
+      "E": ["Amazon CloudWatch 경보"]
     }
   },
   "705": {
@@ -1098,7 +1098,7 @@
       "A": ["지출이 없는 예산"],
       "B": ["AWS 비용 이상 탐지 모니터"],
       "C": ["AWS 가격 계산기"],
-      "D": ["Amazon CloudWatch를 사용하여"]
+      "D": ["Amazon CloudWatch"]
     }
   },
   "706": {
@@ -1157,7 +1157,7 @@
       "stem": ["공개 액세스를 차단", "특정 사용자 요청을 기반으로", "보안 모범 사례"],
       "A": ["게이트웨이 VPC 엔드포인트"],
       "B": ["Amazon API Gateway REST API"],
-      "C": ["미리 서명된 URL을 생성"],
+      "C": ["미리 서명된 URL"],
       "D": ["공개 액세스를 허용"]
     }
   },
@@ -1181,7 +1181,7 @@
     "key": "여러 계정 CloudTrail 로그를 중앙 S3에 보관 + 언제든지 쿼리 → CloudTrail 이벤트 기록에서 Athena 테이블 생성",
     "marks": {
       "stem": ["CloudTrail 로그를 보관", "언제든지 CloudTrail 로그를 쿼리"],
-      "A": ["Amazon Athena 테이블을 생성"],
+      "A": ["Amazon Athena 테이블"],
       "B": ["Amazon Neptune 인스턴스"],
       "C": ["Amazon DynamoDB 테이블로 보내도록"],
       "D": ["Athena 노트북"]
@@ -1207,9 +1207,9 @@
     "key": "RDS SQL Server Enterprise에 '주간 및 월간 보고서'로 높은 로드 + 최소 관리 → 읽기 전용 복제본으로 보고서",
     "marks": {
       "stem": ["주간 및 월간 보고서", "데이터베이스 계층의 로드를 줄이고", "최소한의 관리 노력"],
-      "A": ["읽기 전용 복제본을 생성"],
+      "A": ["읽기 전용 복제본"],
       "B": ["Amazon DynamoDB로 변환"],
-      "C": ["더 큰 인스턴스 크기를 선택"],
+      "C": ["더 큰 인스턴스 크기"],
       "D": ["Auto Scaling 그룹에 넣습니다"]
     }
   },
@@ -1259,7 +1259,7 @@
     "marks": {
       "stem": ["고속 인터넷 연결", "가장 빠른 방법", "단일 지역"],
       "A": ["S3 Transfer Acceleration", "멀티파트 업로드"],
-      "B": ["S3 교차 리전 복제를 사용하여"],
+      "B": ["S3 교차 리전 복제"],
       "C": ["매일 AWS Snowball 작업을 예약"],
       "D": ["하루에 한 번 EBS 스냅샷"]
     }
@@ -1289,8 +1289,8 @@
   "713": {
     "answer": ["D"],
     "correct": [
-      "DB 지표는 모두 낮은데 연결 시간 초과가 나요. Lambda가 호출마다 새 연결을 열어 연결 수 한도에 닿기 때문이에요.",
-      "Amazon RDS 프록시를 사용하여 프록시를 생성하면 연결을 모아 다시 써서 시간 초과가 사라지고, Lambda는 주소만 바꿔요."
+      "Amazon RDS 프록시를 사용하여 프록시를 생성하면 연결을 모아 다시 써서 시간 초과가 사라지고, Lambda는 주소만 바꿔요.",
+      "DB 지표는 모두 낮은데 연결 시간 초과가 나요. Lambda가 호출마다 새 연결을 열어 연결 수 한도에 닿기 때문이에요."
     ],
     "wrong": {
       "A": "노드를 키우고 재시도를 넣어도 연결이 폭증하는 원인은 그대로이고 비용만 늘어요.",
@@ -1309,7 +1309,7 @@
     "marks": {
       "stem": ["연결 시간 초과", "메트릭이 모두 낮습니다"],
       "A": ["Aurora MySQL 노드의 크기를 조정"],
-      "B": ["Amazon ElastiCache를 설정"],
+      "B": ["Amazon ElastiCache"],
       "C": ["Aurora 복제본을 리더 노드로 추가"],
       "D": ["Amazon RDS 프록시를 사용하여 프록시를 생성"]
     }
@@ -1361,7 +1361,7 @@
       "A": ["요청자 지불 버킷"],
       "B": ["스토리지 계층을 S3 Standard로 변경"],
       "C": ["S3 Transfer Acceleration을 켭니다"],
-      "D": ["Amazon CloudFront를 사용하여"]
+      "D": ["Amazon CloudFront"]
     }
   }
 }

@@ -84,9 +84,9 @@
     "marks": {
       "stem": ["웹 서버가 부하를 감당하지 못하고", "읽기 요청 때문에 느려집니다", "거래 문서를 내려받는 속도가 느리다"],
       "A": ["EC2 인스턴스 크기를 키워", "AWS Global Accelerator로 S3 버킷"],
-      "B": ["RDS 다중 AZ 배포를 구성"],
+      "B": ["RDS 다중 AZ 배포"],
       "C": ["Auto Scaling 그룹에 넣어", "RDS 읽기 전용 복제본", "Amazon CloudFront 배포"],
-      "D": ["Amazon Aurora 글로벌 데이터베이스로"]
+      "D": ["Amazon Aurora 글로벌 데이터베이스"]
     }
   },
   "795": {
@@ -128,8 +128,8 @@
     "marks": {
       "stem": ["HTTP 헤더 값에 따라", "SQL 인젝션처럼 악의적인 요청"],
       "A": ["상호 TLS(mTLS)"],
-      "B": ["AWS WAF와 연결"],
-      "C": ["AWS Config와 연결"],
+      "B": ["AWS WAF"],
+      "C": ["AWS Config"],
       "D": ["Network Load Balancer(NLB)"]
     }
   },
@@ -171,9 +171,9 @@
     "key": "행사 동안 EC2 성능을 '1분 단위로' 분석 + '가장 간단하게' → EC2 세부 모니터링 + CloudWatch 지표",
     "marks": {
       "stem": ["1분 단위로", "가장 간단하게"],
-      "A": ["Amazon Redshift로 보내고"],
-      "B": ["AWS Lambda 함수를 만들고"],
-      "C": ["세부 모니터링을 켜고"],
+      "A": ["Amazon Redshift"],
+      "B": ["AWS Lambda 함수"],
+      "C": ["세부 모니터링"],
       "D": ["EC2 로그를 Amazon S3로 보내고"]
     }
   },
@@ -194,7 +194,7 @@
     "marks": {
       "stem": ["약 45분", "서버를 관리하지 않으려고", "중단은 문제가 되지 않습니다"],
       "A": ["Amazon EC2 시작 유형"],
-      "B": ["AWS Lambda 함수를 만들고"],
+      "B": ["AWS Lambda 함수"],
       "C": ["Amazon EC2 온디맨드 인스턴스"],
       "D": ["FARGATE_SPOT"]
     }
@@ -218,7 +218,7 @@
       "A": ["요청을 받는 Lambda 함수를 호출"],
       "B": ["AWS 서비스 통합", "최대 동시성을 50으로"],
       "C": ["Amazon SNS 토픽에 게시"],
-      "D": ["AWS Step Functions 동기 워크플로"]
+      "D": ["AWS Step Functions 동기 워크플"]
     }
   },
   "801": {
@@ -240,8 +240,8 @@
       "stem": ["재시도까지 모두 실패", "오류 내용과 함께 보관", "운영 부담을 최소화"],
       "A": ["Data Firehose에서 레코드를 읽도록"],
       "B": ["on-failure destination"],
-      "C": ["Amazon OpenSearch Service에 저장"],
-      "D": ["Amazon SNS 토픽에 보내고"]
+      "C": ["Amazon OpenSearch Service"],
+      "D": ["Amazon SNS 토픽"]
     }
   },
   "802": {
@@ -282,10 +282,10 @@
     "key": "제휴사마다 API 키 + 제휴사별 '초당 호출 수와 월 호출 한도' + 백엔드 따로 확장 + '자기 속도로 가져가' 처리 → REST API 키·사용량 계획 + SQS + ECS Fargate",
     "marks": {
       "stem": ["제휴사마다 API 키", "초당 호출 수와 월 호출 한도", "자기 속도로 가져가"],
-      "A": ["Amazon API Gateway HTTP API를"],
+      "A": ["Amazon API Gateway HTTP API"],
       "B": ["요청을 Amazon SNS 토픽으로"],
       "C": ["요청을 Amazon SNS 토픽으로"],
-      "D": ["API 키와 사용량 계획", "Amazon SQS 대기열로"]
+      "D": ["API 키와 사용량 계획", "Amazon SQS 대기열"]
     }
   },
   "804": {
@@ -394,7 +394,7 @@
       "stem": ["Amazon EKS 콘솔 한 곳에서", "사내 데이터 센터의 쿠버네티스 클러스터"],
       "A": ["CloudWatch Container Insights"],
       "B": ["Amazon EKS Connector"],
-      "C": ["AWS Systems Manager로"],
+      "C": ["AWS Systems Manager"],
       "D": ["Amazon EKS Anywhere 클러스터"]
     }
   },
@@ -458,10 +458,10 @@
     "key": "REST API + Lambda + 사용자 '전 세계에 흩어져' + 지연 최소 + '콜드 스타트' 감소 → 엣지 최적화 엔드포인트 + 프로비저닝된 동시성",
     "marks": {
       "stem": ["전 세계에 흩어져", "콜드 스타트"],
-      "A": ["예약된 동시성을 구성"],
+      "A": ["예약된 동시성"],
       "B": ["엣지 최적화 API 엔드포인트", "프로비저닝된 동시성"],
-      "C": ["HTTP 통합으로 연결"],
-      "D": ["Network Load Balancer를 배포"]
+      "C": ["HTTP 통합"],
+      "D": ["Network Load Balancer"]
     }
   },
   "812": {
@@ -482,8 +482,8 @@
       "stem": ["며칠씩 걸리며", "도중에 중단되면 안 됩니다", "최대 2MB인 분자 구조 이미지"],
       "A": ["AWS Batch로 시뮬레이션을 실행", "비정형 데이터는 Amazon S3"],
       "B": ["AWS Lambda 함수로 시뮬레이션을 실행"],
-      "C": ["Amazon EC2 스팟 인스턴스", "Amazon DynamoDB에 저장"],
-      "D": ["Amazon EBS 볼륨에 저장"]
+      "C": ["Amazon EC2 스팟 인스턴스", "Amazon DynamoDB"],
+      "D": ["Amazon EBS 볼륨"]
     }
   },
   "813": {
@@ -526,8 +526,8 @@
       "stem": ["6시간 안에만", "켜 두는 자원이 거의 없어야", "인프라를 사람이 손으로 만드는 일"],
       "A": ["같은 규모의 EC2 인스턴스를 항상 켜 두고"],
       "B": ["같은 리전의 다른 가용 영역"],
-      "C": ["AWS CloudFormation 템플릿으로"],
-      "D": ["직접 작성한 스크립트로"]
+      "C": ["AWS CloudFormation 템플릿"],
+      "D": ["직접 작성한 스크립트"]
     }
   },
   "815": {
@@ -570,7 +570,7 @@
       "stem": ["최대 24시간", "간격을 늘려 가며", "재시도 로직을 코드에 직접 넣지 않으려고"],
       "A": ["재시도 코드를 넣은 기본 Lambda 함수"],
       "B": ["AWS Batch 작업 하나로"],
-      "C": ["전체 심사 작업을 실행"],
+      "C": ["전체 심사 작업"],
       "D": ["AWS Step Functions 상태 머신", "지수 백오프 Retry", "Catch"]
     }
   },
@@ -592,8 +592,8 @@
       "stem": ["어떤 요청도 잃어버리면 안 됩니다", "정해진 횟수만큼 실패한 요청은 따로", "느슨하게 결합"],
       "A": ["AWS Elastic Beanstalk 환경"],
       "B": ["AWS Lambda 함수를 ALB 대상으로"],
-      "C": ["Amazon SQS 큐와 통합", "maxReceiveCount"],
-      "D": ["Amazon SNS 토픽과 통합"]
+      "C": ["Amazon SQS 큐와", "maxReceiveCount"],
+      "D": ["Amazon SNS 토픽"]
     }
   },
   "818": {
@@ -613,7 +613,7 @@
     "marks": {
       "stem": ["모두 24시간", "켜 두지 않으려고", "가장 비용 효율적"],
       "A": ["교차 리전 읽기 전용 복제본"],
-      "B": ["AWS DMS로"],
+      "B": ["AWS DMS"],
       "C": ["데이터베이스 덤프를 직접 떠서"],
       "D": ["RDS 자동 스냅샷을 24시간마다 보조 리전으로 복사"]
     }
@@ -660,7 +660,7 @@
       "B": ["Aurora 백업을 매일 DR 리전으로"],
       "C": ["기본 리전과 같은 용량"],
       "D": ["최소 용량과 원하는 용량을 1로", "Route 53 장애 조치 레코드"],
-      "E": ["수동으로 만듭니다"]
+      "E": ["수동"]
     }
   },
   "821": {
@@ -682,7 +682,7 @@
       "A": ["Amazon EC2 인스턴스 플릿"],
       "B": ["Amazon MSK", "클러스터"],
       "C": ["Amazon SNS 토픽", "필터 정책"],
-      "D": ["API 매핑 로직을 작성"]
+      "D": ["API 매핑 로직"]
     }
   },
   "822": {
@@ -791,9 +791,9 @@
     "key": "사내 Kubernetes + 'AMQP 프로토콜로 RabbitMQ' + '코드를 바꾸지 않으려고' + 최소 운영 → Amazon EKS + Amazon MQ",
     "marks": {
       "stem": ["AMQP 프로토콜로 RabbitMQ", "코드를 바꾸지 않으려고", "운영 부담을 최소화"],
-      "A": ["Amazon EKS로 옮기고", "Amazon MQ로 옮깁니다"],
-      "B": ["Amazon ECS로 옮기고"],
-      "C": ["Amazon EC2 인스턴스에서 실행"],
+      "A": ["Amazon EKS", "Amazon MQ로 옮깁니다"],
+      "B": ["Amazon ECS"],
+      "C": ["Amazon EC2 인스턴스"],
       "D": ["AWS Lambda 함수로 다시 만들고"]
     }
   },
@@ -838,7 +838,7 @@
       "A": ["같은 리전의 다른 가용 영역"],
       "B": ["백업 사본을 다른 AWS 리전"],
       "C": ["같은 계정의 다른 AWS 리전"],
-      "D": ["별도의 AWS 계정에 저장"]
+      "D": ["별도의 AWS 계정"]
     }
   },
   "829": {
@@ -857,7 +857,7 @@
     "key": "Docker 프런트 + 주문이 인쇄 설비 처리량을 넘음 + 한 건 '최대 200KB' + '잃지 않고 쌓아 두었다가' + 서버 관리 최소 → SQS + Lambda + Fargate ECS",
     "marks": {
       "stem": ["잃지 않고 쌓아 두었다가", "최대 200KB", "서버 관리는 최소화"],
-      "A": ["프런트엔드는 Amazon EC2"],
+      "A": ["Amazon SNS", "주문 처리용 AWS Lambda@Edge 함수"],
       "B": ["Amazon SQS 대기열에 들어오는 주문을 쌓고", "AWS Fargate 시작 유형의 Amazon ECS"],
       "C": ["Amazon SNS로 들어오는 주문을 받고"],
       "D": ["주문 처리용 AWS Lambda@Edge 함수"]
@@ -882,7 +882,7 @@
       "A": ["EC2 인스턴스 크기를 키웁니다"],
       "B": ["대기열이 비면 EC2 인스턴스를 끄는"],
       "C": ["Systems Manager Run Command"],
-      "D": ["AWS Lambda 함수로 옮기고", "이벤트 소스로 연결"]
+      "D": ["AWS Lambda 함수", "이벤트 소스"]
     }
   },
   "831": {
@@ -948,7 +948,7 @@
       "A": ["Amazon SNS 토픽으로 주문을 받고"],
       "B": ["Amazon SQS 표준 큐"],
       "C": ["Amazon SQS FIFO 큐"],
-      "D": ["AWS Batch 작업으로"]
+      "D": ["AWS Batch 작업"]
     }
   },
   "834": {
@@ -1011,9 +1011,9 @@
     "key": "Glue 작업 여러 개를 '정해진 순서대로' + 어느 단계에서 실패했는지 화면에서 흐름으로 + '로우코드' → EventBridge → Step Functions 워크플로",
     "marks": {
       "stem": ["정해진 순서대로", "화면에서 흐름으로", "로우코드"],
-      "A": ["cron 작업과 스크립트로"],
-      "B": ["Lambda 함수 여러 개와 Glue 작업을"],
-      "C": ["AWS Step Functions 워크플로"],
+      "A": ["cron 작업과 스크립트"],
+      "B": ["Lambda 함수 여러 개와 Glue 작업"],
+      "C": ["AWS Step Functions 워크플"],
       "D": ["Python 스크립트를 담은 Amazon ECS 태스크"]
     }
   },
@@ -1122,8 +1122,8 @@
     "marks": {
       "stem": ["영역(zonal) NAT 게이트웨이만", "가용 영역 하나에 장애가 나도"],
       "A": ["NAT 게이트웨이를 하나 만들고"],
-      "B": ["가용 영역마다 퍼블릭 서브넷에"],
-      "C": ["NAT 인스턴스로 구성"],
+      "B": ["가용 영역마다 퍼블릭 서브넷"],
+      "C": ["NAT 인스턴스"],
       "D": ["Network Load Balancer(NLB)"]
     }
   },
@@ -1145,7 +1145,7 @@
       "stem": ["퍼블릭 인터넷을 거치지 않고", "300개 이상", "연결 관리 부담이 최소"],
       "A": ["Direct Connect 게이트웨이", "AWS Transit Gateway"],
       "B": ["AWS Site-to-Site VPN 연결 여러 개"],
-      "C": ["VPC 피어링으로 구성"],
+      "C": ["VPC 피어링"],
       "D": ["Site-to-Site VPN 연결로 데이터 센터"]
     }
   },
@@ -1188,7 +1188,7 @@
     "marks": {
       "stem": ["응답하지 않으면", "자동으로 안내 페이지로", "사람이 개입하지 않아야"],
       "A": ["값을 ALB로 지정하고, Route 53 상태 확인"],
-      "B": ["AWS Lambda 함수를 만듭니다"],
+      "B": ["AWS Lambda 함수"],
       "C": ["상태 확인은 연결하지 않으며"],
       "D": ["가중치 기반 라우팅 정책"],
       "E": ["보조 레코드를 만들고, 값을 정적 웹 사이트로"]
@@ -1256,7 +1256,7 @@
     "marks": {
       "stem": ["CIDR 블록이 겹칩니다", "결제 API 하나만", "퍼블릭 인터넷을 거치면 안 되고"],
       "A": ["AWS Site-to-Site VPN 연결"],
-      "B": ["AWS Transit Gateway를 만들고"],
+      "B": ["AWS Transit Gateway"],
       "C": ["AWS PrivateLink 엔드포인트 서비스", "인터페이스 VPC 엔드포인트"],
       "D": ["게이트웨이 VPC 엔드포인트"]
     }
@@ -1277,7 +1277,7 @@
     "key": "사내 → 세 계정 S3로 '사설 경로로만' + 네트워크 전용 계정 + '아직 AWS와의 전용 회선은 없습니다' → 프라이빗 VIF Direct Connect + S3 인터페이스 엔드포인트",
     "marks": {
       "stem": ["사설 경로로만", "아직 AWS와의 전용 회선은 없습니다", "네트워크 전용 계정"],
-      "A": ["VPC 피어링으로 연결"],
+      "A": ["VPC 피어링"],
       "B": ["프라이빗 가상 인터페이스(VIF)"],
       "C": ["Amazon S3 게이트웨이 엔드포인트"],
       "D": ["Amazon S3 인터페이스 엔드포인트"],
@@ -1300,7 +1300,7 @@
     "key": "공장 6곳 → VPC 4개 + 공장·VPC가 '더 늘어날 예정' + '한 곳에서 관리' + 관리 최소 → Transit Gateway + VPC 연결 + 공장별 Site-to-Site VPN",
     "marks": {
       "stem": ["더 늘어날 예정", "한 곳에서 관리", "관리 부담을 최소화"],
-      "A": ["AWS Transit Gateway를 만들고"],
+      "A": ["AWS Transit Gateway"],
       "B": ["VPC끼리 VPC 피어링을 모두 맺고"],
       "C": ["EC2 인스턴스에 VPN 소프트웨어"],
       "D": ["중앙 VPC와 나머지 VPC를 VPC 피어링"]
@@ -1413,7 +1413,7 @@
     "marks": {
       "stem": ["데이터 센터에 그대로", "SQL 삽입이나 크로스 사이트 스크립팅", "새로 관리할 서버는 두지 않으려고"],
       "A": ["AWS WAF 규칙을 EC2 인스턴스에 직접 연결"],
-      "B": ["REST API와 S3 버킷에 연결"],
+      "B": ["REST API와 S3 버킷"],
       "C": ["AWS Network Firewall"],
       "D": ["오리진이 두 개인 Amazon CloudFront 배포", "URL 경로 패턴"]
     }
@@ -1434,9 +1434,9 @@
     "key": "서버 처리 없는 'HTML 페이지와 사진만' + EC2 4대 + ALB → 방문자 증가에도 '호스팅 비용을 최소화' → S3 + CloudFront",
     "marks": {
       "stem": ["HTML 페이지와 사진만", "호스팅 비용을 최소화"],
-      "A": ["기존 ALB가 Amplify 사이트로"],
+      "A": ["기존 ALB가 Amplify 사이트"],
       "B": ["Amazon ElastiCache 클러스터"],
-      "C": ["Amazon S3 버킷으로 옮기고", "Amazon CloudFront 배포"],
+      "C": ["Amazon S3 버킷", "Amazon CloudFront 배포"],
       "D": ["기존 EC2 인스턴스가 사이트를 캐싱"]
     }
   }

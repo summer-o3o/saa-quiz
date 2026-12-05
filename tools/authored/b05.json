@@ -40,7 +40,7 @@
     "marks": {
       "stem": ["캐시 VPC", "앱 VPC", "가장 비용 효율적"],
       "A": ["ElastiCache 클러스터의 보안 그룹"],
-      "B": ["전송 VPC를 생성"],
+      "B": ["전송 VPC"],
       "C": ["피어링 연결의 보안 그룹"],
       "D": ["Transit VPC의 보안 그룹"]
     }
@@ -154,8 +154,8 @@
     "key": "거의 실시간 분석 + 암호화 + 'Apache Parquet' 중앙 저장 + 최소 운영 → Firehose → S3 + Kinesis Data Analytics",
     "marks": {
       "stem": ["거의 실시간으로 데이터 사용량을 분석", "Apache Parquet", "최소한의 운영 오버헤드"],
-      "A": ["Amazon Kinesis 데이터 스트림", "AWS Lambda 함수를 호출"],
-      "B": ["Amazon EMR 클러스터", "AWS Lambda 함수를 호출"],
+      "A": ["Amazon Kinesis 데이터 스트림", "AWS Lambda 함수"],
+      "B": ["Amazon EMR 클러스터", "AWS Lambda 함수"],
       "C": ["Amazon EMR 클러스터"],
       "D": ["Kinesis Data Firehose", "Kinesis Data Analytics"]
     }
@@ -179,7 +179,7 @@
       "stem": ["긴 지연과 중단", "아키텍처의 변경을 최소화"],
       "A": ["Amazon ElastiCache"],
       "B": ["RDS 프록시"],
-      "C": ["AWS Lambda로 마이그레이션"],
+      "C": ["AWS Lambda"],
       "D": ["Amazon DynamoDB로 데이터베이스"]
     }
   },
@@ -201,8 +201,8 @@
       "stem": ["읽기 전용 SQL 쿼리", "최소한의 변경"],
       "A": ["Amazon DynamoDB로 내보내고"],
       "B": ["Amazon ElastiCache에 데이터를 로드"],
-      "C": ["읽기 복제본을 생성"],
-      "D": ["Amazon Redshift 클러스터로 복사"]
+      "C": ["읽기 복제본"],
+      "D": ["Amazon Redshift 클러스터"]
     }
   },
   "270": {
@@ -246,8 +246,8 @@
     "key": "매일 오전 1 시 시작 + '최대 용량은 매일 밤 동일' → 예약된 조정",
     "marks": {
       "stem": ["최대 용량은 매일 밤 동일", "오전 1 시에 시작"],
-      "A": ["최소 용량을 늘립니다"],
-      "B": ["최대 용량을 늘립니다"],
+      "A": ["최소 용량"],
+      "B": ["최대 용량"],
       "C": ["예약된 확장"],
       "D": ["더 많은 EC2 인스턴스를 추가하도록 조정 정책"]
     }
@@ -313,7 +313,7 @@
     "marks": {
       "stem": ["4시간 미만", "가능한 한 적은 AWS 리소스", "운영상 가장 효율적"],
       "A": ["AWS Lambda 및 사용자 지정 스크립트"],
-      "B": ["AWS CloudFormation을 사용하여"],
+      "B": ["AWS CloudFormation"],
       "C": ["보조 리전의 EC2 인스턴스를 항상 활성 상태로"],
       "D": ["보조 가용 영역의 EC2 인스턴스를 항상 활성 상태로"]
     }
@@ -337,7 +337,7 @@
       "stem": ["하루가 시작되면", "비용을 최소화"],
       "A": ["원하는 수용 인원을 20 명으로 설정하는 예약 작업"],
       "B": ["단계 조정 작업"],
-      "C": ["대상 추적 작업", "휴지 기간을 줄입니다"],
+      "C": ["대상 추적 작업", "휴지 기간"],
       "D": ["최소 및 최대 수용 인원을 20 명으로"]
     }
   },
@@ -358,7 +358,7 @@
     "marks": {
       "stem": ["Oracle 관련 PL/SQL", "스토리지가 부족", "예측할 수 없는 속도"],
       "A": ["스토리지 Auto Scaling"],
-      "B": ["Amazon Aurora로 마이그레이션"],
+      "B": ["Amazon Aurora"],
       "C": ["경보를 구성"],
       "D": ["평균 CPU를 조정 지표로"],
       "E": ["평균 여유 메모리"]
@@ -383,7 +383,7 @@
       "A": ["파일용 AWS Storage Gateway"],
       "B": ["볼륨에 AWS Storage Gateway"],
       "C": ["Amazon EFS를 사용하여 비디오 콘텐츠를 저장"],
-      "D": ["Amazon S3를 사용합니다", "임시로 이동"]
+      "D": ["Amazon S3", "임시로 이동"]
     }
   },
   "278": {
@@ -428,7 +428,7 @@
       "A": ["AWS Backup 계획", "콜드 스토리지로 전환"],
       "B": ["Glacier Flexible Retrieval로 전환"],
       "C": ["스크립트를 개발"],
-      "D": ["AWS CLI를 사용하여"]
+      "D": ["AWS CLI"]
     }
   },
   "280": {
@@ -469,8 +469,8 @@
     "key": "'1초 미만의 복구 지점 목표(RPO)' → RDS 다중 AZ(동기 복제)",
     "marks": {
       "stem": ["1초 미만의 복구 지점 목표(RPO)"],
-      "A": ["다중 AZ 배포를 활성화"],
-      "B": ["Auto Scaling을 활성화"],
+      "A": ["다중 AZ 배포"],
+      "B": ["Auto Scaling"],
       "C": ["여러 읽기 전용 복제본"],
       "D": ["변경 데이터 캡처(CDC) 작업"]
     }
@@ -516,7 +516,7 @@
     "key": "Linux NFS + Windows SMB를 한 파일 시스템으로 + '코드를 변경하지 않고' → EC2 + FSx for NetApp ONTAP",
     "marks": {
       "stem": ["NFS 공유", "SMB 파일 시스템", "코드를 변경하지 않고"],
-      "A": ["AWS Lambda로 마이그레이션"],
+      "A": ["AWS Lambda"],
       "B": ["Amazon FSx 파일 게이트웨이"],
       "C": ["Amazon SQS"],
       "D": ["NetApp ONTAP용 Amazon FSx"]
@@ -561,7 +561,7 @@
     "marks": {
       "stem": ["동적 서버 측 구성 요소", "매월 100회 미만"],
       "A": ["Amazon ECS"],
-      "B": ["AWS Lambda 백엔드로"],
+      "B": ["AWS Lambda 백엔드"],
       "C": ["Amazon Lightsail"],
       "D": ["t2.micro Amazon EC2 인스턴스"]
     }
@@ -651,7 +651,7 @@
     "key": "Lambda의 S3 읽기 액세스 + '가장 안전한' → Lambda 실행 역할에 그 버킷 읽기 정책만",
     "marks": {
       "stem": ["읽기 액세스 권한", "가장 안전한"],
-      "A": ["S3 버킷 정책을 적용"],
+      "A": ["S3 버킷 정책"],
       "B": ["Lambda 함수에 IAM 역할을 적용", "S3 버킷에 대한 읽기 액세스 권한"],
       "C": ["액세스 키와 비밀 키를 내장"],
       "D": ["모든 S3 버킷에 대한 읽기 액세스"]
@@ -962,7 +962,7 @@
       "A": ["Amazon CloudFront"],
       "B": ["AWS DataSync"],
       "C": ["Amazon Elastic Transcoder"],
-      "D": ["로컬 영역에"],
+      "D": ["로컬 영역"],
       "E": ["Auto Scaling 그룹을 배포하여 비디오 파일"]
     }
   },
@@ -983,7 +983,7 @@
     "marks": {
       "stem": ["Fargate 시작 유형", "활용도가 감소할 때 비용을 절감"],
       "A": ["이전 트래픽 패턴을 기반으로 특정 기간에 조정"],
-      "B": ["AWS Lambda 함수를 사용하여"],
+      "B": ["AWS Lambda 함수"],
       "C": ["간단한 조정 정책과 함께"],
       "D": ["AWS Application Auto Scaling"]
     }
@@ -1162,7 +1162,7 @@
     "marks": {
       "stem": ["견적 유형별로 구분", "분실해서는 안 됩니다", "유지 보수를 최소화"],
       "A": ["Kinesis Client Library(KCL)"],
-      "B": ["각 견적 유형에 대해 AWS Lambda"],
+      "B": ["Amazon SNS"],
       "C": ["SNS 메시지 필터링", "Amazon SQS", "대기열을 구독"],
       "D": ["OpenSearch Service 클러스터"]
     }
@@ -1183,10 +1183,10 @@
     "key": "'EC2 인스턴스 구성 및 데이터'를 야간 백업 + '다른 AWS 리전에서 복구' + 운영 효율 → AWS Backup 계획(EC2 리소스) + 리전 간 복사",
     "marks": {
       "stem": ["EC2 인스턴스 구성 및 데이터", "다른 AWS 리전에서 복구", "운영상 가장 효율적"],
-      "A": ["AWS Lambda 함수를 작성"],
+      "A": ["AWS Lambda 함수"],
       "B": ["EC2 인스턴스를 리소스로 추가"],
       "C": ["EBS 볼륨을 리소스로 추가"],
-      "D": ["다른 가용 영역에 복사"]
+      "D": ["다른 가용 영역"]
     }
   },
   "313": {
@@ -1274,7 +1274,7 @@
       "stem": ["운영 비용을 절감", "점점 더 많은 수의 메시지"],
       "A": ["EC2 인스턴스의 크기를 늘리십시오"],
       "B": ["EC2 인스턴스를 끕니다"],
-      "C": ["AWS Lambda 함수로 마이그레이션"],
+      "C": ["AWS Lambda 함수"],
       "D": ["Systems Manager Run Command"]
     }
   },
@@ -1368,7 +1368,7 @@
       "A": ["Kinesis Data Streams", "Kinesis Data Analytics"],
       "B": ["Amazon Redshift를 대상으로"],
       "C": ["EC2 인스턴스 스토어"],
-      "D": ["Redis 채널을 구독"]
+      "D": ["Redis 채널"]
     }
   },
   "321": {
@@ -1411,7 +1411,7 @@
     "marks": {
       "stem": ["최대 60초", "더 빠른 응답 시간", "비동기식으로 전달"],
       "A": ["사용자 지정 AWS Lambda 함수"],
-      "B": ["AWS Step Functions 워크플로"],
+      "B": ["AWS Step Functions 워크플"],
       "C": ["Amazon SQS", "메시지 대기열"],
       "D": ["푸시 알림"]
     }
@@ -1432,9 +1432,9 @@
     "key": "배지 판독기 HTTPS 메시지 + '가용성이 높아야' + 분석 결과 → API Gateway + Lambda + DynamoDB",
     "marks": {
       "stem": ["HTTPS를 통해 메시지", "가용성이 높아야"],
-      "A": ["EC2 인스턴스를 시작하여"],
+      "A": ["EC2 인스턴스"],
       "B": ["API Gateway에서 HTTPS 엔드포인트"],
-      "C": ["Amazon Route 53을 사용하여"],
+      "C": ["Amazon Route 53"],
       "D": ["Site-to-Site VPN 연결"]
     }
   },

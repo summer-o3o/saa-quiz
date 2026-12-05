@@ -18,7 +18,7 @@
     "marks": {
       "stem": ["거의 액세스되지 않지만 즉시 사용", "미사용 이미지를 암호화", "우발적인 삭제로부터 보호"],
       "A": ["Amazon S3 Glacier 볼트"],
-      "B": ["S3 Standard-IA", "스토리지 클래스", "MFA 삭제를 활성화"],
+      "B": ["S3 Standard-IA", "스토리지 클래스", "MFA 삭제"],
       "C": ["FSx for Windows File Server"],
       "D": ["Amazon EFS", "파일 공유"]
     }
@@ -42,9 +42,9 @@
     "key": "페타바이트 S3 CSV에 Athena 일회성 쿼리 실패하거나 오래 걸림 + '특정 지역의 특정 날짜' 조회 → 날짜·지역 파티션 + Glue로 Parquet 변환",
     "marks": {
       "stem": ["특정 지역의 특정 날짜", "쿼리 성능과 안정성을 개선"],
-      "A": ["128MB 미만으로 줄입니다"],
+      "A": ["128MB 미만"],
       "B": ["날짜 및 지역별로 데이터를 분할"],
-      "C": ["큰 단일 객체로 저장"],
+      "C": ["큰 단일 객체"],
       "D": ["Amazon Kinesis Data Analytics"],
       "E": ["Apache Parquet 형식으로 변환"]
     }
@@ -88,9 +88,9 @@
     "marks": {
       "stem": ["다양한 읽기 및 쓰기 횟수", "감사 기록을 7일 동안 보관", "5시간 미만"],
       "A": ["Amazon DynamoDB Streams"],
-      "B": ["Amazon Redshift를 사용"],
+      "B": ["Amazon Redshift"],
       "C": ["5시간마다 데이터베이스 스냅샷"],
-      "D": ["Amazon Aurora MySQL을 사용", "데이터베이스 감사 매개변수"]
+      "D": ["Amazon Aurora MySQL", "데이터베이스 감사 매개변수"]
     }
   },
   "720": {
@@ -132,8 +132,8 @@
     "marks": {
       "stem": ["연결을 자주 열고 닫으므로", "코드 변경 없이"],
       "A": ["옵션 그룹에서 최대 연결 수를 늘리십시오"],
-      "B": ["인스턴스 크기를 늘립니다"],
-      "C": ["Amazon RDS 프록시를 배포"],
+      "B": ["인스턴스 크기"],
+      "C": ["Amazon RDS 프록시"],
       "D": ["예약 인스턴스를 구입"]
     }
   },

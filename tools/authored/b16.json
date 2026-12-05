@@ -82,7 +82,7 @@
     "key": "40개 계정 CUR을 S3로 → 분석 계정 복제 + 경영진용 '날마다 데이터 전송 비용' '맞춤형 대시보드' → Athena로 CUR 조회 + QuickSight 대시보드",
     "marks": {
       "stem": ["날마다 데이터 전송 비용", "맞춤형 대시보드"],
-      "A": ["Amazon CloudWatch 대시보드", "AWS DataSync로"],
+      "A": ["Amazon CloudWatch 대시보드", "AWS DataSync"],
       "B": ["AWS DataSync로 보고서를 조회"],
       "C": ["Amazon QuickSight 대시보드", "Amazon Athena로 보고서를 조회"],
       "D": ["Amazon CloudWatch 대시보드", "Amazon Athena로 보고서를 조회"]

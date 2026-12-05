@@ -16,10 +16,10 @@
     "key": "ALB+ASG 뉴스 '동적 콘텐츠' + 전 세계 독자 지연 + '아키텍처를 크게 바꾸지 않고' 비용 최적화 → 기존 ALB 오리진 CloudFront",
     "marks": {
       "stem": ["동적 콘텐츠", "아키텍처를 크게 바꾸지 않고", "전 세계 독자"],
-      "A": ["Amazon CloudFront 배포를 만듭니다"],
+      "A": ["Amazon CloudFront 배포"],
       "B": ["Amazon Route 53 지리적 위치 라우팅"],
       "C": ["정적 웹 사이트 호스팅을 켭니다"],
-      "D": ["AWS Direct Connect로"]
+      "D": ["AWS Direct Connect"]
     }
   },
   "857": {
@@ -38,11 +38,11 @@
     "key": "프라이빗 VPC 앱(ClaimApp SG)이 S3·Secrets Manager 사용 + '퍼블릭 IP 주소로 통신하면 안 됩니다' → 두 서비스 인터페이스 엔드포인트 + ClaimApp SG 자기 참조 HTTPS 인바운드",
     "marks": {
       "stem": ["퍼블릭 IP 주소로 통신하면 안 됩니다", "AWS Secrets Manager", "ClaimApp이라는 보안 그룹"],
-      "A": ["인터페이스 VPC 엔드포인트를 만듭니다"],
-      "B": ["게이트웨이 VPC 엔드포인트를 만듭니다"],
+      "A": ["인터페이스 VPC 엔드포인트"],
+      "B": ["게이트웨이 VPC 엔드포인트"],
       "C": ["자기 참조 인바운드 규칙"],
       "D": ["라우팅 테이블에 인터페이스 VPC 엔드포인트를 대상으로"],
-      "E": ["게이트웨이 VPC 엔드포인트에 연결"]
+      "E": ["게이트웨이 VPC 엔드포인트"]
     }
   },
   "858": {
@@ -62,7 +62,7 @@
     "marks": {
       "stem": ["퍼블릭 IP 주소를 쓰지 않아야", "이 VPC를 거친 요청만"],
       "A": ["SSE-SQS"],
-      "B": ["AWS STS로"],
+      "B": ["AWS STS"],
       "C": ["VPC 흐름 로그를 켜서"],
       "D": ["인터페이스 VPC 엔드포인트", "거부하는 대기열 정책"]
     }
@@ -151,7 +151,7 @@
       "stem": ["리전 전체가 멈춰도", "사람이 개입하지 않고"],
       "A": ["가용 영역마다 Amazon Route 53 지연 시간"],
       "B": ["단순 라우팅 레코드"],
-      "C": ["두 리전에 배포하고"],
+      "C": ["두 리전"],
       "D": ["같은 리전의 여러 가용 영역"]
     }
   },
@@ -220,7 +220,7 @@
       "stem": ["IPv4 CIDR 블록만", "인터넷에서 이 인스턴스로 연결을 시작할 수는 없어야"],
       "A": ["프라이빗 서브넷 중 하나에 NAT 게이트웨이"],
       "B": ["송신 전용 인터넷 게이트웨이"],
-      "C": ["NAT 인스턴스를 만들고"],
+      "C": ["NAT 인스턴스"],
       "D": ["퍼블릭 서브넷 중 하나에 NAT 게이트웨이"]
     }
   },
@@ -241,9 +241,9 @@
     "marks": {
       "stem": ["IPv4로 접속", "진입점 하나", "인터넷에서 직접 접속할 수 없어야"],
       "A": ["Network Load Balancer와 NAT"],
-      "B": ["송신 전용 인터넷 게이트웨이와"],
-      "C": ["ECS 작업도 퍼블릭 서브넷에"],
-      "D": ["송신 전용 인터넷 게이트웨이와", "ECS 작업도 퍼블릭 서브넷에"]
+      "B": ["송신 전용 인터넷 게이트웨이"],
+      "C": ["ECS 작업도 퍼블릭 서브넷"],
+      "D": ["송신 전용 인터넷 게이트웨이", "ECS 작업도 퍼블릭 서브넷"]
     }
   },
   "867": {
@@ -396,10 +396,10 @@
     "key": "S3 데이터 레이크 테이블 600→수천 개 + 30개 부서가 볼 테이블과 열이 다릅니다(주민등록번호 열 숨김) + '권한 관리 부담이 커지지 않아야' → 부서별 IAM 역할 + Lake Formation LF-TBAC",
     "marks": {
       "stem": ["볼 수 있는 테이블과 열이 다릅니다", "곧 수천 개", "권한 관리 부담이 커지지 않아야"],
-      "A": ["Amazon EMR 클러스터를 만들고"],
+      "A": ["Amazon EMR 클러스터"],
       "B": ["태그 기반 액세스 제어(LF-TBAC)"],
       "C": ["테이블과 열마다 이름을 지정해"],
-      "D": ["Amazon Redshift 클러스터를 만들고"]
+      "D": ["Amazon Redshift 클러스터"]
     }
   },
   "874": {
@@ -445,7 +445,7 @@
       "A": ["OpenSearch Service에 넣습니다", "OpenSearch Dashboards"],
       "B": ["Amazon EC2 인스턴스로 데이터를 받아"],
       "C": ["Amazon EMR로 데이터를 받아"],
-      "D": ["Amazon DynamoDB에 저장", "Amazon CloudWatch 대시보드로 검색"]
+      "D": ["Amazon DynamoDB", "Amazon CloudWatch 대시보드로 검색"]
     }
   },
   "876": {
@@ -486,9 +486,9 @@
     "key": "EMR 클러스터 하나를 세 팀이 공유 + 팀별로 '자기 팀에 필요한 AWS 리소스에만' + '서비스(IMDS)에는 접근하지 못하게' → EMR 런타임 역할",
     "marks": {
       "stem": ["자기 팀에 필요한 AWS 리소스에만", "서비스(IMDS)에는 접근하지 못하게"],
-      "A": ["EC2 인스턴스 프로파일을 만들고"],
+      "A": ["EC2 인스턴스 프로파일"],
       "B": ["EMR 런타임 역할"],
-      "C": ["인터페이스 VPC 엔드포인트를 만들고"],
+      "C": ["인터페이스 VPC 엔드포인트"],
       "D": ["EnableApplicationScopedIAMRole"]
     }
   },
@@ -509,9 +509,9 @@
     "marks": {
       "stem": ["화자별로 구분한 대본", "SQL로 조회", "데이터 웨어하우스를 따로 운영하고 싶지 않습니다"],
       "A": ["Amazon Transcribe의 화자 구분 기능", "Amazon Athena"],
-      "B": ["Amazon Translate로"],
+      "B": ["Amazon Translate"],
       "C": ["직접 학습한 머신 러닝(ML) 모델"],
-      "D": ["Amazon Textract로"]
+      "D": ["Amazon Textract"]
     }
   },
   "879": {
@@ -575,10 +575,10 @@
     "key": "EBS 미암호화 볼륨을 '자동으로 찾아내고' '조치까지 자동으로' + 관리 최소 → Config 관리형 규칙 + SSM Automation 자동 수정",
     "marks": {
       "stem": ["자동으로 찾아내고", "조치까지 자동으로"],
-      "A": ["Amazon Macie로"],
+      "A": ["Amazon Macie"],
       "B": ["직접 작성한 AWS Lambda 함수"],
       "C": ["AWS Config 관리형 규칙", "자동 수정 작업"],
-      "D": ["Amazon Inspector로"]
+      "D": ["Amazon Inspector"]
     }
   },
   "882": {
@@ -600,7 +600,7 @@
       "A": ["속도 기반 규칙"],
       "B": ["AWS Shield를 사용해 IP 차단 규칙"],
       "C": ["VPC 네트워크 ACL에 거부 규칙"],
-      "D": ["최대 용량을 늘립니다"]
+      "D": ["최대 용량"]
     }
   },
   "883": {
@@ -621,7 +621,7 @@
       "stem": ["관리자 권한을 가진 사용자도", "부서와 계정이 늘어나도"],
       "A": ["AWS Systems Manager 문서"],
       "B": ["서비스 제어 정책(SCP)을 각 OU에 연결"],
-      "C": ["AWS CloudFormation으로"],
+      "C": ["AWS CloudFormation"],
       "D": ["AWS Service Catalog에 제품 목록"]
     }
   },
@@ -665,7 +665,7 @@
       "stem": ["승인한 AMI와 인스턴스 구성으로만", "EC2 인스턴스를 직접 만들거나", "기다리지 않고"],
       "A": ["EC2 Image Builder"],
       "B": ["개발자에게 이 AMI만 쓰라고 안내"],
-      "C": ["AWS Config 규칙을 만들고"],
+      "C": ["AWS Config 규칙"],
       "D": ["AWS Service Catalog 제품", "시작 제약"]
     }
   },
@@ -685,10 +685,10 @@
     "key": "수백 EC2 소프트웨어의 알려진 취약점을 계속 검사 + 정해진 유지 관리 시간에 패치를 자동으로 + 패치 상태 보고서 → Amazon Inspector + SSM Patch Manager",
     "marks": {
       "stem": ["알려진 취약점을 계속 검사", "유지 관리 시간에 패치를 자동으로", "패치 적용 상태를 보고서로"],
-      "A": ["Amazon Inspector를 활성화", "Patch Manager"],
-      "B": ["Amazon Macie로"],
-      "C": ["Amazon GuardDuty로"],
-      "D": ["Amazon Detective로"]
+      "A": ["Amazon Inspector", "Patch Manager"],
+      "B": ["Amazon Macie"],
+      "C": ["Amazon GuardDuty"],
+      "D": ["Amazon Detective"]
     }
   },
   "887": {
@@ -709,7 +709,7 @@
       "stem": ["배스천 호스트를 두지 않고", "인바운드 22번 포트를 열지 않으며", "인터넷으로 나가는 경로가 전혀 없는"],
       "A": ["AmazonSSMManagedInstanceCore"],
       "B": ["퍼블릭 서브넷에 배스천 호스트"],
-      "C": ["EC2 인스턴스의 IAM 역할에 연결"],
+      "C": ["EC2 인스턴스의 IAM 역할"],
       "D": ["게이트웨이 VPC 엔드포인트"],
       "E": ["(ssm, ssmmessages)"]
     }
@@ -864,8 +864,8 @@
     "marks": {
       "stem": ["운영 계정에는 이 제한이 걸리면 안 됩니다", "EC2 시작을 모두 허용하더라도"],
       "A": ["개발·테스트 멤버 계정 네 개에 각각 연결"],
-      "B": ["조직의 루트에 연결"],
-      "C": ["조직의 관리 계정에 연결"],
+      "B": ["조직의 루트"],
+      "C": ["조직의 관리 계정"],
       "D": ["운영 계정용 OU를 만들어 SCP를 연결"],
       "E": ["개발·테스트 계정용 OU를 만들어 SCP를 연결"]
     }
@@ -888,8 +888,8 @@
       "stem": ["AD 그룹 단위로 중앙에서", "별도의 디렉터리를 새로 만들어 운영하고 싶지 않습니다"],
       "A": ["Managed Microsoft AD를 새로 만들고"],
       "B": ["AD Connector", "Identity Center의 자격 증명 소스"],
-      "C": ["개발자마다 IAM 사용자를 만들고"],
-      "D": ["사용자 지정 스크립트로"]
+      "C": ["개발자마다 IAM 사용자"],
+      "D": ["사용자 지정 스크립트"]
     }
   },
   "896": {
@@ -911,7 +911,7 @@
       "A": ["AWS Config 규칙과 AWS Lambda 함수"],
       "B": ["AWS Firewall Manager", "사용 감사 정책"],
       "C": ["AWS Network Firewall로 정책을 만들어"],
-      "D": ["AWS Network Firewall을 배포"]
+      "D": ["AWS Network Firewall"]
     }
   },
   "897": {
@@ -953,9 +953,9 @@
     "marks": {
       "stem": ["한곳에서 관리", "자동 보안 통제(가드레일)"],
       "A": ["AWS Organizations로 계정을 만듭니다"],
-      "B": ["서비스 계정마다 VPC를 만들고"],
+      "B": ["서비스 계정마다 VPC"],
       "C": ["AWS Control Tower로 계정을 만듭니다"],
-      "D": ["AWS Organizations로 계정을 만듭니다", "서비스 계정마다 VPC를 만들고"]
+      "D": ["AWS Organizations로 계정을 만듭니다", "서비스 계정마다 VPC"]
     }
   },
   "899": {
@@ -998,7 +998,7 @@
       "stem": ["승인한 보안 패치만", "매주 일요일 새벽 2시~4시에 자동으로", "S3 읽기 권한은 그대로 유지"],
       "A": ["인스턴스 프로파일의 기존 역할을 새 역할로 교체"],
       "B": ["액세스 키를 각 인스턴스에 저장"],
-      "C": ["EC2 Image Builder로"],
+      "C": ["EC2 Image Builder"],
       "D": ["AmazonSSMManagedInstanceCore", "패치 기준선"]
     }
   },
@@ -1107,7 +1107,7 @@
     "key": "코드에 DB 비밀번호 하드코딩 + '코드 수정을 최소화' + 비밀번호 정해진 주기로 자동으로 변경 → Secrets Manager + 교체 Lambda",
     "marks": {
       "stem": ["코드 수정을 최소화", "정해진 주기로 자동으로 바뀌어야"],
-      "A": ["AWS Secrets Manager에 저장", "Secrets Manager 교체를 켜서"],
+      "A": ["AWS Secrets Manager", "Secrets Manager 교체를 켜서"],
       "B": ["Parameter Store"],
       "C": ["자격 증명을 AWS KMS에 저장"],
       "D": ["암호화된 로컬 저장소"]
@@ -1174,7 +1174,7 @@
     "marks": {
       "stem": ["로그인 보안을 강화", "지금처럼 콘솔로 일할 수", "운영 부담이 늘어나면 안 됩니다"],
       "A": ["콘솔 접근을 막고"],
-      "B": ["AWS IAM Identity Center를 켜고", "다단계 인증(MFA)을 요구"],
+      "B": ["AWS IAM Identity Center", "다단계 인증(MFA)을 요구"],
       "C": ["루트 사용자를 비활성화"],
       "D": ["승인된 IP 주소에서만"]
     }
@@ -1197,8 +1197,8 @@
       "stem": ["한곳에서 적용하는 거버넌스", "서비스와 리전을 제한", "루트 사용자는 다중 인증(MFA)"],
       "A": ["AWS Control Tower", "서비스 제어 정책(SCP)"],
       "B": ["AWS 관리형 접두사 목록"],
-      "C": ["AWS Systems Manager로"],
-      "D": ["계정마다 권한 경계를 설정"]
+      "C": ["AWS Systems Manager"],
+      "D": ["계정마다 권한 경계"]
     }
   },
   "910": {
@@ -1219,7 +1219,7 @@
       "stem": ["애플리케이션 계층(레이어 7) DDoS", "규칙을 직접 만들고 고칠 인력이 없어서"],
       "A": ["AWS Shield Standard"],
       "B": ["사용자 지정 규칙을 직접 작성"],
-      "C": ["Amazon CloudFront 배포를 만들고"],
+      "C": ["Amazon CloudFront 배포"],
       "D": ["Anti-DDoS 규칙 그룹"]
     }
   },
@@ -1239,10 +1239,10 @@
     "key": "EC2 앱 → RDS PostgreSQL 인증 + '장기 자격 증명을 어디에도 저장하면 안 됩니다' → EC2 IAM 역할 + RDS 인증 토큰(IAM DB 인증)",
     "marks": {
       "stem": ["장기 자격 증명을 어디에도 저장하면 안 됩니다", "안전하게 인증"],
-      "A": ["AWS Secrets Manager에 저장"],
-      "B": ["IAM 역할을 연결", "RDS 인증 토큰"],
-      "C": ["EC2 인스턴스의 환경 변수에 저장"],
-      "D": ["고정 비밀번호로"]
+      "A": ["AWS Secrets Manager"],
+      "B": ["IAM 역할", "RDS 인증 토큰"],
+      "C": ["EC2 인스턴스의 환경 변수"],
+      "D": ["고정 비밀번호"]
     }
   },
   "912": {
@@ -1284,9 +1284,9 @@
     "marks": {
       "stem": ["저장 시 암호화", "키 관리 인프라를 직접 만들지 않고", "새로 구축"],
       "A": ["Certificate Manager(ACM)로 인증서"],
-      "B": ["Amazon EBS 암호화를 켜고", "Amazon RDS 암호화"],
-      "C": ["AWS CloudHSM 클러스터를 배포"],
-      "D": ["SSL/TLS 연결을 구성"]
+      "B": ["Amazon EBS 암호화", "Amazon RDS 암호화"],
+      "C": ["AWS CloudHSM 클러스터"],
+      "D": ["SSL/TLS 연결"]
     }
   },
   "914": {
@@ -1307,8 +1307,8 @@
       "stem": ["구성 항목(configuration item)으로 기록", "기존 리소스를 바꾸거나 다시 만들지 않고"],
       "A": ["CloudFormation 드리프트 감지"],
       "B": ["AWS Config를 켜고 구성 레코더를 시작"],
-      "C": ["Amazon Detective로"],
-      "D": ["AWS Audit Manager로"]
+      "C": ["Amazon Detective"],
+      "D": ["AWS Audit Manager"]
     }
   },
   "915": {
@@ -1375,7 +1375,7 @@
       "B": ["Amazon EventBridge 규칙", "AWS CloudTrail 이벤트"],
       "C": ["Application Load Balancer(ALB)"],
       "D": ["Amazon API Gateway에 프라이빗 API"],
-      "E": ["CloudFront 로깅 설정이 바뀌었는지 확인", "Amazon SNS로"]
+      "E": ["CloudFront 로깅 설정이 바뀌었는지 확인", "Amazon SNS"]
     }
   },
   "918": {
@@ -1396,7 +1396,7 @@
       "stem": ["관리형 서비스로 탐지하고 막아야", "먼저 문의하지 않아도"],
       "A": ["AWS Config 관리형 규칙"],
       "B": ["속도 기반 규칙"],
-      "C": ["AWS Shield Advanced를 구독", "사전 대응 (proactive engagement)"],
+      "C": ["AWS Shield Advanced", "사전 대응 (proactive engagement)"],
       "D": ["Amazon GuardDuty가 DDoS 공격을 탐지"]
     }
   },

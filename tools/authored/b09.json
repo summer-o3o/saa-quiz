@@ -16,7 +16,7 @@
     "key": "공유 계정 앱이 '모든 팀의 DynamoDB 테이블'을 읽기 + '가장 안전하게' → 각 계정 BU_ROLE(신뢰: APP_ROLE) + STS AssumeRole",
     "marks": {
       "stem": ["모든 팀의 DynamoDB 테이블", "가장 안전하게"],
-      "A": ["AWS Secrets Manager와 통합"],
+      "A": ["AWS Secrets Manager"],
       "B": ["프로그래밍 방식 액세스 권한이 있는 IAM 사용자"],
       "C": ["BU_ROLE", "STS AssumeRole API"],
       "D": ["AWS Certificate Manager(ACM)"]
@@ -39,7 +39,7 @@
     "key": "EKS가 '워크로드에 따라 확장 및 축소' + 최소 운영 → Metrics Server로 HPA + Cluster Autoscaler",
     "marks": {
       "stem": ["워크로드에 따라 확장 및 축소", "최소한의 운영 오버헤드"],
-      "A": ["AWS Lambda 함수를 사용하여"],
+      "A": ["AWS Lambda 함수"],
       "B": ["Kubernetes Metrics Server", "수평적 포드 자동 확장"],
       "C": ["Kubernetes Cluster Autoscaler"],
       "D": ["Amazon API Gateway"],
@@ -87,7 +87,7 @@
       "A": ["AWS Glue를 사용하고 사용자 지정 스크립트"],
       "B": ["AWS Batch를 사용하고 사용자 지정 스크립트"],
       "C": ["Amazon Athena 쿼리"],
-      "D": ["Amazon QuickSight로"]
+      "D": ["Amazon QuickSight"]
     }
   },
   "525": {
@@ -99,7 +99,7 @@
     "wrong": {
       "B": "CSV 보고서는 매번 사람이 내려받아야 해서 코드로 가져오는 방식이 아니에요.",
       "C": "예산 작업은 정책 적용 같은 동작을 할 뿐, 비용 데이터를 FTP로 보내지 않아요.",
-      "D": "예산 보고서 이메일은 대시보드에 코드로 넣는 방법이 아니에요."
+      "D": "SMTP 이메일로 예산 보고서를 받는 건 대시보드에 코드로 넣는 방법이 아니에요."
     },
     "services": ["AWS Cost Explorer"],
     "sections": [30],
@@ -108,8 +108,8 @@
       "stem": ["프로그래밍 방식으로", "향후 12개월의 비용을 예측"],
       "A": ["AWS Cost Explorer API"],
       "B": ["보고서 .csv 파일"],
-      "C": ["FTP를 통해"],
-      "D": ["SMTP를 통해"]
+      "C": ["FTP"],
+      "D": ["SMTP"]
     }
   },
   "526": {
@@ -178,7 +178,7 @@
       "A": ["S3 Glacier Flexible Retrieval"],
       "B": ["FTP 서버를 실행하는 Amazon EC2 인스턴스"],
       "C": ["Amazon EBS", "볼륨에 저장할 FTP 서버"],
-      "D": ["Amazon S3 Standard에 수신 파일을 저장", "AWS Lambda 함수를 생성"]
+      "D": ["Amazon S3 Standard에 수신 파일을 저장", "AWS Lambda 함수"]
     }
   },
   "529": {
@@ -200,9 +200,9 @@
     "key": "DB의 '민감한 데이터' + '보안을 강화' + '운영 오버헤드를 줄이려고' → RDS + 저장 데이터 암호화",
     "marks": {
       "stem": ["민감한 데이터", "보안을 강화", "운영 오버헤드를 줄이려고"],
-      "A": ["Amazon EC2로 마이그레이션"],
-      "B": ["Amazon RDS로 마이그레이션", "저장 데이터 암호화를 구성"],
-      "C": ["Amazon S3로 마이그레이션"],
+      "A": ["Amazon EC2"],
+      "B": ["Amazon RDS", "저장 데이터 암호화"],
+      "C": ["Amazon S3"],
       "D": ["Amazon CloudWatch Logs"]
     }
   },
@@ -222,10 +222,10 @@
     "key": "'TCP 및 UDP' 게임 + 여러 리전 NLB + '지연 시간을 줄여야' → NLB 앞에 Global Accelerator",
     "marks": {
       "stem": ["TCP 및 UDP", "지연 시간을 줄여야"],
-      "A": ["Amazon CloudFront 배포를 추가"],
+      "A": ["Amazon CloudFront 배포"],
       "B": ["Application Load Balancer"],
-      "C": ["AWS Global Accelerator를 추가"],
-      "D": ["Amazon API Gateway 엔드포인트를 추가"]
+      "C": ["AWS Global Accelerator"],
+      "D": ["Amazon API Gateway 엔드포인트"]
     }
   },
   "531": {
@@ -292,9 +292,9 @@
     "marks": {
       "stem": ["PII를 자동으로 감지", "보안 팀에 알려야"],
       "A": ["Amazon Macie", "Amazon SNS", "알림을 보냅니다"],
-      "B": ["Amazon GuardDuty를 사용"],
+      "B": ["Amazon GuardDuty"],
       "C": ["Amazon SQS", "알림을 보냅니다"],
-      "D": ["Amazon GuardDuty를 사용"]
+      "D": ["Amazon GuardDuty"]
     }
   },
   "534": {
@@ -336,10 +336,10 @@
     "key": "EKS 비밀을 'etcd 키-값 저장소에서 암호화' → KMS 키 + EKS KMS 비밀 암호화",
     "marks": {
       "stem": ["etcd 키-값 저장소에서 암호화"],
-      "A": ["AWS Secrets Manager를 사용하여"],
-      "B": ["Amazon EKS KMS 비밀 암호화를 활성화"],
+      "A": ["AWS Secrets Manager"],
+      "B": ["Amazon EKS KMS 비밀 암호화"],
       "C": ["Container Storage Interface"],
-      "D": ["alias/aws/ebs", "볼륨 암호화를 활성화"]
+      "D": ["alias/aws/ebs", "볼륨 암호화"]
     }
   },
   "536": {
@@ -385,7 +385,7 @@
       "stem": ["사용자 세션 상태", "갑자기 증가", "3개의 가용 영역 모두에서 고가용성"],
       "A": ["다중 AZ DB 클러스터 배포", "고가용성 Redis용 Amazon ElastiCache"],
       "B": ["고가용성 Memcached용"],
-      "C": ["Amazon DynamoDB로 마이그레이션"],
+      "C": ["Amazon DynamoDB"],
       "D": ["단일 가용 영역에서 MySQL 데이터베이스"]
     }
   },
@@ -405,7 +405,7 @@
     "key": "배포하는 국가 밖에 있는 시청자는 못 보게 → CloudFront 지리적 제한(허용 목록)",
     "marks": {
       "stem": ["국가 밖에 있는 시청자가 콘텐츠를 볼 수 없도록"],
-      "A": ["허용 목록을 사용하여", "지리적 제한"],
+      "A": ["허용 목록", "지리적 제한"],
       "B": ["서명된 URL 및 쿠키"],
       "C": ["데이터를 암호화"],
       "D": ["시간 제한 액세스 정책"]
@@ -479,7 +479,7 @@
       "B": ["Amazon ECS"],
       "C": ["Amazon Cognito 사용자 풀"],
       "D": ["Amazon Cognito 자격 증명 풀"],
-      "E": ["AWS Amplify를 사용하여"],
+      "E": ["AWS Amplify"],
       "F": ["PHP, CSS 및 JS"]
     }
   },
@@ -572,7 +572,7 @@
       "stem": ["사용할 수 없는 경우", "백업 정적 오류 페이지", "인프라 오버헤드를 최소화"],
       "A": ["지연 시간 라우팅 정책"],
       "B": ["활성-수동 장애 조치 구성"],
-      "C": ["Amazon EC2 인스턴스와 ALB를 사용하여"],
+      "C": ["Amazon EC2 인스턴스와 ALB"],
       "D": ["다중값 응답 라우팅 정책"]
     }
   },
@@ -592,9 +592,9 @@
     "key": "'물리적 백업 테이프 사용을 제거' + 기존 백업 애플리케이션 및 워크플로우 유지 → Storage Gateway 테이프 게이트웨이(iSCSI VTL)",
     "marks": {
       "stem": ["물리적 백업 테이프 사용을 제거", "기존 투자를 보존"],
-      "A": ["NFS 인터페이스를 사용하여", "AWS Storage Gateway"],
-      "B": ["NFS 인터페이스를 사용하여", "Amazon EFS 파일 시스템"],
-      "C": ["iSCSI 인터페이스를 사용하여", "Amazon EFS 파일 시스템"],
+      "A": ["NFS 인터페이스", "AWS Storage Gateway"],
+      "B": ["NFS 인터페이스", "Amazon EFS 파일 시스템"],
+      "C": ["iSCSI 인터페이스", "Amazon EFS 파일 시스템"],
       "D": ["iSCSI-가상 테이프 라이브러리(VTL)"]
     }
   },
@@ -616,8 +616,8 @@
     "marks": {
       "stem": ["대용량 스트리밍 데이터", "거의 실시간으로", "최소한의 운영 오버헤드"],
       "A": ["Amazon Kinesis Data Firehose"],
-      "B": ["AWS Glue를 사용하여"],
-      "C": ["AWS Lambda를 사용하여"],
+      "B": ["AWS Glue"],
+      "C": ["AWS Lambda"],
       "D": ["Database Migration Service"]
     }
   },
@@ -639,7 +639,7 @@
       "stem": ["사용할 수 있는 서비스를 제어", "최소한의 운영 오버헤드"],
       "A": ["AWS Systems Manager 템플릿"],
       "B": ["서비스 제어 정책(SCP)을 OU에 연결"],
-      "C": ["AWS CloudFormation을 사용하여"],
+      "C": ["AWS CloudFormation"],
       "D": ["AWS Service Catalog에 제품 목록"]
     }
   },
@@ -662,9 +662,9 @@
     "key": "프라이빗 서브넷 MySQL이 인터넷에서 가격 정보 받기 + '운영 오버헤드를 늘리지 않고 보안을 극대화' → 퍼블릭 서브넷 NAT 게이트웨이",
     "marks": {
       "stem": ["인터넷에서 호스팅하는", "운영 오버헤드를 늘리지 않고 보안을 극대화"],
-      "A": ["NAT 인스턴스를 배포"],
-      "B": ["NAT 게이트웨이를 배포"],
-      "C": ["인터넷 게이트웨이로 보냅니다"],
+      "A": ["NAT 인스턴스"],
+      "B": ["NAT 게이트웨이"],
+      "C": ["인터넷 게이트웨이"],
       "D": ["가상 프라이빗 게이트웨이"]
     }
   },
@@ -709,7 +709,7 @@
       "stem": ["첫 주 동안 자주 액세스", "6시간 이내에 검색", "몇 년 동안 저장"],
       "A": ["7일 후에 보고서를 S3 Glacier로 전환"],
       "B": ["S3 Standard-IA"],
-      "C": ["S3 Intelligent-Tiering을 구성"],
+      "C": ["S3 Intelligent-Tiering"],
       "D": ["S3 Glacier Deep Archive로 전환"]
     }
   },
@@ -797,7 +797,7 @@
       "stem": ["프라이빗 서브넷의 Amazon EC2", "보안 솔루션"],
       "A": ["프라이빗 서브넷을 사용하도록 엔드포인트를 구성"],
       "B": ["퍼블릭 서브넷을 사용하도록 엔드포인트를 구성"],
-      "C": ["Amazon SQS 액세스 정책을 연결"],
+      "C": ["Amazon SQS 액세스 정책"],
       "D": ["Amazon SQS용 게이트웨이 엔드포인트"]
     }
   },
@@ -839,7 +839,7 @@
     "key": "S3 반구조화 데이터를 '병렬 데이터 처리' + Redshift 데이터베이스로 보강 → Amazon EMR(Redshift 연동)",
     "marks": {
       "stem": ["병렬 데이터 처리", "Redshift 데이터베이스에 저장된 정보"],
-      "A": ["Amazon Athena를 사용하여"],
+      "A": ["Amazon Athena"],
       "B": ["Amazon EMR을 사용하여 S3 데이터를 처리", "Redshift 데이터와 함께"],
       "C": ["Amazon Kinesis Data Streams"],
       "D": ["AWS Lake Formation"]
@@ -861,9 +861,9 @@
     "key": "동일한 AWS 계정 같은 리전 VPC 두 개 + 500GB + 가장 비용 효율적 → VPC 피어링",
     "marks": {
       "stem": ["us-west-2 리전에 위치한 두 개의 VPC", "가장 비용 효율적"],
-      "A": ["AWS Transit Gateway를 구현"],
+      "A": ["AWS Transit Gateway"],
       "B": ["AWS Site-to-Site VPN 터널"],
-      "C": ["VPC 피어링 연결을 설정"],
+      "C": ["VPC 피어링 연결"],
       "D": ["1GB AWS Direct Connect"]
     }
   },
@@ -931,7 +931,7 @@
       "A": ["DynamoDB Accelerator(DAX) 클러스터"],
       "B": ["Redis용 Amazon ElastiCache"],
       "C": ["ElastiCache for Memcached"],
-      "D": ["Amazon DynamoDB 스트림을 설정"]
+      "D": ["Amazon DynamoDB 스트림"]
     }
   },
   "562": {
@@ -953,8 +953,8 @@
       "A": ["엔드포인트에 대한 라우팅 테이블 항목"],
       "B": ["DynamoDB용 게이트웨이 엔드포인트"],
       "C": ["Amazon EC2용 인터페이스 엔드포인트"],
-      "D": ["탄력적 네트워크 인터페이스를 만듭니다"],
-      "E": ["보안 그룹 항목을 생성"]
+      "D": ["탄력적 네트워크 인터페이스"],
+      "E": ["보안 그룹 항목"]
     }
   },
   "563": {
@@ -975,7 +975,7 @@
       "stem": ["중앙 위치에서 모든 클러스터와 워크로드", "온프레미스 Kubernetes 클러스터"],
       "A": ["CloudWatch Container Insights"],
       "B": ["Amazon EKS 커넥터"],
-      "C": ["AWS Systems Manager를 사용하여"],
+      "C": ["AWS Systems Manager"],
       "D": ["Amazon EKS Anywhere"]
     }
   },
@@ -995,7 +995,7 @@
     "key": "구매 거래 DB + 민감한 고객 데이터를 데이터베이스 관리자로부터 보호 → RDS for MySQL + KMS 클라이언트 측 암호화",
     "marks": {
       "stem": ["구매 거래", "데이터베이스 관리자로부터 보호"],
-      "A": ["EBS 암호화를 사용하여"],
+      "A": ["EBS 암호화"],
       "B": ["MySQL용 Amazon RDS", "클라이언트 측 암호화"],
       "C": ["서버 측 암호화"],
       "D": ["Windows 파일 권한"]
@@ -1018,9 +1018,9 @@
     "marks": {
       "stem": ["애플리케이션과 호환성을 유지", "자동으로 확장"],
       "A": ["탄력적 스토리지 확장"],
-      "B": ["Amazon Redshift로 마이그레이션"],
-      "C": ["Amazon Aurora로 마이그레이션", "Aurora Auto Scaling"],
-      "D": ["Amazon DynamoDB로 마이그레이션"]
+      "B": ["Amazon Redshift"],
+      "C": ["Amazon Aurora", "Aurora Auto Scaling"],
+      "D": ["Amazon DynamoDB"]
     }
   },
   "566": {
@@ -1039,7 +1039,7 @@
     "key": "두 AZ Linux EC2 + '계층적 디렉터리 구조' + '공유 스토리지에서 동시에 빠르게 읽고 쓸' → EFS",
     "marks": {
       "stem": ["계층적 디렉터리 구조", "공유 스토리지에서 동시에 빠르게 읽고 쓸"],
-      "A": ["Amazon S3 버킷을 생성"],
+      "A": ["Amazon S3 버킷"],
       "B": ["Amazon EFS", "파일 시스템을 생성"],
       "C": ["프로비저닝된 IOPS SSD(io2)"],
       "D": ["EBS 볼륨을 동기화"]
@@ -1083,7 +1083,7 @@
     "key": "도면 로딩 대기를 줄이는 캐싱 + '페타바이트의 데이터를 저장' → S3 + CloudFront",
     "marks": {
       "stem": ["캐싱을 지원", "페타바이트의 데이터를 저장"],
-      "A": ["Amazon CloudFront를 사용하는"],
+      "A": ["Amazon CloudFront"],
       "B": ["Amazon S3 Glacier"],
       "C": ["Amazon EBS"],
       "D": ["AWS Storage Gateway"]
@@ -1129,8 +1129,8 @@
       "stem": ["금요일마다 최대 6개", "정기적으로 반복", "최소한의 운영 오버헤드"],
       "A": ["EventBridge에서 미리 알림"],
       "B": ["예약된 작업이 있는 Auto Scaling 그룹"],
-      "C": ["수동 조정을 사용하는"],
-      "D": ["자동 조정을 사용하는"]
+      "C": ["수동 조정"],
+      "D": ["자동 조정"]
     }
   },
   "571": {
@@ -1177,7 +1177,7 @@
     "marks": {
       "stem": ["일관되지 않은 사용량", "최소 2GiB의 메모리", "자동 확장 기능"],
       "A": ["Amazon DynamoDB 데이터베이스"],
-      "B": ["Amazon Aurora 데이터베이스를 프로비저닝"],
+      "B": ["Amazon Aurora 데이터베이스"],
       "C": ["Amazon Aurora Serverless v2"],
       "D": ["2GiB의 메모리로 Amazon RDS"]
     }
@@ -1199,7 +1199,7 @@
     "marks": {
       "stem": ["Java 11", "콜드 스타트와 이상치 대기 시간", "가장 비용 효율적"],
       "A": ["Lambda 프로비저닝된 동시성"],
-      "B": ["제한 시간을 늘립니다"],
+      "B": ["제한 시간"],
       "C": ["메모리를 늘립니다"],
       "D": ["Lambda SnapStart"]
     }
@@ -1221,8 +1221,8 @@
     "marks": {
       "stem": ["매주 말 2시간 동안만", "가장 비용 효율적"],
       "A": ["Aurora Serverless v2 MySQL"],
-      "B": ["Aurora MySQL 데이터베이스 클러스터로"],
-      "C": ["인스턴스 예약을 구매"],
+      "B": ["Aurora MySQL 데이터베이스 클러스터"],
+      "C": ["인스턴스 예약"],
       "D": ["Amazon ECS"]
     }
   },
@@ -1309,8 +1309,8 @@
     "marks": {
       "stem": ["밀리초에서 마이크로초로", "요청을 캐시"],
       "A": ["DynamoDB 가속기(DAX)"],
-      "B": ["Amazon Redshift로 마이그레이션"],
-      "C": ["Amazon RDS로 마이그레이션"],
+      "B": ["Amazon Redshift"],
+      "C": ["Amazon RDS"],
       "D": ["Redis용 Amazon ElastiCache"]
     }
   },
@@ -1399,18 +1399,18 @@
       "stem": ["us-west-1 지역 근처", "eu-central-1 지역", "로딩 시간을 최대한 최소화"],
       "A": ["지리적 위치 라우팅 정책"],
       "B": ["간단한 라우팅 정책"],
-      "C": ["레이턴시 라우팅 정책", "us-west-1과 연결"],
+      "C": ["레이턴시 라우팅 정책", "us-west-1"],
       "D": ["가중치 기반 라우팅 정책"]
     }
   },
   "583": {
     "answer": ["C"],
     "correct": [
-      "1Gbps로 5PB를 보내면 1년 넘게 걸려 6개월 안에 끝낼 수 없어요.",
-      "테이프 게이트웨이가 있는 여러 AWS Snowball 디바이스에 가상 테이프로 복사해 보내고 수명 주기로 Glacier Deep Archive에 옮기면 10년 보존도 가장 싸요."
+      "테이프 게이트웨이가 있는 여러 AWS Snowball 디바이스에 가상 테이프로 복사해 보내고 수명 주기로 Glacier Deep Archive에 옮기면 10년 보존도 가장 싸요.",
+      "1Gbps로 5PB를 보내면 1년 넘게 걸려 6개월 안에 끝낼 수 없어요."
     ],
     "wrong": {
-      "A": "1Gbps로는 6개월 안에 5PB를 옮기지 못하고, Glacier Flexible Retrieval은 Deep Archive보다 비싸요.",
+      "A": "DataSync로 네트워크를 통해 보내도 1Gbps로는 6개월 안에 5PB를 옮기지 못해요. Glacier Flexible Retrieval은 Deep Archive보다 비싸기도 해요.",
       "B": "백업 앱으로 Deep Archive에 직접 쓰면 모든 데이터가 1Gbps 회선을 지나요. 5PB는 1년 넘게 걸려 6개월 안에 끝나지 않아요.",
       "D": "온프레미스 테이프 게이트웨이도 결국 1Gbps 회선으로 올려서 6개월 안에 끝나지 않아요."
     },
@@ -1420,10 +1420,10 @@
     "key": "물리 테이프 '5PB' + 10년 보존 + '6개월 내에' + '1Gbps' + 가장 비용 효율적 → 테이프 게이트웨이 Snowball 여러 대 → Glacier Deep Archive",
     "marks": {
       "stem": ["5PB", "6개월 내에", "1Gbps"],
-      "A": ["AWS DataSync를 사용하여"],
+      "A": ["AWS DataSync"],
       "B": ["Glacier Deep Archive에 직접 씁니다"],
       "C": ["테이프 게이트웨이가 있는 여러"],
-      "D": ["온프레미스 테이프 게이트웨이를 구성"]
+      "D": ["온프레미스 테이프 게이트웨이"]
     }
   },
   "584": {
@@ -1464,10 +1464,10 @@
     "key": "DR 전략이 '장애 조치 지역의 용량을 충족' → 장애 조치 리전에 용량 예약",
     "marks": {
       "stem": ["장애 조치 지역의 용량을 충족"],
-      "A": ["온디맨드 인스턴스를 구매"],
+      "A": ["온디맨드 인스턴스"],
       "B": ["EC2 Savings Plan"],
       "C": ["지역 예약 인스턴스"],
-      "D": ["용량 예약을 구매"]
+      "D": ["용량 예약"]
     }
   }
 }

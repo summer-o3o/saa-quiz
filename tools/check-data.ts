@@ -27,6 +27,7 @@ const noKeyList: string[] = []
 /** 키워드를 아직 안 넣은 문제 */
 const keysMissing: string[] = []
 const linkWarns: string[] = []
+const fragWarns: string[] = []
 /** 해설에서 따옴표로 인용할 수 있는 문제 키워드 최대 길이 (긴 조각은 풀어 쓴다) */
 const QUOTE_MAX = 14
 const parenBalanced = (s: string) => (s.match(/\(/g) ?? []).length === (s.match(/\)/g) ?? []).length
@@ -93,6 +94,22 @@ export function linkTokens(key: string): string[] {
 export function keyUnlinked(key: string, text: string): boolean {
   const t = linkTokens(key)
   return t.length > 0 && !t.some((x) => text.includes(x))
+}
+
+// 보기 키워드가 조사·동사로 끝나는 조각("~를 사용하여", "~을 구성", "및 여러 컨테이너")인지: 칩으로 맨 앞에 붙으니 핵심 이름이어야 한다
+const FRAG_PART = /[가-힣A-Za-z0-9)](에서는|으로는|에서|으로|에는|을|를|은|는|에|로|와|과|하여|하고|해서|하는|하도록|도록)$/
+const FRAG_NOUN_OK = new Set(['결과', '효과', '과정', '제로'])
+const FRAG_VERB_NOUN = new Set('구성 생성 사용 설정 배포 활성화 호스팅 통합 추가 변경 교체 저장 복사 구독 시작 연결 지정 적용 실행 전송 수정 삭제 탑재 마이그레이션 프로비저닝 구현 구매 호출 작성 선택'.split(' '))
+const FRAG_VERB = new Set('만들고 만듭니다 켠 켜고 둔 두고 쓰는 쓰도록 사용하여 사용해 이용하여 통해 위해 받아 보내고 보냅니다 넣고 옮기고 실행되는 생성하고 구성하고 설정하고 배포하고 호출하여 늘립니다 줄입니다 바꿉니다 사용합니다 합니다'.split(' '))
+export function isFragmentKey(k: string): boolean {
+  const ws = k.trim().split(/\s+/)
+  const last = ws[ws.length - 1]
+  const first = ws[0]
+  if (ws.length > 1 && (first === '및' || /(하여|하고|해서|통해|위해)$/.test(first))) return true
+  if (FRAG_VERB.has(last)) return true
+  if (FRAG_VERB_NOUN.has(last)) return ws.length > 1 && /(을|를|에|에서|으로|로|와|과)$/.test(ws[ws.length - 2])
+  if (FRAG_NOUN_OK.has(last) || /^[가-힣]{1,2}$/.test(last)) return false
+  return FRAG_PART.test(last)
 }
 
 function main() {
@@ -171,6 +188,7 @@ function main() {
         if ((c.text || c.code) && ks.length === 0 && !none[c.label]) err(`${tag}: 보기 ${c.label} 키워드가 없음 (정말 없으면 noKeys.${c.label}에 이유)`)
         if (ks.length > 0 && none[c.label]) err(`${tag}: 보기 ${c.label}에 키워드가 있는데 noKeys도 있음`)
         for (const k of ks) if (!c.text.includes(k) && !(c.code ?? '').includes(k)) err(`${tag}: 보기 ${c.label}에 키워드 "${k}"가 없음`)
+        for (const k of ks) if (isFragmentKey(k)) fragWarns.push(`${q.order}번(${tag}) 보기 ${c.label} '${k}'`)
       }
       // 괄호 짝: 키워드와 🔑 줄의 ( ) 개수가 맞아야 한다 (예: "SQS) 대기열"처럼 반쪽만 잘린 키워드 금지)
       for (const k of [...q.keys.stem, ...Object.values(q.keys.choices).flat(), q.keys.line]) {
@@ -238,6 +256,8 @@ function main() {
   console.log(`키워드 완료 ${bank.questions.length - keysMissing.length}/${bank.questions.length}`)
   console.log(`키워드 없음으로 적은 곳 (${noKeyList.length}) — 정말 없는지 다시 확인할 목록`)
   for (const l of noKeyList) console.log(`  · ${l}`)
+  console.log(`조각 키워드 경고 (${fragWarns.length}) — 조사·동사로 끝나는 보기 키워드, 핵심 이름으로 바꿀 후보`)
+  for (const l of fragWarns) console.log(`  · ${l}`)
   console.log(`형광펜-해설 연결 경고 (${linkWarns.length}) — 실패 아님, 해설에 그 조건 설명이 있는지 확인할 목록`)
   for (const l of linkWarns) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))

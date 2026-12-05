@@ -18,8 +18,8 @@
       "stem": ["두 번째 리전에 백업", "하나의 AWS 계정에서 중앙", "가장 비용 효율적"],
       "A": ["재해 복구(DR) 계획"],
       "B": ["주기적으로 스냅샷을 두 번째 리전에 복사"],
-      "C": ["교차 리전 백업을 구성"],
-      "D": ["AWS DataSync를 사용하여"]
+      "C": ["교차 리전 백업"],
+      "D": ["AWS DataSync"]
     }
   },
   "457": {
@@ -38,7 +38,7 @@
     "key": "자체 IdP로 인증 + 'AS2(Applicability Statement 2)' 프로토콜 전송 → Transfer Family + Lambda 사용자 지정 IdP",
     "marks": {
       "stem": ["AS2(Applicability Statement 2)", "자체 ID 공급자(IdP)"],
-      "A": ["AWS DataSync를 사용하여"],
+      "A": ["AWS DataSync"],
       "B": ["Amazon AppFlow 흐름"],
       "C": ["AWS Transfer Family"],
       "D": ["AWS Storage Gateway"]
@@ -108,8 +108,8 @@
     "key": "Salesforce와 S3 사이 안전한 교환 + KMS CMK 저장 암호화 + 전송 암호화 → Amazon AppFlow",
     "marks": {
       "stem": ["Salesforce 계정과 Amazon S3 간", "전송 중인 데이터를 암호화", "고객 관리형 키(CMK)"],
-      "A": ["AWS Lambda 함수를 생성"],
-      "B": ["AWS Step Functions 워크플로"],
+      "A": ["AWS Lambda 함수"],
+      "B": ["AWS Step Functions 워크플"],
       "C": ["Amazon AppFlow 흐름"],
       "D": ["사용자 지정 커넥터"]
     }
@@ -131,7 +131,7 @@
     "marks": {
       "stem": ["TCP 트래픽과 UDP 트래픽", "전 세계적으로", "가장 낮은 대기 시간"],
       "A": ["Application Load Balancer(ALB)"],
-      "B": ["AWS Global Accelerator", "NLB(Network Load Balancer)를 생성"],
+      "B": ["AWS Global Accelerator", "NLB(Network Load Balancer)"],
       "C": ["Amazon CloudFront 콘텐츠 전송 네트워크"],
       "D": ["Amazon CloudFront 콘텐츠 전송 네트워크", "Application Load Balancer(ALB)"]
     }
@@ -196,9 +196,9 @@
     "key": "RDS 단일 AZ + '단일 실패 지점을 제거' + '애플리케이션 코드를 변경하지 않고' + 다운타임 최소 → 기존 인스턴스를 수정해 다중 AZ로",
     "marks": {
       "stem": ["단일 실패 지점을 제거", "애플리케이션 코드를 변경하지 않고", "다운타임을 최소화"],
-      "A": ["다중 AZ 옵션을 지정"],
+      "A": ["다중 AZ 옵션"],
       "B": ["스냅샷으로 새 다중 AZ 배포를 복원"],
-      "C": ["읽기 전용 복제본을 생성"],
+      "C": ["읽기 전용 복제본"],
       "D": ["EC2 Auto Scaling 그룹에 RDS"]
     }
   },
@@ -264,7 +264,7 @@
       "stem": ["50% 미만을 사용", "AWS Organizations"],
       "A": ["멤버 계정의 계정 콘솔"],
       "B": ["조직 관리 계정"],
-      "C": ["추가 컴퓨팅 워크로드를 마이그레이션"],
+      "C": ["추가 컴퓨팅 워크로드"],
       "D": ["예약 인스턴스 마켓플레이스"]
     }
   },
@@ -306,10 +306,10 @@
     "key": "'접속 패턴을 예측하거나 통제할 수 없습니다' + S3 비용 절감 → 수명 주기로 Intelligent-Tiering 전환",
     "marks": {
       "stem": ["접속 패턴을 예측하거나 통제할 수 없습니다", "S3 비용을 줄이고자"],
-      "A": ["S3 복제를 사용하여"],
+      "A": ["S3 복제"],
       "B": ["Standard-Infrequent Access로 전환"],
       "C": ["S3 Intelligent-Tiering으로 전환"],
-      "D": ["S3 Inventory를 사용하여"]
+      "D": ["S3 Inventory"]
     }
   },
   "470": {
@@ -328,8 +328,8 @@
     "key": "IPv6 + 밖으로 연결 시작 + '연결을 시작할 수 없습니다' → 송신 전용 인터넷 게이트웨이",
     "marks": {
       "stem": ["IPv6 주소", "연결을 시작할 수 없습니다"],
-      "A": ["NAT 게이트웨이를 생성"],
-      "B": ["인터넷 게이트웨이를 만들고"],
+      "A": ["NAT 게이트웨이"],
+      "B": ["인터넷 게이트웨이"],
       "C": ["가상 프라이빗 게이트웨이"],
       "D": ["외부 전용 인터넷 게이트웨이"]
     }
@@ -350,10 +350,10 @@
     "key": "컨테이너가 매일 S3 1TB + '비용을 최소화' + 인터넷을 통과하지 못하도록 → S3 게이트웨이 VPC 엔드포인트",
     "marks": {
       "stem": ["비용을 최소화", "트래픽이 인터넷을 통과하지 못하도록"],
-      "A": ["S3 Intelligent-Tiering을 활성화"],
-      "B": ["S3 Transfer Acceleration을 활성화"],
+      "A": ["S3 Intelligent-Tiering"],
+      "B": ["S3 Transfer Acceleration"],
       "C": ["게이트웨이 VPC 엔드포인트"],
-      "D": ["인터페이스 엔드포인트를 생성"]
+      "D": ["인터페이스 엔드포인트"]
     }
   },
   "472": {
@@ -400,7 +400,7 @@
       "A": ["Amazon CloudFront 배포"],
       "B": ["Amazon ElastiCache 클러스터"],
       "C": ["AWS WAF 웹 ACL"],
-      "D": ["두 번째 ALB를 생성"]
+      "D": ["두 번째 ALB"]
     }
   },
   "474": {
@@ -515,8 +515,8 @@
       "stem": ["공개적으로 읽을 수 있어야", "지정된 미래 날짜 이전에", "수정하거나 삭제하는 것은 금지"],
       "A": ["읽기 전용 IAM 권한"],
       "B": ["S3 Object Lock", "S3 버킷 정책"],
-      "C": ["AWS Lambda 함수를 실행"],
-      "D": ["파일이 포함된 폴더를 선택"]
+      "C": ["AWS Lambda 함수"],
+      "D": ["파일이 포함된 폴더"]
     }
   },
   "479": {
@@ -535,9 +535,9 @@
     "key": "수동 프로토타입 검증 후 '자동화된 방식으로' 두 AZ에 개발·프로덕션 '즉시 배포' → 템플릿으로 정의 + CloudFormation",
     "marks": {
       "stem": ["자동화된 방식으로", "즉시 배포"],
-      "A": ["AWS Systems Manager를 사용하여"],
+      "A": ["AWS Systems Manager"],
       "B": ["인프라를 템플릿으로 정의", "AWS CloudFormation"],
-      "C": ["AWS Config를 사용하여"],
+      "C": ["AWS Config"],
       "D": ["자동 참조를 사용하도록 구성"]
     }
   },
@@ -609,7 +609,7 @@
       "A": ["s3 sync 명령"],
       "B": ["AWS DataSync"],
       "C": ["AWS Snowball"],
-      "D": ["IPsec VPN을 설정"]
+      "D": ["IPsec VPN"]
     }
   },
   "483": {
@@ -628,9 +628,9 @@
     "key": "'Windows 컨테이너' 작업 + 10분마다 + 1분에서 3분 실행 + 가장 비용 효율적 → ECS on Fargate 예약된 작업",
     "marks": {
       "stem": ["Windows 컨테이너", "10분마다 실행", "가장 비용 효율적"],
-      "A": ["AWS Lambda 함수를 생성"],
-      "B": ["AWS Batch를 사용하여"],
-      "C": ["예약된 작업을 만듭니다"],
+      "A": ["AWS Lambda 함수"],
+      "B": ["AWS Batch"],
+      "C": ["예약된 작업"],
       "D": ["Windows 작업 스케줄러"]
     }
   },
@@ -652,9 +652,9 @@
       "stem": ["많은 새 AWS 계정", "중앙 집중식 회사 디렉터리 서비스"],
       "A": ["모든 기능을 켠 상태에서"],
       "B": ["Amazon Cognito 자격 증명 풀"],
-      "C": ["서비스 제어 정책(SCP)을 구성"],
+      "C": ["서비스 제어 정책(SCP)"],
       "D": ["AWS Directory Service를 직접 사용"],
-      "E": ["회사의 회사 디렉터리 서비스와 통합"]
+      "E": ["회사의 회사 디렉터리 서비스"]
     }
   },
   "485": {
@@ -673,8 +673,8 @@
     "key": "아카이브 '비용을 최소화' + 거의 복원 안 함 + '최대 5분 내에' → S3 Glacier + 긴급 검색",
     "marks": {
       "stem": ["비용을 최소화", "최대 5분 내에", "복원할 필요가 거의 없습니다"],
-      "A": ["긴급 검색을 사용"],
-      "B": ["표준 검색을 사용"],
+      "A": ["긴급 검색"],
+      "B": ["표준 검색"],
       "C": ["S3 Standard-Infrequent Access"],
       "D": ["S3 One Zone-Infrequent Access"]
     }
@@ -696,9 +696,9 @@
     "marks": {
       "stem": ["정적 웹 사이트", "컨테이너화된 애플리케이션", "배포를 단순화하고 운영 비용을 절감"],
       "A": ["Amazon S3를 사용하여 정적 콘텐츠를 호스팅", "AWS Fargate와 함께"],
-      "B": ["Amazon CloudFront를 사용하여", "Amazon EC2와 함께"],
+      "B": ["Amazon CloudFront", "Amazon EC2와 함께"],
       "C": ["Elastic Kubernetes Service"],
-      "D": ["Amazon EC2 예약 인스턴스를 사용하여"]
+      "D": ["Amazon EC2 예약 인스턴스"]
     }
   },
   "487": {
@@ -762,7 +762,7 @@
     "marks": {
       "stem": ["전달되지 않은 메시지를 보관", "최대 14일", "최소한의 개발 노력"],
       "A": ["Amazon Kinesis Data Stream 대상"],
-      "B": ["애플리케이션과 Amazon SNS 사이에"],
+      "B": ["애플리케이션과 Amazon SNS 사이"],
       "C": ["Amazon SNS 데드 레터 대기열"],
       "D": ["Amazon DynamoDB 대상"]
     }
@@ -785,7 +785,7 @@
       "stem": ["지속적인 백업", "최소한의 코딩", "읽기 용량 단위(RCU)에 영향을 주지 않아야"],
       "A": ["Apache Hive 작업"],
       "B": ["Amazon S3로 직접 데이터를 내보냅니다", "지정 시간 복구"],
-      "C": ["DynamoDB 스트림을 구성"],
+      "C": ["DynamoDB 스트림"],
       "D": ["정기적으로 데이터베이스 테이블에서"]
     }
   },
@@ -965,9 +965,9 @@
     "key": "사진을 S3 버전으로 저장 + '가장 최근 버전 두 개만 유지' + 최소 운영 → 수명 주기로 이전 버전 만료(유지 개수 지정)",
     "marks": {
       "stem": ["가장 최근 버전 두 개만 유지", "최소한의 운영 오버헤드"],
-      "A": ["S3 수명 주기를 사용하여"],
-      "B": ["AWS Lambda 함수를 사용하여"],
-      "C": ["S3 배치 작업을 사용하여"],
+      "A": ["S3 수명 주기"],
+      "B": ["AWS Lambda 함수"],
+      "C": ["S3 배치 작업"],
       "D": ["버전 관리를 비활성화"]
     }
   },
@@ -1011,7 +1011,7 @@
     "marks": {
       "stem": ["파일 권한을 보존", "파일 시스템용 Amazon FSx"],
       "A": ["온프레미스에 AWS DataSync 에이전트를 배포"],
-      "B": ["Amazon S3 버킷에 복사"],
+      "B": ["Amazon S3 버킷"],
       "C": ["드라이브를 AWS로 배송"],
       "D": ["디바이스에서 AWS DataSync 에이전트를 시작"],
       "E": ["AWS CLI를 사용하여 디바이스에 데이터를 복사"]
@@ -1037,10 +1037,10 @@
     "key": "결제 데이터를 '실시간으로 분석' + S3 '데이터 레이크로 수집' + 가장 효율적 → Kinesis Data Firehose + Kinesis Data Analytics",
     "marks": {
       "stem": ["실시간으로 분석", "데이터 레이크로 수집", "가장 효율적"],
-      "A": ["Kinesis Data Streams를 사용하여"],
+      "A": ["Kinesis Data Streams"],
       "B": ["AWS Glue를 사용하여 데이터를 수집"],
       "C": ["Amazon Kinesis Data Firehose"],
-      "D": ["Amazon API Gateway를 사용하여"]
+      "D": ["Amazon API Gateway"]
     }
   },
   "502": {
@@ -1063,7 +1063,7 @@
       "B": ["기본 EC2 인스턴스의 NFS 공유"],
       "C": ["Amazon EFS", "파일 시스템으로"],
       "D": ["AWS Global Accelerator"],
-      "E": ["Amazon CloudFront 배포를 구성"]
+      "E": ["Amazon CloudFront 배포"]
     }
   },
   "503": {
@@ -1083,9 +1083,9 @@
     "marks": {
       "stem": ["고객 AWS 계정", "가장 안전한 방법"],
       "A": ["CloudWatch 권한과 신뢰 정책"],
-      "B": ["토큰 판매기를 구현"],
-      "C": ["IAM 사용자를 생성"],
-      "D": ["Amazon Cognito 사용자를 생성"]
+      "B": ["토큰 판매기"],
+      "C": ["IAM 사용자"],
+      "D": ["Amazon Cognito 사용자"]
     }
   },
   "504": {
@@ -1104,10 +1104,10 @@
     "key": "'수백 개의 AWS 계정' VPC 연결 + 네트워킹 팀 계정 + '운영상 가장 효율적' → 네트워킹 계정에 Transit Gateway",
     "marks": {
       "stem": ["수백 개의 AWS 계정", "운영상 가장 효율적"],
-      "A": ["VPC 피어링 연결을 설정"],
+      "A": ["VPC 피어링 연결"],
       "B": ["NAT 게이트웨이와 인터넷 게이트웨이"],
-      "C": ["AWS Transit Gateway를 생성"],
-      "D": ["VPN 게이트웨이를 배포"]
+      "C": ["AWS Transit Gateway"],
+      "D": ["VPN 게이트웨이"]
     }
   },
   "505": {
@@ -1128,8 +1128,8 @@
       "stem": ["다른 인스턴스가 작업을 다시 처리", "오전 12 시에서 오전 6 시", "가장 비용 효율적"],
       "A": ["1년 절약 플랜"],
       "B": ["1년 예약 인스턴스"],
-      "C": ["스팟 인스턴스로 설정"],
-      "D": ["인스턴스 크기를 늘립니다"]
+      "C": ["스팟 인스턴스"],
+      "D": ["인스턴스 크기"]
     }
   },
   "506": {
@@ -1197,9 +1197,9 @@
       "stem": ["24시간 이상의 데이터 손실", "모든 백업을 자동화", "us-west-2 리전에서 워크로드를 신속하게 복구"],
       "A": ["필요에 따라 이미지를 복사"],
       "B": ["us-west-2 리전에 대한 복사본을 구성"],
-      "C": ["AWS Lambda 함수를 생성"],
+      "C": ["AWS Lambda 함수"],
       "D": ["사본의 대상을 us-west-2로 정의"],
-      "E": ["요청 시 us-west-2에 복사"]
+      "E": ["요청 시 us-west-2"]
     }
   },
   "509": {
@@ -1243,7 +1243,7 @@
     "key": "eu-west-1 앱 ↔ ap-southeast-2 DB '안전하게 통신' → 리전 간 VPC 피어링 + 라우팅 + DB SG에 앱 서버 IP 허용(리전 간엔 SG ID 참조 불가)",
     "marks": {
       "stem": ["안전하게 통신", "ap-southeast-2의 VPC"],
-      "A": ["eu-west-1 애플리케이션 보안 그룹에 생성"],
+      "A": ["eu-west-1 애플리케이션 보안 그룹"],
       "B": ["보안 그룹 ID를 참조"],
       "C": ["애플리케이션 서버 IP 주소의 트래픽을 허용"],
       "D": ["피어링 연결이 있는 전송 게이트웨이"]
@@ -1309,10 +1309,10 @@
     "key": "업로드 이미지 크기를 자동으로 조정 + 예측할 수 없는 트래픽 + '확장성을 극대화하는 고가용성' → S3 정적 웹 + Lambda 크기 조정 + S3 저장",
     "marks": {
       "stem": ["이미지 크기를 자동으로 조정", "예측할 수 없는 트래픽 패턴", "확장성을 극대화하는 고가용성"],
-      "A": ["Amazon S3에서 호스팅되는 정적 웹 사이트", "AWS Lambda 함수를 호출"],
+      "A": ["Amazon S3에서 호스팅되는 정적 웹 사이트", "AWS Lambda 함수"],
       "B": ["Amazon RDS 데이터베이스에 이미지를 저장"],
       "C": ["Amazon EC2 인스턴스에서 실행되는 웹 서버"],
-      "D": ["Amazon EC2 인스턴스에서 실행되는"]
+      "D": ["Amazon EC2 인스턴스"]
     }
   },
   "514": {
@@ -1332,7 +1332,7 @@
     "marks": {
       "stem": ["엔드포인트 퍼블릭 액세스를 false", "사설 서브넷", "노드가 클러스터에 가입할 수 없기"],
       "A": ["AmazonEKSNodeRole IAM 역할"],
-      "B": ["인터페이스 VPC 엔드포인트를 생성"],
+      "B": ["인터페이스 VPC 엔드포인트"],
       "C": ["퍼블릭 서브넷에서 노드를 재생성"],
       "D": ["아웃바운드 트래픽을 허용"]
     }
@@ -1402,9 +1402,9 @@
     "key": "'Session Manager 로그'를 S3로 보관 + '가장 운영 효율성' → Systems Manager 콘솔에서 S3 로깅 켜기",
     "marks": {
       "stem": ["Session Manager 로그", "가장 운영 효율성"],
-      "A": ["S3 로깅을 활성화"],
+      "A": ["S3 로깅"],
       "B": ["보관 목적으로 그룹에서 S3 버킷으로 로그를 내보냅니다"],
-      "C": ["Systems Manager 문서를 생성"],
+      "C": ["Systems Manager 문서"],
       "D": ["Kinesis Data Firehose 전송 스트림"]
     }
   },
@@ -1426,7 +1426,7 @@
       "stem": ["디스크 공간이 부족", "다운타임 없이", "최소한의 노력"],
       "A": ["스토리지 자동 확장 활성화"],
       "B": ["인스턴스 크기 늘리기"],
-      "C": ["프로비저닝된 IOPS로 변경"],
+      "C": ["프로비저닝된 IOPS"],
       "D": ["데이터베이스 복원 및 이전 인스턴스 중지"]
     }
   },
@@ -1468,9 +1468,9 @@
     "key": "DynamoDB 트래픽 예측할 수 없습니다 + 읽기·쓰기 보통에서 높을 + 가장 비용 효율적 → Standard 테이블 클래스 + 온디맨드",
     "marks": {
       "stem": ["트래픽은 예측할 수 없습니다", "보통에서 높을 것", "가장 비용 효율적"],
-      "A": ["프로비저닝된 읽기 및 쓰기로", "DynamoDB Auto Scaling"],
+      "A": ["프로비저닝된 읽기 및", "DynamoDB Auto Scaling"],
       "B": ["DynamoDB Standard 테이블 클래스", "온디맨드 모드"],
-      "C": ["DynamoDB Standard-IA", "테이블 클래스", "프로비저닝된 읽기 및 쓰기로"],
+      "C": ["DynamoDB Standard-IA", "테이블 클래스", "프로비저닝된 읽기 및"],
       "D": ["DynamoDB Standard-IA", "테이블 클래스"]
     }
   }

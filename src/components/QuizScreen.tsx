@@ -300,7 +300,7 @@ export function QuizScreen({
                       : !q.answer.includes(c.label)
                         ? q.explanation.wrong[c.label]
                         : c.label === q.answer[0]
-                          ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key: hl?.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined }
+                          ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key: hl?.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined, answers: q.answer.map((l) => ({ label: l, keys: hl?.choices[l]?.keys ?? [] })) }
                           : undefined
                   }
                   onClick={() => {

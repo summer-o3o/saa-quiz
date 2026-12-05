@@ -44,7 +44,7 @@
       "A": ["애플리케이션을 서버리스로"],
       "B": ["AWS Elastic Beanstalk"],
       "C": ["Amazon Linux Amazon 머신 이미지"],
-      "D": ["Amazon DynamoDB로 마이그레이션"],
+      "D": ["Amazon DynamoDB"],
       "E": ["Amazon RDS의 Oracle"]
     }
   },
@@ -110,7 +110,7 @@
       "stem": ["Amazon Cognito를 사용하여 사용자를 관리", "AWS 관리형 솔루션"],
       "A": ["권한 부여자가 되도록 AWS Lambda 함수"],
       "B": ["API 키를 생성하고 할당"],
-      "C": ["사용자의 이메일 주소를 보냅니다"],
+      "C": ["사용자의 이메일 주소"],
       "D": ["Amazon Cognito 사용자 풀 권한 부여자"]
     }
   },
@@ -135,7 +135,7 @@
       "stem": ["SMS 메시지에 회신", "1년 동안 저장"],
       "A": ["Amazon Connect 통화 흐름"],
       "B": ["Amazon Pinpoint 여정", "Kinesis 데이터 스트림"],
-      "C": ["Amazon SQS", "사용하여 SMS 메시지를 배포"],
+      "C": ["Amazon SQS", "SMS 메시지"],
       "D": ["Amazon SNS", "FIFO 주제"]
     }
   },
@@ -156,7 +156,7 @@
     "marks": {
       "stem": ["매년 자동으로 순환", "최소한의 운영 오버헤드"],
       "A": ["SSE-S3 암호화 키의 기본 제공 키 회전"],
-      "B": ["자동 키 순환을 활성화"],
+      "B": ["자동 키 순환"],
       "C": ["매년 KMS 키를 수동으로 교체"],
       "D": ["고객 키 자료를 KMS 키로 가져옵니다"]
     }
@@ -178,7 +178,7 @@
     "marks": {
       "stem": ["회의 초대장이 도착하는 데 시간이 더 오래"],
       "A": ["DynamoDB Accelerator(DAX)"],
-      "B": ["Amazon API Gateway API를 추가"],
+      "B": ["Amazon API Gateway API"],
       "C": ["Amazon CloudFront 배포"],
       "D": ["SQS 대기열의 깊이에 따라 확장"]
     }
@@ -202,7 +202,7 @@
       "A": ["Amazon RDS에 직접 씁니다"],
       "B": ["S3 정책을 사용하여 액세스를 제한"],
       "C": ["AWS Lake Formation", "Lake Formation 액세스 제어"],
-      "D": ["Amazon Redshift 클러스터를 생성"]
+      "D": ["Amazon Redshift 클러스터"]
     }
   },
   "205": {
@@ -268,7 +268,7 @@
       "stem": ["사용자 요청이 손실", "기존 사용자에게 영향을 주지 않고"],
       "A": ["서버 측 조절 제한"],
       "B": ["DynamoDB Accelerator(DAX)"],
-      "C": ["보조 인덱스를 생성"],
+      "C": ["보조 인덱스"],
       "D": ["Amazon SQS", "대기열과 Lambda"]
     }
   },
@@ -332,8 +332,8 @@
     "key": "수집 빠르고 이행 느림 + '데이터가 손실되어서는 안 됩니다' + '리소스 활용을 최적화' → SQS 대기열 2개 + 인스턴스당 백로그 지표로 조정",
     "marks": {
       "stem": ["데이터가 손실되어서는 안 됩니다", "리소스 활용을 최적화"],
-      "A": ["최소 용량을 구성"],
-      "B": ["추가 Auto Scaling 그룹을 생성"],
+      "A": ["최소 용량"],
+      "B": ["추가 Auto Scaling 그룹"],
       "C": ["대기열이 보내는 알림"],
       "D": ["인스턴스 계산당 백로그"]
     }
@@ -420,10 +420,10 @@
     "key": ".csv → Apache Parquet 변환 + '최소한의 개발 노력' → Glue 크롤러 + Glue ETL 작업",
     "marks": {
       "stem": ["Apache Parquet 형식으로 변환", "최소한의 개발 노력"],
-      "A": ["Amazon EMR 클러스터", "Spark 애플리케이션을 작성"],
+      "A": ["Amazon EMR 클러스터", "Spark 애플리케이션"],
       "B": ["AWS Glue 크롤러", "AWS Glue 추출, 변환 및 로드(ETL) 작업"],
       "C": ["Bash 구문으로 작업 정의"],
-      "D": ["AWS Lambda 함수를 생성"]
+      "D": ["AWS Lambda 함수"]
     }
   },
   "215": {
@@ -444,7 +444,7 @@
     "marks": {
       "stem": ["700TB", "1개월 이내", "500Mbps"],
       "A": ["AWS Snowball 디바이스", "S3 Glacier Deep Archive"],
-      "B": ["VPN 연결을 배포"],
+      "B": ["VPN 연결"],
       "C": ["500Mbps AWS Direct Connect"],
       "D": ["AWS DataSync"]
     }
@@ -532,8 +532,8 @@
     "key": "상태 저장 + '인 메모리 작업' + CloudFormation + 운영 효율 → 템플릿에서 R5로 교체 + CloudWatch 에이전트 사용자 지정 지연 지표",
     "marks": {
       "stem": ["인 메모리 작업", "AWS CloudFormation", "운영상 가장 효율적"],
-      "A": ["T3 EC2 인스턴스", "AWS Management Console을 사용하여"],
-      "B": ["수동으로 늘립니다"],
+      "A": ["T3 EC2 인스턴스", "AWS Management Console"],
+      "B": ["수동"],
       "C": ["CloudWatch 내장 EC2 메모리 메트릭"],
       "D": ["R5 EC2 인스턴스", "Amazon CloudWatch 에이전트"]
     }
@@ -598,8 +598,8 @@
     "key": "외부 공급업체의 자기 계정 자동화 도구 + 'IAM 액세스 권한이 없습니다' → 회사 계정에 공급업체가 맡는 IAM 역할",
     "marks": {
       "stem": ["벤더가 소유한 AWS 계정", "IAM 액세스 권한이 없습니다"],
-      "A": ["IAM 역할을 생성"],
-      "B": ["IAM 사용자를 만듭니다"],
+      "A": ["IAM 역할"],
+      "B": ["IAM 사용자"],
       "C": ["도구 IAM 사용자를 그룹에 추가"],
       "D": ["새 자격 증명 공급자"]
     }
@@ -620,9 +620,9 @@
     "key": "EKS 포드 → DynamoDB 쓰기 + '인터넷에 트래픽을 노출하지 않고' → 포드에 IAM 역할 + DynamoDB VPC 엔드포인트",
     "marks": {
       "stem": ["프라이빗 서브넷", "인터넷에 트래픽을 노출하지 않고"],
-      "A": ["IAM 역할을 연결"],
-      "B": ["IAM 사용자를 연결"],
-      "C": ["네트워크 ACL을 통해"],
+      "A": ["IAM 역할"],
+      "B": ["IAM 사용자"],
+      "C": ["네트워크 ACL"],
       "D": ["DynamoDB용 VPC 엔드포인트"],
       "E": ["액세스 키를 삽입"]
     }
@@ -669,7 +669,7 @@
       "stem": ["페타바이트", "SQL을 사용하여", "최소한의 운영 오버헤드"],
       "A": ["Amazon Kinesis 데이터 스트림"],
       "B": ["Kinesis Data Firehose", "Amazon Redshift 클러스터"],
-      "C": ["AWS Lambda 함수를 실행"],
+      "C": ["AWS Lambda 함수"],
       "D": ["Amazon RDS 다중 AZ"]
     }
   },
@@ -715,7 +715,7 @@
       "stem": ["S3 버전 관리가 활성화", "현재 객체를 삭제", "개체 수가 계속 증가"],
       "A": ["중앙 집중식 CloudTrail 추적"],
       "B": ["이전 버전도 삭제"],
-      "C": ["AWS Lambda 함수를 생성"],
+      "C": ["AWS Lambda 함수"],
       "D": ["모든 객체의 소유자"]
     }
   },
@@ -736,7 +736,7 @@
     "marks": {
       "stem": ["연결 수를 최소화", "데이터가 손실되지 않도록"],
       "A": ["메모리가 더 많은 인스턴스 유형"],
-      "B": ["다중 AZ DB 인스턴스로 수정"],
+      "B": ["다중 AZ DB 인스턴스"],
       "C": ["Amazon SQS", "대기열에 쓰도록"],
       "D": ["Amazon SNS", "주제에 쓰도록"]
     }
@@ -846,7 +846,7 @@
     "marks": {
       "stem": ["루트 사용자 액세스를 보호"],
       "A": ["강력한 암호"],
-      "B": ["다단계 인증을 활성화"],
+      "B": ["다단계 인증"],
       "C": ["루트 사용자 액세스 키를 저장"],
       "D": ["관리 권한이 포함된 그룹에 루트 사용자를 추가"],
       "E": ["인라인 정책 문서"]
@@ -870,7 +870,7 @@
       "stem": ["유휴 및 전송 중에 암호화"],
       "A": ["(AWS KMS) 인증서"],
       "B": ["모든 데이터에 대해 암호화를 켜는 옵션"],
-      "C": ["(ACM) 인증서를 연결"],
+      "C": ["(ACM) 인증서"],
       "D": ["BitLocker"]
     }
   },
@@ -979,7 +979,7 @@
     "key": "'HTTPS 끝점' + IAM을 사용하여 호출을 인증 + Go Lambda + 운영 효율 → API Gateway REST API + IAM 인증",
     "marks": {
       "stem": ["HTTPS 끝점", "(IAM)를 사용하여 호출을 인증", "운영상 가장 효율적"],
-      "A": ["Amazon API Gateway REST API", "IAM 인증을 활성화"],
+      "A": ["Amazon API Gateway REST API", "IAM 인증"],
       "B": ["Lambda 함수 URL"],
       "C": ["Lambda@Edge"],
       "D": ["CloudFront Functions"]
@@ -1133,7 +1133,7 @@
     "key": "인터넷 연결 ALB인데 '인터넷 트래픽이 EC2 인스턴스에 도달하지 않습니다' → AZ마다 퍼블릭 서브넷을 만들어 ALB에 연결",
     "marks": {
       "stem": ["인터넷 연결 ALB", "인터넷 트래픽이 EC2 인스턴스에 도달하지 않습니다"],
-      "A": ["Network Load Balancer로 교체", "NAT 게이트웨이"],
+      "A": ["Network Load Balancer", "NAT 게이트웨이"],
       "B": ["EC2 인스턴스를 퍼블릭 서브넷으로 이동"],
       "C": ["인터넷 게이트웨이 경로"],
       "D": ["퍼블릭 서브넷을 ALB와 연결"]
@@ -1155,11 +1155,11 @@
     "key": "RDS MySQL에 '읽기 전용 복제본을 추가'하기 전 → 자동 백업(보존 기간 0 아님) + 장기 실행 트랜잭션 완료",
     "marks": {
       "stem": ["읽기 전용 복제본을 추가", "이 변경 사항을 구현하기 전에"],
-      "A": ["binlog 복제를 활성화"],
+      "A": ["binlog 복제"],
       "B": ["장애 조치 우선 순위"],
       "C": ["장기 실행 트랜잭션이 완료되도록"],
       "D": ["글로벌 테이블"],
-      "E": ["자동 백업을 활성화"]
+      "E": ["자동 백업"]
     }
   },
   "248": {
@@ -1356,9 +1356,9 @@
     "marks": {
       "stem": ["우발적인 문서 삭제", "모든 버전"],
       "A": ["읽기 전용 버킷 ACL"],
-      "B": ["버전 관리를 활성화"],
+      "B": ["버전 관리"],
       "C": ["IAM 정책을 버킷에 연결"],
-      "D": ["MFA 삭제를 활성화"],
+      "D": ["MFA 삭제"],
       "E": ["AWS KMS를 사용하여 버킷을 암호화"]
     }
   },

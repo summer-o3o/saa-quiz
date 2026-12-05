@@ -4,7 +4,7 @@ import { grade } from '../logic/grade'
 import { Badge, NewBadge } from './ui'
 import { cx } from '../lib/cx'
 import { findHighlights } from '../logic/keywords'
-import { BadChips, Marked } from './ChoiceCard'
+import { AnswerChips, BadChips, Marked } from './ChoiceCard'
 
 function shortUrl(u: string): string {
   try {
@@ -143,6 +143,7 @@ export function ExplanationView({
             <Marked text={hl.line} marks={lineMarks} />
           </p>
         )}
+        <AnswerChips answers={q.answer.map((l) => ({ label: l, keys: hl.choices[l]?.keys ?? [] }))} text={q.explanation.correct.join('\n')} />
         <ul className="mt-1.5 space-y-1">
           {q.explanation.correct.map((line, i) => (
             <li key={i} className="leading-relaxed">

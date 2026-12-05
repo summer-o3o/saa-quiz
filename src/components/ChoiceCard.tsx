@@ -24,22 +24,44 @@ export function Marked({ text, marks, bad }: { text: string; marks?: readonly st
 }
 
 /**
- * 오답 해설 앞에 붙이는 빨간 키워드 칩. 해설은 풀어 쓴 말이라 보기의 빨간 형광펜 문구가 그대로 안 나올 때가 많아서,
- * 어느 부분 때문에 틀렸는지 칩으로 먼저 보여 준다. 해설 안에 같은 문구가 있어 이미 빨갛게 칠해지면 그 칩은 뺀다.
- * 오답 보기의 키워드만 넘길 것 (정답 보기 키워드를 넘기면 정답이 드러난다).
+ * 해설 앞에 붙이는 키워드 칩. 해설은 풀어 쓴 말이라 보기의 형광펜 문구가 그대로 안 나올 때가 많아서,
+ * 그 보기의 핵심이 무엇인지 칩으로 먼저 보여 준다. 해설 안에 같은 문구가 있어 이미 칠해지면 그 칩은 뺀다.
+ * tone="bad"(빨강)는 오답 보기 키워드만, tone="hl"(노랑)은 정답 보기 키워드만 넘길 것.
+ * 해설 화면(답을 고른 뒤)에서만 쓴다.
  */
-export function BadChips({ keys, text }: { keys?: readonly string[]; text: string }) {
+export function KeyChips({ keys, text, tone }: { keys?: readonly string[]; text: string; tone: Tone }) {
   const shown = (keys ?? []).filter((k) => k && !text.includes(k));
   if (!shown.length) return null;
   return (
     <>
-      <span className="sr-only">틀린 부분: </span>
+      <span className="sr-only">{tone === "bad" ? "틀린 부분: " : "정답 키워드: "}</span>
       {shown.map((k) => (
-        <span key={k} className="bad-chip" data-bad-chip>
+        <span key={k} className={tone === "bad" ? "bad-chip" : "key-chip"} data-bad-chip={tone === "bad" ? true : undefined} data-key-chip={tone === "hl" ? true : undefined}>
           {k}
         </span>
       ))}{" "}
     </>
+  );
+}
+
+/** 오답 해설 앞 빨간 키워드 칩 */
+export function BadChips({ keys, text }: { keys?: readonly string[]; text: string }) {
+  return <KeyChips keys={keys} text={text} tone="bad" />;
+}
+
+/** 정답 해설 위: 정답 보기마다 "✓ B [키워드]" 한 줄 (해설 줄에 같은 문구가 있으면 그 칩은 뺌) */
+export function AnswerChips({ answers, text }: { answers: readonly { label: string; keys: readonly string[] }[]; text: string }) {
+  const rows = answers.filter((a) => a.keys.some((k) => k && !text.includes(k)));
+  if (!rows.length) return null;
+  return (
+    <span className="mt-1 block" data-answer-chips>
+      {rows.map((a) => (
+        <span key={a.label} className="mr-2 inline">
+          <span className="mr-1 text-sm font-bold text-ok-ink">✓ {a.label}</span>
+          <KeyChips keys={a.keys} text={text} tone="hl" />
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -84,7 +106,7 @@ export function ChoiceCard({
 }: {
   choice: Choice;
   /** 확인 뒤 보기 바로 아래에 붙는 해설: 오답이면 왜 틀렸는지(글 한 줄), 정답이면 정답 이유(제목 + 여러 줄) */
-  reason?: string | { title: string; lines: string[]; key?: { line: string; marks: readonly string[] } };
+  reason?: string | { title: string; lines: string[]; key?: { line: string; marks: readonly string[] }; answers?: readonly { label: string; keys: readonly string[] }[] };
   /** 이 보기 글에 칠할 키워드 (확인 뒤에만 준다) */
   marks?: readonly string[];
   /** 정답 보기는 노란색(hl), 오답 보기는 빨간색(bad) */
@@ -193,6 +215,7 @@ export function ChoiceCard({
                   <Marked text={reason.key.line} marks={reason.key.marks} />
                 </span>
               )}
+              {reason.answers && <AnswerChips answers={reason.answers} text={reason.lines.join("\n")} />}
               {reason.lines.map((line, i) => (
                 <span key={i} className="mt-1 block">
                   <Marked text={line} marks={reason.key?.marks} />
