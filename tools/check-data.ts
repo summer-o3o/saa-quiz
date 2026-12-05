@@ -26,6 +26,11 @@ const err = (m: string) => errors.push(m)
 const noKeyList: string[] = []
 /** 키워드를 아직 안 넣은 문제 */
 const keysMissing: string[] = []
+/** 해설에서 따옴표로 인용할 수 있는 문제 키워드 최대 길이 (긴 조각은 풀어 쓴다) */
+const QUOTE_MAX = 14
+const parenBalanced = (s: string) => (s.match(/\(/g) ?? []).length === (s.match(/\)/g) ?? []).length
+/** 해설 한 줄을 문장으로 나눈다: "~요." 뒤, "요" 뒤 다음 문장, 서비스 이름 뒤 마침표 */
+const splitSentences = (line: string) => line.split(/(?<=요\.)\s+|(?<=요)\s+(?=[가-힣A-Z'])|(?<=\.)\s+(?=[가-힣A-Z'])/)
 
 const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4 }
 /** 문제 문장에서 "(2개 선택)", "(두 가지를 선택하세요)" 같은 문구를 찾아 개수를 돌려준다 */
@@ -132,6 +137,26 @@ function main() {
         if ((c.text || c.code) && ks.length === 0 && !none[c.label]) err(`${tag}: 보기 ${c.label} 키워드가 없음 (정말 없으면 noKeys.${c.label}에 이유)`)
         if (ks.length > 0 && none[c.label]) err(`${tag}: 보기 ${c.label}에 키워드가 있는데 noKeys도 있음`)
         for (const k of ks) if (!c.text.includes(k) && !(c.code ?? '').includes(k)) err(`${tag}: 보기 ${c.label}에 키워드 "${k}"가 없음`)
+      }
+      // 괄호 짝: 키워드와 🔑 줄의 ( ) 개수가 맞아야 한다 (예: "SQS) 대기열"처럼 반쪽만 잘린 키워드 금지)
+      for (const k of [...q.keys.stem, ...Object.values(q.keys.choices).flat(), q.keys.line]) {
+        if (!parenBalanced(k)) err(`${tag}: 키워드 괄호 짝이 안 맞음 "${k}"`)
+      }
+    }
+    // 해설 문장 다듬기 규칙: 괄호 짝, 원문 어미("~니다") 금지, 한 문장에 따옴표 인용 1개까지, 인용은 짧은 문제 키워드만
+    const stemKeys = q.keys?.stem ?? []
+    for (const line of [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes]) {
+      if (!parenBalanced(line)) err(`${tag}: 해설 괄호 짝이 안 맞음 "${line.slice(0, 40)}"`)
+    }
+    for (const line of [...q.explanation.correct, ...Object.values(q.explanation.wrong)]) {
+      if (line.includes('니다')) err(`${tag}: 해설에 원문 어미("니다")가 들어 있음 "${line.slice(0, 40)}"`)
+      for (const s of splitSentences(line)) {
+        const quotes = [...s.matchAll(/'([^']+)'/g)].map((m) => m[1])
+        if (quotes.length > 1) err(`${tag}: 한 문장에 따옴표 인용이 ${quotes.length}개 "${s.slice(0, 40)}"`)
+        for (const qt of quotes) {
+          if (!stemKeys.includes(qt)) err(`${tag}: 따옴표 '${qt}'가 문제 키워드가 아님`)
+          if (qt.length > QUOTE_MAX) err(`${tag}: 따옴표 인용이 너무 김(${qt.length}자) '${qt}'`)
+        }
       }
     }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
