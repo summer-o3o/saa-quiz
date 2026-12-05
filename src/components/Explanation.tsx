@@ -3,6 +3,8 @@ import { sectionLabel } from '../data/sections'
 import { grade } from '../logic/grade'
 import { Badge, NewBadge } from './ui'
 import { cx } from '../lib/cx'
+import { findHighlights } from '../logic/keywords'
+import { Marked } from './ChoiceCard'
 
 function shortUrl(u: string): string {
   try {
@@ -91,6 +93,9 @@ export function ExplanationView({
   const myWrong = g ? g.wrongPicks : []
   const restWrong = q.choices.filter((c) => !q.answer.includes(c.label) && !myWrong.includes(c.label))
   const choiceText = (l: string) => q.choices.find((c) => c.label === l)?.text ?? ''
+  const hl = findHighlights(q)
+  const badKeys = (l: string) => hl.choices[l]?.keys ?? []
+  const lineMarks = [...hl.stem, ...hl.answerKeys]
 
   return (
     <div className="prose-q space-y-4">
@@ -106,8 +111,14 @@ export function ExplanationView({
           {myWrong.map((l) => (
             <div key={l} className="not-first:mt-3">
               <p className="font-bold text-bad-ink">✕ 내가 고른 {l}가 틀린 이유</p>
-              {choiceText(l) && <p className="mt-0.5 text-sm text-ink-2 line-clamp-2">{choiceText(l)}</p>}
-              <p className="mt-1">→ {q.explanation.wrong[l]}</p>
+              {choiceText(l) && (
+                <p className="mt-0.5 text-sm text-ink-2 line-clamp-2">
+                  <Marked text={choiceText(l)} bad={badKeys(l)} />
+                </p>
+              )}
+              <p className="mt-1">
+                → <Marked text={q.explanation.wrong[l]} marks={hl.stem} bad={badKeys(l)} />
+              </p>
             </div>
           ))}
           {g && g.missed.length > 0 && g.hits.length > 0 && (
@@ -124,10 +135,17 @@ export function ExplanationView({
       {!reasonsInline && (
       <section aria-label="정답 이유">
         <p className="font-bold text-ok-ink">✓ 정답 {q.answer.join(', ')}</p>
+        {hl.line && (
+          <p className="mt-1.5 rounded-xl bg-surface-2 px-3 py-2 font-semibold" data-key-line>
+            <span className="mr-1" aria-hidden>🔑</span>
+            <span className="sr-only">핵심 키워드: </span>
+            <Marked text={hl.line} marks={lineMarks} />
+          </p>
+        )}
         <ul className="mt-1.5 space-y-1">
           {q.explanation.correct.map((line, i) => (
             <li key={i} className="leading-relaxed">
-              {line}
+              <Marked text={line} marks={lineMarks} />
             </li>
           ))}
         </ul>
@@ -140,7 +158,7 @@ export function ExplanationView({
           <ul className="mt-1.5 space-y-2">
             {restWrong.map((c) => (
               <li key={c.label} className="leading-relaxed">
-                <span className="font-semibold text-bad-ink">✕ {c.label}</span> <span className="text-ink-2">→ {q.explanation.wrong[c.label]}</span>
+                <span className="font-semibold text-bad-ink">✕ {c.label}</span> <span className="text-ink-2">→ <Marked text={q.explanation.wrong[c.label]} marks={hl.stem} bad={badKeys(c.label)} /></span>
               </li>
             ))}
           </ul>

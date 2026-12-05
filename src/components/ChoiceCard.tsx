@@ -3,16 +3,16 @@ import { ZoomImage } from "./ZoomImage";
 import type { ChoiceMark } from "../logic/grade";
 import { CheckIcon, XIcon } from "./ui";
 import { cx } from "../lib/cx";
-import { splitMarks, type LearningPoint } from "../logic/keywords";
+import { splitMarks, type Tone } from "../logic/keywords";
 
-/** 학습 포인트 형광펜을 칠한 글 */
-export function Marked({ text, marks }: { text: string; marks?: readonly string[] }) {
-  if (!marks?.length) return <>{text}</>;
+/** 키워드 형광펜을 칠한 글. marks는 노란색, bad는 빨간색 */
+export function Marked({ text, marks, bad }: { text: string; marks?: readonly string[]; bad?: readonly string[] }) {
+  if (!marks?.length && !bad?.length) return <>{text}</>;
   return (
     <>
-      {splitMarks(text, marks).map((p, i) =>
+      {splitMarks(text, marks ?? [], bad ?? []).map((p, i) =>
         p.mark ? (
-          <mark key={i} className="hl">
+          <mark key={i} className={p.mark === "bad" ? "hl-bad" : "hl"}>
             {p.text}
           </mark>
         ) : (
@@ -59,12 +59,18 @@ export function ChoiceCard({
   multi,
   reason,
   marks,
+  tone = "hl",
+  stemKeys,
 }: {
   choice: Choice;
   /** 확인 뒤 보기 바로 아래에 붙는 해설: 오답이면 왜 틀렸는지(글 한 줄), 정답이면 정답 이유(제목 + 여러 줄) */
-  reason?: string | { title: string; lines: string[]; points?: LearningPoint[] };
-  /** 형광펜을 칠할 키워드 (정답 보기에만 준다) */
+  reason?: string | { title: string; lines: string[]; key?: { line: string; marks: readonly string[] } };
+  /** 이 보기 글에 칠할 키워드 (확인 뒤에만 준다) */
   marks?: readonly string[];
+  /** 정답 보기는 노란색(hl), 오답 보기는 빨간색(bad) */
+  tone?: Tone;
+  /** 해설 줄에서 노란색으로 칠할 문제 글 키워드 */
+  stemKeys?: readonly string[];
   mark: ChoiceMark;
   onClick?: () => void;
   disabled?: boolean;
@@ -128,12 +134,12 @@ export function ChoiceCard({
           <span className="sr-only">{choice.label}. </span>
           {choice.text && (
             <span className="block leading-relaxed">
-              <Marked text={choice.text} marks={marks} />
+              <Marked text={choice.text} marks={tone === "hl" ? marks : undefined} bad={tone === "bad" ? marks : undefined} />
             </span>
           )}
           {choice.code && (
             <pre className="mt-0.5 rounded-lg bg-bg p-2.5 font-mono text-[11.5px] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere] text-ink">
-              <code>{choice.code}</code>
+              <code><Marked text={choice.code} marks={tone === "hl" ? marks : undefined} bad={tone === "bad" ? marks : undefined} /></code>
             </pre>
           )}
           {tag && (
@@ -153,28 +159,24 @@ export function ChoiceCard({
                 mark === "wrong" ? "border-bad/25 text-bad-ink" : "border-line text-ink-2",
               )}
             >
-              → {reason}
+              → <Marked text={reason} marks={stemKeys} bad={tone === "bad" ? marks : undefined} />
             </span>
           )}
           {reason && typeof reason === "object" && (
             <span className="mt-2 block border-t border-ok/30 pt-2 text-[0.95rem] leading-relaxed text-ink" data-why="correct">
               <span className="block font-bold text-ok-ink">✓ {reason.title}</span>
-              {reason.lines.map((line, i) => (
-                <span key={i} className="mt-1 block">
-                  {line}
-                </span>
-              ))}
-              {reason.points && reason.points.length > 0 && (
-                <span className="mt-2.5 block rounded-xl bg-bg/70 px-3 py-2" data-points>
-                  <span className="block text-sm font-bold text-ink-2">💡 학습 포인트</span>
-                  {reason.points.map((p) => (
-                    <span key={p.cue + p.answer} className="mt-1 block">
-                      <mark className="hl">{p.cue}</mark> → <mark className="hl">{p.answer}</mark>
-                      <span className="block text-sm text-ink-2">{p.tip}</span>
-                    </span>
-                  ))}
+              {reason.key && (
+                <span className="mt-1.5 block rounded-xl bg-bg/70 px-3 py-2 font-semibold" data-key-line>
+                  <span className="mr-1" aria-hidden>🔑</span>
+                  <span className="sr-only">핵심 키워드: </span>
+                  <Marked text={reason.key.line} marks={reason.key.marks} />
                 </span>
               )}
+              {reason.lines.map((line, i) => (
+                <span key={i} className="mt-1 block">
+                  <Marked text={line} marks={reason.key?.marks} />
+                </span>
+              ))}
             </span>
           )}
         </span>

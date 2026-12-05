@@ -42,6 +42,12 @@ export const AuthoredSchema = z.object({
   services: z.array(z.string()).min(1),
   sections: z.array(z.number().int()).min(1),
   notes: z.array(z.string()).optional(),
+  /** 키워드 요약 한 줄 (문제 키워드 → 정답 키워드) */
+  key: z.string().optional(),
+  /** 형광펜 키워드: stem은 문제 글, A~H는 그 보기 글에서 글자 그대로 */
+  marks: z.record(z.string(), z.array(z.string())).optional(),
+  /** 정말 키워드가 없을 때만: 'stem' 또는 보기 라벨 → 없는 이유 */
+  noKeys: z.record(z.string(), z.string()).optional(),
   mismatch: z.string().optional(),
   mismatchLinks: z.array(z.string()).optional(),
   ambiguous: z.string().optional(),
@@ -193,6 +199,16 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     ...(mismatch ? { mismatch } : {}),
     ...(a.ambiguous ? { ambiguous: a.ambiguous } : {}),
     explanation: { correct: a.correct, wrong, notes: a.notes ?? [] },
+    ...(a.key && a.marks
+      ? {
+          keys: {
+            line: a.key,
+            stem: a.marks.stem ?? [],
+            choices: Object.fromEntries(choices.map((c) => [c.label, a.marks?.[c.label] ?? []])),
+            ...(a.noKeys ? { none: a.noKeys } : {}),
+          },
+        }
+      : {}),
     links: linkSet.map((url) => ({ url })),
     pdfExplanation,
     ...(r.sourceUrl ? { sourceUrl: r.sourceUrl } : {}),

@@ -234,7 +234,7 @@ export function QuizScreen({
 
   const inNote = !!note[q.id] && !note[q.id].graduatedAt
   const multi = q.pick > 1
-  // 확인한 뒤에만: 문제 글 키워드 ↔ 정답 보기 답 키워드 형광펜 + 학습 포인트
+  // 확인한 뒤에만: 문제 글·정답 보기 키워드는 노란 형광펜, 오답 보기 키워드는 빨간 형광펜
   const hl = checked ? findHighlights(q) : null
 
   return (
@@ -290,7 +290,9 @@ export function QuizScreen({
                   multi={multi}
                   fun
                   mark={markFor(c.label, q.answer, picked, !!checked)}
-                  marks={hl?.choices[c.label]}
+                  marks={hl?.choices[c.label]?.keys}
+                  tone={hl?.choices[c.label]?.tone}
+                  stemKeys={hl?.stem}
                   disabled={!!checked}
                   reason={
                     !checked
@@ -298,7 +300,7 @@ export function QuizScreen({
                       : !q.answer.includes(c.label)
                         ? q.explanation.wrong[c.label]
                         : c.label === q.answer[0]
-                          ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, points: hl?.points }
+                          ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key: hl?.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined }
                           : undefined
                   }
                   onClick={() => {

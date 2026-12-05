@@ -210,3 +210,15 @@ mark.hl {
 .dark mark.hl {
   background: linear-gradient(transparent 38%, rgba(250, 204, 21, 0.38) 38%);
 }
+/* 오답 보기 키워드: 빨간 형광펜 (문제 조건과 어디가 안 맞는지) */
+mark.hl-bad {
+  color: inherit;
+  background: linear-gradient(transparent 38%, #ffc4c4 38%);
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark mark.hl-bad {
+  background: linear-gradient(transparent 38%, rgba(248, 113, 113, 0.4) 38%);
+}

@@ -27,6 +27,19 @@ export const ExplanationSchema = z.object({
   notes: z.array(z.string()),
 })
 
+/**
+ * 키워드 형광펜. 문제 글의 조건 키워드(stem)와 보기마다의 핵심 키워드(choices)를 글 그대로 적는다.
+ * 확인한 뒤 문제 글·정답 보기는 노란 형광펜, 오답 보기는 빨간 형광펜으로 칠한다.
+ * line은 "문제 키워드 → 정답 키워드" 한 줄 요약.
+ */
+export const KeysSchema = z.object({
+  line: z.string().min(4),
+  stem: z.array(z.string().min(1)),
+  choices: z.record(z.string().regex(/^[A-H]$/), z.array(z.string().min(1))),
+  /** 정말 칠할 키워드가 없을 때만: 'stem' 또는 보기 라벨 → 없는 이유 (검사에서 따로 목록으로 보여 준다) */
+  none: z.record(z.string(), z.string().min(10)).optional(),
+})
+
 export const MismatchSchema = z.object({
   pdfAnswer: z.array(z.string()),
   reason: z.string().min(4),
@@ -61,6 +74,7 @@ export const QuestionSchema = z.object({
   mismatch: MismatchSchema.optional(),
   ambiguous: z.string().optional(),
   explanation: ExplanationSchema,
+  keys: KeysSchema.optional(),
   links: z.array(LinkSchema),
   pdfExplanation: z.array(z.string()),
   sourceUrl: z.string().optional(),
@@ -98,6 +112,7 @@ export type Choice = z.infer<typeof ChoiceSchema>
 export type QImage = z.infer<typeof QImageSchema>
 export type Link = z.infer<typeof LinkSchema>
 export type Explanation = z.infer<typeof ExplanationSchema>
+export type Keys = z.infer<typeof KeysSchema>
 export type Mismatch = z.infer<typeof MismatchSchema>
 export type Question = z.infer<typeof QuestionSchema>
 export type ExamSet = z.infer<typeof ExamSetSchema>

@@ -3,506 +3,777 @@
   "326": {
     "answer": ["A", "B"],
     "correct": [
-      "30일 뒤 접근 패턴이 들쭉날쭉하니 S3 Intelligent-Tiering으로 옮기면 객체마다 알아서 싼 계층으로 바꿔 줘요.",
-      "병렬 멀티파트 업로드가 중간에 끊기면 조각이 남아 요금이 나와요. 수명 주기 정책으로 불완전한 멀티파트 업로드를 정리해요."
+      "30일 뒤 '액세스 패턴은 일관되지 않습니다' → S3 Intelligent-Tiering이 객체마다 싼 계층으로 옮겨요.",
+      "'멀티파트 업로드를 병렬로' 하다 끊긴 조각엔 요금이 나와요. 수명 주기로 불완전한 멀티파트 업로드를 정리해요."
     ],
     "wrong": {
-      "C": "버전 관리를 쓰지 않는 버킷이라 삭제 마커가 쌓이지 않아요.",
-      "D": "Standard-IA는 접근이 잦은 객체에 검색 요금이 붙어, 접근이 일정하지 않으면 손해일 수 있어요.",
-      "E": "One Zone-IA는 AZ 하나에만 저장해 고가용성·탄력성 요구를 못 지켜요."
+      "C": "만료된 개체 삭제 마커 정리 → 버전 관리를 안 쓰는 버킷이라 쌓일 마커가 없어요. '멀티파트 업로드를 병렬로' 남은 조각 문제와도 달라요.",
+      "D": "30일 뒤 S3 Standard-Infrequent Access → 접근이 잦은 객체에 검색 요금이 붙어 '액세스 패턴은 일관되지 않습니다'면 손해일 수 있어요.",
+      "E": "S3 One Zone-Infrequent Access → AZ 하나라 '고가용성과 탄력성'을 못 지켜요."
     },
     "services": ["S3 Intelligent-Tiering", "S3 수명 주기", "멀티파트 업로드"],
-    "sections": [12, 13]
+    "sections": [12, 13],
+    "key": "30일 뒤 '액세스 패턴은 일관되지 않습니다' + 병렬 멀티파트 + 고가용성 유지 → 30일 뒤 Intelligent-Tiering + 불완전한 멀티파트 정리",
+    "marks": {
+      "stem": ["액세스 패턴은 일관되지 않습니다", "멀티파트 업로드를 병렬로", "고가용성과 탄력성"],
+      "A": ["S3 Intelligent-Tiering"],
+      "B": ["불완전한 멀티파트 업로드를 정리"],
+      "C": ["만료된 개체 삭제 마커"],
+      "D": ["S3 Standard-Infrequent Access"],
+      "E": ["S3 One Zone-Infrequent Access"]
+    }
   },
   "327": {
     "answer": ["A"],
     "correct": [
-      "AWS Network Firewall은 도메인 목록 규칙 그룹으로 허용한 도메인(URL)으로 가는 트래픽만 통과시키고 나머지는 막아요.",
-      "프라이빗 서브넷의 나가는 트래픽이 방화벽을 지나도록 라우팅 테이블을 바꾸면 돼요."
+      "AWS 네트워크 방화벽의 도메인 목록 규칙 그룹으로 '승인된 타사 소프트웨어 리포지토리' 도메인만 통과시켜요.",
+      "프라이빗 서브넷 아웃바운드가 방화벽을 지나게 라우팅해서 '다른 인터넷 트래픽은 차단'해요."
     ],
     "wrong": {
-      "B": "AWS WAF는 들어오는 웹 요청을 거르는 방화벽이라 EC2가 나가는 트래픽을 막지 못해요.",
-      "C": "보안 그룹 규칙에는 URL을 쓸 수 없고 IP·포트만 지정할 수 있어요.",
-      "D": "ALB는 들어오는 트래픽을 나눠 주는 장치라 아웃바운드 인터넷 접근에 쓰지 못해요."
+      "B": "AWS WAF 웹 ACL → 들어오는 웹 요청용이라 나가는 트래픽을 막아 '다른 인터넷 트래픽은 차단'하지 못해요.",
+      "C": "보안 그룹에 URL을 지정하여 → 보안 그룹은 IP·포트만 돼요. '승인된 타사 소프트웨어 리포지토리' URL로 못 걸러요.",
+      "D": "Application Load Balancer(ALB)로 아웃바운드 → 들어오는 트래픽용이라 '다른 인터넷 트래픽은 차단'하는 데 못 써요."
     },
     "services": ["AWS Network Firewall"],
-    "sections": [26, 27]
+    "sections": [26, 27],
+    "key": "'승인된 타사 소프트웨어 리포지토리'(URL)만 허용 + '다른 인터넷 트래픽은 차단' → Network Firewall 도메인 목록 규칙",
+    "marks": {
+      "stem": ["승인된 타사 소프트웨어 리포지토리", "다른 인터넷 트래픽은 차단"],
+      "A": ["AWS 네트워크 방화벽", "도메인 목록 규칙 그룹"],
+      "B": ["AWS WAF 웹 ACL"],
+      "C": ["URL을 지정하여"],
+      "D": ["Application Load Balancer(ALB)"]
+    }
   },
   "328": {
     "answer": ["D"],
     "correct": [
       "정적 콘텐츠는 CloudFront로 캐시해 API 서버 부담을 줄여요.",
-      "판매 요청을 SQS 대기열에 먼저 넣으면 갑자기 몰려도 요청이 사라지지 않고, 백엔드 작업자가 차례로 처리해요."
+      "판매 요청을 Amazon SQS 대기열을 추가해 먼저 받으면 '급격하게 급증'해도 사라지지 않고 백엔드가 차례로 처리해서 '모든 요청이 성공적으로 처리'돼요."
     ],
     "wrong": {
-      "A": "동적 콘텐츠는 캐시가 잘 안 되고, 인스턴스를 늘려도 급증 순간에 요청이 실패할 수 있어요.",
-      "B": "Auto Scaling은 늘어나는 데 시간이 걸려서, 그사이에 들어온 요청이 실패할 수 있어요.",
-      "C": "ElastiCache는 ALB 앞에 둘 수 없고, 판매 요청 같은 쓰기는 캐시로 줄일 수 없어요."
+      "A": "동적 콘텐츠에 대한 Amazon CloudFront + EC2 인스턴스 수를 늘립니다 → 동적은 캐시가 안 되고, '급격하게 급증'하는 순간 요청이 실패할 수 있어요.",
+      "B": "네트워크 트래픽을 기반으로 새 인스턴스를 시작 → 늘어나는 동안 들어온 요청이 실패할 수 있어 '모든 요청이 성공적으로 처리'가 안 돼요.",
+      "C": "ALB 앞 Amazon ElastiCache 인스턴스 → ALB 앞에 못 두고 쓰기 요청은 캐시로 못 줄여요. '모든 요청이 성공적으로 처리'를 보장 못 해요."
     },
     "services": ["Amazon CloudFront", "Amazon SQS"],
-    "sections": [15, 17]
+    "sections": [15, 17],
+    "key": "출시 이벤트 '급격하게 급증' + '모든 요청이 성공적으로 처리' → 정적은 CloudFront + 판매 요청은 SQS 대기열",
+    "marks": {
+      "stem": ["급격하게 급증", "모든 요청이 성공적으로 처리"],
+      "A": ["동적 콘텐츠에 대한 Amazon CloudFront", "EC2 인스턴스 수를 늘립니다"],
+      "B": ["네트워크 트래픽을 기반으로 새 인스턴스를 시작"],
+      "C": ["Amazon ElastiCache 인스턴스"],
+      "D": ["SQS) 대기열을 추가"]
+    }
   },
   "329": {
     "answer": ["D"],
     "correct": [
-      "Amazon Inspector가 EC2의 소프트웨어 취약점을 정기적으로 스캔해요.",
-      "Systems Manager Patch Manager가 정해진 일정에 패치를 적용하고, 인스턴스별 패치 준수 상태 보고서도 보여 줘요."
+      "Amazon Inspector가 EC2 소프트웨어 취약점을 스캔해 '정기적인 보안 스캔'을 해요.",
+      "Systems Manager Patch Manager가 일정대로 '정기적으로 EC2 인스턴스를 패치'하고 인스턴스별 '패치 상태에 대한 보고서'를 보여 줘요."
     ],
     "wrong": {
-      "A": "Macie는 S3 민감 데이터 검색용이고, 인스턴스마다 cron을 거는 건 대규모로 관리하기 어려워요.",
-      "B": "GuardDuty는 위협 탐지 서비스라 취약점 스캔을 하지 않고, Session Manager는 접속 도구라 패치를 하지 않아요.",
-      "C": "Detective는 보안 사고를 조사하는 도구라 취약점을 스캔하지 않고, EventBridge 규칙만으로는 패치가 되지 않아요."
+      "A": "Amazon Macie + cron → Macie는 S3 민감 데이터용이고 cron은 대규모로 관리하기 어려워요. '정기적인 보안 스캔'이 아니에요.",
+      "B": "Amazon GuardDuty + Session Manager → GuardDuty는 위협 탐지, Session Manager는 접속 도구라 '정기적으로 EC2 인스턴스를 패치'하지 않아요.",
+      "C": "Amazon Detective + EventBridge → 사고 조사 도구라 스캔을 안 하고 규칙만으론 패치가 안 돼요. '패치 상태에 대한 보고서'도 없어요."
     },
     "services": ["Amazon Inspector", "AWS Systems Manager Patch Manager"],
-    "sections": [26, 30]
+    "sections": [26, 30],
+    "key": "'정기적인 보안 스캔' + 정기적으로 패치 + '패치 상태에 대한 보고서' → Inspector + Systems Manager Patch Manager",
+    "marks": {
+      "stem": ["정기적인 보안 스캔", "정기적으로 EC2 인스턴스를 패치", "패치 상태에 대한 보고서"],
+      "A": ["Amazon Macie"],
+      "B": ["Amazon GuardDuty", "Session Manager"],
+      "C": ["Amazon Detective"],
+      "D": ["Amazon Inspector", "Patch Manager"]
+    }
   },
   "330": {
     "answer": ["A"],
     "correct": [
-      "RDS는 DB 인스턴스를 만들 때 암호화를 켜고 KMS 키를 고르면 저장 데이터·백업·스냅샷이 모두 암호화돼요.",
-      "암호화는 인스턴스를 만들 때 켜야 하고, 이미 있는 인스턴스는 암호화한 스냅샷으로 복원해야 해요."
+      "(AWS KMS)에서 키를 생성하고 DB 인스턴스 암호화를 켜면 저장 데이터·백업·스냅샷이 모두 암호화돼요.",
+      "그래서 '미사용 데이터를 암호화' 요구를 채워요. 암호화는 인스턴스를 만들 때 켜요."
     ],
     "wrong": {
-      "B": "Secrets Manager는 비밀번호 같은 비밀 값을 저장하는 곳이라 RDS 저장 데이터 암호화 키로 쓰지 않아요.",
-      "C": "ACM 인증서로 SSL/TLS를 켜면 전송 중 암호화일 뿐, 저장 데이터 암호화가 아니에요.",
-      "D": "IAM 인증서도 전송 구간용이고, 저장 데이터 암호화와 관계없어요."
+      "B": "AWS Secrets Manager에 키를 저장 → 비밀 값 저장소라 RDS '미사용 데이터를 암호화' 키로 안 써요.",
+      "C": "(ACM)에서 인증서로 SSL/TLS → 전송 중 암호화일 뿐 '미사용 데이터를 암호화'가 아니에요.",
+      "D": "(IAM)에서 인증서를 생성해 SSL/TLS → 전송 구간용이라 '미사용 데이터를 암호화'와 관계없어요."
     },
     "services": ["Amazon RDS", "AWS KMS"],
-    "sections": [9, 26]
+    "sections": [9, 26],
+    "key": "RDS '미사용 데이터를 암호화' → KMS 키로 DB 인스턴스 암호화 활성화",
+    "marks": {
+      "stem": ["미사용 데이터를 암호화"],
+      "A": ["(AWS KMS)에서 키를 생성"],
+      "B": ["AWS Secrets Manager에 키를 저장"],
+      "C": ["(ACM)에서 인증서"],
+      "D": ["(IAM)에서 인증서를 생성"]
+    }
   },
   "331": {
     "answer": ["A"],
     "correct": [
-      "15Mbps의 70%(약 10.5Mbps)로는 30일 동안 약 3.4TB밖에 못 보내서 20TB를 네트워크로 옮길 수 없어요.",
-      "Snowball 장치에 데이터를 담아 보내면 30일 안에 옮길 수 있어요."
+      "'15Mbps'의 70%(약 10.5Mbps)로는 30일에 약 3.4TB밖에 못 보내서 '20TB'를 네트워크로 못 옮겨요.",
+      "AWS Snowball 장치에 담아 보내면 '30일 이내'에 옮겨요."
     ],
     "wrong": {
-      "B": "DataSync도 같은 네트워크를 써서 30일 안에 20TB를 못 보내요.",
-      "C": "VPN도 같은 대역폭 안에서 동작해서 속도가 늘지 않아요.",
-      "D": "Transfer Acceleration은 먼 거리 전송을 빠르게 할 뿐, 회사 회선 대역폭(15Mbps) 한계를 넘지 못해요."
+      "B": "AWS DataSync → 같은 '15Mbps' 회선이라 '30일 이내'에 '20TB'를 못 보내요.",
+      "C": "안전한 VPN 연결 → 같은 '15Mbps' 대역폭 안에서 동작해 빨라지지 않아요.",
+      "D": "S3 Transfer Acceleration → 먼 거리만 빠르게 할 뿐 회사 회선 '15Mbps' 한계를 넘지 못해요."
     },
     "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
     "services": ["AWS Snowball"],
-    "sections": [16]
+    "sections": [16],
+    "key": "'20TB'를 '30일 이내' + '15Mbps' 중 70%만 → AWS Snowball",
+    "marks": {
+      "stem": ["20TB", "30일 이내", "15Mbps"],
+      "A": ["AWS Snowball"],
+      "B": ["AWS DataSync"],
+      "C": ["안전한 VPN 연결"],
+      "D": ["S3 Transfer Acceleration"]
+    }
   },
   "332": {
     "answer": ["B"],
     "correct": [
-      "파일을 FSx for Windows File Server로 옮기면 용량 걱정 없이 Windows 파일 공유를 그대로 써요.",
-      "온프레미스 AD와 연결해 권한 있는 직원만 접근하게 하고, Client VPN으로 원격 직원이 암호화된 연결로 안전하게 내려받아요."
+      "파일을 FSx for Windows File Server로 옮겨 용량 걱정 없이 'Windows 파일 서버' 공유를 그대로 써요.",
+      "온프레미스 AD와 연결해 '권한이 있는 사용자만' 접근하고, AWS 클라이언트 VPN으로 원격 직원이 '안전하게 다운로드'해요."
     ],
     "wrong": {
-      "A": "파일 서버를 퍼블릭 서브넷에 두면 인터넷에 노출되고, 직원 IP는 자주 바뀌어 관리하기 어려워요.",
-      "C": "VPC 엔드포인트는 VPC 안에서만 쓰여서 원격 직원 기기에서는 쓸 수 없어요.",
-      "D": "'퍼블릭 VPC 엔드포인트'라는 것은 없고, 기존 Windows 권한 구조도 그대로 쓰지 못해요."
+      "A": "퍼블릭 서브넷의 Amazon EC2 인스턴스 → 인터넷에 노출되고 직원 IP가 바뀌어 관리가 어려워요. '안전하게 다운로드'가 아니에요.",
+      "C": "S3 + 프라이빗 VPC 엔드포인트 → VPC 안에서만 쓰여 원격 기기가 못 써요. '권한이 있는 사용자만' 쓰는 Windows 권한도 잃어요.",
+      "D": "S3 + 퍼블릭 VPC 엔드포인트 → 그런 엔드포인트는 없고 'Windows 파일 서버' 권한 구조도 못 써요."
     },
     "services": ["Amazon FSx for Windows File Server", "AWS Client VPN", "Active Directory"],
-    "sections": [16, 27]
+    "sections": [16, 27],
+    "key": "온프레미스 Windows 파일 서버 용량 부족 + '권한이 있는 사용자만' + '안전하게 다운로드'(원격) → FSx for Windows + 온프레미스 AD + Client VPN",
+    "marks": {
+      "stem": ["권한이 있는 사용자만", "안전하게 다운로드", "Windows 파일 서버"],
+      "A": ["퍼블릭 서브넷의 Amazon EC2 인스턴스"],
+      "B": ["FSx for Windows File Server", "AWS 클라이언트 VPN"],
+      "C": ["프라이빗 VPC 엔드포인트"],
+      "D": ["퍼블릭 VPC 엔드포인트"]
+    }
   },
   "333": {
     "answer": ["C"],
     "correct": [
-      "일괄 처리는 매월 1일 자정에 정해진 시간에 돌아가요.",
-      "예약된 조정(Scheduled scaling)으로 그 직전에 인스턴스를 미리 늘려 두면 CPU가 100%가 되기 전에 충분한 용량이 준비돼요."
+      "일괄 처리는 '매월 1일 자정'이라는 정해진 시간에 돌아요.",
+      "월별 일정의 예약 조정 정책으로 직전에 미리 늘려 두면 CPU가 '즉시 100%'가 되기 전에 용량이 준비돼요."
     ],
     "wrong": {
-      "A": "CloudFront는 캐시할 수 있는 콘텐츠를 빠르게 할 뿐, 서버에서 도는 계산 부하를 줄이지 못해요.",
-      "B": "CPU 기준 조정은 이미 100%가 된 뒤에 늘리기 시작해서 그사이에 중단이 생겨요.",
-      "D": "ElastiCache는 반복 조회를 캐시할 뿐, 재무 계산 같은 CPU 작업을 덜어 주지 못해요."
+      "A": "Amazon CloudFront 배포 → 캐시용이라 서버 계산 부하를 못 줄여요. '즉시 100%' 문제가 그대로예요.",
+      "B": "CPU 기준 단순 조정 정책 → 이미 '즉시 100%'가 된 뒤에 늘리기 시작해 그사이에 중단돼요.",
+      "D": "Amazon ElastiCache → 반복 조회만 캐시해서 재무 계산 CPU 부하를 못 덜어요. '즉시 100%'가 그대로예요."
     },
     "services": ["EC2 Auto Scaling", "예약된 조정"],
-    "sections": [8]
+    "sections": [8],
+    "key": "'매월 1일 자정' 일괄 처리로 CPU '즉시 100%' → 월별 예약 조정",
+    "marks": {
+      "stem": ["매월 1일 자정", "즉시 100%"],
+      "A": ["Amazon CloudFront 배포"],
+      "B": ["단순 조정 정책"],
+      "C": ["예약 조정 정책"],
+      "D": ["Amazon ElastiCache"]
+    }
   },
   "334": {
     "answer": ["A"],
     "correct": [
-      "AWS Transfer Family는 S3를 저장소로 쓰는 완전관리형 SFTP 서버를 만들어 줘요.",
-      "Active Directory 인증을 연결하면 고객은 기존 SFTP 클라이언트와 AD 계정으로 그대로 파일을 내려받아요."
+      "AWS Transfer Family가 S3를 저장소로 쓰는 완전관리형 SFTP 서버를 만들어요.",
+      "'온프레미스 Microsoft' 인증을 연결하면 고객이 기존 'SFTP 클라이언트'로 그대로 받아서 '애플리케이션을 변경하지 않으면서' 해결돼요."
     ],
     "wrong": {
-      "B": "DMS는 데이터베이스 마이그레이션 도구라 SFTP 파일 다운로드와 관계없어요.",
-      "C": "DataSync는 데이터를 옮기는 도구라 고객이 SFTP로 접속하는 서버를 만들지 않아요.",
-      "D": "EC2에 SFTP 서버를 직접 운영하면 관리 부담이 커요."
+      "B": "Database Migration Service → DB 이전 도구라 'SFTP 클라이언트' 다운로드와 관계없어요.",
+      "C": "AWS DataSync + IAM Identity Center → 옮기는 도구라 'SFTP 클라이언트'가 접속할 서버를 만들지 않아요.",
+      "D": "SFTP로 Windows Amazon EC2 인스턴스 → 직접 운영이라 관리 부담이 커요. '온프레미스 Microsoft' 연동도 직접 해야 해요."
     },
     "services": ["AWS Transfer Family"],
-    "sections": [16]
+    "sections": [16],
+    "key": "'SFTP 클라이언트' + '온프레미스 Microsoft' 인증 + '애플리케이션을 변경하지 않으면서' → Transfer Family SFTP(S3) + AD 인증",
+    "marks": {
+      "stem": ["SFTP 클라이언트", "온프레미스 Microsoft", "애플리케이션을 변경하지 않으면서"],
+      "A": ["AWS Transfer Family", "Active Directory 인증"],
+      "B": ["Database Migration Service"],
+      "C": ["AWS DataSync"],
+      "D": ["SFTP로 Windows Amazon EC2 인스턴스"]
+    }
   },
   "335": {
     "answer": ["B"],
     "correct": [
-      "보통 스냅샷에서 만든 EBS 볼륨은 처음 읽을 때 S3에서 블록을 가져와 느려요.",
-      "빠른 스냅샷 복원(Fast Snapshot Restore, FSR)을 켜면 볼륨이 처음부터 최대 성능을 내서, 많은 인스턴스를 띄울 때 초기화 대기 시간이 가장 짧아요."
+      "스냅샷에서 만든 EBS 볼륨은 처음 읽을 때 S3에서 블록을 가져와 느려요.",
+      "빠른 스냅샷 복원(FSR)을 켜면 처음부터 최대 성능이 나와 '대규모 Amazon EC2 인스턴스'를 띄워도 '최소 초기화 대기 시간'이에요."
     ],
     "wrong": {
-      "A": "스냅샷에서 AMI를 등록해도 첫 읽기가 느린 문제는 그대로이고, Step Functions는 불필요한 단계예요.",
-      "C": "Data Lifecycle Manager는 AMI를 정기적으로 만들 뿐 초기화 속도를 높이지 않아요.",
-      "D": "AWS Backup은 백업용이라 인스턴스 시작 속도를 빠르게 하지 않아요."
+      "A": "aws ec2 register-image 명령으로 AMI 등록 → 첫 읽기가 느린 건 그대로라 '최소 초기화 대기 시간'이 안 돼요.",
+      "C": "Amazon Data Lifecycle Manager로 AMI 생성 → 정기 생성일 뿐 '최소 초기화 대기 시간'을 만들지 않아요.",
+      "D": "AWS Backup 수명 주기 정책 → 백업용이라 '최소 초기화 대기 시간'과 관계없어요."
     },
     "services": ["빠른 스냅샷 복원", "Amazon EBS", "EC2 Auto Scaling"],
-    "sections": [7]
+    "sections": [7],
+    "key": "AMI로 대규모 EC2를 '최소 초기화 대기 시간'으로 → 스냅샷에 EBS 빠른 스냅샷 복원 + 그 AMI로 교체",
+    "marks": {
+      "stem": ["최소 초기화 대기 시간", "대규모 Amazon EC2 인스턴스"],
+      "A": ["aws ec2 register-image 명령"],
+      "B": ["빠른 스냅샷 복원"],
+      "C": ["Amazon Data Lifecycle Manager"],
+      "D": ["AWS Backup 수명 주기 정책"]
+    }
   },
   "336": {
     "answer": ["A"],
     "correct": [
-      "Secrets Manager에 Aurora 자격 증명을 KMS 키로 암호화해 저장하고 DB 클러스터와 연결해요.",
-      "자동 교체 주기를 14일로 정하면 Secrets Manager가 알아서 비밀번호를 바꿔 줘서 운영 노력이 가장 적어요."
+      "AWS Secrets Manager에 KMS 키로 '자격 증명을 암호화'해 저장하고 Aurora 클러스터와 연결해요.",
+      "14일의 사용자 지정 순환 기간을 두면 '14일마다 교체'가 자동이라 '최소한의 운영 노력'이에요."
     ],
     "wrong": {
-      "B": "Parameter Store에는 자동 교체 기능이 없어 교체용 Lambda를 직접 만들어야 해요.",
-      "C": "EFS 파일과 교체용 Lambda를 직접 관리해야 해서 번거롭고 덜 안전해요.",
-      "D": "S3 파일과 교체용 Lambda를 직접 관리해야 하고, 앱이 주기적으로 파일을 내려받아야 해요."
+      "B": "Parameter Store SecureString → 자동 교체가 없어 '14일마다 교체'용 Lambda를 직접 만들어야 해요.",
+      "C": "Amazon Elastic File System에 파일 + Lambda → 직접 관리해서 '최소한의 운영 노력'이 아니고 덜 안전해요.",
+      "D": "Amazon S3 버킷에 자격 증명이 포함된 파일 + Lambda → 파일과 교체 코드를 관리해야 해서 '최소한의 운영 노력'이 아니에요."
     },
     "services": ["AWS Secrets Manager", "AWS KMS", "Amazon Aurora"],
-    "sections": [26]
+    "sections": [26],
+    "key": "Aurora 자격 증명 암호화 + '14일마다 교체' + 최소 운영 → KMS 키 + Secrets Manager 14일 자동 순환",
+    "marks": {
+      "stem": ["자격 증명을 암호화", "14일마다 교체", "최소한의 운영 노력"],
+      "A": ["AWS Secrets Manager", "14일의 사용자 지정 순환 기간"],
+      "B": ["Parameter Store"],
+      "C": ["Amazon Elastic File System"],
+      "D": ["Amazon S3 버킷에 자격 증명이 포함된 파일"]
+    }
   },
   "337": {
     "answer": ["A"],
     "correct": [
-      "Aurora 복제본은 원본과 같은 스토리지를 함께 써서 복제 지연이 보통 100밀리초 미만이에요.",
-      "Aurora MySQL은 MySQL과 호환돼 앱 코드를 거의 안 바꾸고, Aurora Auto Scaling이 복제본 수를 자동으로 맞춰 운영 부담도 적어요."
+      "Aurora 복제본은 원본과 같은 스토리지를 함께 써서 지연이 보통 100밀리초 미만이에요. 그래서 '1초 이상 뒤처져서는 안 됩니다'를 지키고 '복제 지연을 최대한 줄여야'에 맞아요.",
+      "Amazon Aurora MySQL은 MySQL 호환이라 '코드에 대한 변경을 최소화'하고, Aurora Auto Scaling이 복제본 수를 맞춰요."
     ],
     "wrong": {
-      "B": "캐시 로직을 앱에 넣고 저장 프로시저를 Lambda로 다시 짜야 해서 코드 변경이 커요.",
-      "C": "EC2에서 MySQL을 직접 운영하면 운영 부담이 크고, MySQL 비동기 복제 지연도 그대로예요.",
-      "D": "DynamoDB로 바꾸면 데이터 모델과 코드를 완전히 다시 만들어야 해요."
+      "B": "Redis 클러스터용 Amazon ElastiCache + Lambda → 캐시 로직과 프로시저를 다시 짜야 해 '코드에 대한 변경을 최소화'가 아니에요.",
+      "C": "Amazon EC2 인스턴스에서 실행되는 MySQL → 운영 부담이 크고 비동기 복제라 '복제 지연을 최대한 줄여야'를 못 해요.",
+      "D": "Amazon DynamoDB로 마이그레이션 → 모델·코드를 다시 만들어야 해 '코드에 대한 변경을 최소화'와 반대예요."
     },
     "services": ["Amazon Aurora", "Aurora 복제본"],
-    "sections": [9]
+    "sections": [9],
+    "key": "복제본이 '1초 이상 뒤처져서는 안 됩니다' + 복제 지연을 최대한 줄임 + 코드·운영 최소 → Aurora MySQL + Aurora 복제본 + Auto Scaling",
+    "marks": {
+      "stem": ["1초 이상 뒤처져서는 안 됩니다", "복제 지연을 최대한 줄여야", "코드에 대한 변경을 최소화"],
+      "A": ["Amazon Aurora MySQL", "Aurora 복제본"],
+      "B": ["Redis 클러스터용 Amazon ElastiCache"],
+      "C": ["Amazon EC2 인스턴스에서 실행되는 MySQL"],
+      "D": ["Amazon DynamoDB로 마이그레이션"]
+    }
   },
   "338": {
     "answer": ["D"],
     "correct": [
-      "Aurora 글로벌 데이터베이스는 스토리지 수준에서 보조 리전으로 빠르게 복제해 DR에 맞아요.",
-      "보조 리전에 DB 인스턴스를 최소 하나 두어야 장애 때 바로 승격해 쓸 수 있어요."
+      "Aurora 글로벌 데이터베이스는 스토리지 수준에서 '보조 AWS 리전에 복제'해 DR에 맞아요.",
+      "보조 리전에 최소 하나의 DB 인스턴스만 두면 장애 때 바로 승격하면서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "바이너리 로그 복제는 설정·관리가 복잡하고 지연도 커요.",
-      "B": "보조 리전의 DB 인스턴스를 없애면 장애 때 바로 쓸 수 있는 DB가 없어 복구가 늦어요.",
-      "C": "DMS 복제를 따로 운영해야 하고, 보조 리전에 인스턴스가 없으면 복제할 대상도 없어요."
+      "A": "MySQL 바이너리 로그 복제 → 설정·관리가 복잡하고 지연도 커요. '보조 AWS 리전에 복제'를 더 싸고 쉽게 하는 방법이 있어요.",
+      "B": "보조 리전에서 DB 인스턴스를 제거 → 장애 때 바로 쓸 DB가 없어 복구가 늦어요. '보조 AWS 리전에 복제'만 하고 쓸 수가 없어요.",
+      "C": "AWS Database Migration Service 지속 복제 → 따로 운영해야 하고 인스턴스가 없으면 '보조 AWS 리전에 복제' 대상도 없어요."
     },
     "ambiguous": "Aurora 글로벌 데이터베이스는 보조 리전에 DB 인스턴스가 없는 '헤드리스' 구성도 가능해서 B가 더 싸다는 의견이 있어요. 이 문제는 PDF 정답(D)을 따랐어요.",
     "services": ["Aurora 글로벌 데이터베이스"],
-    "sections": [9, 28]
+    "sections": [9, 28],
+    "key": "Aurora MySQL DR을 '보조 AWS 리전에 복제' + 가장 비용 효율적 → Aurora 글로벌 DB + 보조 리전 DB 인스턴스 최소 1개",
+    "marks": {
+      "stem": ["보조 AWS 리전에 복제", "가장 비용 효율적"],
+      "A": ["MySQL 바이너리 로그 복제"],
+      "B": ["보조 리전에서 DB 인스턴스를 제거"],
+      "C": ["AWS Database Migration Service"],
+      "D": ["최소 하나의 DB 인스턴스"]
+    }
   },
   "339": {
     "answer": ["C"],
     "correct": [
-      "앱 전용 DB 자격 증명을 Secrets Manager에 저장하고, 앱은 실행할 때 거기서 읽어 오게 바꿔요.",
-      "Secrets Manager의 RDS 자동 교체 일정을 켜면 코드를 따로 짜지 않아도 비밀번호가 주기적으로 바뀌어요."
+      "'자격 증명이 내장'된 앱을 Secrets Manager에서 읽어 오게 바꿔요.",
+      "Secrets Manager를 사용하여 RDS 교체 일정을 설정하면 코드 없이 바뀌어서 '최소한의 프로그래밍 노력'이에요."
     ],
     "wrong": {
-      "A": "KMS는 암호화 키를 관리하는 서비스라 DB 자격 증명을 저장해 앱이 읽어 오는 용도가 아니에요.",
-      "B": "Secrets Manager는 RDS 교체를 기본 제공하는데 교체 Lambda를 직접 만들면 프로그래밍이 더 필요해요.",
-      "D": "Parameter Store에는 자격 증명 자동 교체 일정 기능이 없어요."
+      "A": "AWS KMS에서 데이터베이스 자격 증명을 로드 → KMS는 키 관리 서비스라 자격 증명을 저장해 읽어 오는 곳이 아니에요. '자격 증명이 내장' 문제 해결책이 아니에요.",
+      "B": "자격 증명을 교체하는 AWS Lambda 함수를 생성 → 기본 제공 교체가 있는데 직접 짜서 '최소한의 프로그래밍 노력'이 아니에요.",
+      "D": "Parameter Store 교체 일정 → 그런 자동 교체 기능이 없어요. '최소한의 프로그래밍 노력'으로 교체를 못 해요."
     },
     "services": ["AWS Secrets Manager", "Amazon RDS"],
-    "sections": [26]
+    "sections": [26],
+    "key": "앱에 '자격 증명이 내장' + '최소한의 프로그래밍 노력'으로 안전하게 → Secrets Manager 저장·로드 + 내장 RDS 교체 일정",
+    "marks": {
+      "stem": ["자격 증명이 내장", "최소한의 프로그래밍 노력"],
+      "A": ["AWS KMS에서 데이터베이스 자격 증명을 로드"],
+      "B": ["자격 증명을 교체하는 AWS Lambda 함수를 생성"],
+      "C": ["Secrets Manager를 사용하여", "교체 일정을 설정"],
+      "D": ["Parameter Store"]
+    }
   },
   "340": {
     "answer": ["A"],
     "correct": [
-      "AWS WAF를 ALB에 붙이고 SQL 주입 규칙(관리형 규칙)이 있는 웹 ACL을 쓰면 공격 요청이 앱에 닿기 전에 막혀요.",
-      "앱 코드를 고치지 않고 ALB 앞단에서 막을 수 있어 바로 적용하기 좋아요."
+      "ALB에 AWS WAF를 붙이고 SQL 주입 규칙이 있는 웹 ACL을 쓰면 공격이 앱에 닿기 전에 막혀요.",
+      "코드를 고치지 않고 앞단에서 'SQL 주입에 취약' 문제를 바로 막아요."
     ],
     "wrong": {
-      "B": "ALB 리스너 규칙은 경로·헤더로 라우팅할 뿐, SQL 주입 패턴을 찾아내지 못해요.",
-      "C": "Shield Advanced는 DDoS 방어용이라 SQL 주입을 막지 않아요.",
-      "D": "Amazon Inspector는 취약점을 찾을 뿐 요청을 막지 않아요."
+      "B": "ALB 수신기 규칙으로 고정 응답 → 라우팅만 해서 'SQL 주입에 취약'한 요청을 찾아내지 못해요.",
+      "C": "AWS Shield Advanced → DDoS 방어용이라 'SQL 주입에 취약' 문제를 막지 않아요.",
+      "D": "Amazon Inspector → 취약점을 찾을 뿐 'SQL 주입에 취약'한 요청을 막지 않아요."
     },
     "services": ["AWS WAF", "Application Load Balancer"],
-    "sections": [26]
+    "sections": [26],
+    "key": "애플리케이션이 'SQL 주입에 취약' → ALB 앞 AWS WAF + 웹 ACL",
+    "marks": {
+      "stem": ["SQL 주입에 취약"],
+      "A": ["AWS WAF"],
+      "B": ["ALB 수신기 규칙"],
+      "C": ["AWS Shield Advanced"],
+      "D": ["Amazon Inspector"]
+    }
   },
   "341": {
     "answer": ["D"],
     "correct": [
-      "Lake Formation 청사진으로 Aurora 데이터를 S3 데이터 레이크로 가져와 함께 관리해요.",
-      "Lake Formation 권한으로 마케팅 팀(QuickSight 사용자)에게 필요한 열만 보이게 하고, QuickSight는 Athena로 데이터를 읽어요."
+      "Lake Formation 청사진으로 Aurora 데이터를 S3 데이터 레이크로 가져와 '데이터 레이크의 데이터를' 함께 관리해요.",
+      "Lake Formation을 사용하여 QuickSight 사용자에게 '열 수준 권한'을 주고, QuickSight는 Athena로 읽어 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "EMR 클러스터를 운영해야 하고, 데이터 레이크 데이터와 합치거나 열 권한을 관리하는 방법이 없어요.",
-      "B": "IAM 정책으로는 S3 데이터의 열 수준 권한을 줄 수 없어요.",
-      "C": "S3 버킷 정책은 객체 단위라 열 수준 권한을 줄 수 없어요. Glue Elastic Views도 정식 출시되지 않았어요."
+      "A": "Amazon EMR로 SPICE 수집 → 클러스터를 운영해야 하고 '열 수준 권한' 관리도 없어요.",
+      "B": "IAM 정책을 QuickSight 사용자에게 연결 → IAM으로는 S3 데이터의 '열 수준 권한'을 줄 수 없어요.",
+      "C": "AWS Glue Elastic Views + S3 버킷 정책 → 버킷 정책은 객체 단위라 '열 수준 권한'을 못 주고 Elastic Views도 정식 출시되지 않았어요."
     },
     "services": ["AWS Lake Formation", "Amazon Athena", "Amazon QuickSight"],
-    "sections": [22]
+    "sections": [22],
+    "key": "Lake Formation 데이터 레이크 + Aurora 데이터 결합 + '열 수준 권한' + 최소 운영 → Lake Formation 청사진 수집 + LF 열 권한 + QuickSight에서 Athena",
+    "marks": {
+      "stem": ["열 수준 권한", "데이터 레이크의 데이터를", "최소한의 운영 오버헤드"],
+      "A": ["Amazon EMR"],
+      "B": ["IAM 정책을 QuickSight 사용자에게 연결"],
+      "C": ["AWS Glue Elastic Views", "S3 버킷 정책"],
+      "D": ["Lake Formation 청사진", "Lake Formation을 사용하여"]
+    }
   },
   "342": {
     "answer": ["C"],
     "correct": [
-      "예측 조정(Predictive scaling)은 지난 지표를 머신 러닝으로 분석해 부하가 오기 전에 용량을 미리 늘려요.",
-      "'사전 실행(pre-launch)' 시간을 30분으로 두면 작업 전에 인스턴스가 준비되고, 추세 분석도 AWS가 대신해요."
+      "예측 조정 정책은 지난 지표를 머신 러닝으로 분석해 부하 전에 용량을 늘려요. '용량 추세를 분석할 리소스가 없습니다'라도 AWS가 대신 분석해요.",
+      "사전 실행을 30분으로 두면 '30분 전에 용량을 프로비저닝'해요."
     ],
     "wrong": {
-      "A": "동적 조정은 CPU가 오른 뒤에야 늘려서 30분 전에 미리 준비하지 못해요.",
-      "B": "예약 조정은 원하는 용량을 사람이 정해야 하는데, 회사는 필요한 용량을 분석할 여력이 없어요.",
-      "D": "CPU가 60%에 도달한 뒤 늘리면 이미 늦고, Lambda 로직도 직접 관리해야 해요."
+      "A": "동적 조정 정책 → CPU가 오른 뒤에 늘려서 '30분 전에 용량을 프로비저닝'하지 못해요.",
+      "B": "예약 조정 정책 → 원하는 용량을 사람이 정해야 하는데 '용량 추세를 분석할 리소스가 없습니다'예요.",
+      "D": "Amazon EventBridge 이벤트 + Lambda → 60% 도달 뒤 늘려 늦고 코드도 관리해요. '30분 전에 용량을 프로비저닝'이 아니에요."
     },
     "services": ["EC2 Auto Scaling", "예측 조정"],
-    "sections": [8]
+    "sections": [8],
+    "key": "매주 배치 30분 전에 용량 + '용량 추세를 분석할 리소스가 없습니다' → 예측 조정(사전 실행 30분)",
+    "marks": {
+      "stem": ["30분 전에 용량을 프로비저닝", "용량 추세를 분석할 리소스가 없습니다"],
+      "A": ["동적 조정 정책"],
+      "B": ["예약 조정 정책"],
+      "C": ["예측 조정 정책"],
+      "D": ["Amazon EventBridge 이벤트"]
+    }
   },
   "343": {
     "answer": ["C"],
     "correct": [
-      "Aurora 글로벌 데이터베이스는 기본 리전의 클러스터를 DR 리전의 보조 클러스터로 자동 복제해요.",
-      "장애 때 보조 클러스터를 승격하면 되고, 관리형이라 운영 오버헤드가 가장 적어요."
+      "Amazon Aurora 글로벌 데이터베이스는 기본 리전 클러스터를 DR 리전 보조 클러스터로 자동 복제해 '여러 AWS 리전'을 덮어요.",
+      "장애 때 보조를 승격하면 되고 관리형이라 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "여러 EC2에서 MySQL 복제를 직접 운영해야 해서 오버헤드가 커요.",
-      "B": "다중 AZ와 다른 AZ 복제본은 같은 리전 안이라 여러 리전 DR 요구를 못 맞춰요.",
-      "D": "백업에서 복원하는 방식은 할 일이 많고 복구 시간도 길어요."
+      "A": "DR 지역에서 대기 EC2 인스턴스 + 복제 → MySQL 복제를 직접 운영해서 '최소한의 운영 오버헤드'가 아니에요.",
+      "B": "RDS 다중 AZ 배포 + 다른 AZ 복제본 → 같은 리전이라 '여러 AWS 리전' DR이 아니에요.",
+      "D": "백업을 S3 CRR로 → 복원할 일이 많고 오래 걸려서 '최소한의 운영 오버헤드'가 아니에요."
     },
     "services": ["Aurora 글로벌 데이터베이스", "재해 복구"],
-    "sections": [9, 28]
+    "sections": [9, 28],
+    "key": "EC2 MySQL DR을 '여러 AWS 리전' + 최소 운영 → Aurora 글로벌 데이터베이스",
+    "marks": {
+      "stem": ["여러 AWS 리전", "최소한의 운영 오버헤드"],
+      "A": ["DR 지역에서 대기 EC2 인스턴스"],
+      "B": ["다중 AZ 배포"],
+      "C": ["Amazon Aurora 글로벌 데이터베이스"],
+      "D": ["S3 CRR"]
+    }
   },
   "344": {
     "answer": ["A"],
     "correct": [
-      "Java용 SQS 확장 클라이언트 라이브러리는 큰 메시지 본문을 S3에 저장하고, SQS에는 S3 위치만 담아 보내요.",
-      "라이브러리만 바꿔 끼우면 돼서 코드 변경이 가장 적고, 최대 2GB 메시지도 다룰 수 있어요."
+      "Java용 Amazon SQS 확장 클라이언트 라이브러리는 큰 본문을 S3에 두고 SQS엔 위치만 보내 '50MB' 메시지도 다뤄요.",
+      "라이브러리만 바꾸면 돼서 '코드를 가장 적게 변경'이에요. SQS 기본 최대 크기는 1,024KB예요(2025년 8월 변경, 예전 256KB)."
     ],
     "wrong": {
-      "B": "EventBridge 이벤트 크기는 256KB가 한도라 50MB 메시지를 보내지 못해요.",
-      "C": "SQS 최대 메시지 크기는 정해진 한도라 50MB까지 늘릴 수 없어요.",
-      "D": "SQS가 EFS 위치를 알아서 참조해 주는 기능은 없어요. 저장·참조 코드를 직접 짜야 해요."
+      "B": "Amazon EventBridge → 이벤트 크기 한도가 256KB라 '50MB' 메시지를 못 보내요.",
+      "C": "Amazon SQS의 제한을 변경 → 최대 크기는 고정 한도라 '50MB'까지 못 늘려요.",
+      "D": "Amazon Elastic File System에 저장 + 참조 → SQS가 알아서 참조하지 않아 코드를 직접 짜야 해요. '코드를 가장 적게 변경'이 아니에요."
     },
-    "notes": [
-      "SQS 메시지 최대 크기는 1,024KB예요(2025년 8월 변경, 예전 256KB). 시험 보기에 1,024KB가 없으면 256KB를 골라요. 50MB는 여전히 한도를 넘어서 확장 클라이언트가 필요해요."
-    ],
+    "notes": ["SQS 메시지 최대 크기는 1,024KB예요(2025년 8월 변경, 예전 256KB). 시험 보기에 1,024KB가 없으면 256KB를 골라요. 50MB는 여전히 한도를 넘어서 확장 클라이언트가 필요해요."],
     "services": ["Amazon SQS", "SQS 확장 클라이언트 라이브러리", "Amazon S3"],
-    "sections": [17]
+    "sections": [17],
+    "key": "SQS 256KB보다 큰 '50MB' 메시지 + '코드를 가장 적게 변경' → Java용 SQS 확장 클라이언트 라이브러리(본문은 S3)",
+    "marks": {
+      "stem": ["50MB", "코드를 가장 적게 변경"],
+      "A": ["Amazon SQS 확장 클라이언트 라이브러리"],
+      "B": ["Amazon EventBridge"],
+      "C": ["Amazon SQS의 제한을 변경"],
+      "D": ["Amazon Elastic File System"]
+    }
   },
   "345": {
     "answer": ["A"],
     "correct": [
-      "Amazon Cognito 사용자 풀은 서버리스 인증이고, 사용자 수에 따라 요금이 나와 100명 미만이면 거의 무료예요.",
-      "Lambda@Edge가 CloudFront 엣지에서 토큰을 확인하고, CloudFront가 전 세계에 콘텐츠를 빠르게 전달해 로그인 지연이 짧아요."
+      "Amazon Cognito 사용자 풀은 '서버리스 아키텍처' 인증이고 사용자 수 요금이라 100명 미만이면 거의 무료예요.",
+      "Lambda@Edge가 엣지에서 토큰을 확인하고 Amazon CloudFront가 '전역적으로 제공'해서 '가장 낮은 로그인 대기 시간'이에요."
     ],
     "wrong": {
-      "B": "Directory Service는 서버리스가 아니고 비싸요. ALB는 한 리전에서만 동작해 전 세계 전달이 느려요.",
-      "C": "S3 Transfer Acceleration은 업로드 속도를 높이는 기능이라 웹 앱을 전 세계에 전달하지 못해요.",
-      "D": "Directory Service와 Elastic Beanstalk는 서버를 쓰는 구성이라 서버리스가 아니고, Beanstalk는 전 세계 전달 서비스도 아니에요."
+      "B": "AWS Directory Service + ALB → '서버리스 아키텍처'가 아니고 비싸요. ALB는 한 리전이라 '전역적으로 제공'이 느려요.",
+      "C": "Cognito + S3 Transfer Acceleration → 업로드 가속 기능이라 웹 앱을 '전역적으로 제공'하지 못해요.",
+      "D": "Directory Service + AWS Elastic Beanstalk → 서버를 쓰는 구성이라 '서버리스 아키텍처'가 아니에요."
     },
     "services": ["Amazon Cognito", "Lambda@Edge", "Amazon CloudFront"],
-    "sections": [19, 15]
+    "sections": [19, 15],
+    "key": "서버리스 인증 + 100명 미만 + 전역적으로 + '가장 낮은 로그인 대기 시간' → Cognito + Lambda@Edge + CloudFront",
+    "marks": {
+      "stem": ["서버리스 아키텍처", "전역적으로 제공", "가장 낮은 로그인 대기 시간"],
+      "A": ["Amazon Cognito", "Lambda@Edge", "Amazon CloudFront"],
+      "B": ["AWS Directory Service"],
+      "C": ["S3 Transfer Acceleration"],
+      "D": ["AWS Elastic Beanstalk"]
+    }
   },
   "346": {
     "answer": ["D"],
     "correct": [
-      "S3 파일 게이트웨이는 SMB와 NFS 공유를 그대로 제공하고, 파일을 S3 객체로 저장해요.",
-      "데이터가 S3에 있으니 수명 주기 정책으로 비활성 데이터를 싼 클래스로 옮길 수 있고, 자주 쓰는 데이터는 로컬에 캐시돼요."
+      "Amazon S3 파일 게이트웨이는 'SMB 공유 및 NFS 공유'를 그대로 주고 파일을 S3 객체로 저장해 '동일한 모양과 느낌'을 유지해요.",
+      "데이터가 S3에 있으니 'S3 수명 주기 정책'으로 비활성 데이터를 싼 클래스로 옮기고, 자주 쓰는 건 로컬 캐시에 남아요."
     ],
     "wrong": {
-      "A": "볼륨 게이트웨이는 iSCSI 블록 볼륨이라 SMB·NFS 공유를 제공하지 않아요.",
-      "B": "테이프 게이트웨이는 백업용 가상 테이프라 워크스테이션 파일 공유가 아니에요.",
-      "C": "FSx 파일 게이트웨이는 데이터를 FSx for Windows에 저장해서 S3 수명 주기 정책을 쓸 수 없고, NFS도 지원하지 않아요."
+      "A": "볼륨 게이트웨이 → iSCSI 블록이라 'SMB 공유 및 NFS 공유'를 주지 않아요.",
+      "B": "테이프 게이트웨이 → 백업용 가상 테이프라 워크스테이션의 'SMB 공유 및 NFS 공유'가 아니에요.",
+      "C": "Amazon FSx 파일 게이트웨이 → 데이터가 FSx for Windows에 있어 'S3 수명 주기 정책'을 못 쓰고 NFS도 지원 안 해요."
     },
     "services": ["AWS Storage Gateway", "S3 파일 게이트웨이"],
     "sections": [16],
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
-    ]
+    ],
+    "key": "NAS의 'SMB 공유 및 NFS 공유' 그대로 + S3 + 'S3 수명 주기 정책' → Amazon S3 파일 게이트웨이",
+    "marks": {
+      "stem": ["SMB 공유 및 NFS 공유", "S3 수명 주기 정책", "동일한 모양과 느낌"],
+      "A": ["볼륨 게이트웨이"],
+      "B": ["테이프 게이트웨이"],
+      "C": ["Amazon FSx 파일 게이트웨이"],
+      "D": ["Amazon S3 파일 게이트웨이"]
+    }
   },
   "347": {
     "answer": ["A"],
     "correct": [
-      "Compute Savings Plans는 3년 약정으로 크게 할인받으면서도 인스턴스 패밀리·크기·리전을 자유롭게 바꿀 수 있어요.",
-      "6개월 안에 패밀리와 크기를 바꿔도 할인이 그대로 적용돼요."
+      "컴퓨팅 절감 플랜(Compute Savings Plans)은 '향후 3년' 약정으로 크게 할인받아요.",
+      "패밀리·크기·리전을 자유롭게 바꿀 수 있어 6개월 안에 '인스턴스 패밀리 및 크기를 변경'해도 할인이 유지돼요."
     ],
     "wrong": {
-      "B": "EC2 Instance Savings Plans는 특정 인스턴스 패밀리에 묶여서 패밀리를 바꾸면 할인을 못 받아요.",
-      "C": "영역 예약 인스턴스는 특정 AZ·인스턴스 유형에 묶여 변경이 어려워요.",
-      "D": "표준 예약 인스턴스는 인스턴스 패밀리를 바꿀 수 없어요."
+      "B": "EC2 인스턴스 절감 계획 → 특정 패밀리에 묶여서 '인스턴스 패밀리 및 크기를 변경'하면 할인을 못 받아요.",
+      "C": "영역 예약 인스턴스 → 특정 AZ·유형에 묶여 '인스턴스 패밀리 및 크기를 변경'이 어려워요.",
+      "D": "표준 예약 인스턴스 → 패밀리를 못 바꿔 '인스턴스 패밀리 및 크기를 변경' 조건과 안 맞아요."
     },
     "services": ["Savings Plans"],
-    "sections": [5]
+    "sections": [5],
+    "key": "3년 절감 극대화 + 6개월 내에 인스턴스 패밀리 및 크기를 변경 → Compute Savings Plan",
+    "marks": {
+      "stem": ["향후 3년", "인스턴스 패밀리 및 크기를 변경"],
+      "A": ["컴퓨팅 절감 플랜"],
+      "B": ["EC2 인스턴스 절감 계획"],
+      "C": ["영역 예약 인스턴스"],
+      "D": ["표준 예약 인스턴스"]
+    }
   },
   "348": {
     "answer": ["B"],
     "correct": [
-      "워크로드가 일정하고 예측 가능하면 프로비저닝 모드로 필요한 RCU·WCU를 정해 두는 게 온디맨드보다 싸요.",
-      "용량을 정해 두니 비용도 예산 안에서 예측할 수 있어요."
+      "워크로드가 '일정하고 예측 가능'하면 프로비저닝 모드를 사용합니다. 필요한 RCU·WCU를 정하면 온디맨드보다 싸요.",
+      "용량을 정해 두니 비용도 '예상 예산 이하'로 예측돼요."
     ],
     "wrong": {
-      "A": "Standard-IA 테이블 클래스는 자주 읽지 않는 데이터용이라, 계속 분석하는 데이터에는 읽기·쓰기 요금이 더 비싸요.",
-      "C": "온디맨드 모드에서는 RCU·WCU를 설정하지 않고, 예측 가능한 워크로드에서는 프로비저닝보다 비싸요.",
-      "D": "온디맨드 모드에서는 예약 용량을 쓸 수 없어요(예약 용량은 프로비저닝 모드용)."
+      "A": "Standard-Infrequent Access 테이블 → 자주 안 읽는 데이터용이라 계속 분석하면 읽기·쓰기 요금이 더 비싸요. '예상 예산 이하'에 안 맞아요.",
+      "C": "주문형 모드 + 워크로드의 변경 사항을 수용할 수 있을 만큼 높게 → 온디맨드엔 RCU·WCU 설정이 없고 '일정하고 예측 가능'하면 더 비싸요.",
+      "D": "주문형 모드 + 예약 용량 → 예약 용량은 프로비저닝 모드용이라 온디맨드엔 못 써요. '예상 예산 이하' 방법이 아니에요."
     },
     "services": ["Amazon DynamoDB"],
-    "sections": [19]
+    "sections": [19],
+    "key": "DynamoDB 워크로드 '일정하고 예측 가능' + '예상 예산 이하' → 프로비저닝 모드 + RCU·WCU 지정",
+    "marks": {
+      "stem": ["일정하고 예측 가능", "예상 예산 이하"],
+      "A": ["Standard-Infrequent Access"],
+      "B": ["프로비저닝 모드를 사용합니다"],
+      "C": ["주문형 모드", "워크로드의 변경 사항을 수용할 수 있을 만큼 높게"],
+      "D": ["주문형 모드", "예약 용량"]
+    }
   },
   "349": {
     "answer": ["B"],
     "correct": [
-      "고객 관리형 키로 암호화한 스냅샷을 다른 계정과 공유하려면, 키 정책(Key policy)에 그 계정을 추가해 키를 쓸 수 있게 해야 해요.",
-      "그다음 스냅샷을 인수 회사 계정과 공유하면 데이터는 계속 암호화된 채로 안전하게 전달돼요."
+      "'고객 관리형 키'로 암호화한 스냅샷을 공유하려면 인수 회사 계정을 KMS 키 정책에 추가해 키를 쓰게 해야 해요.",
+      "그다음 스냅샷을 공유하면 암호화된 채로 '백업을 안전하게 공유'해요."
     ],
     "wrong": {
-      "A": "암호화된 스냅샷을 암호화 안 된 스냅샷으로 복사할 수 없고, 기밀 데이터를 풀어서 공유하는 것도 위험해요.",
-      "C": "AWS 관리형 키로 암호화한 스냅샷은 다른 계정과 공유할 수 없어요. 키 별칭에 계정을 추가하는 기능도 없어요.",
-      "D": "RDS 스냅샷은 파일로 내려받을 수 없어요."
+      "A": "암호화되지 않은 새 스냅샷으로 복사 → 암호화된 스냅샷은 비암호화로 못 바꾸고 기밀 데이터를 풀면 위험해요. '고객 관리형 키' 보호가 깨져요.",
+      "C": "AWS 관리형 KMS 키 + KMS 키 별칭에 추가 → AWS 관리형 키 스냅샷은 다른 계정과 공유 못 하고 별칭에 계정을 넣는 기능도 없어요. '백업을 안전하게 공유'가 안 돼요.",
+      "D": "데이터베이스 스냅샷을 다운로드 → RDS 스냅샷은 파일로 내려받을 수 없어요. '백업을 안전하게 공유'가 안 돼요."
     },
     "services": ["Amazon Aurora", "AWS KMS", "키 정책"],
-    "sections": [9, 26]
+    "sections": [9, 26],
+    "key": "'고객 관리형 키' 암호화 Aurora 백업을 인수 회사의 AWS 계정과 안전하게 공유 → 스냅샷 + 키 정책에 계정 추가 + 스냅샷 공유",
+    "marks": {
+      "stem": ["고객 관리형 키", "백업을 안전하게 공유"],
+      "A": ["암호화되지 않은 새 스냅샷"],
+      "B": ["KMS 키 정책에 추가"],
+      "C": ["AWS 관리형 KMS 키", "KMS 키 별칭에 추가"],
+      "D": ["데이터베이스 스냅샷을 다운로드"]
+    }
   },
   "350": {
     "answer": ["A", "C"],
     "correct": [
-      "다중 AZ 배포로 바꾸면 대기 인스턴스로 자동 장애 조치돼 고가용성과 자동 복구가 생겨요.",
-      "읽기 전용 복제본을 만들어 보고서를 그쪽에서 돌리면 기본 DB의 트랜잭션 처리가 느려지지 않아요."
+      "다중 AZ 배포로 DB 인스턴스를 수정하면 대기 인스턴스로 자동 장애 조치돼 '고가용성 및 자동 복구'가 생겨요.",
+      "읽기 전용 복제본을 생성해 보고서를 그쪽에서 돌리면 '보고 프로세스의 성능'이 좋아지고 트랜잭션도 안 느려져요."
     ],
     "wrong": {
-      "B": "스냅샷 복원은 그 시점 복사본이라 최신 데이터가 아니고, 고가용성도 생기지 않아요.",
-      "D": "RDS Custom은 OS 접근이 필요할 때 쓰는 것으로, 고가용성이나 보고 성능 문제를 풀지 않아요.",
-      "E": "RDS 프록시는 연결 관리 기능이라 요청을 유지 관리 기간으로 제한하지 못해요."
+      "B": "스냅샷을 복원해 새 배포 → 그 시점 복사본이라 최신이 아니고 '고가용성 및 자동 복구'도 안 생겨요.",
+      "D": "RDS Custom으로 마이그레이션 → OS 접근용이라 '고가용성 및 자동 복구'나 '보고 프로세스의 성능'을 풀지 않아요.",
+      "E": "RDS Proxy를 사용하여 보고 제한 → 연결 관리 기능이라 요청을 유지 관리 기간으로 못 묶어요. '보고 프로세스의 성능' 해결책이 아니에요."
     },
     "services": ["Amazon RDS", "다중 AZ 배포", "읽기 전용 복제본"],
-    "sections": [9]
+    "sections": [9],
+    "key": "단일 AZ + '고가용성 및 자동 복구' + 보고 프로세스 성능 → 다중 AZ 전환 + 읽기 전용 복제본에서 보고",
+    "marks": {
+      "stem": ["고가용성 및 자동 복구", "보고 프로세스의 성능"],
+      "A": ["다중 AZ 배포로 DB 인스턴스를 수정"],
+      "B": ["스냅샷을 복원"],
+      "C": ["읽기 전용 복제본을 생성"],
+      "D": ["RDS Custom"],
+      "E": ["RDS Proxy를 사용하여"]
+    }
   },
   "351": {
     "answer": ["D"],
     "correct": [
-      "Step Functions 상태 머신은 여러 단계를 이벤트에 따라 순서·분기·재시도와 함께 조정해요.",
-      "각 단계를 Lambda로 처리하면 분산된 서버리스 구조가 되고 운영 오버헤드도 적어요."
+      "Step Functions로 상태 머신을 생성하면 여러 단계를 순서·분기·재시도와 함께 조정해 '이벤트 기반 아키텍처'가 돼요.",
+      "각 단계를 Lambda로 처리해 '서버리스 개념'을 쓰고 '운영 오버헤드를 최소화'해요."
     ],
     "wrong": {
-      "A": "Glue 워크플로는 ETL 작업을 묶는 용도라 일반 애플리케이션 워크플로에 맞지 않아요.",
-      "B": "EC2 인스턴스를 쓰면 서버리스가 아니고 서버 관리가 필요해요.",
-      "C": "일정에 따라 Lambda를 부르면 이벤트 기반이 아니고, 단계 사이 흐름도 관리하지 못해요."
+      "A": "AWS Glue에서 워크플로를 구축 → ETL 작업을 묶는 용도라 일반 '이벤트 기반 아키텍처' 워크플로에 안 맞아요.",
+      "B": "Amazon EC2 인스턴스에 애플리케이션을 배포 → '서버리스 개념'이 아니고 서버 관리가 필요해요.",
+      "C": "EventBridge가 일정에 따라 AWS Lambda 함수를 호출 → 일정 기반이라 '이벤트 기반 아키텍처'가 아니고 단계 흐름도 관리 못 해요."
     },
     "services": ["AWS Step Functions", "AWS Lambda"],
-    "sections": [20]
+    "sections": [20],
+    "key": "이벤트 기반 + 분산·서버리스 + 최소 운영 → Step Functions 상태 머신 + Lambda",
+    "marks": {
+      "stem": ["이벤트 기반 아키텍처", "서버리스 개념", "운영 오버헤드를 최소화"],
+      "A": ["AWS Glue에서 워크플로를 구축"],
+      "B": ["Amazon EC2 인스턴스에 애플리케이션을 배포"],
+      "C": ["일정에 따라 AWS Lambda 함수를 호출"],
+      "D": ["상태 머신을 생성"]
+    }
   },
   "352": {
     "answer": ["B"],
     "correct": [
-      "Global Accelerator는 UDP 리스너를 지원하고, 사용자를 가까운 엣지에서 받아 AWS 전용망으로 각 리전에 보내요.",
-      "인터넷 구간이 짧아져 지연 시간과 패킷 손실이 줄고, 리전별 엔드포인트 그룹으로 8개 리전에 트래픽을 나눠요."
+      "AWS Global Accelerator는 'UDP 네트워킹 프로토콜' 리스너를 지원하고 가까운 엣지에서 받아 AWS 전용망으로 보내요.",
+      "인터넷 구간이 짧아 '대기 시간과 패킷 손실을 최소화'하고, 리전별 엔드포인트 그룹으로 8개 리전에 나눠요."
     ],
     "wrong": {
-      "A": "Transit Gateway는 VPC·온프레미스 네트워크를 잇는 것이라 사용자 트래픽 경로를 빠르게 하지 않아요.",
-      "C": "CloudFront는 UDP를 지원하지 않아요.",
-      "D": "VPC 피어링은 VPC끼리 잇는 것이라 사용자 지연 시간과 관계없고, UDP를 켜는 설정도 없어요."
+      "A": "전송 게이트웨이 리전 간 피어링 → VPC·온프레미스를 잇는 것이라 사용자 '대기 시간과 패킷 손실을 최소화'와 관계없어요.",
+      "C": "UDP를 켠 상태에서 Amazon CloudFront → CloudFront는 'UDP 네트워킹 프로토콜'을 지원하지 않아요.",
+      "D": "VPC 피어링 메시 → VPC끼리 잇는 것이라 사용자 '대기 시간과 패킷 손실을 최소화'와 관계없어요."
     },
     "services": ["AWS Global Accelerator"],
-    "sections": [15]
+    "sections": [15],
+    "key": "UDP 게임 + 8개의 AWS 리전 + '대기 시간과 패킷 손실을 최소화' → Global Accelerator(UDP 리스너 + 리전별 엔드포인트 그룹)",
+    "marks": {
+      "stem": ["UDP 네트워킹 프로토콜", "대기 시간과 패킷 손실을 최소화"],
+      "A": ["전송 게이트웨이"],
+      "B": ["AWS Global Accelerator"],
+      "C": ["UDP를 켠 상태에서 Amazon CloudFront"],
+      "D": ["VPC 피어링 메시"]
+    }
   },
   "353": {
     "answer": ["B"],
     "correct": [
-      "RDS for MySQL 다중 AZ는 완전관리형이고 다른 AZ에 대기 인스턴스를 둬 고가용성·내결함성을 줘요.",
-      "gp2는 GB당 3 IOPS라 1TB면 기본 3,000 IOPS로 필요한 2,000 IOPS를 넉넉히 넘고, io2보다 훨씬 싸요."
+      "RDS for MySQL 다중 AZ는 완전관리형이고 다른 AZ 대기 인스턴스로 고가용성을 줘요.",
+      "범용 SSD(gp2)는 GB당 3 IOPS라 1TB면 3,000 IOPS로 '두 배의 IOPS 용량'(2,000)을 넘고 io2보다 훨씬 싸서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "io2 Block Express는 매우 높은 성능용이라 2,000 IOPS에는 너무 비싸요.",
-      "C": "S3는 객체 스토리지라 MySQL 데이터베이스를 담을 수 없어요.",
-      "D": "EC2 두 대로 직접 운영하면 완전관리형이 아니고 관리 부담이 커요."
+      "A": "io2 Block Express → 초고성능용이라 '1,000 IOPS'의 두 배에는 너무 비싸요. '가장 비용 효율적'이 아니에요.",
+      "C": "Amazon S3 Intelligent-Tiering → 객체 스토리지라 MySQL을 못 담아요. '두 배의 IOPS 용량' DB 스토리지가 아니에요.",
+      "D": "두 개의 큰 EC2 인스턴스 활성-수동 → 완전관리형이 아니고 비용도 커서 '가장 비용 효율적'이 아니에요."
     },
     "notes": ["지금은 gp2보다 gp3가 더 싸고, 크기와 관계없이 기본 3,000 IOPS를 줘요. 보기에 gp3가 있으면 gp3를 먼저 고려해요."],
     "services": ["Amazon RDS", "다중 AZ 배포", "범용 SSD"],
-    "sections": [9, 7]
+    "sections": [9, 7],
+    "key": "피크 '1,000 IOPS'의 두 배 + 완전 관리·고가용성 + 가장 비용 효율적 → RDS MySQL 다중 AZ + gp2(1TB=3,000 IOPS)",
+    "marks": {
+      "stem": ["1,000 IOPS", "두 배의 IOPS 용량", "가장 비용 효율적"],
+      "A": ["io2 Block Express"],
+      "B": ["범용 SSD(gp2)"],
+      "C": ["Amazon S3 Intelligent-Tiering"],
+      "D": ["두 개의 큰 EC2 인스턴스"]
+    }
   },
   "354": {
     "answer": ["B"],
     "correct": [
-      "Lambda는 요청마다 새 DB 연결을 열어서 트래픽이 몰리면 연결 수가 폭증하고 시간 초과가 나요.",
-      "RDS 프록시(RDS Proxy)를 켜면 연결을 모아 다시 써서 오류가 줄고, Lambda는 접속 주소만 바꾸면 돼요."
+      "Lambda는 요청마다 새 연결을 열어 몰리면 '데이터베이스 연결 시간 초과'가 나요.",
+      "RDS 프록시를 활성화하면 연결을 모아 다시 써서 오류가 줄고, Lambda는 접속 주소만 바꿔 '최소한의 코드 변경'이에요."
     ],
     "wrong": {
-      "A": "동시성을 줄이면 요청을 덜 처리해서 다른 오류(요청 조절)가 생겨요.",
-      "C": "인스턴스를 키우면 연결 한도는 조금 늘지만 비용이 크고, 예측할 수 없는 급증에는 여전히 부족할 수 있어요.",
-      "D": "DynamoDB로 바꾸면 데이터 모델과 코드를 크게 바꿔야 해요."
+      "A": "Lambda 동시성 비율을 줄입니다 → 요청을 덜 처리해서 다른 오류가 생겨요. '데이터베이스 연결 시간 초과'의 해결이 아니에요.",
+      "C": "DB 인스턴스 클래스의 크기를 조정 → 비용이 크고 예측 못 한 급증엔 여전히 '데이터베이스 연결 시간 초과'가 날 수 있어요.",
+      "D": "Amazon DynamoDB로 마이그레이션 → 모델·코드를 크게 바꿔 '최소한의 코드 변경'이 아니에요."
     },
     "mismatch": "PDF에서 이 문제가 Q354와 Q355로 두 번 나오는데, Q355의 정답 표시(D, DynamoDB 이전)는 '최소한의 코드 변경'과 맞지 않아요. AWS 문서는 Lambda의 DB 연결 문제에 RDS 프록시를 권장해서 B를 정답으로 했어요.",
     "mismatchLinks": ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"],
     "services": ["Amazon RDS Proxy", "AWS Lambda"],
-    "sections": [9, 20]
+    "sections": [9, 20],
+    "key": "Lambda→RDS '데이터베이스 연결 시간 초과' + '최소한의 코드 변경' → RDS Proxy",
+    "marks": {
+      "stem": ["데이터베이스 연결 시간 초과", "최소한의 코드 변경"],
+      "A": ["Lambda 동시성 비율을 줄입니다"],
+      "B": ["RDS 프록시를 활성화"],
+      "C": ["DB 인스턴스 클래스의 크기를 조정"],
+      "D": ["Amazon DynamoDB로 마이그레이션"]
+    }
   },
   "356": {
     "answer": ["B"],
     "correct": [
-      "30일 뒤에는 거의 안 쓰니 Standard-IA로 옮기면 저장 비용이 줄어요.",
-      "Standard-IA는 S3 Standard처럼 여러 AZ에 저장되고 바로 꺼낼 수 있어서 고가용성·복원력이 같아요."
+      "'30일 후에 거의 액세스되지 않는다' → 수명 주기로 30일 뒤 S3 Standard-Infrequent Access로 옮겨 비용을 줄여요.",
+      "Standard-IA는 여러 AZ에 저장되고 바로 꺼내져 '즉시 액세스'와 '동일한 고가용성 및 복원력'을 지켜요."
     ],
     "wrong": {
-      "A": "Deep Archive는 꺼내는 데 몇 시간이 걸려 '즉시 액세스'를 못 지켜요.",
-      "C": "One Zone-IA는 AZ 하나에만 저장해 가용성·복원력이 떨어져요.",
-      "D": "바로 One Zone-IA로 옮기면 자주 쓰는 30일 동안 검색 요금이 붙고, 복원력도 떨어져요."
+      "A": "S3 Glacier Deep Archive → 꺼내는 데 몇 시간이 걸려 '즉시 액세스'를 못 지켜요.",
+      "C": "30일 후에 데이터 객체를 S3 One Zone-IA로 → AZ 하나라 '동일한 고가용성 및 복원력'이 아니에요.",
+      "D": "One Zone-IA로 즉시 이동 → 자주 쓰는 30일에도 검색 요금이 붙고 '동일한 고가용성 및 복원력'도 잃어요."
     },
     "services": ["S3 Standard-IA", "S3 수명 주기"],
-    "sections": [12, 13]
+    "sections": [12, 13],
+    "key": "75%가 30일 후 거의 안 씀 + '즉시 액세스' + '동일한 고가용성 및 복원력' → 30일 뒤 Standard-IA",
+    "marks": {
+      "stem": ["즉시 액세스", "동일한 고가용성 및 복원력", "30일 후에 거의 액세스되지 않는다"],
+      "A": ["S3 Glacier Deep Archive"],
+      "B": ["S3 Standard-Infrequent Access"],
+      "C": ["30일 후에 데이터 객체를 S3 One Zone"],
+      "D": ["즉시 이동"]
+    }
   },
   "357": {
     "answer": ["A", "D"],
     "correct": [
-      "정적 파일은 S3에 두고 CloudFront로 엣지에 캐시하면 빠르고 가용성이 높아요.",
-      "Windows 서버들이 서버 측 코드를 함께 쓰려면 SMB 공유 파일 시스템인 FSx for Windows File Server(다중 AZ)가 맞아요."
+      "정적 파일은 S3에 두고 CloudFront를 사용하여 엣지에서 캐싱해 빠르게 내보내요.",
+      "'EC2 Windows Server'들이 서버 측 코드를 함께 쓰려면 SMB 공유인 File Server용 Amazon FSx(다중 AZ)가 '고가용성 스토리지'로 맞아요."
     ],
     "wrong": {
-      "B": "ElastiCache는 엣지 캐시가 아니라 리전 안의 메모리 캐시예요.",
-      "C": "EFS는 Linux용 NFS라 Windows 인스턴스를 지원하지 않아요.",
-      "E": "gp2 EBS 볼륨은 여러 인스턴스가 함께 마운트할 수 없어요."
+      "B": "Amazon ElastiCache를 사용하여 엣지에서 캐싱 → 리전 안 메모리 캐시라 엣지 캐시가 아니에요. '정적 파일과 동적 서버 측 코드' 중 정적 파일 전달엔 CloudFront가 맞아요.",
+      "C": "Amazon Elastic File System → Linux용 NFS라 'EC2 Windows Server'를 지원하지 않아요.",
+      "E": "범용 SSD(gp2) EBS → 여러 인스턴스가 함께 못 붙여 '고가용성 스토리지' 공유가 안 돼요."
     },
     "services": ["Amazon S3", "Amazon CloudFront", "Amazon FSx for Windows File Server"],
-    "sections": [15, 16]
+    "sections": [15, 16],
+    "key": "Windows EC2 + '정적 파일과 동적 서버 측 코드' + 고가용성 스토리지 → 정적은 S3+CloudFront, 코드는 FSx for Windows",
+    "marks": {
+      "stem": ["EC2 Windows Server", "정적 파일과 동적 서버 측 코드", "고가용성 스토리지"],
+      "A": ["CloudFront를 사용하여 엣지에서"],
+      "B": ["Amazon ElastiCache를 사용하여 엣지에서"],
+      "C": ["Amazon Elastic File System"],
+      "D": ["File Server용 Amazon FSx"],
+      "E": ["범용 SSD(gp2)"]
+    }
   },
   "358": {
     "answer": ["C"],
     "correct": [
-      "Lambda@Edge 함수에 이미지 처리 라이브러리를 넣고 CloudFront 동작에 연결하면, 엣지에서 요청에 맞게 크기와 형식을 바꿔 줘요.",
-      "서버를 관리할 필요가 없고 CloudFront가 결과를 캐시해 초당 수천 건도 처리해요."
+      "외부 이미지 라이브러리를 넣은 Lambda@Edge 함수를 CloudFront 동작에 연결하면 엣지에서 '크기를 동적으로 조정'하고 '적절한 형식'으로 바꿔요.",
+      "서버 관리가 없고 CloudFront가 결과를 캐시해서 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "EC2에서 직접 처리하면 서버 부하와 관리 부담이 커요.",
-      "B": "원본 요청 정책은 원본에 보낼 헤더·쿠키를 정할 뿐 이미지 크기를 바꾸지 못해요.",
-      "D": "응답 헤더 정책은 응답에 헤더를 더할 뿐 이미지를 바꾸지 못해요."
+      "A": "EC2 인스턴스에 외부 이미지 관리 라이브러리 → 서버 부하와 관리가 커서 '최소한의 운영 오버헤드'가 아니에요.",
+      "B": "CloudFront 오리진 요청 정책 → 원본에 보낼 헤더만 정할 뿐 '크기를 동적으로 조정'하지 못해요.",
+      "D": "CloudFront 응답 헤더 정책 → 응답에 헤더만 더해서 '크기를 동적으로 조정'하지 못해요."
     },
     "services": ["Lambda@Edge", "Amazon CloudFront"],
-    "sections": [15]
+    "sections": [15],
+    "key": "이미지 '크기를 동적으로 조정' + '적절한 형식' + 최소 운영 → CloudFront 동작에 이미지 라이브러리를 넣은 Lambda@Edge",
+    "marks": {
+      "stem": ["크기를 동적으로 조정", "적절한 형식", "최소한의 운영 오버헤드"],
+      "A": ["EC2 인스턴스에 외부 이미지 관리 라이브러리"],
+      "B": ["CloudFront 오리진 요청 정책"],
+      "C": ["Lambda@Edge 함수"],
+      "D": ["CloudFront 응답 헤더 정책"]
+    }
   },
   "359": {
     "answer": ["C"],
     "correct": [
-      "버킷 정책에 aws:SecureTransport 조건을 걸면 HTTPS 요청만 받아 전송 중 데이터가 암호화돼요.",
-      "SSE-KMS 기본 암호화로 저장 데이터를 암호화하고, 규정 준수 팀이 KMS 키를 직접 관리(정책·교체·사용 기록)할 수 있어요."
+      "버킷 정책에 aws:SecureTransport 조건으로 HTTPS만 받고, SSE-KMS 기본 암호화로 저장 데이터를 암호화해 '전송 및 저장 중에 암호화'를 채워요.",
+      "규정 준수 팀이 KMS 키의 정책·교체·사용 기록을 직접 '암호화 키를 관리'해요."
     ],
     "wrong": {
-      "A": "ACM 인증서는 S3 버킷에 직접 붙일 수 없어요. S3는 이미 HTTPS를 지원하니, 필요한 건 HTTPS를 강제하는 정책이에요.",
-      "B": "SSE-S3 키는 S3가 관리해서 규정 준수 팀이 키를 관리할 수 없어요.",
-      "D": "Macie는 민감 데이터를 '찾는' 서비스라 저장 데이터를 암호화하지 않아요."
+      "A": "ACM 퍼블릭 SSL/TLS 인증서를 생성해 S3에 연결 → S3엔 인증서를 못 붙여요. 필요한 건 HTTPS 강제라 '전송 및 저장 중에 암호화' 구성이 틀려요.",
+      "B": "SSE-S3 키를 관리 → S3가 관리하는 키라 규정 준수 팀이 '암호화 키를 관리'할 수 없어요.",
+      "D": "Amazon Macie → 민감 데이터를 찾을 뿐 '전송 및 저장 중에 암호화'를 하지 않아요."
     },
     "services": ["S3 버킷 정책", "AWS KMS", "S3 서버 측 암호화"],
-    "sections": [14, 26]
+    "sections": [14, 26],
+    "key": "PHI '전송 및 저장 중에 암호화' + 규정 준수 팀은 미사용 데이터에 대한 암호화 키를 관리 → aws:SecureTransport + SSE-KMS",
+    "marks": {
+      "stem": ["전송 및 저장 중에 암호화", "암호화 키를 관리"],
+      "A": ["퍼블릭 SSL/TLS 인증서를 생성"],
+      "B": ["SSE-S3 키를 관리"],
+      "C": ["aws:SecureTransport", "SSE-KMS"],
+      "D": ["Amazon Macie"]
+    }
   },
   "360": {
     "answer": ["B"],
     "correct": [
-      "API Gateway용 인터페이스 엔드포인트(execute-api)를 VPC에 만들면, 프라이빗 API 호출이 인터넷이 아니라 VPC 안에서 오가요.",
-      "프라이빗 DNS를 켜 두면 기존 API 주소를 그대로 써서 코드 변경이 거의 없어요."
+      "API Gateway용 인터페이스 엔드포인트(execute-api)를 VPC에 만들면 호출이 '인터넷을 통해'가 아니라 'VPC를 통해 통신'해요.",
+      "프라이빗 DNS를 켜면 기존 주소를 그대로 써서 '코드를 가장 적게 변경'이에요."
     ],
     "wrong": {
-      "A": "API 키 헤더는 인증·사용량 관리용이라 트래픽 경로를 바꾸지 않아요.",
-      "C": "게이트웨이 엔드포인트는 S3와 DynamoDB만 지원해서 API Gateway에는 못 써요.",
-      "D": "SQS를 사이에 두려면 두 서비스의 호출 방식을 크게 바꿔야 해요."
+      "A": "X-API-Key 헤더 → 인증용이라 '인터넷을 통해' 가는 경로를 바꾸지 않아요.",
+      "C": "게이트웨이 엔드포인트 → S3·DynamoDB만 지원해서 API Gateway의 'VPC를 통해 통신'에 못 써요.",
+      "D": "Amazon SQS 대기열을 추가 → 호출 방식을 크게 바꿔야 해 '코드를 가장 적게 변경'이 아니에요."
     },
     "services": ["VPC 엔드포인트", "Amazon API Gateway"],
-    "sections": [27, 19]
+    "sections": [27, 19],
+    "key": "같은 VPC 프라이빗 API 호출이 '인터넷을 통해' + 'VPC를 통해 통신' + 코드 최소 변경 → API Gateway 인터페이스 엔드포인트",
+    "marks": {
+      "stem": ["인터넷을 통해", "VPC를 통해 통신", "코드를 가장 적게 변경"],
+      "A": ["X-API-Key 헤더"],
+      "B": ["인터페이스 엔드포인트"],
+      "C": ["게이트웨이 엔드포인트"],
+      "D": ["SQS) 대기열을 추가"]
+    }
   },
   "361": {
     "answer": ["C"],
     "correct": [
-      "DynamoDB에 DAX를 붙이면 자주 읽는 데이터를 마이크로초 단위로 읽어서 1밀리초 미만 지연을 맞춰요.",
-      "DynamoDB 테이블 내보내기로 S3에 옮기고 Athena로 과거 데이터를 일회성 쿼리하면, 모두 관리형이라 운영이 쉬워요."
+      "DynamoDB에 DynamoDB Accelerator(DAX)를 붙이면 마이크로초 단위로 읽어 '1밀리초 미만의 지연 시간'을 맞춰요.",
+      "DynamoDB 테이블 내보내기로 S3에 옮기고 Athena로 '과거 데이터에 대해 일회성 쿼리'해요. 모두 관리형이에요."
     ],
     "wrong": {
-      "A": "RDS는 1밀리초 미만 읽기가 어렵고, 내보내기 스크립트를 직접 관리해야 해요.",
-      "B": "S3에서 바로 읽으면 1밀리초 미만 지연이 나오지 않아요.",
-      "D": "Kinesis 스트림과 Firehose를 따로 운영해야 하고, DAX가 없어 1밀리초 미만 읽기도 어려워요."
+      "A": "Amazon RDS를 사용 + 사용자 지정 스크립트 → RDS는 '1밀리초 미만의 지연 시간' 읽기가 어렵고 스크립트도 관리해요.",
+      "B": "Amazon S3 버킷에 직접 저장 → S3에서 바로 읽으면 '1밀리초 미만의 지연 시간'이 안 나와요.",
+      "D": "DynamoDB → Kinesis Data Streams로 스트리밍 + Firehose → 따로 운영해야 하고 DAX가 없어 '1밀리초 미만의 지연 시간'이 어려워요."
     },
     "services": ["Amazon DynamoDB Accelerator", "Amazon Athena"],
     "sections": [19, 22],
-    "notes": [
-      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
-    ],
+    "notes": ["Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."],
     "translation": {
       "stem": "회사가 AWS에서 멀티플레이어 게임 애플리케이션을 호스팅합니다. 회사는 애플리케이션이 1밀리초 미만의 지연 시간으로 데이터를 읽고, 과거 데이터에 대해 일회성 쿼리를 실행할 수 있기를 원합니다. 최소한의 운영 오버헤드로 이러한 요구 사항을 충족하는 솔루션은 무엇입니까?",
       "choices": {
@@ -511,430 +782,669 @@
         "C": "자주 액세스하는 데이터에 DynamoDB Accelerator(DAX)와 함께 Amazon DynamoDB를 사용합니다. DynamoDB 테이블 내보내기를 사용하여 데이터를 Amazon S3 버킷으로 내보냅니다. Amazon Athena를 사용하여 Amazon S3의 데이터에 일회성 쿼리를 실행합니다.",
         "D": "자주 액세스하는 데이터에 Amazon DynamoDB를 사용합니다. Amazon Kinesis Data Streams로 스트리밍을 켭니다. Amazon Kinesis Data Firehose를 사용하여 Kinesis Data Streams에서 데이터를 읽습니다. 레코드를 Amazon S3 버킷에 저장합니다."
       }
+    },
+    "key": "1밀리초 미만 읽기 + '과거 데이터에 대해 일회성 쿼리' + 최소 운영 → DynamoDB+DAX + 테이블 내보내기 → S3 + Athena",
+    "marks": {
+      "stem": ["1밀리초 미만의 지연 시간", "과거 데이터에 대해 일회성 쿼리"],
+      "A": ["Amazon RDS를 사용", "사용자 지정 스크립트"],
+      "B": ["Amazon S3 버킷에 직접 저장"],
+      "C": ["DynamoDB Accelerator(DAX)", "DynamoDB 테이블 내보내기"],
+      "D": ["Kinesis Data Streams로 스트리밍"]
     }
   },
   "362": {
     "answer": ["B", "E"],
     "correct": [
-      "Kinesis Data Streams는 같은 파티션 키(결제 ID)의 레코드를 같은 샤드에 넣어 순서를 지켜요.",
-      "SQS FIFO 대기열에서 메시지 그룹 ID를 결제 ID로 정하면 그 결제의 메시지는 보낸 순서대로 처리돼요."
+      "Amazon Kinesis 데이터 스트림은 같은 파티션 키(결제 ID)를 같은 샤드에 넣어 '전송된 순서대로' 지켜요.",
+      "SQS FIFO 대기열에서 메시지 그룹을 결제 ID로 두면 그 결제의 메시지가 '전송된 순서대로' 처리돼요."
     ],
     "wrong": {
-      "A": "DynamoDB는 저장소라 메시지를 순서대로 전달하는 기능이 아니에요.",
-      "C": "Memcached는 캐시라 메시지 순서를 보장하지 않고 데이터가 사라질 수 있어요.",
-      "D": "SQS 표준 대기열은 순서를 보장하지 않아요. 메시지 속성을 넣어도 마찬가지예요."
+      "A": "Amazon DynamoDB 테이블에 메시지를 쓰기 → 저장소라 '전송된 순서대로' 전달하는 기능이 아니에요.",
+      "C": "ElastiCache for Memcached → 캐시라 '전송된 순서대로'를 보장하지 않고 데이터도 사라질 수 있어요.",
+      "D": "SQS 표준 대기열 + 메시지 속성을 설정 → 표준은 순서를 보장하지 않아 '전송된 순서대로'가 깨져요."
     },
     "services": ["Amazon Kinesis Data Streams", "Amazon SQS FIFO"],
-    "sections": [17]
+    "sections": [17],
+    "key": "특정 지불 ID에 대한 메시지가 전송된 순서대로 → Kinesis(파티션 키=결제 ID) + SQS FIFO(메시지 그룹=결제 ID)",
+    "marks": {
+      "stem": ["전송된 순서대로"],
+      "A": ["Amazon DynamoDB 테이블에 메시지를"],
+      "B": ["Amazon Kinesis 데이터 스트림"],
+      "C": ["ElastiCache for Memcached"],
+      "D": ["메시지 속성을 설정"],
+      "E": ["SQS) FIFO 대기열", "메시지 그룹"]
+    }
   },
   "363": {
     "answer": ["B"],
     "correct": [
-      "SNS FIFO 주제는 메시지를 여러 구독자(리더보드·매치메이킹·인증)에게 동시에 보내면서 순서와 중복 제거를 보장해요.",
-      "각 서비스는 SNS FIFO 주제를 구독한 SQS FIFO 대기열로 이벤트를 순서대로 받아요."
+      "Amazon SNS FIFO 주제는 여러 구독자에게 '동시에 전송'하면서 순서와 중복 제거를 보장해요.",
+      "각 서비스는 SNS FIFO를 구독한 SQS FIFO 대기열로 받아서 '이벤트 순서를 보장'해요."
     ],
     "wrong": {
-      "A": "EventBridge 이벤트 버스는 이벤트 순서를 보장하지 않아요.",
-      "C": "SNS 표준 주제는 순서를 보장하지 않아요.",
-      "D": "SQS FIFO 대기열은 순서는 지키지만, 하나의 메시지를 여러 서비스에 동시에 나눠 주지 못해요."
+      "A": "Amazon EventBridge 이벤트 버스 → '이벤트 순서를 보장'하지 않아요.",
+      "C": "Amazon SNS 표준 주제 → '이벤트 순서를 보장'하지 않아요.",
+      "D": "Amazon SQS FIFO 대기열 → 순서는 지키지만 한 메시지를 여러 서비스에 '동시에 전송'하지 못해요."
     },
     "services": ["Amazon SNS FIFO"],
-    "sections": [17]
+    "sections": [17],
+    "key": "이벤트를 별도의 리더보드, 매치메이킹 및 인증 서비스로 동시에 + '이벤트 순서를 보장' → SNS FIFO 주제",
+    "marks": {
+      "stem": ["동시에 전송", "이벤트 순서를 보장"],
+      "A": ["Amazon EventBridge 이벤트 버스"],
+      "B": ["SNS) FIFO 주제"],
+      "C": ["SNS) 표준 주제"],
+      "D": ["SQS) FIFO 대기열"]
+    }
   },
   "364": {
     "answer": ["B", "D"],
     "correct": [
-      "SNS와 SQS 모두 KMS 고객 관리형 키로 서버 측 암호화를 켜고, 키 정책으로 승인된 보안 주체만 키를 쓰게 해요.",
-      "대기열 정책에 aws:SecureTransport 조건을 걸어 TLS 연결만 허용하면 전송 중 데이터도 암호화돼요."
+      "SNS·SQS 구성 요소에서 KMS 고객 관리형 키로 서버 측 암호화를 켜고 키 정책을 적용해 '승인된 직원만' 키를 쓰게 해요.",
+      "대기열 정책에 TLS 조건을 걸어 '저장 및 전송 중에 데이터를 암호화'를 모두 지켜요."
     ],
     "wrong": {
-      "A": "기본(AWS 관리형) 키는 키 정책을 바꿀 수 없어서 승인된 직원으로 제한하지 못해요.",
-      "C": "기본 키 정책은 바꿀 수 없어요. 고객 관리형 키가 필요해요.",
-      "E": "KMS 키 사용 제한은 기본적으로 키 정책으로 해요. IAM 정책만으로는 키 정책이 허용하지 않으면 쓸 수 없어요."
+      "A": "SQS 기본 키 정책을 업데이트 → 기본(AWS 관리형) 키는 정책을 못 바꿔 '승인된 직원만'으로 제한하지 못해요.",
+      "C": "SNS 기본 키 정책을 업데이트 → 기본 키 정책은 못 바꿔요. '승인된 직원만' 쓰려면 고객 관리형 키가 필요해요.",
+      "E": "IAM 정책을 적용해 키 사용 제한 → KMS 키 접근은 기본적으로 키 정책이 정해요. IAM만으로는 '승인된 직원만' 제한이 안 돼요."
     },
     "services": ["Amazon SNS", "Amazon SQS", "AWS KMS"],
-    "sections": [17, 26]
+    "sections": [17, 26],
+    "key": "SNS·SQS 저장 및 전송 중에 암호화 + '승인된 직원만' → 둘 다 KMS 고객 관리형 키 SSE + 키 정책 제한(+TLS 조건)",
+    "marks": {
+      "stem": ["저장 및 전송 중에 데이터를 암호화", "승인된 직원만"],
+      "A": ["기본 키 정책을 업데이트"],
+      "B": ["고객 관리 키를 사용하여 SNS 구성 요소", "키 정책을 적용"],
+      "C": ["기본 키 정책을 업데이트"],
+      "D": ["SQS 구성 요소에서 서버 측 암호화", "키 정책을 적용"],
+      "E": ["IAM 정책을 적용"]
+    }
   },
   "365": {
     "answer": ["C"],
     "correct": [
-      "RDS 자동 백업(Automated backups)을 켜면 보존 기간(최대 35일) 안의 원하는 초 단위 시점으로 복원할 수 있어요.",
-      "30일로 두면 실수하기 5분 전 상태로 되돌릴 수 있어요."
+      "RDS 자동 백업을 켜면 보존 기간(최대 35일) 안 원하는 초 단위 시점으로 복원해요.",
+      "보존을 30일로 두면 '지난 30일 동안' 어느 때든 실수 '5분 전의 상태로' 되돌려요."
     ],
     "wrong": {
-      "A": "읽기 전용 복제본은 실수로 고친 내용도 그대로 복제돼서 복구에 쓸 수 없어요.",
-      "B": "수동 스냅샷은 찍은 시점으로만 돌아갈 수 있어서 '변경 5분 전'으로 복원하기 어려워요.",
-      "D": "다중 AZ 대기 인스턴스도 같은 데이터를 동기 복제해서 실수까지 복제돼요."
+      "A": "읽기 복제본 → 실수로 고친 내용도 그대로 복제돼서 '5분 전의 상태로' 복구에 못 써요.",
+      "B": "수동 스냅샷 → 찍은 시점으로만 돌아가서 '5분 전의 상태로' 복원하기 어려워요.",
+      "D": "다중 AZ 배포 → 대기 인스턴스도 실수까지 동기 복제돼 '5분 전의 상태로' 돌아갈 수 없어요."
     },
     "services": ["Amazon RDS", "자동 백업"],
-    "sections": [9, 28]
+    "sections": [9, 28],
+    "key": "'지난 30일 동안' + 변경이 발생하기 5분 전의 상태로 복원 → RDS 자동 백업(시점 복구)",
+    "marks": {
+      "stem": ["지난 30일 동안", "5분 전의 상태로"],
+      "A": ["읽기 복제본"],
+      "B": ["수동 스냅샷"],
+      "C": ["자동 백업"],
+      "D": ["다중 AZ 배포"]
+    }
   },
   "366": {
     "answer": ["D"],
     "correct": [
-      "API Gateway 사용량 계획(Usage plan)과 API 키를 구독한 사용자에게만 주면, 키 없는 요청은 프리미엄 API에 접근할 수 없어요.",
-      "설정만으로 되니 운영 오버헤드가 적어요."
+      "API 사용 계획 및 API 키를 구독한 사용자에게만 주면 키 없는 요청은 프리미엄 API에 못 들어와요.",
+      "'구독이 있는 사용자만' 접근하게 설정만으로 해서 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "캐싱과 요청 조절은 성능·부하 관리용이라 구독 여부로 접근을 막지 못해요.",
-      "B": "WAF는 요청 패턴으로 공격을 거르는 것이라 사용자의 구독 상태를 알 수 없어요.",
-      "C": "앱 사용자는 Lambda를 거쳐 DynamoDB에 접근해서, 테이블 IAM 권한으로 사용자별 구독을 나누기 어려워요."
+      "A": "API 캐싱 및 제한 → 성능·부하 관리용이라 '구독이 있는 사용자만' 고르지 못해요.",
+      "B": "AWS WAF 규칙 → 공격 패턴을 거를 뿐 '구독이 있는 사용자만' 구별할 수 없어요.",
+      "C": "DynamoDB에 세분화된 IAM 권한 → 사용자는 Lambda를 거쳐 접근해서 '구독이 있는 사용자만' 나누기 어려워요."
     },
     "ambiguous": "API 키는 인증 수단으로 권장되지 않아서, Cognito 그룹과 권한 부여자로 구독 사용자를 나누는 방법이 더 맞다는 의견도 있어요. 이 문제는 PDF 정답(D)을 따랐어요.",
     "services": ["Amazon API Gateway", "사용량 계획"],
-    "sections": [19]
+    "sections": [19],
+    "key": "'구독이 있는 사용자만' 프리미엄 + 최소 운영 → API 사용 계획 + API 키",
+    "marks": {
+      "stem": ["구독이 있는 사용자만", "최소한의 운영 오버헤드"],
+      "A": ["API 캐싱 및 제한"],
+      "B": ["AWS WAF"],
+      "C": ["세분화된 IAM 권한"],
+      "D": ["API 사용 계획 및 API 키"]
+    }
   },
   "367": {
     "answer": ["A"],
     "correct": [
-      "세 리전에 NLB를 두고 온프레미스 서버를 IP 대상으로 등록하면 UDP 트래픽을 받을 수 있어요.",
-      "Global Accelerator에 NLB를 엔드포인트로 등록하면 사용자는 가까운 엣지에서 AWS 전용망을 타고 가장 가까운 정상 위치로 가서 성능과 가용성이 좋아져요."
+      "세 리전 NLB(Network Load Balancer)에 '온프레미스에서 호스팅'된 서버를 IP 대상으로 등록해 'UDP 기반 애플리케이션' 트래픽을 받아요.",
+      "AWS Global Accelerator에 NLB를 등록하면 가까운 엣지에서 전용망을 타 '성능과 가용성'이 좋아져요."
     ],
     "wrong": {
-      "B": "ALB는 UDP를 지원하지 않아요.",
-      "C": "CloudFront는 UDP를 지원하지 않아요.",
-      "D": "ALB와 CloudFront 모두 UDP를 지원하지 않아요."
+      "B": "Global Accelerator에 ALB를 엔드포인트로 등록 → ALB는 UDP를 지원하지 않아 'UDP 기반 애플리케이션'을 못 받아요.",
+      "C": "NLB + Route 53 + Amazon CloudFront 배포의 오리진 → CloudFront는 UDP를 지원하지 않아 'UDP 기반 애플리케이션'에 못 써요.",
+      "D": "ALB + Amazon CloudFront 배포의 오리진 → 둘 다 UDP를 지원하지 않아요. 'UDP 기반 애플리케이션'이 안 돼요."
     },
     "services": ["AWS Global Accelerator", "Network Load Balancer"],
-    "sections": [15, 8]
+    "sections": [15, 8],
+    "key": "UDP 앱 + '온프레미스에서 호스팅' 유지 + 성능·가용성 → 세 리전 NLB(온프레미스 IP 대상) + Global Accelerator",
+    "marks": {
+      "stem": ["UDP 기반 애플리케이션", "온프레미스에서 호스팅", "성능과 가용성"],
+      "A": ["NLB(Network Load Balancer)", "AWS Global Accelerator"],
+      "B": ["ALB를 엔드포인트로 등록"],
+      "C": ["Amazon CloudFront 배포의 오리진"],
+      "D": ["Amazon CloudFront 배포의 오리진"]
+    }
   },
   "368": {
     "answer": ["A"],
     "correct": [
-      "IAM 계정 암호 정책(Password policy)을 정하면 계정의 모든 IAM 사용자에게 복잡성·교체 주기 규칙이 함께 적용돼요.",
-      "새로 만드는 사용자에게도 자동으로 적용돼서 따로 챙길 필요가 없어요."
+      "전체 AWS 계정에 대한 전반적인 암호 정책을 정하면 계정의 모든 IAM 사용자에게 '필수 교체 기간'이 적용돼요.",
+      "'모든 신규 사용자'에게도 자동으로 적용돼요."
     ],
     "wrong": {
-      "B": "암호 정책은 사용자별로 정할 수 없고 계정 전체에 하나만 적용돼요.",
-      "C": "IAM에 기본 기능이 있어서 타사 소프트웨어가 필요 없어요.",
-      "D": "사용자 생성 이벤트에 맞춰 직접 암호를 설정하는 방식은 복잡하고, 교체 주기도 강제하지 못해요."
+      "B": "각 IAM 사용자에 대한 암호 정책 → 암호 정책은 계정에 하나뿐이라 사용자별로 못 정해요. '모든 신규 사용자'에 이렇게 못 걸어요.",
+      "C": "타사 공급업체 소프트웨어 → IAM에 기본 기능이 있어 필요 없어요. '모든 신규 사용자' 규칙은 계정 암호 정책으로 돼요.",
+      "D": "Amazon CloudWatch 규칙으로 생성 이벤트마다 설정 → 복잡하고 '필수 교체 기간'을 강제하지 못해요."
     },
     "services": ["IAM 암호 정책"],
-    "sections": [4]
+    "sections": [4],
+    "key": "'모든 신규 사용자'에 복잡성 요구 사항과 교체 기간 → 계정 전체 IAM 암호 정책",
+    "marks": {
+      "stem": ["모든 신규 사용자", "필수 교체 기간"],
+      "A": ["전체 AWS 계정에 대한 전반적인 암호 정책"],
+      "B": ["각 IAM 사용자에 대한 암호 정책"],
+      "C": ["타사 공급업체 소프트웨어"],
+      "D": ["Amazon CloudWatch 규칙"]
+    }
   },
   "369": {
     "answer": ["A"],
     "correct": [
-      "AWS Batch는 컨테이너로 만든 작업을 알맞은 컴퓨팅 자원에 알아서 배치해 실행해서, 언어가 달라도 상관없어요.",
-      "EventBridge로 일정을 걸면 1시간짜리 작업도 확장 걱정 없이 돌릴 수 있어요."
+      "AWS Batch는 컨테이너 작업을 알맞은 컴퓨팅에 배치해 실행해서 '공통 프로그래밍 언어가 없습니다'여도 괜찮아요.",
+      "EventBridge로 일정을 걸면 '1시간 작업'도 확장 걱정 없이 돌아 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "B": "App Runner는 웹 서비스·API를 계속 띄워 두는 서비스라 예약된 일괄 작업에 맞지 않아요.",
-      "C": "Lambda는 최대 15분(시험 기준, 2026년 11월부터 30분)까지만 돌아서 1시간 작업을 실행할 수 없어요.",
-      "D": "같은 인스턴스를 여러 개 띄우면 같은 작업이 중복 실행되고, 작업별 확장도 안 돼요."
+      "B": "AWS App Runner → 웹 서비스·API를 띄워 두는 서비스라 예약된 '1시간 작업'에 안 맞아요.",
+      "C": "AWS Lambda 함수에 복사 → 최대 실행 시간 30분(2026년 11월 변경, 예전 15분)이라 '1시간 작업'을 못 돌려요.",
+      "D": "AMI로 인스턴스의 여러 복사본 실행 → 같은 작업이 중복 실행되고 작업별 확장도 안 돼요. '최소한의 운영 오버헤드'도 아니에요."
     },
     "services": ["AWS Batch", "Amazon EventBridge"],
     "sections": [30],
-    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."]
+    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."],
+    "key": "'1시간 작업' + '공통 프로그래밍 언어가 없습니다' + 성능·확장 + 최소 운영 → AWS Batch + EventBridge 일정",
+    "marks": {
+      "stem": ["1시간 작업", "공통 프로그래밍 언어가 없습니다", "최소한의 운영 오버헤드"],
+      "A": ["AWS Batch"],
+      "B": ["AWS App Runner"],
+      "C": ["AWS Lambda 함수에 복사"],
+      "D": ["인스턴스의 여러 복사본"]
+    }
   },
   "370": {
     "answer": ["C"],
     "correct": [
-      "NAT 게이트웨이는 AWS가 관리하는 서비스라 유지 보수가 거의 없어요.",
-      "퍼블릭 서브넷에 두고 프라이빗 서브넷의 기본 경로를 NAT 게이트웨이로 보내면 EC2가 라이선스 서버로 나갈 수 있어요."
+      "NAT 게이트웨이는 AWS 관리 서비스라 '운영 유지 보수를 최소화하는 관리형'에 맞아요.",
+      "퍼블릭 서브넷에서 NAT 게이트웨이를 두고 프라이빗 기본 경로를 보내면 EC2가 '인터넷을 통해 라이선스 서버'로 나가요."
     ],
     "wrong": {
-      "A": "NAT 인스턴스는 직접 패치·관리해야 해서 관리형이 아니에요.",
-      "B": "NAT 인스턴스를 프라이빗 서브넷에 두면 인터넷으로 나갈 수 없어요.",
-      "D": "NAT 게이트웨이를 프라이빗 서브넷에 두면 인터넷 게이트웨이로 가는 경로가 없어 동작하지 않아요."
+      "A": "퍼블릭 서브넷에서 NAT 인스턴스 → 직접 패치·관리해서 '운영 유지 보수를 최소화하는 관리형'이 아니에요.",
+      "B": "프라이빗 서브넷에서 NAT 인스턴스 → 인터넷으로 못 나가서 '인터넷을 통해 라이선스 서버'에 닿지 못해요.",
+      "D": "프라이빗 서브넷에서 NAT 게이트웨이 → IGW 경로가 없어 동작하지 않아요. '인터넷을 통해 라이선스 서버'로 못 나가요."
     },
     "services": ["NAT 게이트웨이"],
-    "sections": [27]
+    "sections": [27],
+    "key": "프라이빗 EC2가 '인터넷을 통해 라이선스 서버' + '운영 유지 보수를 최소화하는 관리형' → 퍼블릭 서브넷 NAT 게이트웨이",
+    "marks": {
+      "stem": ["인터넷을 통해 라이선스 서버", "운영 유지 보수를 최소화하는 관리형"],
+      "A": ["퍼블릭 서브넷에서 NAT 인스턴스"],
+      "B": ["프라이빗 서브넷에서 NAT 인스턴스"],
+      "C": ["퍼블릭 서브넷에서 NAT 게이트웨이"],
+      "D": ["프라이빗 서브넷에서 NAT 게이트웨이"]
+    }
   },
   "371": {
     "answer": ["C", "D"],
     "correct": [
-      "리전에서 EBS 기본 암호화를 켜고 고객 관리형 키를 기본 키로 정하면, 관리형 노드 그룹이 새로 만드는 EBS 볼륨이 모두 자동으로 그 키로 암호화돼요.",
-      "EKS(노드)가 그 키를 쓸 수 있도록 키 권한을 가진 IAM 역할을 클러스터에 연결해요."
+      "리전에서 기본적으로 EBS 암호화를 활성화하고 '고객 관리형 키'를 기본 키로 고르면 새 EBS가 모두 자동으로 암호화돼 '유휴 상태의 모든 데이터를 암호화'해요.",
+      "EKS가 그 키를 쓰도록 키 권한을 가진 IAM 역할을 생성해 클러스터에 연결해요."
     ],
     "wrong": {
-      "A": "Kubernetes 플러그인을 따로 운영하면 관리할 것이 늘어나요. EBS 기본 암호화로 충분해요.",
-      "B": "이미 만든 EBS 볼륨은 암호화를 '켤' 수 없어요. 스냅샷을 암호화 복사해 새 볼륨을 만들어야 해서 번거로워요.",
-      "E": "KMS 키는 KMS 밖으로 꺼낼 수 없어서 Kubernetes 비밀로 저장할 수 없어요."
+      "A": "Kubernetes 플러그인으로 암호화 → 따로 운영할 게 늘어요. '유휴 상태의 모든 데이터를 암호화'는 EBS 기본 암호화로 충분해요.",
+      "B": "EKS 클러스터 생성 후 EBS 볼륨을 찾습니다 → 기존 볼륨엔 암호화를 바로 못 켜요. '유휴 상태의 모든 데이터를 암호화'가 번거로워요.",
+      "E": "Kubernetes 비밀로 저장 → KMS 키는 밖으로 못 꺼내요. '고객 관리형 키'를 비밀로 둘 수 없어요."
     },
     "mismatch": "PDF 정답(B, D)의 B는 이미 만든 EBS 볼륨에 암호화를 켜는 방법인데, EBS는 기존 볼륨의 암호화를 바로 켤 수 없어요. AWS 문서는 리전 단위 EBS 기본 암호화를 켜면 새 볼륨이 지정한 KMS 키로 자동 암호화된다고 안내해서 C, D를 정답으로 했어요.",
     "mismatchLinks": ["https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html"],
     "services": ["Amazon EKS", "EBS 암호화", "AWS KMS"],
-    "sections": [18, 7, 26]
+    "sections": [18, 7, 26],
+    "key": "EKS 관리형 노드 EBS를 '고객 관리형 키'로 '유휴 상태의 모든 데이터를 암호화' + 최소 운영 → 리전 EBS 기본 암호화(고객 관리형 키) + 키 권한 IAM 역할",
+    "marks": {
+      "stem": ["유휴 상태의 모든 데이터를 암호화", "고객 관리형 키"],
+      "A": ["Kubernetes 플러그인"],
+      "B": ["EKS 클러스터 생성 후 EBS 볼륨을 찾습니다"],
+      "C": ["기본적으로 EBS 암호화를 활성화"],
+      "D": ["IAM 역할을 생성"],
+      "E": ["Kubernetes 비밀로 저장"]
+    }
   },
   "372": {
     "answer": ["B"],
     "correct": [
-      "고해상도 이미지는 S3에 두고, DynamoDB에는 지리 코드(키)와 이미지 S3 URL(값)만 저장해요.",
-      "둘 다 자동으로 확장되고 가용성이 높아서 재해 때 몇 분마다 수만 건씩 바뀌어도 버티고, Oracle 라이선스 비용도 없어요."
+      "'고해상도 지리 정보 시스템(GIS) 이미지'는 S3에 두고 DynamoDB엔 지리적 코드를 키로, 이미지 S3 URL을 값으로 저장해요.",
+      "둘 다 자동 확장돼 '몇 분마다 수만 개의 이미지가 업데이트'돼도 버티고, Oracle 라이선스가 없어 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "이미지를 DB 테이블에 넣으면 DB가 무거워지고, Oracle 라이선스와 RDS 비용이 커요.",
-      "C": "DynamoDB 항목은 최대 400KB라 고해상도 이미지를 저장할 수 없어요.",
-      "D": "이미지는 S3로 좋지만, 키-값 조회에 Oracle RDS는 비싸고 확장도 DynamoDB보다 어려워요."
+      "A": "DB 인스턴스에서 실행되는 Oracle에 이미지 → DB가 무겁고 라이선스 비용이 커서 '가장 비용 효율적'이 아니에요.",
+      "C": "테이블에 이미지와 지리적 코드 → 항목 최대 400KB라 '고해상도 지리 정보 시스템(GIS) 이미지'를 못 담아요.",
+      "D": "다중 AZ DB에서 실행되는 Oracle → 키-값 조회에 비싸고 확장이 어려워 '가장 비용 효율적'이 아니에요."
     },
     "services": ["Amazon S3", "Amazon DynamoDB"],
-    "sections": [12, 19]
+    "sections": [12, 19],
+    "key": "지리 코드당 단일 이미지 수백만 + 몇 분마다 수만 개 업데이트 + 가용성·확장 + 가장 비용 효율적 → 이미지는 S3 + DynamoDB(지리 코드→S3 URL)",
+    "marks": {
+      "stem": ["고해상도 지리 정보 시스템(GIS) 이미지", "몇 분마다 수만 개의 이미지가 업데이트", "가장 비용 효율적"],
+      "A": ["DB 인스턴스에서 실행되는 Oracle"],
+      "B": ["지리적 코드를 키로, 이미지 S3 URL을 값으로"],
+      "C": ["테이블에 이미지와 지리적 코드"],
+      "D": ["다중 AZ DB에서 실행되는 Oracle"]
+    }
   },
   "373": {
     "answer": ["D"],
     "correct": [
-      "매일 최근 30일 데이터로 학습하니 30일까지는 S3 Standard에 둬요.",
-      "그 뒤 1년까지는 분기마다 한 번 쓰니 Standard-IA로 옮기고, 1년 뒤에는 Glacier Deep Archive로 보관하는 수명 주기 정책이 가장 싸요."
+      "매일 '지난 30일 동안의 데이터'로 학습하니 30일까진 S3 Standard에 둬요.",
+      "30일 후에 객체를 Standard-IA로 옮겨 분기마다 '이전 12개월의 데이터'를 쓰고, '1년 후에는 데이터를 보관'용 Glacier Deep Archive로 옮겨요."
     ],
     "wrong": {
-      "A": "수조 개 객체마다 Intelligent-Tiering 모니터링 요금이 붙어서, 접근 패턴을 이미 아는 경우 수명 주기 정책보다 비싸요.",
-      "B": "Intelligent-Tiering은 '1년 뒤 Deep Archive로 이동'을 날짜 기준으로 정하는 기능이 아니에요(접근이 없을 때 옮김). 모니터링 요금도 붙어요.",
-      "C": "매일 읽는 최근 30일 데이터를 Standard-IA에 두면 검색 요금이 많이 나와요."
+      "A": "S3 Intelligent-Tiering 스토리지 클래스 → 수조 개 객체마다 모니터링 요금이 붙어요. 패턴을 아는 '지난 30일 동안의 데이터'엔 수명 주기가 더 싸요.",
+      "B": "1년 뒤 옮기도록 S3 Intelligent-Tiering을 구성 → 날짜 기준 이동 기능이 아니고 모니터링 요금도 붙어요. '1년 후에는 데이터를 보관' 규칙을 이렇게 못 정해요.",
+      "C": "처음부터 (S3 Standard-IA) 스토리지 클래스를 사용 → 매일 읽는 '지난 30일 동안의 데이터'에 검색 요금이 많이 나와요."
     },
     "fixes": [
       ["loT 센서", "IoT 센서"],
-      [
-        "Amazon Kinesis Data를 통해 Amazon S3에 스트리밍 및 저장됩니다. 소방 호스.",
-        "Amazon Kinesis Data Firehose를 통해 Amazon S3에 스트리밍 및 저장됩니다."
-      ]
+      ["Amazon Kinesis Data를 통해 Amazon S3에 스트리밍 및 저장됩니다. 소방 호스.", "Amazon Kinesis Data Firehose를 통해 Amazon S3에 스트리밍 및 저장됩니다."]
     ],
     "services": ["S3 수명 주기", "S3 Standard-IA", "S3 Glacier Deep Archive"],
     "sections": [13],
-    "notes": [
-      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
-    ]
+    "notes": ["Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."],
+    "key": "매일 지난 30일 사용 + 분기 12개월 + 1년 후 보관 + 가장 비용 효율적 → S3 Standard → 30일 Standard-IA → 1년 Deep Archive",
+    "marks": {
+      "stem": ["지난 30일 동안의 데이터", "이전 12개월의 데이터", "1년 후에는 데이터를 보관"],
+      "A": ["Intelligent-Tiering 스토리지 클래스"],
+      "B": ["Intelligent-Tiering을 구성"],
+      "C": ["(S3 Standard-IA) 스토리지 클래스를 사용"],
+      "D": ["30일 후에 객체를"]
+    }
   },
   "374": {
     "answer": ["D"],
     "correct": [
-      "Transit Gateway에 VPC 세 개를 연결하면 VPC끼리 서로 통신할 수 있어요.",
-      "Direct Connect 하나를 Transit Gateway와 연결하면 온프레미스로 대량 데이터를 지연 없이 보내면서 회선 비용도 한 번만 내요."
+      "전송 게이트웨이를 생성해 VPC 세 개를 붙이면 'VPC 간에 통신'이 돼요.",
+      "하나의 AWS Direct Connect 연결을 Transit Gateway에 이으면 '대기 시간에 민감'한 대량 전송을 회선 하나로 해서 '비용 효율성을 극대화'해요."
     ],
     "wrong": {
-      "A": "VPN은 인터넷을 지나서 지연 시간이 일정하지 않고, VPC끼리의 통신도 해결되지 않아요.",
-      "B": "타사 가상 어플라이언스를 VPC마다 운영하면 비용과 관리가 커요.",
-      "C": "Direct Connect 회선을 세 개 두면 비용이 세 배이고, VPC끼리 통신도 해결되지 않아요."
+      "A": "3개의 AWS Site-to-Site VPN 연결 → 인터넷이라 지연이 들쭉날쭉해 '대기 시간에 민감'에 안 맞고 'VPC 간에 통신'도 해결 안 돼요.",
+      "B": "타사 가상 네트워크 어플라이언스를 VPC마다 → 비용과 관리가 커서 '비용 효율성을 극대화'가 아니에요.",
+      "C": "3개의 AWS Direct Connect 연결 → 회선 비용이 세 배이고 'VPC 간에 통신'도 안 풀려요."
     },
     "services": ["AWS Transit Gateway", "AWS Direct Connect"],
-    "sections": [27]
+    "sections": [27],
+    "key": "3개 VPC 간에 통신 + 온프레미스로 '대기 시간에 민감' 대량 전송 + 비용 효율 → Direct Connect 1개 + Transit Gateway",
+    "marks": {
+      "stem": ["VPC 간에 통신", "대기 시간에 민감", "비용 효율성을 극대화"],
+      "A": ["3개의 AWS Site-to-Site VPN 연결"],
+      "B": ["타사 가상 네트워크 어플라이언스"],
+      "C": ["3개의 AWS Direct Connect 연결"],
+      "D": ["하나의 AWS Direct Connect 연결", "전송 게이트웨이를 생성"]
+    }
   },
   "375": {
     "answer": ["A"],
     "correct": [
-      "Step Functions는 여러 Lambda 함수와 AWS 서비스를 하나의 워크플로로 엮어요.",
-      "작업 토큰(task token)으로 사람의 수동 승인을 기다릴 수 있고, 활동(Activity)으로 EC2·컨테이너·온프레미스 서버의 작업도 조정해요."
+      "AWS Step Functions는 여러 Lambda와 AWS 서비스를 한 워크플로로 엮어 EC2·컨테이너·온프레미스 작업까지 '오케스트레이션'해요.",
+      "작업 토큰으로 '수동 승인'을 기다리고 관리형이라 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "B": "Glue 작업은 ETL용이라 주문 처리 워크플로와 수동 승인을 다루지 못해요.",
-      "C": "SQS는 메시지 대기열이라 단계별 흐름과 승인 대기를 직접 만들어야 해요.",
-      "D": "Lambda와 EventBridge만으로 흐름·승인·재시도를 관리하려면 직접 짜야 할 것이 많아요."
+      "B": "AWS Glue 작업 → ETL용이라 주문 워크플로와 '수동 승인'을 다루지 못해요.",
+      "C": "Amazon Simple Queue Service → 메시지 대기열이라 단계 흐름과 '수동 승인'을 직접 만들어야 해요.",
+      "D": "Lambda + Amazon EventBridge 이벤트 → 흐름·승인·재시도를 직접 짜야 해서 '최소한의 운영 오버헤드'가 아니에요."
     },
     "services": ["AWS Step Functions"],
-    "sections": [20]
+    "sections": [20],
+    "key": "여러 Lambda 결합 + '수동 승인' + EC2·컨테이너·온프레미스 '오케스트레이션' + 최소 운영 → AWS Step Functions",
+    "marks": {
+      "stem": ["수동 승인", "오케스트레이션", "최소한의 운영 오버헤드"],
+      "A": ["AWS Step Functions"],
+      "B": ["AWS Glue 작업"],
+      "C": ["Amazon Simple Queue Service"],
+      "D": ["Amazon EventBridge 이벤트"]
+    }
   },
   "376": {
     "answer": ["A"],
     "correct": [
-      "서버리스 앱은 요청이 몰리면 DB 연결을 한꺼번에 많이 열어서 연결 거부가 생겨요.",
-      "RDS 프록시가 연결을 모아 다시 쓰면 DB 연결 수가 안정되고, 앱은 접속 주소만 바꾸면 돼요."
+      "'서버리스 애플리케이션'은 몰리면 연결을 한꺼번에 많이 열어 '데이터베이스 연결 거부 오류'가 나요.",
+      "RDS Proxy에서 프록시를 생성해 연결을 모아 다시 쓰면 연결 수가 안정되고, 앱은 주소만 바꿔요."
     ],
     "wrong": {
-      "B": "Memcached를 넣으려면 앱에 캐시 로직을 추가해야 하고, 연결 수 문제를 직접 풀지 못해요.",
-      "C": "I/O 용량을 키워도 연결 수 한도 문제는 그대로예요.",
-      "D": "다중 AZ 대기 인스턴스는 평소 연결을 받지 않아서 연결을 나눌 수 없어요."
+      "B": "ElastiCache for Memcached → 캐시 로직을 추가해야 하고 '데이터베이스 연결 거부 오류'를 직접 풀지 못해요.",
+      "C": "I/O 용량이 더 큰 다른 인스턴스 클래스 → 연결 수 한도 문제는 그대로라 '데이터베이스 연결 거부 오류'가 남아요.",
+      "D": "다중 AZ를 구성 → 대기 인스턴스는 연결을 안 받아 '데이터베이스 연결 거부 오류'를 못 나눠요."
     },
     "services": ["Amazon RDS Proxy"],
-    "sections": [9]
+    "sections": [9],
+    "key": "'서버리스 애플리케이션' 연결 + 수요 많을 때 '데이터베이스 연결 거부 오류' + 최소 운영 → RDS Proxy",
+    "marks": {
+      "stem": ["서버리스 애플리케이션", "데이터베이스 연결 거부 오류"],
+      "A": ["RDS Proxy에서 프록시를 생성"],
+      "B": ["ElastiCache for Memcached"],
+      "C": ["I/O 용량이 더 큰 다른 인스턴스 클래스"],
+      "D": ["다중 AZ를 구성"]
+    }
   },
   "377": {
     "answer": ["B"],
     "correct": [
-      "Auto Scaling 수명 주기 후크(Lifecycle hook)는 인스턴스가 시작하거나 종료되기 직전에 잠깐 멈춰 두고 사용자 작업을 실행할 시간을 줘요.",
-      "그때 감사 보고 스크립트를 실행하면 시작·종료 모두 빠짐없이 보고돼요."
+      "Auto Scaling 수명 주기 후크는 인스턴스가 시작·종료되기 직전에 멈춰 작업할 시간을 줘요.",
+      "그때 스크립트로 '감사 시스템에 보고서'를 보내면 '시작 및 종료되는 즉시' 빠짐없이 보고돼요."
     ],
     "wrong": {
-      "A": "예약된 Lambda는 정해진 시간에만 실행돼서 시작·종료 순간을 놓쳐요.",
-      "C": "사용자 데이터는 시작할 때만 실행되고 종료할 때는 실행되지 않아요. 시작 구성도 이제 쓰지 않는 방식이에요.",
-      "D": "Auto Scaling 그룹이 인스턴스 OS 안의 스크립트를 직접 불러 주는 기능은 없어요."
+      "A": "예약된 AWS Lambda 함수 → 정해진 시간에만 돌아 '시작 및 종료되는 즉시'를 놓쳐요.",
+      "C": "시작 구성의 사용자 데이터 → 시작할 때만 돌고 종료 때는 안 돌아요. '시작 및 종료되는 즉시' 둘 다 못 잡아요.",
+      "D": "EC2 Auto Scaling 그룹에서 호출할 스크립트 → 그룹이 OS 안 스크립트를 직접 부르는 기능은 없어요. '감사 시스템에 보고서'가 안 가요."
     },
     "services": ["EC2 Auto Scaling", "수명 주기 후크"],
     "sections": [8],
-    "notes": [
-      "Auto Scaling 시작 구성(Launch configuration)은 2024년 10월 1일 이후 만든 계정에서는 새로 만들 수 없어요. 대신 시작 템플릿(Launch template)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
-    ]
+    "notes": ["Auto Scaling 시작 구성(Launch configuration)은 2024년 10월 1일 이후 만든 계정에서는 새로 만들 수 없어요. 대신 시작 템플릿(Launch template)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."],
+    "key": "Auto Scaling 인스턴스가 '시작 및 종료되는 즉시' 감사 보고 → 수명 주기 후크 + 스크립트",
+    "marks": {
+      "stem": ["시작 및 종료되는 즉시", "감사 시스템에 보고서"],
+      "A": ["예약된 AWS Lambda 함수"],
+      "B": ["수명 주기 후크"],
+      "C": ["시작 구성", "사용자 데이터"],
+      "D": ["EC2 Auto Scaling 그룹에서 호출할 스크립트"]
+    }
   },
   "378": {
     "answer": ["B"],
     "correct": [
-      "NLB는 UDP 트래픽을 처리해서 게임 서버로 나눠 줘요.",
-      "DynamoDB 온디맨드는 점수 같은 비관계형 데이터를 저장하고, 수요가 급증해도 사람이 손대지 않고 자동으로 확장돼요."
+      "Network Load Balancer는 'UDP' 트래픽을 게임 서버로 나눠요.",
+      "주문형 Amazon DynamoDB는 점수 같은 '비관계형 데이터'를 저장하고 급증에도 '개입 없이 확장'돼요."
     ],
     "wrong": {
-      "A": "Route 53은 DNS라 트래픽을 실시간으로 나눠 주는 로드 밸런서가 아니고, Aurora는 관계형 DB예요.",
-      "C": "Aurora Global Database는 관계형 DB이고 여러 리전 복제용이라 이 요구에 과해요.",
-      "D": "ALB는 UDP를 지원하지 않아요."
+      "A": "Amazon Route 53 + Amazon Aurora Serverless → Route 53은 실시간 분산 장치가 아니고 Aurora는 관계형이라 '비관계형 데이터'에 안 맞아요.",
+      "C": "NLB + Amazon Aurora Global Database → 관계형이고 여러 리전용이라 '비관계형 데이터' 요구에 과해요.",
+      "D": "Application Load Balancer → 'UDP'를 지원하지 않아요."
     },
     "services": ["Network Load Balancer", "Amazon DynamoDB"],
-    "sections": [8, 19]
+    "sections": [8, 19],
+    "key": "'UDP' 게임 서버 분산 + '비관계형 데이터'를 '개입 없이 확장' → NLB + DynamoDB 온디맨드",
+    "marks": {
+      "stem": ["UDP", "비관계형 데이터", "개입 없이 확장"],
+      "A": ["Amazon Route 53", "Amazon Aurora Serverless"],
+      "B": ["Network Load Balancer", "주문형 Amazon DynamoDB"],
+      "C": ["Amazon Aurora Global Database"],
+      "D": ["Application Load Balancer"]
+    }
   },
   "379": {
     "answer": ["B"],
     "correct": [
-      "Lambda가 많은 라이브러리를 불러오느라 콜드 스타트(Cold start)가 길어져 응답이 늦어요.",
-      "프로비저닝된 동시성(Provisioned concurrency)을 켜면 미리 초기화된 실행 환경이 준비돼 있어서 모든 사용자의 지연이 줄고, 운영 변경도 설정 하나뿐이에요."
+      "Lambda가 '많은 라이브러리를 로드'해서 콜드 스타트가 길어요.",
+      "프로비저닝된 동시성을 켜면 미리 초기화된 환경이 있어 모든 사용자의 '응답 대기 시간을 가능한 한 낮추고' 설정 하나로 끝나요."
     ],
     "wrong": {
-      "A": "프런트엔드가 DB에 직접 연결하면 보안상 위험하고 구조를 크게 바꿔야 해요.",
-      "C": "S3에 쿼리 결과를 캐시하려면 캐시 로직을 새로 만들어야 하고, S3는 빠른 캐시가 아니에요.",
-      "D": "DB를 키워도 Lambda 초기화(라이브러리 로드) 지연은 줄지 않아요."
+      "A": "API를 우회해 DB에 직접 연결 → 보안상 위험하고 구조를 크게 바꿔요. '많은 라이브러리를 로드'하는 지연은 그대로예요.",
+      "C": "쿼리 결과를 Amazon S3에 캐시 → 캐시 로직을 새로 만들어야 하고 S3는 빠른 캐시가 아니에요. '응답 대기 시간을 가능한 한 낮추고'에 안 맞아요.",
+      "D": "데이터베이스 크기를 늘립니다 → '많은 라이브러리를 로드'하는 초기화 지연은 줄지 않아요."
     },
     "services": ["AWS Lambda", "프로비저닝된 동시성"],
-    "sections": [19]
+    "sections": [19],
+    "key": "Lambda가 '많은 라이브러리를 로드' + '응답 대기 시간을 가능한 한 낮추고' + 운영 변경 최소 → 프로비저닝된 동시성",
+    "marks": {
+      "stem": ["많은 라이브러리를 로드", "응답 대기 시간을 가능한 한 낮추고"],
+      "A": ["API를 우회"],
+      "B": ["프로비저닝된 동시성"],
+      "C": ["쿼리 결과를 Amazon S3에 캐시"],
+      "D": ["데이터베이스 크기를 늘립니다"]
+    }
   },
   "380": {
     "answer": ["D"],
     "correct": [
-      "Lambda 함수가 EC2와 RDS를 켜고 끄고, EventBridge 일정 규칙이 업무 시간에 맞춰 Lambda를 불러요.",
-      "서버가 필요 없고 실행할 때만 요금이 나와서 비용과 유지 관리가 가장 적어요."
+      "AWS Lambda 함수를 생성해 EC2와 RDS를 켜고 끄고, Amazon EventBridge 일정이 '업무 시간 외에' 맞춰 불러요.",
+      "서버가 없고 실행 때만 요금이 나와 '비용 및 인프라 유지 관리를 최소화'해요."
     ],
     "wrong": {
-      "A": "EC2에는 '탄력적 크기 조정'이 없고, RDS DB 인스턴스는 0으로 조정할 수 없어요.",
-      "B": "Marketplace 파트너 솔루션은 비용이 들고 관리할 것이 늘어요.",
-      "C": "crontab을 돌릴 EC2를 계속 켜 둬야 해서 비용이 들어요."
+      "A": "탄력적 크기 조정 + DB를 0으로 → EC2엔 그런 기능이 없고 RDS는 0으로 못 줄여요. '업무 시간 외에' 끄는 방법이 아니에요.",
+      "B": "AWS Marketplace 파트너 솔루션 → 비용이 들고 관리할 게 늘어 '비용 및 인프라 유지 관리를 최소화'가 아니에요.",
+      "C": "EC2 crontab 일정 → cron용 EC2를 계속 켜 둬서 '비용 및 인프라 유지 관리를 최소화'가 아니에요."
     },
     "services": ["AWS Lambda", "Amazon EventBridge"],
-    "sections": [20]
+    "sections": [20],
+    "key": "EC2·RDS를 '업무 시간 외에' 자동 시작·중지 + '비용 및 인프라 유지 관리를 최소화' → Lambda + EventBridge 일정",
+    "marks": {
+      "stem": ["업무 시간 외에", "비용 및 인프라 유지 관리를 최소화"],
+      "A": ["탄력적 크기 조정"],
+      "B": ["AWS Marketplace"],
+      "C": ["crontab 일정"],
+      "D": ["AWS Lambda 함수를 생성", "Amazon EventBridge"]
+    }
   },
   "381": {
     "answer": ["B"],
     "correct": [
-      "Aurora PostgreSQL은 PostgreSQL과 호환돼 앱 코드를 거의 안 바꿔도 돼요.",
-      "보고서 쿼리를 Aurora 복제본에서 돌리면 문서 수정·추가를 처리하는 쓰기 인스턴스에 영향을 주지 않고, 더 빠른 인스턴스로 보고 속도도 높일 수 있어요."
+      "Aurora PostgreSQL DB 클러스터는 PostgreSQL 호환이라 '코드를 최소한으로 변경'이에요.",
+      "Aurora 복제본에 쿼리해서 보고하면 쓰기 인스턴스를 '방해해서는 안 됩니다' 조건을 지키고 '관계형 쿼리'도 그대로 빨라져요."
     ],
     "wrong": {
-      "A": "DocumentDB로 바꾸면 관계형 쿼리를 다시 작성해야 해서 코드 변경이 커요.",
-      "C": "RDS 다중 AZ 대기 인스턴스는 읽기 쿼리를 받지 않아요.",
-      "D": "DynamoDB로 바꾸면 관계형 쿼리를 쓸 수 없어 앱을 크게 바꿔야 해요."
+      "A": "Amazon DocumentDB → '관계형 쿼리'를 다시 써야 해서 '코드를 최소한으로 변경'이 아니에요.",
+      "C": "RDS 다중 AZ 보조 RDS 노드를 쿼리 → 대기 인스턴스는 읽기를 안 받아요. 보고가 기본 노드를 '방해해서는 안 됩니다'를 못 지켜요.",
+      "D": "Amazon DynamoDB 테이블 → '관계형 쿼리'를 못 써서 앱을 크게 바꿔요."
     },
     "services": ["Amazon Aurora", "Aurora 복제본"],
-    "sections": [9]
+    "sections": [9],
+    "key": "PostgreSQL '관계형 쿼리' 보고가 '방해해서는 안 됩니다' + 속도 + 코드 최소 변경 → Aurora PostgreSQL + Aurora 복제본에서 보고",
+    "marks": {
+      "stem": ["관계형 쿼리", "방해해서는 안 됩니다", "코드를 최소한으로 변경"],
+      "A": ["Amazon DocumentDB"],
+      "B": ["Aurora PostgreSQL DB 클러스터", "Aurora 복제본에 쿼리"],
+      "C": ["보조 RDS 노드를 쿼리"],
+      "D": ["Amazon DynamoDB 테이블"]
+    }
   },
   "382": {
     "answer": ["A"],
-    "correct": ["NLB에 TLS 리스너를 만들고 서버 인증서를 배포하면 사용자 장치와 NLB 사이 트래픽이 암호화돼요.", "전송 중인 센서 데이터를 엿보거나 바꾸기 어려워져요."],
+    "correct": [
+      "NLB에 TLS 수신기를 구성하고 서버 인증서를 배포하면 장치와 NLB 사이 트래픽이 암호화돼요.",
+      "그래서 '전송 중인 데이터의 보안'이 좋아져요."
+    ],
     "wrong": {
-      "B": "Shield Advanced는 DDoS 방어이고, AWS WAF는 NLB에 붙일 수 없어요.",
-      "C": "WAF는 공격 요청을 거를 뿐 전송 중 데이터를 암호화하지 않아요.",
-      "D": "EBS 암호화는 저장된 데이터 보호라 전송 중 데이터 보안과 관계없어요."
+      "B": "AWS Shield Advanced + NLB에서 AWS WAF → Shield는 DDoS용이고 WAF는 NLB에 못 붙여요. '전송 중인 데이터의 보안'과 관계없어요.",
+      "C": "ALB로 바꾸고 ALB에서 AWS WAF → WAF는 공격을 거를 뿐 '전송 중인 데이터의 보안'(암호화)을 하지 않아요.",
+      "D": "KMS로 EBS 볼륨을 암호화 → 저장 데이터 보호라 '전송 중인 데이터의 보안'과 관계없어요."
     },
     "services": ["Network Load Balancer", "TLS"],
-    "sections": [8, 26]
+    "sections": [8, 26],
+    "key": "NLB 앞단 '전송 중인 데이터의 보안' → NLB TLS 리스너 + 서버 인증서",
+    "marks": {
+      "stem": ["전송 중인 데이터의 보안"],
+      "A": ["TLS 수신기를 구성"],
+      "B": ["AWS Shield Advanced", "NLB에서 AWS WAF"],
+      "C": ["ALB에서 AWS WAF"],
+      "D": ["EBS) 볼륨을 암호화"]
+    }
   },
   "383": {
     "answer": ["A"],
     "correct": [
-      "소켓·코어 단위 라이선스를 그대로 쓰려면(BYOL) 물리 서버의 소켓·코어를 볼 수 있는 전용 호스트(Dedicated Hosts)가 필요해요.",
-      "사용량과 가동 시간을 예측할 수 있으니 예약(1~3년)으로 사면 온디맨드보다 훨씬 싸요."
+      "'소켓과 코어' 라이선스로 '기존 라이센스'를 쓰려면 물리 서버 소켓·코어를 볼 수 있는 전용 호스트가 필요해요.",
+      "사용량이 '예측할 수 있는' 만큼 예약으로 사는 전용 예약 호스트가 가장 싸요."
     ],
     "wrong": {
-      "B": "전용 온디맨드 호스트도 라이선스는 쓸 수 있지만, 예측 가능한 사용에는 예약보다 비싸요.",
-      "C": "전용 인스턴스는 물리 서버의 소켓·코어를 보여 주지 않아 소켓·코어 기반 라이선스를 쓰기 어려워요.",
-      "D": "전용 온디맨드 인스턴스도 소켓·코어를 볼 수 없고 가장 비싼 축이에요."
+      "B": "전용 온디맨드 호스트 → 라이선스는 쓸 수 있지만 '예측할 수 있는' 사용엔 예약보다 비싸요.",
+      "C": "전용 예약 인스턴스 → 물리 서버 '소켓과 코어'를 안 보여 줘서 '기존 라이센스'를 쓰기 어려워요.",
+      "D": "전용 온디맨드 인스턴스 → '소켓과 코어'를 못 보고 가장 비싼 축이에요."
     },
     "services": ["전용 호스트", "자체 라이선스 사용"],
-    "sections": [5]
+    "sections": [5],
+    "key": "'소켓과 코어' 라이선스 + '기존 라이센스' 사용 + '예측할 수 있는' 사용 → 전용 예약 호스트",
+    "marks": {
+      "stem": ["소켓과 코어", "기존 라이센스", "예측할 수 있는"],
+      "A": ["전용 예약 호스트"],
+      "B": ["전용 온디맨드 호스트"],
+      "C": ["전용 예약 인스턴스"],
+      "D": ["전용 온디맨드 인스턴스"]
+    }
   },
   "384": {
     "answer": ["C"],
     "correct": [
-      "EFS는 POSIX 호환 공유 파일 시스템이고, Standard 클래스는 여러 AZ에 저장해 가용성과 내구성이 높아요.",
-      "수명 주기 관리로 30일 동안 안 쓴 파일을 EFS Standard-IA로 옮기면 비용이 줄어요."
+      "EFS는 'POSIX' 호환 공유 파일 시스템이고 Standard는 여러 AZ에 저장해 '최대 데이터 내구성'과 고가용성을 줘요.",
+      "'처음 30일 동안 자주' 쓰고 그 뒤엔 수명 주기로 EFS Standard-Infrequent Access로 옮겨 비용을 줄여요."
     ],
     "wrong": {
-      "A": "S3는 POSIX 파일 시스템이 아니라서 EC2가 공유 파일 시스템처럼 마운트할 수 없어요.",
-      "B": "S3는 POSIX 호환 파일 시스템이 아니에요.",
-      "D": "One Zone은 AZ 하나에만 저장해 최대 내구성·고가용성 요구를 못 맞춰요."
+      "A": "S3 + S3 Glacier로 이동 → S3는 'POSIX' 파일 시스템이 아니라 EC2가 공유 마운트할 수 없어요.",
+      "B": "S3 Standard 스토리지 클래스를 사용 → 'POSIX' 호환 파일 시스템이 아니에요.",
+      "D": "EFS One Zone → AZ 하나라 '최대 데이터 내구성'과 고가용성을 못 맞춰요."
     },
     "services": ["Amazon EFS", "EFS 수명 주기 정책"],
-    "sections": [7]
+    "sections": [7],
+    "key": "'POSIX' 호환 공유 + '최대 데이터 내구성'·고가용성 + 30일 뒤 드묾 → EFS Standard + 수명 주기로 EFS Standard-IA",
+    "marks": {
+      "stem": ["POSIX", "최대 데이터 내구성", "처음 30일 동안 자주"],
+      "A": ["S3 Glacier로 이동"],
+      "B": ["S3 Standard 스토리지 클래스를 사용"],
+      "C": ["EFS Standard-Infrequent Access"],
+      "D": ["EFS One Zone"]
+    }
   },
   "385": {
     "answer": ["C"],
     "correct": [
-      "웹 서버 보안 그룹은 로드 밸런서(보안 그룹)에서 오는 443만 허용해요.",
-      "MySQL 보안 그룹은 웹 서버 보안 그룹에서 오는 3306만 허용해서 각 계층이 꼭 필요한 접근만 가져요."
+      "웹 서버 보안 그룹은 로드 밸런서에서 포트 443을 허용해요. 웹 서버는 'HTTPS만 사용'하니까요.",
+      "MySQL 보안 그룹은 웹 서버 보안 그룹에서 오는 3306만 열어서 각 계층이 '최소한의 액세스 권한'만 가져요."
     ],
     "wrong": {
-      "A": "웹 서버에 0.0.0.0/0의 443을 열면 로드 밸런서를 거치지 않는 접근도 허용돼 최소 권한이 아니에요.",
-      "B": "네트워크 ACL은 보안 그룹을 소스로 지정할 수 없고, 웹 서버를 인터넷 전체에 여는 것도 과해요.",
-      "D": "네트워크 ACL은 보안 그룹을 소스로 쓸 수 없어요. IP 범위만 쓸 수 있어요."
+      "A": "웹 서버용 보안 그룹을 생성하고 0.0.0.0/0의 443 허용 → 로드 밸런서를 안 거치는 접근도 허용돼 '최소한의 액세스 권한'이 아니에요.",
+      "B": "웹 서버용 네트워크 ACL → NACL은 보안 그룹을 소스로 못 쓰고, 인터넷 전체를 여는 것도 '최소한의 액세스 권한'이 아니에요.",
+      "D": "웹 서버에 대한 네트워크 ACL → NACL은 IP 범위만 써서 보안 그룹 소스로 '최소한의 액세스 권한'을 못 걸어요."
     },
     "services": ["보안 그룹"],
-    "sections": [27]
+    "sections": [27],
+    "key": "'최소한의 액세스 권한' → 웹 SG는 로드 밸런서에서 443만, MySQL SG는 웹 SG에서 3306만",
+    "marks": {
+      "stem": ["최소한의 액세스 권한", "HTTPS만 사용"],
+      "A": ["웹 서버용 보안 그룹을 생성하고 0.0.0.0/0"],
+      "B": ["웹 서버용 네트워크 ACL"],
+      "C": ["로드 밸런서에서 포트 443을 허용"],
+      "D": ["웹 서버에 대한 네트워크 ACL"]
+    }
   },
   "386": {
     "answer": ["B"],
     "correct": [
-      "같은 데이터를 자주 다시 읽는 상황이라 ElastiCache에 결과를 캐시하면 DB까지 가지 않고 메모리에서 바로 돌려줘요.",
+      "같은 결과를 자주 다시 읽어요('동일한 데이터 세트를 반환'). Amazon ElastiCache에 캐시하면 DB까지 안 가고 메모리에서 바로 돌려줘요.",
       "DB 부하가 줄고 백엔드 응답이 빨라져요."
     ],
     "wrong": {
-      "A": "SNS는 알림 서비스라 데이터를 저장하거나 캐시하지 않아요.",
-      "C": "읽기 전용 복제본은 읽기를 나눠 주지만 '캐시'는 아니라서 같은 쿼리를 매번 다시 실행해요.",
-      "D": "Firehose는 데이터를 저장소로 흘려보내는 서비스라 DB 조회 성능과 관계없어요."
+      "A": "Amazon SNS를 구현 → 알림 서비스라 '동일한 데이터 세트를 반환'하는 결과를 캐시하지 않아요.",
+      "C": "읽기 전용 복제본을 구현 → 읽기만 나눌 뿐 캐시가 아니라 '동일한 데이터 세트를 반환'하는 쿼리를 매번 다시 실행해요.",
+      "D": "Kinesis Data Firehose → 데이터를 흘려보내는 서비스라 '동일한 데이터 세트를 반환'하는 조회 성능과 관계없어요."
     },
     "services": ["Amazon ElastiCache"],
     "sections": [9],
-    "notes": [
-      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
-    ]
+    "notes": ["Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."],
+    "key": "DB에서 '동일한 데이터 세트를 반환'하는 호출이 잦음 → ElastiCache 캐싱",
+    "marks": {
+      "stem": ["동일한 데이터 세트를 반환"],
+      "A": ["Amazon SNS를 구현"],
+      "B": ["Amazon ElastiCache"],
+      "C": ["읽기 전용 복제본을 구현"],
+      "D": ["Kinesis Data Firehose"]
+    }
   },
   "387": {
     "answer": ["D", "E"],
     "correct": [
-      "배포 엔지니어용 IAM 사용자를 만들고 CloudFormation 작업만 허용하는 그룹에 넣어 필요한 권한만 줘요.",
-      "CloudFormation 서비스 역할에 스택이 만들 리소스 권한만 정해 두면, 엔지니어에게 넓은 권한을 직접 주지 않아도 돼요."
+      "엔지니어 IAM 사용자를 AWS CloudFormation 작업만 허용하는 그룹에 넣어 '최소 권한 원칙'을 지켜요.",
+      "IAM 역할을 생성해 스택이 만들 리소스 권한만 정해 두면 'AWS CloudFormation 템플릿'으로 배포할 때 넓은 권한을 직접 주지 않아요."
     ],
     "wrong": {
-      "A": "루트 사용자는 모든 권한을 가져서 일상 작업에 쓰면 안 돼요.",
-      "B": "PowerUsers는 IAM 외 거의 모든 권한이라 최소 권한이 아니에요.",
-      "C": "AdministratorAccess는 모든 권한이라 최소 권한 원칙을 어겨요."
+      "A": "루트 사용자 자격 증명 → 모든 권한이라 '최소 권한 원칙'과 반대예요.",
+      "B": "PowerUsers IAM 정책 → IAM 외 거의 모든 권한이라 '최소 권한 원칙'이 아니에요.",
+      "C": "AdministratorAccess IAM 정책 → 모든 권한이라 '최소 권한 원칙'을 어겨요."
     },
     "services": ["IAM", "AWS CloudFormation", "서비스 역할"],
-    "sections": [4, 25, 29]
+    "sections": [4, 25, 29],
+    "key": "CloudFormation 배포 엔지니어에 '최소 권한 원칙' → CloudFormation 작업만 허용 그룹 + 스택 전용 서비스 역할",
+    "marks": {
+      "stem": ["최소 권한 원칙", "AWS CloudFormation 템플릿"],
+      "A": ["루트 사용자 자격 증명"],
+      "B": ["PowerUsers IAM 정책"],
+      "C": ["AdministratorAccess IAM 정책"],
+      "D": ["AWS CloudFormation 작업만 허용"],
+      "E": ["IAM 역할을 생성"]
+    }
   },
   "388": {
     "answer": ["D"],
     "correct": [
-      "기본 보안 그룹은 같은 보안 그룹끼리만 들어오는 트래픽을 허용해서, 다른 보안 그룹의 웹 서버는 DB에 접속하지 못해요.",
-      "RDS 보안 그룹에 웹 계층 보안 그룹에서 오는 3306 인바운드를 추가하면 연결돼요."
+      "'기본 상태' 보안 그룹은 같은 그룹끼리만 들어오게 해서 웹 서버가 '데이터베이스에 연결할 수 없다' 문제가 생겨요.",
+      "RDS 인스턴스의 보안 그룹에 인바운드 규칙으로 웹 SG의 3306을 허용하면 연결돼요."
     ],
     "wrong": {
-      "A": "기본 네트워크 ACL은 이미 모든 트래픽을 허용해서 바꿀 필요가 없어요.",
-      "B": "같은 VPC 안의 서브넷끼리는 기본 로컬 경로로 이미 통신할 수 있어요.",
-      "C": "VPC를 나누면 구조만 복잡해지고, 보안 그룹 문제는 그대로예요."
+      "A": "네트워크 ACL에 명시적 규칙 → '기본 상태' NACL은 이미 모두 허용해요. 원인이 아니에요.",
+      "B": "VPC 경로 테이블에 경로를 추가 → 같은 VPC는 '기본 상태' 로컬 경로로 이미 통신해요.",
+      "C": "두 개의 개별 VPC + 피어링 → 구조만 복잡해지고 '데이터베이스에 연결할 수 없다' 원인(보안 그룹)은 그대로예요."
     },
     "services": ["보안 그룹", "Amazon RDS"],
-    "sections": [27]
+    "sections": [27],
+    "key": "모두 '기본 상태'인데 웹이 '데이터베이스에 연결할 수 없다' → RDS 보안 그룹에 웹 SG 인바운드 추가",
+    "marks": {
+      "stem": ["데이터베이스에 연결할 수 없다", "기본 상태"],
+      "A": ["네트워크 ACL에 명시적 규칙"],
+      "B": ["VPC 경로 테이블에 경로를 추가"],
+      "C": ["두 개의 개별 VPC"],
+      "D": ["RDS 인스턴스의 보안 그룹에 인바운드 규칙"]
+    }
   },
   "389": {
     "answer": ["A"],
     "correct": [
-      "RDS 읽기 전용 복제본에서 보고 쿼리를 돌리면, 프로덕션 DB의 쓰기 작업에 영향을 주지 않아요.",
-      "복제본은 기본 DB의 변경을 계속 받아서 보고서도 최신 데이터로 만들 수 있어요."
+      "RDS 읽기 복제본(읽기 전용 복제본)에서 '비즈니스 보고 쿼리'를 돌리면 프로덕션 '쓰기 작업에 영향을 주지 않고' 처리해요.",
+      "복제본은 변경을 계속 받아서 보고서도 최신 데이터예요."
     ],
     "wrong": {
-      "B": "ELB로 DB 인스턴스를 수평 확장할 수는 없어요.",
-      "C": "인스턴스를 키워도 같은 DB에서 보고 쿼리와 쓰기가 자원을 나눠 써요.",
-      "D": "다중 AZ 대기 인스턴스는 쿼리를 받지 않아서 보고 쿼리를 처리할 수 없어요."
+      "B": "DB를 Elastic Load Balancer 뒤에 배치 → ELB로 DB를 수평 확장할 수 없어요. '쓰기 작업에 영향을 주지 않고' 분리도 안 돼요.",
+      "C": "더 큰 인스턴스 유형으로 확장 → 같은 DB에서 '비즈니스 보고 쿼리'와 쓰기가 자원을 나눠 써요.",
+      "D": "여러 가용 영역에 DB 인스턴스를 배포(다중 AZ) → 대기 인스턴스는 쿼리를 안 받아 '비즈니스 보고 쿼리'를 못 돌려요."
     },
     "services": ["Amazon RDS", "읽기 전용 복제본"],
-    "sections": [9]
+    "sections": [9],
+    "key": "보고 쿼리를 '쓰기 작업에 영향을 주지 않고' → RDS 읽기 전용 복제본",
+    "marks": {
+      "stem": ["쓰기 작업에 영향을 주지 않고", "비즈니스 보고 쿼리"],
+      "A": ["RDS 읽기 복제본"],
+      "B": ["Elastic Load Balancer 뒤에 배치"],
+      "C": ["더 큰 인스턴스 유형으로 확장"],
+      "D": ["여러 가용 영역에 DB 인스턴스를 배포"]
+    }
   },
   "390": {
     "answer": ["A", "D"],
     "correct": [
-      "ALB 고정 세션(Sticky sessions)을 켜면 한 고객의 요청이 거래 동안 같은 인스턴스로 가서 세션이 끊기지 않아요.",
-      "ElastiCache for Redis에 세션 데이터를 저장하면 여러 인스턴스가 함께 읽고, 복제·백업으로 지속적으로 보관할 수 있어요."
+      "ALB 고정 세션 기능(세션 선호도)으로 한 고객 요청이 거래 동안 같은 인스턴스로 가서 '고객 세션 관리를 최적화'해요.",
+      "Amazon ElastiCache for Redis에 세션을 두면 여러 인스턴스가 함께 읽고 복제·백업으로 '세션 데이터를 지속적으로 저장'해요."
     ],
     "wrong": {
-      "B": "DynamoDB도 세션 저장소로 쓸 수 있지만, 이 문제의 기준 정답은 Redis와 고정 세션 조합이에요.",
-      "C": "Cognito 사용자 풀은 로그인(인증)을 관리하지, 앱의 세션 데이터를 저장하지 않아요.",
-      "E": "Systems Manager Application Manager는 운영 관리 도구라 사용자 세션과 관계없어요."
+      "B": "Amazon DynamoDB 테이블 → 세션 저장은 되지만 인메모리 Redis보다 응답이 느려 거래 중 '고객 세션 관리를 최적화'엔 Redis가 더 맞아요.",
+      "C": "Amazon Cognito 사용자 풀 → 로그인 관리라 앱 '세션 데이터를 지속적으로 저장'하지 않아요.",
+      "E": "Application Manager → 운영 도구라 '고객 세션 관리를 최적화'와 관계없어요."
     },
     "ambiguous": "DynamoDB(B)도 세션을 '지속적으로' 저장하기에 좋아서 B+D를 고르는 의견도 있어요. 이 문제는 PDF 정답(A, D)을 따랐어요.",
     "services": ["Application Load Balancer", "Amazon ElastiCache"],
-    "sections": [8, 9]
+    "sections": [8, 9],
+    "key": "거래 중 세션 관리를 최적화 + 세션을 지속적으로 저장 → ALB 고정 세션 + ElastiCache for Redis",
+    "marks": {
+      "stem": ["고객 세션 관리를 최적화", "세션 데이터를 지속적으로 저장"],
+      "A": ["고정 세션 기능(세션 선호도)"],
+      "B": ["Amazon DynamoDB 테이블"],
+      "C": ["Amazon Cognito 사용자 풀"],
+      "D": ["ElastiCache for Redis"],
+      "E": ["Application Manager"]
+    }
   }
 }

@@ -42,30 +42,32 @@ describe('유형별 풀기', () => {
   })
 })
 
-describe('학습 포인트 형광펜', () => {
+describe('키워드 형광펜', () => {
   const q = {
-    stem: '회사는 S3의 JSON 로그를 SQL로 분석하려고 합니다. 최소한의 운영 오버헤드로 충족하는 솔루션은?',
     answer: ['B'],
-    choices: [
-      { label: 'A', text: 'EC2에 Athena 비슷한 도구를 직접 설치합니다.' },
-      { label: 'B', text: 'Amazon Athena로 S3를 바로 쿼리합니다.' },
-      { label: 'C', text: 'Amazon Redshift 클러스터에 넣습니다.' },
-    ],
+    keys: { line: '"SQL" → Athena', stem: ['SQL', '운영 오버헤드'], choices: { A: ['EC2에 직접 설치'], B: ['Athena'], C: [] } },
   }
-  it('문제 글 키워드와 정답 보기 키워드를 짝지음, 오답 보기에는 칠하지 않음', () => {
+  it('정답 보기는 노란색, 오답 보기는 빨간색', () => {
     const h = findHighlights(q)
-    expect(h.stem).toContain('운영 오버헤드')
-    expect(h.points.map((p) => p.answer)).toContain('Athena')
-    expect(Object.keys(h.choices)).toEqual(['B'])
+    expect(h.stem).toEqual(['SQL', '운영 오버헤드'])
+    expect(h.choices.B).toEqual({ keys: ['Athena'], tone: 'hl' })
+    expect(h.choices.A).toEqual({ keys: ['EC2에 직접 설치'], tone: 'bad' })
+    expect(h.answerKeys).toEqual(['Athena'])
+    expect(h.line).toBe('"SQL" → Athena')
   })
-  it('정답 보기에 짝이 없으면 학습 포인트 없음', () => {
-    expect(findHighlights({ ...q, answer: ['C'] }).points.filter((p) => p.answer === 'Athena')).toEqual([])
+  it('키워드가 없는 문제는 아무것도 칠하지 않음', () => {
+    expect(findHighlights({ answer: ['A'] })).toEqual({ stem: [], choices: {}, answerKeys: [] })
   })
-  it('글을 칠할 조각으로 나눔 (긴 키워드 먼저)', () => {
+  it('글을 칠할 조각으로 나눔 (긴 키워드 먼저, 노란색이 빨간색보다 먼저)', () => {
     expect(splitMarks('S3 Glacier Deep Archive로', ['Glacier', 'Glacier Deep Archive'])).toEqual([
-      { text: 'S3 ', mark: false },
-      { text: 'Glacier Deep Archive', mark: true },
-      { text: '로', mark: false },
+      { text: 'S3 ', mark: null },
+      { text: 'Glacier Deep Archive', mark: 'hl' },
+      { text: '로', mark: null },
+    ])
+    expect(splitMarks('NAT 인스턴스는 SQL', ['SQL'], ['NAT 인스턴스'])).toEqual([
+      { text: 'NAT 인스턴스', mark: 'bad' },
+      { text: '는 ', mark: null },
+      { text: 'SQL', mark: 'hl' },
     ])
   })
 })

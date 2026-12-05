@@ -22,6 +22,10 @@ import { choiceProblems } from './choice-check.ts'
 import { missingRetiredNotes, type RetiredService } from './retired-check.ts'
 import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-check.ts'
 const err = (m: string) => errors.push(m)
+/** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
+const noKeyList: string[] = []
+/** 키워드를 아직 안 넣은 문제 */
+const keysMissing: string[] = []
 
 const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4 }
 /** 문제 문장에서 "(2개 선택)", "(두 가지를 선택하세요)" 같은 문구를 찾아 개수를 돌려준다 */
@@ -112,6 +116,24 @@ function main() {
     for (const l of Object.keys(q.explanation.wrong)) if (!wrongLabels.includes(l)) err(`${tag}: 정답이거나 없는 보기 ${l}에 오답 이유가 있음`)
     const lines = q.explanation.correct.length
     if (lines < 2 || lines > 3) err(`${tag}: 정답 이유가 ${lines}줄 (2~3줄이어야 함)`)
+    // 키워드 형광펜: 문제 글 키워드 1개 이상, 글이 있는 보기마다 키워드 1개 이상, 모두 글 그대로 들어 있어야 칠해진다
+    if (!q.keys) {
+      keysMissing.push(q.id)
+      err(`${tag}: 키워드(keys)가 없음`)
+    }
+    else {
+      // 키워드를 비우려면 none에 없는 이유를 적어야 한다 (보수적으로: 거의 쓰지 않음). 목록은 경고로 따로 보여 준다
+      const none = q.keys.none ?? {}
+      for (const [where, why] of Object.entries(none)) noKeyList.push(`${tag} ${where === 'stem' ? '문제 글' : `보기 ${where}`}: ${why}`)
+      if (q.keys.stem.length === 0 && !none.stem) err(`${tag}: 문제 글 키워드가 없음 (정말 없으면 noKeys.stem에 이유)`)
+      for (const k of q.keys.stem) if (!q.stem.includes(k)) err(`${tag}: 문제 글에 키워드 "${k}"가 없음`)
+      for (const c of q.choices) {
+        const ks = q.keys.choices[c.label] ?? []
+        if ((c.text || c.code) && ks.length === 0 && !none[c.label]) err(`${tag}: 보기 ${c.label} 키워드가 없음 (정말 없으면 noKeys.${c.label}에 이유)`)
+        if (ks.length > 0 && none[c.label]) err(`${tag}: 보기 ${c.label}에 키워드가 있는데 noKeys도 있음`)
+        for (const k of ks) if (!c.text.includes(k) && !(c.code ?? '').includes(k)) err(`${tag}: 보기 ${c.label}에 키워드 "${k}"가 없음`)
+      }
+    }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
     if (pdfDiff && !q.mismatch) err(`${tag}: PDF 정답 ${q.pdfAnswer}와 다른데 mismatch 표시가 없음`)
     if (q.mismatch && q.mismatch.links.length === 0) err(`${tag}: PDF 정답과 다름 — 근거 링크가 없음`)
@@ -121,9 +143,12 @@ function main() {
     }
     const raw = src.raw[q.numbers[0] - 1]
     for (const u of raw.links) if (!q.links.some((l) => l.url === u)) err(`${tag}: PDF 해설 링크가 빠짐 ${u}`)
-    const myText = [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes].join('\n')
+    const myText = [q.keys?.line ?? '', ...q.explanation.correct,...Object.values(q.explanation.wrong), ...q.explanation.notes].join('\n')
+    // 보기 원문을 그대로 인용한 키워드는 PDF 표기라서 용어집 검사에서 뺀다
+    let glossText = myText
+    for (const k of Object.values(q.keys?.choices ?? {}).flat()) glossText = glossText.split(k).join(' ')
     for (const { alt, official } of alts) {
-      if (myText.includes(alt)) err(`${tag}: 해설에 "${alt}" → 용어집 표기 "${official}"로`)
+      if (glossText.includes(alt)) err(`${tag}: 해설에 "${alt}" → 용어집 표기 "${official}"로`)
     }
     if (/\bSMS\b/.test(myText) && /MFA/.test(myText) && !/지원(이)? 종료/.test(myText)) warns.push(`${tag}: SMS MFA는 지원 종료 안내 필요`)
   }
@@ -141,6 +166,9 @@ function main() {
   const amb = bank.questions.filter((q) => q.ambiguous).map((q) => `Q${q.numbers.join('=')}`)
   console.log(`PDF 정답과 다름 (${mm.length}): ${mm.join(', ') || '없음'}`)
   console.log(`애매함 (${amb.length}): ${amb.join(', ') || '없음'}`)
+  console.log(`키워드 완료 ${bank.questions.length - keysMissing.length}/${bank.questions.length}`)
+  console.log(`키워드 없음으로 적은 곳 (${noKeyList.length}) — 정말 없는지 다시 확인할 목록`)
+  for (const l of noKeyList) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))
   if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
   report()
