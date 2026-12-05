@@ -836,8 +836,9 @@
   "493": {
     "answer": ["D", "E", "F"],
     "correct": [
-      "Amazon Transcribe는 음성을 글로, Amazon Translate는 글을 다른 언어로 바꿔요.",
-      "Amazon Comprehend는 글에서 감정을 분석해요. 모두 관리형 AI 서비스라 ML 모델을 직접 관리할 필요가 없어요."
+      "Amazon Transcribe는 여러 언어의 음성 녹음을 글로 바꿔요.",
+      "Amazon Translate는 그 글을 '영어로 번역'해요.",
+      "Amazon Comprehend는 글에서 감정을 분석해 보고서를 만들어요. 모두 관리형 AI 서비스라 ML 모델을 직접 관리할 필요가 없어요."
     ],
     "wrong": {
       "A": "Comprehend는 글을 분석하는 서비스라 오디오를 번역하지 못해요.",
@@ -1020,7 +1021,7 @@
     "answer": ["C"],
     "correct": [
       "Kinesis Data Firehose는 데이터를 받아 S3 같은 저장소로 자동 전달하는 관리형 서비스예요.",
-      "Kinesis Data Analytics로 흘러가는 데이터를 '실시간으로 분석'해요. 둘 다 관리형이라 '가장 효율적'이에요."
+      "Kinesis Data Analytics로 흘러가는 데이터를 '실시간으로 분석'해요. 둘 다 관리형이라 가장 효율적이에요."
     ],
     "wrong": {
       "A": "Data Streams는 S3로 직접 보내지 못해 전달 단계를 따로 만들어야 하고, 분석 코드도 짜야 해요.",
@@ -1181,7 +1182,7 @@
   "508": {
     "answer": ["B", "D"],
     "correct": [
-      "AMI 수명 주기 정책(Data Lifecycle Manager)은 태그로 고른 EC2를 정한 일정에 AMI로 백업하고 다른 리전으로 복사해요.",
+      "AMI 수명 주기 정책(Data Lifecycle Manager)은 태그로 고른 EC2를 하루 두 번 AMI로 백업하고 다른 리전으로 복사해요. 그래서 잃는 데이터가 24시간을 넘지 않아요.",
       "AWS Backup 계획도 하루 두 번 돌리고 사본의 대상을 us-west-2로 정의하면 '모든 백업을 자동화'해 us-west-2 리전에서 워크로드를 신속하게 복구할 수 있어요."
     ],
     "wrong": {
@@ -1340,7 +1341,8 @@
     "answer": ["B", "C", "E"],
     "correct": [
       "Amazon Redshift는 저장 데이터를 클라이언트 측과 서버 측 모두로 암호화할 수 있어요.",
-      "앱이 바쁘지 않은 시간에 분석 워크로드 구축에 쓰는 데이터 웨어하우스이고, 페타바이트 규모의 데이터까지 확장해요. 이 셋이 Amazon Redshift에 적합한 사용 사례예요."
+      "앱이 바쁘지 않은 시간에 분석 워크로드를 돌리는 데이터 웨어하우스라 분석 용도에 맞아요.",
+      "페타바이트 규모의 데이터까지 확장할 수 있어요. 이 셋이 Redshift에 맞는 사용 사례예요."
     ],
     "wrong": {
       "A": "Redshift에도 Data API가 있지만 분석용 웨어하우스예요. 이벤트 기반 앱이 자주 읽고 쓰는 용도엔 맞지 않아요.",

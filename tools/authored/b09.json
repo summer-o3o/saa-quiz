@@ -254,7 +254,8 @@
     "answer": ["A", "D", "F"],
     "correct": [
       "Route 53 와일드카드 레코드(*.도메인)는 모든 하위 도메인을 API Gateway로 보내요. 고객마다 다른 하위 도메인 URL을 줄 수 있어요.",
-      "동일한 리전의 ACM에서 와일드카드 인증서를 받아 REST API용 사용자 정의 도메인 이름에 붙여 '가장 높은 운영 효율성'으로 HTTPS를 걸어요."
+      "동일한 리전의 ACM에서 사용자 지정 도메인과 맞는 와일드카드 인증서를 받아요.",
+      "API Gateway에 REST API용 사용자 정의 도메인 이름을 만들고 그 인증서를 붙여 '가장 높은 운영 효율성'으로 HTTPS를 걸어요."
     ],
     "wrong": {
       "B": "리전 API에는 같은 리전의 ACM 인증서가 필요해요.",
@@ -460,8 +461,9 @@
   "541": {
     "answer": ["A", "C", "E"],
     "correct": [
-      "API Gateway·Lambda·DynamoDB는 요청이 올 때만 요금이 나와요. 오래 놀고 있는 앱에 가장 싸요.",
-      "Amazon Cognito 사용자 풀로 '가입비를 지불한 고객만' 로그인하게 하고, AWS Amplify를 사용하여 HTML·CSS·JS를 CloudFront와 배포해요."
+      "API Gateway·Lambda·DynamoDB는 요청이 올 때만 요금이 나와요. '오랫동안 유휴 상태'인 앱에 가장 싸요.",
+      "Amazon Cognito 사용자 풀로 '가입비를 지불한 고객만' 로그인하게 해요.",
+      "AWS Amplify로 HTML·CSS·JS를 CloudFront와 함께 배포하면 서버 없이 프런트엔드를 싸게 내보내요."
     ],
     "wrong": {
       "B": "ECS 서비스와 RDS는 놀고 있어도 계속 요금이 나와요.",
@@ -1183,7 +1185,7 @@
   "573": {
     "answer": ["D"],
     "correct": [
-      "Lambda SnapStart는 초기화를 마친 실행 환경을 스냅샷으로 저장해 두고, 새 환경을 그 스냅샷에서 빠르게 시작해요.",
+      "Lambda SnapStart는 'Java 11' 같은 Java 런타임에서 초기화를 마친 실행 환경을 스냅샷으로 저장해 두고, 새 환경을 그 스냅샷에서 빠르게 시작해요.",
       "추가 요금이 거의 없어 '가장 비용 효율적'이에요."
     ],
     "wrong": {

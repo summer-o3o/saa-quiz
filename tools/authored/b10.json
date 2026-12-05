@@ -25,7 +25,7 @@
   "587": {
     "answer": ["C"],
     "correct": [
-      "API Gateway Lambda 권한 부여자는 요청이 들어올 때 Lambda로 인증을 확인하는 기능이에요.",
+      "API Gateway 엔드포인트는 다른 웹 앱이 HTTP 요청으로 바로 붙여 쓸 수 있는 입구예요. Lambda 권한 부여자는 요청마다 Lambda로 인증을 확인해요.",
       "뒤의 Amazon Kinesis Data Firehose가 '갑자기 증가'해도 자동으로 늘며 S3에 저장해요."
     ],
     "wrong": {
@@ -272,8 +272,9 @@
   "598": {
     "answer": ["A", "C", "F"],
     "correct": [
-      "S3 파일 게이트웨이는 장치에 SMB 파일 공유를 주고, 받은 CSV 파일을 S3로 올려요.",
-      "AWS Glue 크롤러가 테이블을 만들고 Amazon Athena로 SQL 명령을 사용하여 데이터를 쿼리해요. 쿼리한 만큼만 내서 '가장 비용 효율적'이에요."
+      "S3 파일 게이트웨이는 장치에 'SMB 파일 공유'를 주고, 받은 CSV 파일을 S3로 올려요.",
+      "AWS Glue 크롤러가 S3 데이터로 테이블을 만들어 SQL로 조회할 준비를 해요.",
+      "Amazon Athena로 S3 데이터를 SQL로 쿼리해요. 쿼리한 만큼만 내서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
       "B": "FSx File Gateway는 데이터를 FSx for Windows에 둬서 S3 기반 SQL 쿼리에 맞지 않아요.",
@@ -299,7 +300,8 @@
   "599": {
     "answer": ["A", "C", "F"],
     "correct": [
-      "Outposts 랙에 전원·네트워크를 대고, 데이터 센터의 물리적 보안을 맡는 건 고객이에요.",
+      "Outposts 랙에 탄력적인 전원과 네트워크 연결을 대는 건 고객 운영팀 몫이에요.",
+      "랙이 놓인 데이터 센터의 물리적 보안과 출입 통제도 고객이 맡아요.",
       "서버 장애와 유지 관리에 대비해 ECS 클러스터에 남는 용량을 두는 것도 고객 운영팀 몫이에요."
     ],
     "wrong": {
@@ -1133,7 +1135,7 @@
   "635": {
     "answer": ["C"],
     "correct": [
-      "NetApp SnapMirror는 FSx for ONTAP 볼륨을 다른 리전으로 복제하는 ONTAP 기능이에요.",
+      "NetApp SnapMirror는 FSx for ONTAP 볼륨을 다른 리전으로 복제하는 ONTAP 기능이에요. 보조 리전도 FSx for ONTAP이라 '동일한 프로토콜'인 CIFS·NFS로 접근해요.",
       "ONTAP 기본 기능이라 코드가 없어 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {

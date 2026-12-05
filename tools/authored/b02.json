@@ -248,7 +248,7 @@
     "answer": ["C"],
     "correct": [
       "Amazon API Gateway가 API를 맡아 받은 데이터를 Kinesis 데이터 스트림에 바로 넣어요. 실시간으로 수집해요.",
-      "Kinesis Data Firehose가 Lambda로 '데이터를 변환'한 뒤 S3에 저장해요. 모두 서버리스라 '최소한의 운영 오버헤드'예요."
+      "Kinesis Data Firehose가 Lambda로 '데이터를 변환'한 뒤 S3에 저장해요. 모두 서버리스라 운영 부담이 적어요."
     ],
     "wrong": {
       "A": "흐름은 맞지만 API를 EC2에서 돌리면 서버를 직접 운영해야 해요.",
@@ -698,7 +698,7 @@
     "wrong": {
       "A": "EFS는 Linux용 NFS 파일 시스템이라 Windows 공유와 AD 권한을 지원하지 않아요.",
       "B": "Storage Gateway 파일 게이트웨이는 온프레미스에서 S3를 쓰게 해 주는 장치예요. AWS로 옮긴 워크로드의 Windows 저장소가 아니에요.",
-      "C": "S3는 객체 스토리지라 Windows 공유 파일 저장소로 쓸 수 없어요."
+      "C": "S3는 객체 스토리지라 Windows에 볼륨으로 탑재해 공유 파일 저장소로 쓸 수 없어요."
     },
     "services": ["Amazon FSx for Windows File Server", "AWS Directory Service"],
     "sections": [16],

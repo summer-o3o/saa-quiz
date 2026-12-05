@@ -26,6 +26,7 @@ const err = (m: string) => errors.push(m)
 const noKeyList: string[] = []
 /** 키워드를 아직 안 넣은 문제 */
 const keysMissing: string[] = []
+const linkWarns: string[] = []
 /** 해설에서 따옴표로 인용할 수 있는 문제 키워드 최대 길이 (긴 조각은 풀어 쓴다) */
 const QUOTE_MAX = 14
 const parenBalanced = (s: string) => (s.match(/\(/g) ?? []).length === (s.match(/\)/g) ?? []).length
@@ -59,6 +60,39 @@ function glossaryAlternatives(): Array<{ alt: string; official: string }> {
     }
   }
   return out
+}
+
+
+// 형광펜 ↔ 해설 연결 경고: 키워드의 핵심 단어(한글은 앞 두 글자, 영문·숫자는 단어 그대로)가 해설에 하나도 없으면 목록에만 올린다 (실패 아님)
+const LINK_STOP = new Set('가장 최소한 최소 있는 하는 해야 위해 대한 모든 각각 경우 필요 사용 이러한 요구 사항 솔루션 회사 방법 없이 않고'.split(' '))
+const LINK_ALIAS: Record<string, string> = {
+  'Network Load Balancer': 'NLB', 'Application Load Balancer': 'ALB', 'Gateway Load Balancer': 'GWLB',
+  'Elastic File System': 'EFS', 'Elastic Block Store': 'EBS', 'Database Migration Service': 'DMS',
+  'Schema Conversion Tool': 'SCT', 'Certificate Manager': 'ACM', 'Key Management Service': 'KMS',
+  'Simple Queue Service': 'SQS', 'Simple Notification Service': 'SNS', 'Relational Database Service': 'RDS',
+  'Elastic Container Service': 'ECS', 'Elastic Kubernetes Service': 'EKS', 'Identity and Access Management': 'IAM',
+  'Virtual Private Cloud': 'VPC', 'Elastic Compute Cloud': 'EC2', 'Simple Storage Service': 'S3',
+}
+const LINK_SYN: Record<string, string[]> = {
+  비용: ['싸', '저렴', '요금'], 효율: ['싸', '저렴', '비용'], 최고: ['가장'], 즉시: ['바로', '밀리초'], 실시: ['바로'],
+}
+export function linkTokens(key: string): string[] {
+  const out: string[] = []
+  for (const m of key.matchAll(/[A-Za-z0-9][A-Za-z0-9.\-/]*|[가-힣]+/g)) {
+    let w = m[0]
+    if (/^[가-힣]/.test(w)) {
+      w = w.slice(0, 2)
+      if (w.length < 2 || LINK_STOP.has(w)) continue
+    } else if (w.length < 2 && !/^\d$/.test(w)) continue
+    out.push(w)
+  }
+  for (const [long, short] of Object.entries(LINK_ALIAS)) if (key.includes(long)) out.push(short)
+  for (const t of [...out]) out.push(...(LINK_SYN[t] ?? []))
+  return out
+}
+export function keyUnlinked(key: string, text: string): boolean {
+  const t = linkTokens(key)
+  return t.length > 0 && !t.some((x) => text.includes(x))
 }
 
 function main() {
@@ -159,6 +193,16 @@ function main() {
         }
       }
     }
+    // 노란 형광펜(문제 조건)은 해설 전체에서, 빨간 형광펜(오답 보기)은 그 보기의 오답 해설에서 찾는다
+    if (q.keys) {
+      const all = [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes].join('\n')
+      for (const k of q.keys.stem) if (keyUnlinked(k, all)) linkWarns.push(`${q.order}번(${tag}) 노란 '${k}'`)
+      for (const [l, ks] of Object.entries(q.keys.choices)) {
+        if (q.answer.includes(l)) continue
+        const w = q.explanation.wrong[l] ?? ''
+        for (const k of ks) if (keyUnlinked(k, w)) linkWarns.push(`${q.order}번(${tag}) 빨간 ${l} '${k}'`)
+      }
+    }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
     if (pdfDiff && !q.mismatch) err(`${tag}: PDF 정답 ${q.pdfAnswer}와 다른데 mismatch 표시가 없음`)
     if (q.mismatch && q.mismatch.links.length === 0) err(`${tag}: PDF 정답과 다름 — 근거 링크가 없음`)
@@ -194,6 +238,8 @@ function main() {
   console.log(`키워드 완료 ${bank.questions.length - keysMissing.length}/${bank.questions.length}`)
   console.log(`키워드 없음으로 적은 곳 (${noKeyList.length}) — 정말 없는지 다시 확인할 목록`)
   for (const l of noKeyList) console.log(`  · ${l}`)
+  console.log(`형광펜-해설 연결 경고 (${linkWarns.length}) — 실패 아님, 해설에 그 조건 설명이 있는지 확인할 목록`)
+  for (const l of linkWarns) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))
   if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
   report()
