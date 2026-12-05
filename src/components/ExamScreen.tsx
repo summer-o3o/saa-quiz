@@ -8,7 +8,7 @@ import { dueWarnings, paceStatus } from '../logic/pace'
 import { AnimatePresence, motion } from 'motion/react'
 import { useProgress, type ActiveSession, type SessionRecord } from '../store/progress'
 import { ChoiceCard } from './ChoiceCard'
-import { QuestionBody } from './QuizScreen'
+import { QuestionBody, StickyStem } from './QuizScreen'
 import { BottomBar, Button, ChevronLeft, ChevronRight, FlagIcon, Modal, ProgressBar, XIcon } from './ui'
 import { cx } from '../lib/cx'
 import { sessionTitle } from '../logic/stats'
@@ -76,6 +76,7 @@ export function ExamScreen() {
   const [leave, setLeave] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const submitted = useRef(false)
+  const stemEl = useRef<HTMLParagraphElement>(null)
 
   const submit = useCallback(() => {
     const s = useProgress.getState().activeExam
@@ -204,6 +205,7 @@ export function ExamScreen() {
             </button>
           )}
         </div>
+        {q && <StickyStem q={q} stemRef={stemEl} />}
       </header>
 
       <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-40 pt-2">
@@ -211,7 +213,7 @@ export function ExamScreen() {
           <div className="min-w-0">
             {q && (
               <>
-                <QuestionBody q={q} index={session.index} total={session.qids.length} />
+                <QuestionBody q={q} index={session.index} total={session.qids.length} stemRef={stemEl} />
                 <div className="prose-q mt-5 space-y-3" role="group" aria-label="보기">
                   {q.choices.map((c) => (
                     <ChoiceCard

@@ -71,6 +71,47 @@ export function QuestionBody({ q, index, total, marks, stemRef }: { q: Question;
 }
 
 /**
+ * 문제 글이 머리 뒤로 사라지면 머리 아래에 한 줄로 따라오는 문제 글 (누르면 펼침·접기).
+ * 머리(sticky header) 안에 넣는다. 머리 아래에 겹쳐 띄우므로(absolute) 나타나도 머리 높이가 그대로라
+ * 본문이 밀리지 않는다 → 경계에서 보였다 숨었다를 반복하며 깜빡이지 않는다.
+ */
+export function StickyStem({ q, stemRef, marks }: { q: Question; stemRef: React.RefObject<HTMLParagraphElement | null>; marks?: readonly string[] }) {
+  const [gone, setGone] = useState(false)
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const el = stemRef.current
+    if (!el) return
+    // 머리 높이만큼 위를 잘라 본다 (실전 모드 머리는 더 높다)
+    const head = document.querySelector('header')?.getBoundingClientRect().height ?? 64
+    const io = new IntersectionObserver(([e]) => setGone(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: `-${Math.round(head)}px 0px 0px 0px` })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      setGone(false)
+      setOpen(false)
+    }
+  }, [q, stemRef])
+  if (!gone) return null
+  return (
+    <div className="absolute inset-x-0 top-full mx-auto w-full max-w-[min(100%,90rem)] px-gutter pb-2" data-sticky-stem>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-label={open ? '문제 글 접기' : '문제 글 전체 보기'}
+        className="prose-q flex w-full items-start gap-2 rounded-2xl bg-surface px-3.5 py-2.5 text-left shadow-md ring-1 ring-line/60"
+      >
+        <span className="shrink-0 text-xs font-bold text-muted leading-6">문제</span>
+        <span className={cx('min-w-0 flex-1 text-[0.95rem] leading-6', open ? 'max-h-[45dvh] overflow-y-auto whitespace-pre-line' : 'line-clamp-1')}>
+          <Marked text={q.stem} marks={marks} />
+        </span>
+        <span className="shrink-0 text-xs font-bold leading-6 text-primary">{open ? '접기' : '펼치기'}</span>
+      </button>
+    </div>
+  )
+}
+
+/**
  * 한 문제씩 풀기 화면 (한 문제씩·유형별 풀기·오답노트 다시 풀기).
  * 고르기 → 확인 → 결과 시트(정답·해설·오답 이유) → 계속.
  */
@@ -116,10 +157,8 @@ export function QuizScreen({
   const [phrase, setPhrase] = useState('')
   const [answeredCount, setAnsweredCount] = useState(0)
   const [noteMsg, setNoteMsg] = useState<string | undefined>()
-  // 해설을 읽느라 문제 글이 화면 위로 사라지면, 머리 아래에 한 줄로 따라오게 한다 (누르면 전체 펼침)
+  // 문제 글이 화면 위로 사라지면, 머리 아래에 한 줄로 따라오게 한다 (누르면 전체 펼침)
   const stemEl = useRef<HTMLParagraphElement>(null)
-  const [stemGone, setStemGone] = useState(false)
-  const [stemOpen, setStemOpen] = useState(false)
   const [celebrate, setCelebrate] = useState<null | { kind: 'goal' | 'graduate'; title: string; sub?: string }>(null)
   const summary = useRef<QuizSummary>({ answered: 0, correct: 0, bestCombo: 0, xp: 0, noteAdded: 0, graduated: 0, durationMs: 0, results: [], answers: {} })
   const startedAt = useRef(0)
@@ -195,18 +234,6 @@ export function QuizScreen({
     setIndex(index + 1)
   }, [q, index, ids.length, endless, onFinish, onStep, finishSummary])
 
-  useEffect(() => {
-    const el = stemEl.current
-    if (!checked || !el) return
-    const io = new IntersectionObserver(([e]) => setStemGone(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-64px 0px 0px 0px' })
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      setStemGone(false)
-      setStemOpen(false)
-    }
-  }, [checked, q])
-
   // 키보드: 1~6/A~F 고르기, Enter 확인·계속
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -258,23 +285,7 @@ export function QuizScreen({
           </span>
         </div>
         <p className="sr-only">{title}</p>
-        {checked && stemGone && (
-          <div className="mx-auto w-full max-w-[min(100%,90rem)] px-gutter pb-2" data-sticky-stem>
-            <button
-              type="button"
-              onClick={() => setStemOpen((o) => !o)}
-              aria-expanded={stemOpen}
-              aria-label={stemOpen ? '문제 글 접기' : '문제 글 전체 보기'}
-              className="prose-q flex w-full items-start gap-2 rounded-2xl bg-surface px-3.5 py-2.5 text-left shadow-sm"
-            >
-              <span className="shrink-0 text-xs font-bold text-muted leading-6">문제</span>
-              <span className={cx('min-w-0 flex-1 text-[0.95rem] leading-6', stemOpen ? 'max-h-[45dvh] overflow-y-auto whitespace-pre-line' : 'line-clamp-1')}>
-                <Marked text={q.stem} marks={hl?.stem} />
-              </span>
-              <span className="shrink-0 text-xs font-bold leading-6 text-primary">{stemOpen ? '접기' : '펼치기'}</span>
-            </button>
-          </div>
-        )}
+        <StickyStem q={q} stemRef={stemEl} marks={hl?.stem} />
       </header>
 
       <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-48 pt-2">
