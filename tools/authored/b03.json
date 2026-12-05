@@ -1098,7 +1098,7 @@
     ],
     "wrong": {
       "B": "IAM 정책은 인스턴스에 직접 붙일 수 없어요. 역할에 붙여서 EC2에 줘야 해요.",
-      "C": "파라미터와 EC2 사이에는 신뢰 관계를 만들지 않아요.",
+      "C": "파라미터와 EC2 사이에는 신뢰 관계를 만들지 않아요. 파라미터를 읽는 쪽은 EC2라서 RDS를 보안 주체로 둘 이유도 없어요.",
       "D": "DB와 EC2 사이에 Systems Manager를 주체로 하는 신뢰 관계라는 개념은 없어요."
     },
     "services": ["AWS Systems Manager Parameter Store", "IAM 역할", "AWS KMS"],

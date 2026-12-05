@@ -860,7 +860,7 @@
       "A": ["프런트엔드는 Amazon EC2"],
       "B": ["Amazon SQS 대기열에 들어오는 주문을 쌓고", "AWS Fargate 시작 유형의 Amazon ECS"],
       "C": ["Amazon SNS로 들어오는 주문을 받고"],
-      "D": ["프런트엔드는 Amazon EKS"]
+      "D": ["주문 처리용 AWS Lambda@Edge 함수"]
     }
   },
   "830": {
@@ -1381,7 +1381,7 @@
     ],
     "wrong": {
       "B": "Kinesis Data Streams는 소비자 코드를 직접 만들어 운영해야 해요. 코드를 만들지 않으려는 조건을 어겨요.",
-      "C": "VPC 흐름 로그는 CloudTrail로 보낼 수 없어요.",
+      "C": "CloudTrail 추적은 API 호출 기록이라 VPC 흐름 로그를 받지 못해요. 그래서 Firehose로 추적 로그를 보내도 흐름 로그는 OpenSearch에 들어가지 않아요.",
       "D": "VPC 흐름 로그는 CloudTrail로 보낼 수 없어요. Kinesis Data Streams 소비자 코드도 직접 만들어야 해요."
     },
     "services": ["Amazon Data Firehose", "VPC 흐름 로그", "Amazon OpenSearch Service"],

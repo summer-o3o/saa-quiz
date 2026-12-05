@@ -23,6 +23,26 @@ export function Marked({ text, marks, bad }: { text: string; marks?: readonly st
   );
 }
 
+/**
+ * 오답 해설 앞에 붙이는 빨간 키워드 칩. 해설은 풀어 쓴 말이라 보기의 빨간 형광펜 문구가 그대로 안 나올 때가 많아서,
+ * 어느 부분 때문에 틀렸는지 칩으로 먼저 보여 준다. 해설 안에 같은 문구가 있어 이미 빨갛게 칠해지면 그 칩은 뺀다.
+ * 오답 보기의 키워드만 넘길 것 (정답 보기 키워드를 넘기면 정답이 드러난다).
+ */
+export function BadChips({ keys, text }: { keys?: readonly string[]; text: string }) {
+  const shown = (keys ?? []).filter((k) => k && !text.includes(k));
+  if (!shown.length) return null;
+  return (
+    <>
+      <span className="sr-only">틀린 부분: </span>
+      {shown.map((k) => (
+        <span key={k} className="bad-chip" data-bad-chip>
+          {k}
+        </span>
+      ))}{" "}
+    </>
+  );
+}
+
 const STYLE: Record<ChoiceMark, string> = {
   none: "bg-surface hover:bg-surface-2",
   selected: "bg-primary-soft ring-[3px] ring-primary",
@@ -159,7 +179,8 @@ export function ChoiceCard({
                 mark === "wrong" ? "border-bad/25 text-bad-ink" : "border-line text-ink-2",
               )}
             >
-              → <Marked text={reason} marks={stemKeys} bad={tone === "bad" ? marks : undefined} />
+              {tone === "bad" && <BadChips keys={marks} text={reason} />}→{" "}
+              <Marked text={reason} marks={stemKeys} bad={tone === "bad" ? marks : undefined} />
             </span>
           )}
           {reason && typeof reason === "object" && (

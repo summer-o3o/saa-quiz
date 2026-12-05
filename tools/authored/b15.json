@@ -241,7 +241,7 @@
     "marks": {
       "stem": ["IPv4로 접속", "진입점 하나", "인터넷에서 직접 접속할 수 없어야"],
       "A": ["Network Load Balancer와 NAT"],
-      "B": ["송신 전용 인터넷 게이트웨이와", "Application Load Balancer와 NAT"],
+      "B": ["송신 전용 인터넷 게이트웨이와"],
       "C": ["ECS 작업도 퍼블릭 서브넷에"],
       "D": ["송신 전용 인터넷 게이트웨이와", "ECS 작업도 퍼블릭 서브넷에"]
     }
@@ -445,7 +445,7 @@
       "A": ["OpenSearch Service에 넣습니다", "OpenSearch Dashboards"],
       "B": ["Amazon EC2 인스턴스로 데이터를 받아"],
       "C": ["Amazon EMR로 데이터를 받아"],
-      "D": ["Amazon EKS로 데이터를 받아"]
+      "D": ["Amazon DynamoDB에 저장", "Amazon CloudWatch 대시보드로 검색"]
     }
   },
   "876": {

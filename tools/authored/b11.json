@@ -83,7 +83,7 @@
     "key": "HPC·AI 단일 워크로드를 가능한 한 빨리 '분산 처리' → AWS ParallelCluster + MPI",
     "marks": {
       "stem": ["분산 처리", "단일 워크로드를 완료"],
-      "A": ["Amazon EKS", "및 여러 컨테이너"],
+      "A": ["Amazon EKS"],
       "B": ["AWS ParallelCluster", "MPI(Message Passing Interface)"],
       "C": ["Application Load Balancer 및"],
       "D": ["AWS Lambda 함수를 사용"]
@@ -371,7 +371,7 @@
     ],
     "wrong": {
       "A": "예약된 동시성은 동시 실행 상한만 정할 뿐 지연을 줄이지 않고, 메모리를 줄이면 CPU도 줄어 느려져요.",
-      "B": "예약된 동시성은 함수가 쓸 동시 실행 수를 떼어 두는 설정일 뿐이에요. 실행 환경을 미리 준비하지 않아 콜드 스타트 지연이 남아요.",
+      "B": "예약된 동시성은 함수가 쓸 동시 실행 수를 떼어 두는 설정일 뿐이에요. 메모리를 늘리면 실행은 빨라져도 실행 환경을 미리 준비하지 않아서 콜드 스타트 지연은 그대로 남아요.",
       "C": "메모리를 줄이면 CPU도 줄어 CPU 집약 코드가 느려져요. 실행 시간이 늘어 비용과 지연이 함께 늘 수 있어요."
     },
     "services": ["AWS Lambda", "프로비저닝된 동시성", "AWS Compute Optimizer"],
@@ -1123,7 +1123,7 @@
     "marks": {
       "stem": ["고가용성 솔루션", "1년에 한두 번", "가장 비용 효율적"],
       "A": ["Amazon EBS", "이미지를 저장"],
-      "B": ["Amazon EFS", "이미지를 저장"],
+      "B": ["Amazon EFS"],
       "C": ["Amazon S3 Standard에 이미지를 저장"],
       "D": ["S3 Standard-IA", "이미지를 저장"]
     },
@@ -1244,7 +1244,7 @@
   "711": {
     "answer": ["A"],
     "correct": [
-      "S3 Transfer Acceleration은 가까운 엣지로 올리면 AWS 전용망으로 버킷까지 빠르게 보내 줘요.",
+      "S3 Transfer Acceleration은 가까운 엣지로 올리면 AWS 전용망으로 버킷까지 빠르게 보내 줘요. 앱이 '단일 지역'에 있어 그 리전 버킷 하나로 모으면 되니, 먼 대륙 사이트도 그 버킷에 바로 빠르게 올려요.",
       "멀티파트 업로드로 나눠 동시에 올려 '가장 빠른 방법'이 돼요."
     ],
     "wrong": {

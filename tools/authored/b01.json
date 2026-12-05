@@ -554,7 +554,7 @@
       "stem": ["대용량 데이터", "확장성을 개선", "구성 노력을 최소화"],
       "A": ["Apache Tomcat 코드로 리팩터링"],
       "B": ["Amazon DynamoDB로 변경"],
-      "C": ["Amazon SNS", "사용하여 Lambda 함수를 통합"],
+      "C": ["Amazon SNS"],
       "D": ["Amazon SQS", "대기열을 사용하여 Lambda 함수를 통합"]
     }
   },

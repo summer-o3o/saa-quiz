@@ -464,7 +464,7 @@
       "A": ["AWS Secrets Manager"],
       "B": ["Systems Manager OpsCenter"],
       "C": ["안전한 Amazon S3 버킷"],
-      "D": ["AWS KMS", "암호화된 파일"]
+      "D": ["암호화된 파일"]
     }
   },
   "87": {

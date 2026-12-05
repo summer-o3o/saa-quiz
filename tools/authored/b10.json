@@ -652,7 +652,7 @@
     "wrong": {
       "A": "PrivateLink는 서비스를 다른 VPC·계정에 사설로 노출하는 기술이에요. 같은 VPC 안에서 접근을 좁히는 도구가 아니에요.",
       "B": "VPC 엔드포인트는 AWS 서비스에 사설로 닿는 길이에요. 앱 서버 앞에 둘 대상이 아니에요.",
-      "C": "네트워크 ACL은 서브넷 단위로 IP를 거르는 방화벽이에요. 웹 서버 IP가 계속 바뀌는 Auto Scaling 환경에서 정확히 막기 어려워요."
+      "C": "NLB로 앱 서버에 트래픽을 나누는 것 자체는 되지만, 접근 제한을 네트워크 ACL로 해요. ACL은 서브넷 단위로 IP를 거르는 방화벽이라 웹 서버 IP가 계속 바뀌는 Auto Scaling 환경에서 정확히 막기 어려워요."
     },
     "services": ["Application Load Balancer", "보안 그룹"],
     "sections": [8, 27],
@@ -661,7 +661,7 @@
       "stem": ["웹 서버만 액세스할 수 있도록", "Auto Scaling 그룹"],
       "A": ["AWS PrivateLink를 배포"],
       "B": ["VPC 엔드포인트를 배포"],
-      "C": ["Network Load Balancer를 배포", "네트워크 ACL을 구성"],
+      "C": ["네트워크 ACL을 구성"],
       "D": ["Application Load Balancer를 배포", "보안 그룹을 구성"]
     }
   },

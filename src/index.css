@@ -222,3 +222,21 @@ mark.hl-bad {
 .dark mark.hl-bad {
   background: linear-gradient(transparent 38%, rgba(248, 113, 113, 0.4) 38%);
 }
+/* 오답 해설 앞 빨간 키워드 칩: 빨간 형광펜과 같은 색, 좁은 화면에서는 칩 안에서도 줄바꿈 */
+.bad-chip {
+  display: inline;
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.375rem;
+  background: #ffc4c4;
+  color: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark .bad-chip {
+  background: rgba(248, 113, 113, 0.4);
+}

@@ -4,7 +4,7 @@ import { grade } from '../logic/grade'
 import { Badge, NewBadge } from './ui'
 import { cx } from '../lib/cx'
 import { findHighlights } from '../logic/keywords'
-import { Marked } from './ChoiceCard'
+import { BadChips, Marked } from './ChoiceCard'
 
 function shortUrl(u: string): string {
   try {
@@ -94,7 +94,8 @@ export function ExplanationView({
   const restWrong = q.choices.filter((c) => !q.answer.includes(c.label) && !myWrong.includes(c.label))
   const choiceText = (l: string) => q.choices.find((c) => c.label === l)?.text ?? ''
   const hl = findHighlights(q)
-  const badKeys = (l: string) => hl.choices[l]?.keys ?? []
+  // 오답 보기의 빨간 키워드만 (정답 보기 키워드는 오답 쪽에 보이지 않게)
+  const badKeys = (l: string) => (q.answer.includes(l) ? [] : (hl.choices[l]?.keys ?? []))
   const lineMarks = [...hl.stem, ...hl.answerKeys]
 
   return (
@@ -117,7 +118,7 @@ export function ExplanationView({
                 </p>
               )}
               <p className="mt-1">
-                → <Marked text={q.explanation.wrong[l]} marks={hl.stem} bad={badKeys(l)} />
+                <BadChips keys={badKeys(l)} text={q.explanation.wrong[l]} />→ <Marked text={q.explanation.wrong[l]} marks={hl.stem} bad={badKeys(l)} />
               </p>
             </div>
           ))}
@@ -158,7 +159,7 @@ export function ExplanationView({
           <ul className="mt-1.5 space-y-2">
             {restWrong.map((c) => (
               <li key={c.label} className="leading-relaxed">
-                <span className="font-semibold text-bad-ink">✕ {c.label}</span> <span className="text-ink-2">→ <Marked text={q.explanation.wrong[c.label]} marks={hl.stem} bad={badKeys(c.label)} /></span>
+                <span className="font-semibold text-bad-ink">✕ {c.label}</span> <span className="text-ink-2"><BadChips keys={badKeys(c.label)} text={q.explanation.wrong[c.label]} />→ <Marked text={q.explanation.wrong[c.label]} marks={hl.stem} bad={badKeys(c.label)} /></span>
               </li>
             ))}
           </ul>

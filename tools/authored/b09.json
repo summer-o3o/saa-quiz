@@ -71,7 +71,7 @@
   "524": {
     "answer": ["C"],
     "correct": [
-      "Amazon Athena는 S3에 있는 CloudTrail 로그를 SQL로 바로 검색해요. errorCode가 AccessDenied인 기록을 찾아요.",
+      "Amazon Athena는 S3에 있는 CloudTrail 로그를 SQL로 바로 검색해요. errorCode가 AccessDenied나 UnauthorizedOperation인 기록을 찾아 액세스 거부 오류와 무단 오류를 함께 봐요.",
       "코드가 필요 없어 '최소한의 노력'이에요."
     ],
     "wrong": {
@@ -1383,7 +1383,7 @@
   "582": {
     "answer": ["A"],
     "correct": [
-      "지리적 위치 라우팅은 사용자의 위치에 따라 응답할 대상을 정해요.",
+      "지리적 위치 라우팅은 사용자의 위치에 따라 응답할 대상을 정해요. us-west-1 근처 사용자는 온프레미스 데이터 센터로, eu-central-1 근처 사용자는 eu-central-1로 보내요.",
       "가까운 곳에서 받아 '로딩 시간을 최대한 최소화'해요."
     ],
     "wrong": {
