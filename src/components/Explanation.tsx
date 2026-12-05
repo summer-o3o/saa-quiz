@@ -4,7 +4,7 @@ import { grade } from '../logic/grade'
 import { Badge, NewBadge } from './ui'
 import { cx } from '../lib/cx'
 import { findHighlights } from '../logic/keywords'
-import { AnswerChips, BadChips, Broken, KeyRules, Marked } from './ChoiceCard'
+import { AnswerChips, BadChips, KeyRules, Marked } from './ChoiceCard'
 
 function shortUrl(u: string): string {
   try {
@@ -118,7 +118,7 @@ export function ExplanationView({
                 </p>
               )}
               <p className="mt-1">
-                <BadChips keys={badKeys(l)} text={q.explanation.wrong[l]} /><Broken n={hl.broken[l]} /><Marked text={q.explanation.wrong[l]} marks={hl.stem} bad={badKeys(l)} num={hl.num} />
+                <BadChips keys={badKeys(l)} text={q.explanation.wrong[l]} />→ <Marked text={q.explanation.wrong[l]} marks={hl.stem} bad={badKeys(l)} />
               </p>
             </div>
           ))}
@@ -140,7 +140,7 @@ export function ExplanationView({
         <ul className="mt-1.5 space-y-1">
           {q.explanation.correct.map((line, i) => (
             <li key={i} className="leading-relaxed">
-              <Marked text={line} marks={lineMarks} num={hl.num} />
+              <Marked text={line} marks={lineMarks} />
             </li>
           ))}
         </ul>
@@ -154,7 +154,7 @@ export function ExplanationView({
           <ul className="mt-1.5 space-y-2">
             {restWrong.map((c) => (
               <li key={c.label} className="leading-relaxed">
-                <span className="font-semibold text-bad-ink">✕ {c.label}</span> <span className="text-ink-2"><BadChips keys={badKeys(c.label)} text={q.explanation.wrong[c.label]} /><Broken n={hl.broken[c.label]} /><Marked text={q.explanation.wrong[c.label]} marks={hl.stem} bad={badKeys(c.label)} num={hl.num} /></span>
+                <span className="font-semibold text-bad-ink">✕ {c.label}</span> <span className="text-ink-2"><BadChips keys={badKeys(c.label)} text={q.explanation.wrong[c.label]} />→ <Marked text={q.explanation.wrong[c.label]} marks={hl.stem} bad={badKeys(c.label)} /></span>
               </li>
             ))}
           </ul>

@@ -7,10 +7,9 @@ import { splitBold, splitMarks, type Tone } from "../logic/keywords";
 
 /**
  * 키워드 형광펜을 칠한 글. marks는 노란색, bad는 빨간색.
- * num: 노란 형광펜 옆에 붙일 조건 번호 ("①") — 문제 조건과 정답 보기의 짝을 보여 준다.
  * "**용어**" 표기는 굵게 (해설에서 용어 이름을 눈에 띄게).
  */
-export function Marked({ text, marks, bad, num }: { text: string; marks?: readonly string[]; bad?: readonly string[]; num?: Readonly<Record<string, string>> }) {
+export function Marked({ text, marks, bad }: { text: string; marks?: readonly string[]; bad?: readonly string[] }) {
   const parts = splitBold(text);
   const paint = (t: string, key: number) =>
     !marks?.length && !bad?.length
@@ -19,11 +18,6 @@ export function Marked({ text, marks, bad, num }: { text: string; marks?: readon
           p.mark ? (
             <mark key={`${key}-${i}`} className={p.mark === "bad" ? "hl-bad" : "hl"}>
               {p.text}
-              {p.mark === "hl" && num?.[p.text] && (
-                <sup className="hl-num" aria-label={`조건 ${num[p.text]}`}>
-                  {num[p.text]}
-                </sup>
-              )}
             </mark>
           ) : (
             p.text
@@ -44,25 +38,14 @@ export function Marked({ text, marks, bad, num }: { text: string; marks?: readon
   );
 }
 
-/** 오답 해설 앞: 이 보기가 어기는 조건 번호 ("③ 어김"), 번호가 없으면 화살표 */
-export function Broken({ n }: { n?: string }) {
-  return n ? (
-    <span className="broken-chip" data-broken>
-      {n} 어김
-    </span>
-  ) : (
-    <>→ </>
-  );
-}
-
 /** 🔑 외울 것: "'이 말' 나오면 → 이거" 규칙 줄들 (줄바꿈으로 여러 개) */
-export function KeyRules({ line, marks, num, className }: { line: string; marks?: readonly string[]; num?: Readonly<Record<string, string>>; className?: string }) {
+export function KeyRules({ line, marks, className }: { line: string; marks?: readonly string[]; className?: string }) {
   return (
     <span className={cx("block rounded-xl px-3 py-2 font-semibold", className)} data-key-line>
       <span className="mb-0.5 block text-xs font-bold text-muted">🔑 외울 것</span>
       {line.split("\n").map((l, i) => (
         <span key={i} className="block">
-          <Marked text={l} marks={marks} num={num} />
+          <Marked text={l} marks={marks} />
         </span>
       ))}
     </span>
@@ -149,16 +132,10 @@ export function ChoiceCard({
   marks,
   tone = "hl",
   stemKeys,
-  num,
-  broken,
 }: {
   choice: Choice;
   /** 확인 뒤 보기 바로 아래에 붙는 해설: 오답이면 왜 틀렸는지(글 한 줄), 정답이면 정답 이유(제목 + 여러 줄) */
   reason?: string | { title: string; lines: string[]; key?: { line: string; marks: readonly string[] }; answers?: readonly { label: string; keys: readonly string[] }[] };
-  /** 조건 번호 (findHighlights().num) */
-  num?: Readonly<Record<string, string>>;
-  /** 오답 보기가 어기는 조건 번호 ("③") */
-  broken?: string;
   /** 이 보기 글에 칠할 키워드 (확인 뒤에만 준다) */
   marks?: readonly string[];
   /** 정답 보기는 노란색(hl), 오답 보기는 빨간색(bad) */
@@ -228,7 +205,7 @@ export function ChoiceCard({
           <span className="sr-only">{choice.label}. </span>
           {choice.text && (
             <span className="block leading-relaxed">
-              <Marked text={choice.text} marks={tone === "hl" ? marks : undefined} bad={tone === "bad" ? marks : undefined} num={num} />
+              <Marked text={choice.text} marks={tone === "hl" ? marks : undefined} bad={tone === "bad" ? marks : undefined} />
             </span>
           )}
           {choice.code && (
@@ -254,8 +231,8 @@ export function ChoiceCard({
               )}
             >
               {tone === "bad" && <BadChips keys={marks} text={reason} />}
-              <Broken n={broken} />
-              <Marked text={reason} marks={stemKeys} bad={tone === "bad" ? marks : undefined} num={num} />
+              → 
+              <Marked text={reason} marks={stemKeys} bad={tone === "bad" ? marks : undefined} />
             </span>
           )}
           {reason && typeof reason === "object" && (
@@ -264,7 +241,7 @@ export function ChoiceCard({
               {reason.answers && <AnswerChips answers={reason.answers} text={reason.lines.join("\n")} />}
               {reason.lines.map((line, i) => (
                 <span key={i} className="mt-1 block">
-                  <Marked text={line} marks={reason.key?.marks} num={num} />
+                  <Marked text={line} marks={reason.key?.marks} />
                 </span>
               ))}
               {reason.key && <KeyRules line={reason.key.line} className="mt-2 bg-bg/70" />}

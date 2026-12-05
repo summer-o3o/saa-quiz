@@ -29,7 +29,7 @@ export interface QuizSummary {
   answers: Record<string, string[]>
 }
 
-export function QuestionBody({ q, index, total, marks, num, stemRef }: { q: Question; index?: number; total?: number; marks?: readonly string[]; num?: Readonly<Record<string, string>>; stemRef?: React.Ref<HTMLParagraphElement> }) {
+export function QuestionBody({ q, index, total, marks, stemRef }: { q: Question; index?: number; total?: number; marks?: readonly string[]; stemRef?: React.Ref<HTMLParagraphElement> }) {
   return (
     <div className="prose-q">
       <p className="text-sm font-semibold text-muted">
@@ -41,7 +41,7 @@ export function QuestionBody({ q, index, total, marks, num, stemRef }: { q: Ques
         {q.flags.retired && ` · 지금은 없는 서비스(${q.flags.retired})`}
       </p>
       <p ref={stemRef} className="mt-2 whitespace-pre-line text-lg leading-relaxed font-medium">
-        <Marked text={q.stem} marks={marks} num={num} />
+        <Marked text={q.stem} marks={marks} />
       </p>
       {q.images.map((img) => (
         <ZoomImage key={img.src} src={img.src} w={img.w} h={img.h} alt="문제 그림" className="mt-3" />
@@ -292,7 +292,7 @@ export function QuizScreen({
         <div className="auto-cols">
           <div className="min-w-0">
             {top}
-            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} marks={hl?.stem} num={hl?.num} stemRef={stemEl} />
+            <QuestionBody q={q} index={endless ? undefined : index} total={endless ? undefined : ids.length} marks={hl?.stem} stemRef={stemEl} />
             <div className="prose-q mt-5 space-y-3" role="group" aria-label="보기">
               {q.choices.map((c) => (
                 <ChoiceCard
@@ -304,8 +304,6 @@ export function QuizScreen({
                   marks={hl?.choices[c.label]?.keys}
                   tone={hl?.choices[c.label]?.tone}
                   stemKeys={hl?.stem}
-                  num={hl?.num}
-                  broken={hl?.broken[c.label]}
                   disabled={!!checked}
                   reason={
                     !checked

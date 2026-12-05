@@ -56,21 +56,7 @@ describe('키워드 형광펜', () => {
     expect(h.line).toBe('"SQL" → Athena')
   })
   it('키워드가 없는 문제는 아무것도 칠하지 않음', () => {
-    expect(findHighlights({ answer: ['A'] })).toEqual({ stem: [], choices: {}, answerKeys: [], num: {}, broken: {} })
-  })
-  it('조건 번호 짝: 문제 키워드 ①②, 정답 키워드는 정답 해설에 인용한 조건 번호, 오답은 어긴 조건 번호', () => {
-    const explanation = {
-      correct: ["**Athena**(S3 파일을 SQL로 조회): 'SQL'로 바로 봐요.", '서버가 없어요.'],
-      wrong: { A: "**EC2 직접 설치**: '운영 오버헤드'가 커요.", C: '**기타**: 관계없어요.' },
-      notes: [],
-    }
-    const h = findHighlights({ ...q, explanation })
-    expect(h.num).toEqual({ SQL: '①', '운영 오버헤드': '②', Athena: '①' })
-    expect(h.broken).toEqual({ A: '②' })
-  })
-  it('정답 해설에 인용이 없으면 정답 키워드에 조건 번호를 모두 붙임', () => {
-    const explanation = { correct: ['**Athena**: 조회해요.', '서버가 없어요.'], wrong: {}, notes: [] }
-    expect(findHighlights({ ...q, explanation }).num.Athena).toBe('①②')
+    expect(findHighlights({ answer: ['A'] })).toEqual({ stem: [], choices: {}, answerKeys: [] })
   })
   it('글을 칠할 조각으로 나눔 (긴 키워드 먼저, 노란색이 빨간색보다 먼저)', () => {
     expect(splitMarks('S3 Glacier Deep Archive로', ['Glacier', 'Glacier Deep Archive'])).toEqual([
