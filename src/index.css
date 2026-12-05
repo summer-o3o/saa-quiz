@@ -258,3 +258,25 @@ mark.hl-bad {
 .dark .key-chip {
   background: rgba(250, 204, 21, 0.38);
 }
+
+/* 조건 번호 짝: 문제 조건 형광펜 ↔ 정답 보기 형광펜 옆 작은 번호 */
+.hl-num {
+  margin-left: 0.1em;
+  font-size: 0.7em;
+  font-weight: 800;
+  color: var(--c-warn-ink, #8a5a00);
+  vertical-align: super;
+  line-height: 0;
+}
+/* 오답 해설 앞: 어긴 조건 번호 */
+.broken-chip {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0 0.45em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--c-bad-ink);
+  background: color-mix(in oklab, var(--c-bad) 16%, transparent);
+}

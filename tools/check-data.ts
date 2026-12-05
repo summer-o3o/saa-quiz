@@ -211,6 +211,14 @@ function main() {
         }
       }
     }
+    // 용어 뜻풀이 형식: 정답 첫 줄·오답 줄은 "**용어**(뜻): 이유"로 시작하고, 🔑 외울 것 줄마다 "→"가 있어야 한다
+    const bold = (s: string) => (s.match(/\*\*/g) ?? []).length
+    for (const line of [...q.explanation.correct, ...Object.values(q.explanation.wrong)]) {
+      if (bold(line) % 2 !== 0) err(`${tag}: 굵은 글씨 ** 짝이 안 맞음 "${line.slice(0, 40)}"`)
+    }
+    if (!q.explanation.correct[0]?.startsWith('**')) err(`${tag}: 정답 첫 줄이 "**용어**(뜻):"로 시작하지 않음`)
+    for (const [l, w] of Object.entries(q.explanation.wrong)) if (!w.startsWith('**')) err(`${tag}: 오답 ${l} 줄이 "**보기 요약**:"으로 시작하지 않음`)
+    for (const r of (q.keys?.line ?? '').split('\n')) if (r && !r.includes('→')) err(`${tag}: 🔑 외울 것 줄에 "→"가 없음 "${r.slice(0, 40)}"`)
     // 노란 형광펜(문제 조건)은 해설 전체에서, 빨간 형광펜(오답 보기)은 그 보기의 오답 해설에서 찾는다
     if (q.keys) {
       const all = [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes].join('\n')

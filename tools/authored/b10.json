@@ -1,1501 +1,2822 @@
 {
-  "_묶음": "10묶음 Q586~Q650",
   "586": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "AWS 계정은 한 번에 한 조직에만 속해요.",
-      "R&D 계정이 이전 조직을 떠난 뒤 새 관리 계정에서 초대하면 R&D만의 조직이 생겨요."
+      "**계정은 한 조직에만 속함**: AWS 계정은 한 번에 조직 하나에만 들어가요.",
+      "**떠난 뒤 초대**: R&D 계정이 이전 조직을 떠나면 '새 마스터 계정'에서 초대해서 R&D만의 조직을 만들어요."
     ],
     "wrong": {
-      "A": "계정은 두 조직에 동시에 속할 수 없어요.",
-      "C": "새 계정을 만들어 리소스를 옮기는 건 필요 없는 큰 작업이에요.",
-      "D": "관리 계정은 다른 조직의 멤버가 될 수 없어요."
+      "A": "**두 조직에 동시에**: 계정은 두 조직에 동시에 속할 수 없어요.",
+      "C": "**새 계정 만들고 리소스 이전**: 필요 없는 큰 작업이에요.",
+      "D": "**새 관리 계정을 이전 조직 멤버로**: 관리 계정은 다른 조직의 멤버가 될 수 없어요."
     },
-    "services": ["AWS Organizations"],
-    "sections": [25],
-    "key": "R&D가 분리돼 자체 조직 + 새 관리 계정 → R&D 계정이 이전 조직을 떠난 뒤 새 조직에 초대",
+    "services": [
+      "AWS Organizations"
+    ],
+    "sections": [
+      25
+    ],
+    "key": "계정을 다른 조직으로 옮기기 나오면 → 기존 조직 탈퇴 → 새 조직 초대 수락",
     "marks": {
-      "stem": ["자체 조직이 필요", "새 마스터 계정"],
-      "A": ["두 조직의 일부가 되도록"],
-      "B": ["이전 조직을 떠난 후", "새 조직의 일부로 초대"],
-      "C": ["새 R&D AWS 계정"],
-      "D": ["새 마스터 계정을 이전 조직의 구성원으로"]
+      "stem": [
+        "자체 조직이 필요",
+        "새 마스터 계정"
+      ],
+      "A": [
+        "두 조직의 일부가 되도록"
+      ],
+      "B": [
+        "이전 조직을 떠난 후",
+        "새 조직의 일부로 초대"
+      ],
+      "C": [
+        "새 R&D AWS 계정"
+      ],
+      "D": [
+        "새 마스터 계정을 이전 조직의 구성원으로"
+      ]
     }
   },
   "587": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "API Gateway 엔드포인트는 다른 웹 앱이 HTTP 요청으로 바로 붙여 쓸 수 있는 입구예요. Lambda 권한 부여자는 요청마다 Lambda로 인증을 확인해요.",
-      "뒤의 Amazon Kinesis Data Firehose가 '갑자기 증가'해도 자동으로 늘며 S3에 저장해요."
+      "**API Gateway + Lambda 권한 부여자**(API 입구 + 요청마다 Lambda로 인증 확인): 다른 웹 애플리케이션과 통합하고 '인증 단계'를 넣어요.",
+      "**Kinesis Data Firehose → S3**: 데이터가 '갑자기 증가'해도 자동으로 늘며 S3에 저장해요."
     ],
     "wrong": {
-      "A": "GWLB는 방화벽 같은 네트워크 장비용이라 인증 기능이 없어요.",
-      "B": "Kinesis Data Streams는 S3에 직접 저장하지 못해서 소비자를 따로 둬야 해요. 인증도 권한 부여자가 아니라 별도 Lambda로 직접 처리해야 해서 번거로워요.",
-      "D": "GWLB는 웹 데이터 수집용이 아니고, ECS 서버 관리로 갑작스런 증가에 불리해요."
+      "A": "**GWLB + ECS + EFS**: GWLB는 방화벽 같은 네트워크 장비용이라 인증 기능이 없어요.",
+      "B": "**API Gateway + Data Streams**: Data Streams는 S3에 직접 못 넣어 소비자를 따로 둬야 하고 인증도 직접 처리해야 해요.",
+      "D": "**GWLB + ECS + Lambda 인증**: GWLB는 웹 데이터 수집용이 아니고 ECS 서버 관리로 급증에 불리해요."
     },
-    "notes": ["Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."],
-    "services": ["Amazon API Gateway", "Amazon Kinesis Data Firehose", "Lambda 권한 부여자"],
-    "sections": [19, 17],
-    "key": "활동 데이터 '갑자기 증가' + '다른 웹 애플리케이션과 통합' + '인증 단계' → API Gateway(Lambda 권한 부여자) + Kinesis Data Firehose → S3",
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
+    "services": [
+      "Amazon API Gateway",
+      "Amazon Kinesis Data Firehose",
+      "Lambda 권한 부여자"
+    ],
+    "sections": [
+      19,
+      17
+    ],
+    "key": "'API 인증 나오면 → Lambda 권한 부여자 또는 Cognito 권한 부여자\n데이터 → S3 자동 배달' 나오면 → Firehose",
     "marks": {
-      "stem": ["갑자기 증가", "다른 웹 애플리케이션과 통합", "인증 단계"],
-      "A": ["게이트웨이 로드 밸런서(GWLB)", "승인은 GWLB에서 해결"],
-      "B": ["Amazon Kinesis 데이터 스트림 앞에"],
-      "C": ["Amazon Kinesis Data Firehose", "API Gateway Lambda 권한 부여자"],
-      "D": ["게이트웨이 로드 밸런서(GWLB)"]
+      "stem": [
+        "갑자기 증가",
+        "다른 웹 애플리케이션과 통합",
+        "인증 단계"
+      ],
+      "A": [
+        "게이트웨이 로드 밸런서(GWLB)",
+        "승인은 GWLB에서 해결"
+      ],
+      "B": [
+        "Amazon Kinesis 데이터 스트림 앞에"
+      ],
+      "C": [
+        "Amazon Kinesis Data Firehose",
+        "API Gateway Lambda 권한 부여자"
+      ],
+      "D": [
+        "게이트웨이 로드 밸런서(GWLB)"
+      ]
     }
   },
   "588": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "RPO·RTO가 '24 시간'이면 24시간마다 자동 스냅샷을 다른 리전으로 복사해 두는 걸로 충분해요.",
-      "장애 때 그 스냅샷으로 복원하고 늘 켜 둘 인스턴스가 없어 '가장 비용 효율적'이에요."
+      "**자동 스냅샷 교차 리전 복사**(DB 백업 사진을 다른 리전에 복사): RPO·RTO가 '24 시간'이면 하루 한 번 복사로 충분해요.",
+      "장애 때 그 스냅샷으로 복원하고 늘 켜 둘 서버가 없어서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "다른 리전 복제본은 인스턴스를 계속 켜 둬야 해서 비싸요.",
-      "B": "DMS 복제 인스턴스와 대상 DB를 계속 운영해야 해서 비싸요.",
-      "C": "RDS SQL Server 네이티브 백업은 S3에 쓸 수 있지만, 백업 예약과 교차 리전 복제, 복원을 직접 만들고 관리해야 해요. 자동 스냅샷 복사보다 손이 많이 가요."
+      "A": "**다른 리전 읽기 전용 복제본**: 인스턴스를 계속 켜 둬야 해서 비싸요.",
+      "B": "**DMS 교차 리전 복제**: 복제 인스턴스와 대상 DB를 계속 운영해야 해서 비싸요.",
+      "C": "**네이티브 백업 S3 복사**: 예약·복제·복원을 직접 만들어야 해서 손이 많이 가요."
     },
-    "services": ["Amazon RDS", "스냅샷", "재해 복구"],
-    "sections": [9, 28],
-    "key": "RDS SQL Server Enterprise DR + RPO와 RTO는 24 시간 + 가장 비용 효율적 → 24시간마다 자동 스냅샷을 다른 리전으로 복사",
+    "services": [
+      "Amazon RDS",
+      "스냅샷",
+      "재해 복구"
+    ],
+    "sections": [
+      9,
+      28
+    ],
+    "key": "RPO·RTO 수십 시간 + 가장 저렴한 DR 나오면 → 백업·스냅샷을 다른 리전으로 복사",
     "marks": {
-      "stem": ["24 시간", "가장 비용 효율적"],
-      "A": ["지역 간 읽기 전용 복제본"],
-      "B": ["AWS Database Migration Service"],
-      "C": ["기본 백업을 Amazon S3 버킷에 복사"],
-      "D": ["자동 스냅샷을 다른 리전으로 복사"]
+      "stem": [
+        "24 시간",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "지역 간 읽기 전용 복제본"
+      ],
+      "B": [
+        "AWS Database Migration Service"
+      ],
+      "C": [
+        "기본 백업을 Amazon S3 버킷에 복사"
+      ],
+      "D": [
+        "자동 스냅샷을 다른 리전으로 복사"
+      ]
     }
   },
   "589": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "ElastiCache for Redis에 세션을 두면 웹 서버가 멈춰도 세션이 남아요. 사용자 세션을 잃지 않아요.",
-      "Redis는 복제·자동 장애 조치가 있어 저장소 자체도 '웹 서버 중단 시 고가용성'을 지켜요."
+      "**ElastiCache for Redis**(복제·자동 장애 조치가 있는 메모리 저장소): 세션을 여기 두면 웹 서버가 멈춰도 세션이 남아요.",
+      "사용자 세션 상태 손실을 방지하고 저장소 자체도 고가용성이에요."
     ],
     "wrong": {
-      "A": "ElastiCache for Memcached는 복제·장애 조치가 없어요. 노드가 죽으면 세션도 함께 사라져요.",
-      "C": "Storage Gateway 캐싱 볼륨은 온프레미스 서버용 블록 스토리지예요. 웹 세션을 담는 저장소가 아니에요.",
-      "D": "RDS도 동작은 하지만, 자주 읽고 쓰는 세션엔 메모리 기반 Redis가 더 빠르고 알맞아요."
+      "A": "**ElastiCache Memcached**: 복제·장애 조치가 없어 노드가 죽으면 세션도 사라져요.",
+      "C": "**Storage Gateway 캐싱 볼륨**(회사 서버용 블록 저장소): 웹 세션 저장소가 아니에요.",
+      "D": "**Amazon RDS**: 동작은 하지만 자주 읽고 쓰는 세션엔 메모리 기반 Redis가 빠르고 알맞아요."
     },
-    "services": ["Amazon ElastiCache"],
-    "sections": [9],
-    "key": "웹 서버의 세션 상태 + '웹 서버 중단 시 고가용성' + 세션 상태 손실을 방지 → ElastiCache for Redis에 세션 저장",
+    "services": [
+      "Amazon ElastiCache"
+    ],
+    "sections": [
+      9
+    ],
+    "key": "'세션 유지 + 고가용성' 나오면 → ElastiCache for Redis (또는 DynamoDB)",
     "marks": {
-      "stem": ["웹 서버 중단 시 고가용성", "사용자 세션 상태 손실을 방지"],
-      "A": ["Memcached 인스턴스용"],
-      "B": ["Redis용 Amazon ElastiCache"],
-      "C": ["AWS Storage Gateway 캐싱 볼륨"],
-      "D": ["Amazon RDS를 사용하여 세션 상태"]
+      "stem": [
+        "웹 서버 중단 시 고가용성",
+        "사용자 세션 상태 손실을 방지"
+      ],
+      "A": [
+        "Memcached 인스턴스용"
+      ],
+      "B": [
+        "Redis용 Amazon ElastiCache"
+      ],
+      "C": [
+        "AWS Storage Gateway 캐싱 볼륨"
+      ],
+      "D": [
+        "Amazon RDS를 사용하여 세션 상태"
+      ]
     }
   },
   "590": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "읽기 전용 복제본을 만들어 한 달에 한 번 도는 보고서 쿼리를 보내면 기본 DB는 일일 작업만 처리해요. 일일 성능이 유지돼요.",
-      "복제본은 최신 데이터를 계속 받아 보고서도 정확해요."
+      "**읽기 전용 복제본**(주 DB를 계속 따라 복사하는 읽기용 DB): '한 달에 한 번' 도는 보고서 쿼리를 복제본으로 보내요.",
+      "주 DB는 일상 작업만 해서 일일 작업 부하의 성능을 유지해요. 복제본은 최신 데이터라 보고서도 정확해요."
     ],
     "wrong": {
-      "B": "백업을 복원한 DB는 그 시점 데이터라 최신이 아니고, 매달 복원하는 수고가 들어요.",
-      "C": "S3로 내보내 Athena로 쿼리하면 내보내기 작업이 생기고 데이터도 최신이 아니에요. 복제본보다 손이 많이 가요.",
-      "D": "한 달에 한 번 때문에 인스턴스를 키우면 나머지 기간 비용이 낭비돼요."
+      "B": "**백업 복원 DB**: 그 시점 데이터라 최신이 아니고 매달 복원해야 해요.",
+      "C": "**S3 내보내기 + Athena**: 내보내기 작업이 생기고 데이터도 최신이 아니에요.",
+      "D": "**인스턴스 키우기**: 한 달 한 번 때문에 키우면 나머지 기간 비용이 낭비예요."
     },
     "mismatch": "PDF에 이 문제가 Q590과 Q653으로 두 번 나오는데, Q653의 정답 표시(C, S3로 내보내고 Athena)는 매달 내보내기 작업이 필요하고 최신 데이터도 아니에요. AWS 문서는 읽기가 많은 보고 쿼리를 읽기 전용 복제본으로 나누라고 안내해서 A로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"],
-    "services": ["Amazon RDS", "읽기 전용 복제본"],
-    "sections": [9],
-    "key": "'한 달에 한 번' 보고서 쿼리로 느려짐 + '일일 작업 부하의 성능을 유지' → 읽기 전용 복제본으로 보고서 쿼리",
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+    ],
+    "services": [
+      "Amazon RDS",
+      "읽기 전용 복제본"
+    ],
+    "sections": [
+      9
+    ],
+    "key": "보고서·분석 쿼리가 주 DB를 느리게 함 나오면 → 읽기 전용 복제본",
     "marks": {
-      "stem": ["한 달에 한 번", "일일 작업 부하의 성능을 유지"],
-      "A": ["읽기 전용 복제본"],
-      "B": ["백업을 다른 DB 인스턴스로 복원"],
-      "C": ["Amazon Athena"],
-      "D": ["DB 인스턴스의 크기를 조정"]
+      "stem": [
+        "한 달에 한 번",
+        "일일 작업 부하의 성능을 유지"
+      ],
+      "A": [
+        "읽기 전용 복제본"
+      ],
+      "B": [
+        "백업을 다른 DB 인스턴스로 복원"
+      ],
+      "C": [
+        "Amazon Athena"
+      ],
+      "D": [
+        "DB 인스턴스의 크기를 조정"
+      ]
     }
   },
   "591": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "AWS Load Balancer Controller가 만드는 ALB는 경로·호스트 규칙으로 요청을 서비스별로 나눠요.",
-      "ALB 하나로 여러 서비스를 나눠 '가장 비용 효율적'이에요."
+      "**AWS Load Balancer Controller + ALB**(EKS에서 ALB를 만들어 주는 도구 + 웹 전용 로드 밸런서): 경로·호스트 규칙으로 적절한 마이크로서비스로 라우팅해요.",
+      "ALB 하나로 여러 서비스를 나눠서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "NLB는 4계층이라 URL 경로로 서비스를 나누지 못해요.",
-      "C": "Lambda로 중계하면 코드를 만들어야 하고 요청마다 요금이 붙어요.",
-      "D": "API Gateway는 요청당 요금에 VPC 링크·NLB까지 더 필요해요."
+      "A": "**NLB**(4계층): URL 경로로 서비스를 나누지 못해요.",
+      "C": "**Lambda로 중계**: 코드를 만들어야 하고 요청마다 요금이 붙어요.",
+      "D": "**API Gateway**: 요청당 요금에 VPC 링크·NLB까지 더 필요해요."
     },
     "mismatch": "PDF에 이 문제가 Q591과 Q657로 두 번 나오고 정답 표시가 서로 달라요(Q591=D, Q657=B). EKS에서 요청을 마이크로서비스별로 라우팅하는 표준 방법은 AWS Load Balancer Controller가 만드는 ALB(Ingress)이고 비용도 낮아서 B로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html"],
-    "services": ["Amazon EKS", "AWS Load Balancer Controller", "Application Load Balancer"],
-    "sections": [18, 8],
-    "key": "EKS 요청을 '적절한 마이크로서비스로 라우팅' + 가장 비용 효율적 → AWS Load Balancer Controller로 ALB(Ingress)",
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html"
+    ],
+    "services": [
+      "Amazon EKS",
+      "AWS Load Balancer Controller",
+      "Application Load Balancer"
+    ],
+    "sections": [
+      18,
+      8
+    ],
+    "key": "URL 경로·호스트로 서비스 나누기 나오면 → ALB",
     "marks": {
-      "stem": ["적절한 마이크로서비스로 라우팅", "가장 비용 효율적"],
-      "A": ["Network Load Balancer"],
-      "B": ["Application Load Balancer"],
-      "C": ["AWS Lambda 함수"],
-      "D": ["Amazon API Gateway"]
+      "stem": [
+        "적절한 마이크로서비스로 라우팅",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "Network Load Balancer"
+      ],
+      "B": [
+        "Application Load Balancer"
+      ],
+      "C": [
+        "AWS Lambda 함수"
+      ],
+      "D": [
+        "Amazon API Gateway"
+      ]
     }
   },
   "592": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "CloudFront 지리적 제한은 특정 국가 사용자의 접근을 막는 기능이에요. S3 이미지를 CloudFront로 빠르게 배포해요.",
-      "서명된 URL로 산 고객만 접근하게 하고, 서버가 없어 '비용을 최소화'해요."
+      "**S3 + CloudFront 지리적 제한**(나라별 접근 차단): 전 세계에 '빠르게 액세스'시키면서 특정 국가의 사용자에 대한 접근을 거부해요.",
+      "**서명된 URL**: 산 고객만 받게 하고 서버가 없어서 '비용을 최소화'해요."
     ],
     "wrong": {
-      "A": "퍼블릭 버킷은 누구나 받을 수 있고, 국가별로 막지도 못해요.",
-      "B": "고객마다 IAM 사용자를 만들면 관리가 불가능하고, 국가별로 막지도 못해요.",
-      "C": "EC2와 ALB를 나라마다 두면 서버 비용이 크고, 그것만으로 특정 국가 접근을 막지도 못해요."
+      "A": "**퍼블릭 버킷 + MFA**: 누구나 받을 수 있고 나라별로 못 막아요.",
+      "B": "**고객마다 IAM 사용자**: 관리가 불가능하고 나라별로 못 막아요.",
+      "C": "**나라마다 EC2 + ALB**: 서버 비용이 크고 그것만으로 특정 나라를 못 막아요."
     },
-    "services": ["Amazon CloudFront", "지리적 제한", "서명된 URL"],
-    "sections": [15],
-    "key": "이미지를 '빠르게 액세스' + '특정 국가의 사용자에 대한 접근을 거부' + 비용 최소 → S3 + CloudFront 지리적 제한 + 서명된 URL",
+    "services": [
+      "Amazon CloudFront",
+      "지리적 제한",
+      "서명된 URL"
+    ],
+    "sections": [
+      15
+    ],
+    "key": "국가 차단 + 유료 고객만 + 빠르게 나오면 → CloudFront 지리적 제한 + 서명된 URL",
     "marks": {
-      "stem": ["빠르게 액세스", "특정 국가의 사용자에 대한 접근을 거부", "비용을 최소화"],
-      "A": ["퍼블릭 버킷 액세스"],
-      "B": ["각 고객에 대해 IAM 사용자를 생성"],
-      "C": ["Application Load Balancer"],
-      "D": ["지리적 제한", "서명된 URL"]
+      "stem": [
+        "빠르게 액세스",
+        "특정 국가의 사용자에 대한 접근을 거부",
+        "비용을 최소화"
+      ],
+      "A": [
+        "퍼블릭 버킷 액세스"
+      ],
+      "B": [
+        "각 고객에 대해 IAM 사용자를 생성"
+      ],
+      "C": [
+        "Application Load Balancer"
+      ],
+      "D": [
+        "지리적 제한",
+        "서명된 URL"
+      ]
     }
   },
   "593": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "ElastiCache 다중 AZ Redis 복제 그룹은 기본 노드와 복제본 노드를 다른 AZ에 둬요.",
-      "노드나 AZ가 실패하면 복제본이 자동 승격돼 성능 저하와 '데이터 손실'을 줄이고 노드 수준과 지역 수준에서 고가용성을 줘요."
+      "**다중 AZ Redis 복제 그룹**(주 노드와 복제 노드를 다른 AZ에 두고 자동 승격): 노드나 AZ가 고장 나도 복제본이 이어받아요.",
+      "여러 노드가 든 샤드라 성능 저하와 '데이터 손실'을 줄이고 노드 수준과 지역 수준에서 고가용성을 줘요."
     ],
     "wrong": {
-      "B": "AOF는 디스크에 기록을 남길 뿐, AZ 장애 때 자동 장애 조치가 없어요.",
-      "C": "읽기 전용 복제본을 늘리는 건 읽기 성능을 키우는 방법이에요. 이 보기는 여러 노드가 든 샤드 구성이 빠져 있어, 노드 장애에 대비하는 설명이 A보다 약해요.",
-      "D": "Auto Scaling은 용량을 조정할 뿐 고가용성을 보장하지 않아요."
+      "B": "**AOF 켜기**(디스크에 기록 남기기): AZ 장애 때 자동 장애 조치가 없어요.",
+      "C": "**읽기 전용 복제본 추가**: 읽기 성능을 키우는 방법이고 여러 노드 샤드 구성이 빠져 A보다 약해요.",
+      "D": "**Auto Scaling**: 용량만 조정할 뿐 고가용성을 보장하지 않아요."
     },
-    "services": ["Amazon ElastiCache"],
-    "sections": [9],
-    "key": "ElastiCache Redis를 '노드 수준과 지역 수준에서 고가용성' + 성능 저하·데이터 손실 방지 → 다중 AZ Redis 복제 그룹(샤드에 여러 노드)",
+    "services": [
+      "Amazon ElastiCache"
+    ],
+    "sections": [
+      9
+    ],
+    "key": "ElastiCache 고가용성 나오면 → Redis 다중 AZ 복제 그룹(자동 장애 조치)",
     "marks": {
-      "stem": ["노드 수준과 지역 수준에서 고가용성", "데이터 손실"],
-      "A": ["다중 AZ Redis 복제 그룹"],
-      "B": ["Redis AOF(Append Only Files)"],
-      "C": ["두 개 이상의 읽기 전용 복제본"],
-      "D": ["Auto Scaling이 활성화된"]
+      "stem": [
+        "노드 수준과 지역 수준에서 고가용성",
+        "데이터 손실"
+      ],
+      "A": [
+        "다중 AZ Redis 복제 그룹"
+      ],
+      "B": [
+        "Redis AOF(Append Only Files)"
+      ],
+      "C": [
+        "두 개 이상의 읽기 전용 복제본"
+      ],
+      "D": [
+        "Auto Scaling이 활성화된"
+      ]
     }
   },
   "594": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "EC2 최대 절전 모드는 RAM 내용을 EBS에 저장했다가 그대로 불러와요. 메모리를 다시 채우는 시간이 줄어요.",
-      "Auto Scaling 웜 풀에 절전 상태 인스턴스를 준비해 두면 필요할 때 빨리 넣어 '실행 시간을 단축'해요."
+      "**EC2 최대 절전 모드**(메모리 내용을 EBS에 저장했다가 그대로 불러옴): 메모리를 실행하고 로드하는 데 오랜 시간이 걸리는 문제를 줄여요.",
+      "**Auto Scaling 웜 풀**(미리 준비해 둔 대기 서버): 절전 상태 서버를 필요할 때 바로 넣어 '실행 시간을 단축'해요."
     ],
     "wrong": {
-      "A": "인스턴스를 늘려도 인스턴스마다 메모리를 채우는 시간은 그대로예요.",
-      "B": "스팟은 비용 절감용이라 시작 시간을 줄이지 않아요.",
-      "D": "용량 예약은 용량만 확보할 뿐 시작 시간을 줄이지 않아요."
+      "A": "**인스턴스 더 늘리기**: 서버마다 메모리를 채우는 시간은 그대로예요.",
+      "B": "**스팟 인스턴스**: 비용 절감용이라 시작 시간을 안 줄여요.",
+      "D": "**용량 예약**: 자리만 확보할 뿐 시작 시간을 안 줄여요."
     },
-    "services": ["최대 절전 모드", "EC2 Auto Scaling 웜 풀"],
-    "sections": [6, 8],
-    "key": "앱이 '메모리를 실행하고 로드하는 데 오랜 시간' → 최대 절전 모드 온디맨드 + Auto Scaling 웜 풀",
+    "services": [
+      "최대 절전 모드",
+      "EC2 Auto Scaling 웜 풀"
+    ],
+    "sections": [
+      6,
+      8
+    ],
+    "key": "시작(초기화)이 오래 걸리는 EC2 나오면 → 최대 절전 모드 + 웜 풀",
     "marks": {
-      "stem": ["메모리를 실행하고 로드하는 데 오랜 시간", "실행 시간을 단축"],
-      "A": ["두 개 이상의 EC2 온디맨드 인스턴스"],
-      "B": ["EC2 스팟 인스턴스"],
-      "C": ["최대 절전 모드", "웜 풀"],
-      "D": ["용량 예약"]
+      "stem": [
+        "메모리를 실행하고 로드하는 데 오랜 시간",
+        "실행 시간을 단축"
+      ],
+      "A": [
+        "두 개 이상의 EC2 온디맨드 인스턴스"
+      ],
+      "B": [
+        "EC2 스팟 인스턴스"
+      ],
+      "C": [
+        "최대 절전 모드",
+        "웜 풀"
+      ],
+      "D": [
+        "용량 예약"
+      ]
     }
   },
   "595": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "동적 조정(대상 추적 등)은 지표를 보고 부하가 오르면 바로 인스턴스를 늘려요.",
+      "**동적 조정**(대상 추적 등, 지표를 보고 부하가 오르면 바로 늘림): 임의의 요일에 갑작스러운 트래픽 증가에 반응해요.",
       "필요할 때만 늘려서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "수동 조정은 사람이 지켜보다 바꿔서 갑작스런 증가를 놓쳐요.",
-      "B": "예측 조정은 반복되는 패턴을 학습하는데, 아무 요일에나 오는 증가는 예측하기 어려워요.",
-      "D": "일정 조정은 정해진 시간에만 바꿔서 불규칙한 증가에 맞지 않아요."
+      "A": "**수동 조정**: 사람이 지켜보다 바꿔서 갑작스런 증가를 놓쳐요.",
+      "B": "**예측 조정**: 반복 패턴을 배우는 방식이라 아무 요일에나 오는 증가는 예측이 어려워요.",
+      "D": "**일정 조정**: 정해진 시간에만 바꿔서 불규칙한 증가에 안 맞아요."
     },
-    "services": ["EC2 Auto Scaling", "동적 조정"],
-    "sections": [8],
-    "key": "'임의의 요일에 갑작스러운 트래픽 증가' + 성능 유지 + 가장 비용 효율적 → 동적 스케일링",
+    "services": [
+      "EC2 Auto Scaling",
+      "동적 조정"
+    ],
+    "sections": [
+      8
+    ],
+    "key": "'불규칙한 증가 나오면 → 동적 조정 / 규칙적 반복' 나오면 → 예약·예측 조정",
     "marks": {
-      "stem": ["임의의 요일에 갑작스러운 트래픽 증가", "가장 비용 효율적"],
-      "A": ["수동 스케일링"],
-      "B": ["예측 조정"],
-      "C": ["동적 스케일링"],
-      "D": ["일정 조정"]
+      "stem": [
+        "임의의 요일에 갑작스러운 트래픽 증가",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "수동 스케일링"
+      ],
+      "B": [
+        "예측 조정"
+      ],
+      "C": [
+        "동적 스케일링"
+      ],
+      "D": [
+        "일정 조정"
+      ]
     }
   },
   "596": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "Aurora Serverless v2는 몇 초 만에 용량이 늘고 줄어요. PostgreSQL과 호환돼요.",
+      "**Aurora Serverless v2**(몇 초 만에 용량이 늘고 주는 PostgreSQL 호환 DB): 예측할 수 없는 트래픽 증가에도 연결 문제 없이 버텨요.",
       "평소엔 작게 줄어 쓴 만큼만 내서 '가장 비용 효과적'이에요."
     ],
     "wrong": {
-      "B": "EC2의 PostgreSQL에는 그런 자동 크기 조정 기능이 없어요.",
-      "C": "큰 인스턴스로 옮기면 평소에도 비싸고, 예측 못 한 증가엔 여전히 부족할 수 있어요.",
-      "D": "Redshift는 분석용이라 트랜잭션 DB로 맞지 않아요."
+      "B": "**EC2 PostgreSQL 자동 크기 조정**: EC2 위 DB엔 그런 기능이 없어요.",
+      "C": "**더 큰 RDS 인스턴스**: 평소에도 비싸고 예측 못 한 증가엔 부족할 수 있어요.",
+      "D": "**Redshift**(분석용): 트랜잭션 DB로 안 맞아요."
     },
-    "services": ["Amazon Aurora Serverless v2"],
-    "sections": [9],
-    "key": "EC2 PostgreSQL + '예측할 수 없는 트래픽 증가' + 데이터베이스 연결 문제 + 가장 비용 효과적 → Aurora Serverless v2",
+    "services": [
+      "Amazon Aurora Serverless v2"
+    ],
+    "sections": [
+      9
+    ],
+    "key": "예측 불가 DB 부하 + 저렴 나오면 → Aurora Serverless v2",
     "marks": {
-      "stem": ["예측할 수 없는 트래픽 증가", "가장 비용 효과적"],
-      "A": ["Amazon Aurora Serverless v2"],
-      "B": ["자동 크기 조정"],
-      "C": ["더 큰 인스턴스 유형"],
-      "D": ["Amazon Redshift"]
+      "stem": [
+        "예측할 수 없는 트래픽 증가",
+        "가장 비용 효과적"
+      ],
+      "A": [
+        "Amazon Aurora Serverless v2"
+      ],
+      "B": [
+        "자동 크기 조정"
+      ],
+      "C": [
+        "더 큰 인스턴스 유형"
+      ],
+      "D": [
+        "Amazon Redshift"
+      ]
     }
   },
   "597": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "매일 애플리케이션을 사용하기 시작할 때 느린 건 Lambda 콜드 스타트 때문이에요.",
-      "프로비저닝된 동시성은 Lambda 실행 환경을 미리 준비해 두는 기능이에요. 직원이 쓰기 전에 예약된 조정으로 늘려 두면 첫 요청부터 빨라요."
+      "**원인**: 매일 애플리케이션을 사용하기 시작할 때 느린 건 Lambda 콜드 스타트(처음 실행 환경 준비 시간) 때문이에요.",
+      "**프로비저닝된 동시성 + 예약된 조정**(실행 환경을 미리 준비): 직원이 쓰기 전에 늘려 두면 첫 요청부터 빨라요."
     ],
     "wrong": {
-      "A": "API Gateway 조절 한도는 요청 수 제한이라 콜드 스타트와 관계없어요.",
-      "C": "경보로 함수를 한 번 깨우면 실행 환경 하나만 데워져서, 여러 직원의 동시 요청을 감당하지 못해요.",
-      "D": "메모리를 늘리면 조금 빨라질 수 있지만 콜드 스타트는 그대로 생겨요. 아침 지연의 근본 해결이 아니에요."
+      "A": "**API Gateway 조절 한도**: 요청 수 제한이라 콜드 스타트와 관계없어요.",
+      "C": "**CloudWatch 경보로 깨우기**: 실행 환경 하나만 데워져서 여러 직원의 동시 요청을 못 감당해요.",
+      "D": "**메모리 늘리기**: 조금 빨라질 수 있지만 콜드 스타트는 그대로 생겨요."
     },
-    "services": ["AWS Lambda", "프로비저닝된 동시성"],
-    "sections": [19],
-    "key": "직원이 매일 애플리케이션을 사용하기 시작할 때 대기 시간 증가(콜드 스타트) → 출근 전 예약 조정으로 프로비저닝된 동시성 늘리기",
+    "services": [
+      "AWS Lambda",
+      "프로비저닝된 동시성"
+    ],
+    "sections": [
+      19
+    ],
+    "key": "정해진 시간에 Lambda 콜드 스타트 나오면 → 프로비저닝된 동시성 + 예약된 조정",
     "marks": {
-      "stem": ["매일 애플리케이션을 사용하기 시작할 때", "대기 시간을 줄이고"],
-      "A": ["조절 한도를 늘리십시오"],
-      "B": ["프로비저닝 동시성을 높이기 위해 예약된 조정"],
-      "C": ["Amazon CloudWatch 경보"],
-      "D": ["Lambda 함수 메모리"]
+      "stem": [
+        "매일 애플리케이션을 사용하기 시작할 때",
+        "대기 시간을 줄이고"
+      ],
+      "A": [
+        "조절 한도를 늘리십시오"
+      ],
+      "B": [
+        "프로비저닝 동시성을 높이기 위해 예약된 조정"
+      ],
+      "C": [
+        "Amazon CloudWatch 경보"
+      ],
+      "D": [
+        "Lambda 함수 메모리"
+      ]
     }
   },
   "598": {
-    "answer": ["A", "C", "F"],
+    "answer": [
+      "A",
+      "C",
+      "F"
+    ],
     "correct": [
-      "S3 파일 게이트웨이는 장치에 'SMB 파일 공유'를 주고, 받은 CSV 파일을 S3로 올려요.",
-      "AWS Glue 크롤러가 S3 데이터로 테이블을 만들어 SQL로 조회할 준비를 해요.",
-      "Amazon Athena로 S3 데이터를 SQL로 쿼리해요. 쿼리한 만큼만 내서 '가장 비용 효율적'이에요."
+      "**S3 파일 게이트웨이**(회사 장치에 파일 공유를 주고 파일을 S3로 올림): 장치가 쓰는 'SMB 파일 공유'를 그대로 줘요.",
+      "**Glue 크롤러**(S3 파일을 훑어 표 정의를 만듦): SQL로 조회할 준비를 해요.",
+      "**Amazon Athena**(S3 파일을 SQL로 바로 조회): 쿼리한 만큼만 내서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "B": "FSx File Gateway는 데이터를 FSx for Windows에 둬서 S3 기반 SQL 쿼리에 맞지 않아요.",
-      "D": "EMR은 Spark 같은 빅데이터 프레임워크를 돌리는 클러스터 서비스예요. 클러스터를 운영해야 해서 가끔 하는 SQL 쿼리엔 Athena보다 비싸요.",
-      "E": "Redshift 클러스터를 계속 켜 두면 가끔 하는 쿼리엔 비싸요."
+      "B": "**FSx File Gateway**: 데이터를 FSx for Windows에 둬서 S3 기반 SQL 쿼리에 안 맞아요.",
+      "D": "**EMR 클러스터**: 클러스터를 운영해야 해서 가끔 하는 SQL 쿼리엔 Athena보다 비싸요.",
+      "E": "**Redshift 클러스터**: 계속 켜 두면 가끔 하는 쿼리엔 비싸요."
     },
-    "services": ["AWS Storage Gateway", "AWS Glue", "Amazon Athena"],
-    "sections": [16, 22],
+    "services": [
+      "AWS Storage Gateway",
+      "AWS Glue",
+      "Amazon Athena"
+    ],
+    "sections": [
+      16,
+      22
+    ],
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
     ],
-    "key": "장치가 'SMB 파일 공유'에 .csv + 분석가 SQL 명령 + 주기적으로 쿼리 + 가장 비용 효율적 → S3 파일 게이트웨이 + Glue 크롤러 + Athena",
+    "key": "S3 데이터를 가끔 SQL로 + 저렴 나오면 → Glue 크롤러 + Athena",
     "marks": {
-      "stem": ["SMB 파일 공유", "SQL 명령을 사용하여 데이터를 쿼리", "가장 비용 효율적"],
-      "A": ["Amazon S3 파일 게이트웨이 모드"],
-      "B": ["Amazon FSx File Gateway"],
-      "C": ["AWS Glue 크롤러"],
-      "D": ["Amazon EMR 클러스터"],
-      "E": ["Amazon Redshift 클러스터"],
-      "F": ["Amazon Athena"]
+      "stem": [
+        "SMB 파일 공유",
+        "SQL 명령을 사용하여 데이터를 쿼리",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "Amazon S3 파일 게이트웨이 모드"
+      ],
+      "B": [
+        "Amazon FSx File Gateway"
+      ],
+      "C": [
+        "AWS Glue 크롤러"
+      ],
+      "D": [
+        "Amazon EMR 클러스터"
+      ],
+      "E": [
+        "Amazon Redshift 클러스터"
+      ],
+      "F": [
+        "Amazon Athena"
+      ]
     }
   },
   "599": {
-    "answer": ["A", "C", "F"],
+    "answer": [
+      "A",
+      "C",
+      "F"
+    ],
     "correct": [
-      "Outposts 랙에 탄력적인 전원과 네트워크 연결을 대는 건 고객 운영팀 몫이에요.",
-      "랙이 놓인 데이터 센터의 물리적 보안과 출입 통제도 고객이 맡아요.",
-      "서버 장애와 유지 관리에 대비해 ECS 클러스터에 남는 용량을 두는 것도 고객 운영팀 몫이에요."
+      "**전원·네트워크 연결 제공**: AWS Outposts(회사 데이터 센터에 놓는 AWS 서버 랙)에 전원과 네트워크를 대는 건 고객 몫이에요.",
+      "**데이터 센터 물리적 보안**: 랙이 놓인 건물 출입 통제도 고객이 맡아요.",
+      "**ECS 여유 용량**: 서버 장애·유지 관리에 대비해 남는 용량을 두는 것도 고객 운영팀 몫이에요."
     ],
     "wrong": {
-      "B": "Outposts의 하이퍼바이저·스토리지·AWS 서비스 관리는 AWS 책임이에요.",
-      "D": "랙 안 장비를 포함한 Outposts 인프라의 가용성은 AWS가 책임져요.",
-      "E": "부품 교체 같은 물리적 유지 관리는 AWS가 해요."
+      "B": "**하이퍼바이저·스토리지·AWS 서비스 관리**: AWS 책임이에요.",
+      "D": "**Outposts 인프라 가용성**: 랙 안 장비 가용성은 AWS가 책임져요.",
+      "E": "**부품 물리적 유지 관리**: 부품 교체는 AWS가 해요."
     },
     "mismatch": "PDF에 이 문제가 Q599와 Q703으로 두 번 나오고 정답 표시가 달라요(Q599=A,C,E / Q703=A,C,F). AWS Outposts 문서에 따르면 Outposts 장비의 물리적 유지 관리(E)는 AWS 책임이고, 고객은 시설(전원·네트워크·물리 보안)과 장애에 대비한 여유 용량을 책임져서 A, C, F로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"],
-    "services": ["AWS Outposts", "공동 책임 모델"],
-    "sections": [30, 1],
-    "key": "AWS Outposts에서 회사 운영팀이 담당 → 랙 전원·네트워크 제공, 데이터 센터 물리 보안, ECS 여유 용량",
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+    ],
+    "services": [
+      "AWS Outposts",
+      "공동 책임 모델"
+    ],
+    "sections": [
+      30,
+      1
+    ],
+    "key": "'Outposts 고객 책임' 나오면 → 전원·네트워크·건물 보안·용량 계획 (장비 관리는 AWS)",
     "marks": {
-      "stem": ["회사 운영팀에서는 어떤 활동을 담당", "AWS Outposts"],
-      "A": ["탄력적인 전원 및 네트워크 연결"],
-      "B": ["가상화 하이퍼바이저"],
-      "C": ["물리적 보안 및 액세스 제어"],
-      "D": ["Outposts 인프라의 가용성"],
-      "E": ["Outposts 구성 요소의 물리적 유지 관리"],
-      "F": ["Amazon ECS 클러스터에 추가 용량"]
+      "stem": [
+        "회사 운영팀에서는 어떤 활동을 담당",
+        "AWS Outposts"
+      ],
+      "A": [
+        "탄력적인 전원 및 네트워크 연결"
+      ],
+      "B": [
+        "가상화 하이퍼바이저"
+      ],
+      "C": [
+        "물리적 보안 및 액세스 제어"
+      ],
+      "D": [
+        "Outposts 인프라의 가용성"
+      ],
+      "E": [
+        "Outposts 구성 요소의 물리적 유지 관리"
+      ],
+      "F": [
+        "Amazon ECS 클러스터에 추가 용량"
+      ]
     }
   },
   "600": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "NLB는 4계층 로드 밸런서라 TCP를 아주 빠르게 처리하고, 초당 수백만 요청을 짧은 지연으로 받아요.",
-      "'비표준 TCP 포트'도 리스너로 열 수 있어 하드웨어 어플라이언스를 대신해요."
+      "**Network Load Balancer(NLB)**(4계층, TCP·UDP를 아주 빠르게 처리): 초당 최대 300만 개의 요청을 '짧은 대기 시간'으로 받아요.",
+      "'비표준 TCP 포트'도 리스너로 열 수 있어 하드웨어 장비를 대신해요."
     ],
     "wrong": {
-      "B": "ALB는 HTTP·HTTPS만 처리하는 7계층 로드 밸런서예요. 비표준 TCP 포트 앱을 받을 수 없어요.",
-      "C": "CloudFront는 HTTP·HTTPS만 처리해서 비표준 TCP 포트를 받지 못해요.",
-      "D": "API Gateway는 HTTP API라 비표준 TCP 트래픽을 받지 못해요."
+      "B": "**ALB**(7계층, 웹 전용): HTTP·HTTPS만 받아서 일반 TCP 앱을 못 받아요.",
+      "C": "**CloudFront + ALB**: HTTP·HTTPS만 처리해서 비표준 TCP 포트를 못 받아요.",
+      "D": "**API Gateway + Lambda**: HTTP API라 일반 TCP 트래픽을 못 받아요."
     },
-    "services": ["Network Load Balancer"],
-    "sections": [8],
-    "key": "'비표준 TCP 포트' + '초당 최대 300만 개의 요청' + '짧은 대기 시간' → NLB",
+    "services": [
+      "Network Load Balancer"
+    ],
+    "sections": [
+      8
+    ],
+    "key": "TCP·UDP + 초당 수백만 요청 + 초저지연 나오면 → NLB",
     "marks": {
-      "stem": ["비표준 TCP 포트", "초당 최대 300만 개의 요청", "짧은 대기 시간"],
-      "A": ["NLB(Network Load Balancer)"],
-      "B": ["Application Load Balancer"],
-      "C": ["Amazon CloudFront 배포"],
-      "D": ["Amazon API Gateway API"]
+      "stem": [
+        "비표준 TCP 포트",
+        "초당 최대 300만 개의 요청",
+        "짧은 대기 시간"
+      ],
+      "A": [
+        "NLB(Network Load Balancer)"
+      ],
+      "B": [
+        "Application Load Balancer"
+      ],
+      "C": [
+        "Amazon CloudFront 배포"
+      ],
+      "D": [
+        "Amazon API Gateway API"
+      ]
     }
   },
   "601": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "RDS for PostgreSQL에서 Aurora 읽기 전용 복제본을 만들면 데이터가 계속 복제돼요.",
-      "복제 지연이 0일 때 독립 클러스터로 승격해 가동 중지 시간과 데이터 손실을 최소화하고 설정이 간단해 '최소한의 운영 오버헤드'예요."
+      "**Aurora 읽기 전용 복제본**(RDS PostgreSQL에서 Aurora로 데이터를 계속 복제): 옮기는 동안에도 데이터가 따라와요.",
+      "복제 지연이 0일 때 독립 클러스터로 승격해서 가동 중지 시간과 데이터 손실을 최소화해요. 설정도 간단해요."
     ],
     "wrong": {
-      "A": "스냅샷에는 찍은 뒤 바뀐 데이터가 들어가지 않아요. 전환하는 동안 쓰기를 멈춰야 해서 가동 중지 시간이 길어져요.",
-      "C": "S3로 내보내는 작업이 필요하고, 그사이 바뀐 데이터를 따라가지 못해요.",
-      "D": "pg_dump로 백업하고 복원하면 오래 걸려서 그동안 서비스가 멈춰요."
+      "A": "**DB 스냅샷으로 채우기**: 찍은 뒤 바뀐 데이터가 빠져서 전환 동안 쓰기를 멈춰야 해요.",
+      "C": "**S3에서 가져오기**: 내보내기가 필요하고 그사이 바뀐 데이터를 못 따라가요.",
+      "D": "**pg_dump 백업·복원**: 오래 걸려서 그동안 서비스가 멈춰요."
     },
-    "services": ["Amazon Aurora", "Amazon RDS"],
-    "sections": [9, 28],
-    "key": "RDS PostgreSQL → Aurora PostgreSQL을 '가동 중지 시간과 데이터 손실을 최소화' + 최소 운영 → Aurora 읽기 전용 복제본 생성 후 승격",
+    "services": [
+      "Amazon Aurora",
+      "Amazon RDS"
+    ],
+    "sections": [
+      9,
+      28
+    ],
+    "key": "RDS → Aurora 다운타임 최소 이전 나오면 → Aurora 읽기 전용 복제본 만들고 승격",
     "marks": {
-      "stem": ["가동 중지 시간과 데이터 손실을 최소화", "최소한의 운영 오버헤드"],
-      "A": ["DB 스냅샷"],
-      "B": ["Aurora 읽기 전용 복제본", "승격"],
-      "C": ["Amazon S3에서 데이터 가져오기"],
-      "D": ["pg_dump 유틸리티"]
+      "stem": [
+        "가동 중지 시간과 데이터 손실을 최소화",
+        "최소한의 운영 오버헤드"
+      ],
+      "A": [
+        "DB 스냅샷"
+      ],
+      "B": [
+        "Aurora 읽기 전용 복제본",
+        "승격"
+      ],
+      "C": [
+        "Amazon S3에서 데이터 가져오기"
+      ],
+      "D": [
+        "pg_dump 유틸리티"
+      ]
     }
   },
   "602": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "AWS Backup 백업 계획은 여러 EC2 인스턴스를 태그나 그룹으로 한꺼번에 백업해요.",
-      "Backup API·CLI로 여러 대를 한 번에 복원해 '최소한의 노력'이에요."
+      "**AWS Backup 백업 계획**(여러 리소스를 태그·그룹으로 한꺼번에 자동 백업): 수백 개의 Amazon EC2 인스턴스를 한 번에 백업해요.",
+      "Backup API·CLI로 여러 대를 한꺼번에 복원해서 '최소한의 노력'이에요."
     ],
     "wrong": {
-      "A": "인스턴스마다 스냅샷과 템플릿을 만들면 수백 대엔 너무 번거로워요.",
-      "B": "Elastic Beanstalk는 앱 배포 서비스라 기존 EC2를 복구하는 용도가 아니에요.",
-      "D": "스냅샷과 AMI를 복사하는 Lambda 코드를 수백 대에 맞춰 직접 짜고 관리해야 해서 손이 많이 가요."
+      "A": "**인스턴스마다 스냅샷 + 템플릿**: 수백 대엔 너무 번거로워요.",
+      "B": "**Elastic Beanstalk**(앱 배포 서비스): 기존 EC2 복구 용도가 아니에요.",
+      "D": "**Lambda로 스냅샷·AMI 관리**: 코드를 직접 짜고 관리해야 해요."
     },
-    "services": ["AWS Backup"],
-    "sections": [28],
-    "key": "'수백 개의 Amazon EC2 인스턴스'를 재해 후 모두 복구 + 최소 노력 → AWS Backup 백업 계획 + Backup API·CLI 복원",
+    "services": [
+      "AWS Backup"
+    ],
+    "sections": [
+      28
+    ],
+    "key": "많은 리소스 백업·복원 자동화 나오면 → AWS Backup",
     "marks": {
-      "stem": ["수백 개의 Amazon EC2 인스턴스", "최소한의 노력"],
-      "A": ["AWS CloudFormation 템플릿"],
-      "B": ["AWS Elastic Beanstalk"],
-      "C": ["전체 EC2 인스턴스 그룹"],
-      "D": ["AWS Lambda 함수"]
+      "stem": [
+        "수백 개의 Amazon EC2 인스턴스",
+        "최소한의 노력"
+      ],
+      "A": [
+        "AWS CloudFormation 템플릿"
+      ],
+      "B": [
+        "AWS Elastic Beanstalk"
+      ],
+      "C": [
+        "전체 EC2 인스턴스 그룹"
+      ],
+      "D": [
+        "AWS Lambda 함수"
+      ]
     }
   },
   "603": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "Step Functions 맵 상태의 분산 모드는 S3 항목을 최대 1만 개까지 동시에 처리해요.",
+      "**Step Functions 맵 상태 분산 모드**(S3 항목을 최대 1만 개까지 동시에 처리하는 작업 흐름): '수천 개의 항목을 병렬로' 처리해요.",
       "'서버리스 솔루션'이라 서버가 없고 각 항목은 Lambda 등으로 처리해요."
     ],
     "wrong": {
-      "A": "인라인 모드는 동시 처리가 40개 정도로 제한돼요.",
-      "C": "AWS Glue는 ETL용이라 미디어 파일 같은 항목을 하나씩 처리하기엔 안 맞아요.",
-      "D": "Lambda 여러 개를 직접 조정하려면 흐름 관리를 손수 만들어야 해요."
+      "A": "**맵 상태 인라인 모드**: 동시 처리가 40개 정도로 제한돼요.",
+      "C": "**AWS Glue**(데이터 변환 작업): 미디어 파일 같은 항목을 하나씩 처리하기엔 안 맞아요.",
+      "D": "**Lambda 여러 개 직접 조정**: 흐름 관리를 손수 만들어야 해요."
     },
-    "services": ["AWS Step Functions"],
-    "sections": [20],
-    "key": "S3 반구조화 데이터 '수천 개의 항목을 병렬로' + 서버리스 + 운영 효율 → Step Functions 분산 맵",
+    "services": [
+      "AWS Step Functions"
+    ],
+    "sections": [
+      20
+    ],
+    "key": "S3 수천~수백만 항목 병렬 처리(서버리스) 나오면 → Step Functions 분산 맵",
     "marks": {
-      "stem": ["수천 개의 항목을 병렬로", "서버리스 솔루션"],
-      "A": ["인라인 모드"],
-      "B": ["분산 모드"],
-      "C": ["AWS Glue"],
-      "D": ["여러 AWS Lambda 함수"]
+      "stem": [
+        "수천 개의 항목을 병렬로",
+        "서버리스 솔루션"
+      ],
+      "A": [
+        "인라인 모드"
+      ],
+      "B": [
+        "분산 모드"
+      ],
+      "C": [
+        "AWS Glue"
+      ],
+      "D": [
+        "여러 AWS Lambda 함수"
+      ]
     }
   },
   "604": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "여러 AWS Snowball 디바이스를 주문해 복사하고 보내면 '6주 안에' S3로 옮겨요.",
-      "500Mbps의 80%(400Mbps)로 10PB를 보내면 6년 넘게 걸려 6주 안에 끝낼 수 없어요."
+      "**여러 AWS Snowball 장치**(데이터를 담아 택배로 보내는 장치): 장치에 복사해 보내면 '6주 안에' S3로 옮겨요.",
+      "'500Mbps'의 80%(400Mbps)로 10PB를 보내면 6년 넘게 걸려서 회선으론 안 돼요."
     ],
     "wrong": {
-      "A": "DataSync도 같은 500Mbps 회선을 써서 6주 안에 끝나지 않아요.",
-      "B": "rsync도 회선 속도에 묶여 10PB를 옮기지 못해요.",
-      "C": "CLI 복사 프로세스를 여러 개 돌려도 회선 한계를 넘지 못해요."
+      "A": "**DataSync**: 같은 500Mbps 회선을 써서 6주 안에 안 끝나요.",
+      "B": "**rsync**: 회선 속도에 묶여 10PB를 못 옮겨요.",
+      "C": "**CLI 여러 프로세스**: 여러 개 돌려도 회선 한계를 못 넘어요."
     },
-    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
-    "services": ["AWS Snowball"],
-    "sections": [16],
-    "key": "'10PB'를 '6주 안에' + '500Mbps'의 80% → Snowball 여러 대",
+    "notes": [
+      "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "services": [
+      "AWS Snowball"
+    ],
+    "sections": [
+      16
+    ],
+    "key": "PB급 + 느린 회선 + 짧은 기한 나오면 → Snowball (참고: Snowball Edge는 2025-11부터 새 주문 불가)",
     "marks": {
-      "stem": ["10PB", "6주 안에", "500Mbps"],
-      "A": ["AWS DataSync"],
-      "B": ["rsync"],
-      "C": ["AWS CLI와 여러 복사 프로세스"],
-      "D": ["여러 AWS Snowball 디바이스를 주문"]
+      "stem": [
+        "10PB",
+        "6주 안에",
+        "500Mbps"
+      ],
+      "A": [
+        "AWS DataSync"
+      ],
+      "B": [
+        "rsync"
+      ],
+      "C": [
+        "AWS CLI와 여러 복사 프로세스"
+      ],
+      "D": [
+        "여러 AWS Snowball 디바이스를 주문"
+      ]
     }
   },
   "605": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "캐시된 볼륨 게이트웨이는 데이터를 S3에 두고, 자주 쓰는 데이터만 로컬에 캐시하는 iSCSI 볼륨이에요.",
-      "iSCSI로 붙어 인프라를 거의 바꾸지 않고 온프레미스 스토리지 서버를 대신해요. 데이터 원본이 AWS에 있어 온프레미스 의존이 줄어요."
+      "**캐시된 볼륨 게이트웨이**(데이터는 S3에 두고 자주 쓰는 것만 회사에 캐시하는 iSCSI 디스크): 자주 사용되는 데이터에 대한 짧은 대기 시간을 줘요.",
+      "iSCSI로 붙어 구조를 거의 안 바꾸고, 원본이 AWS에 있어서 회사 서버 의존이 줄어요."
     ],
     "wrong": {
-      "A": "S3 파일 게이트웨이는 NFS·SMB 파일 공유라 iSCSI 블록 스토리지를 대신하지 못해요.",
-      "B": "EBS는 EC2에 붙이는 블록 스토리지라 온프레미스 서버가 직접 쓸 수 없어요.",
-      "C": "저장된 볼륨은 데이터 전체를 온프레미스에 둬요. 온프레미스 스토리지가 그대로 필요해서 의존이 줄지 않아요."
+      "A": "**S3 파일 게이트웨이**(NFS·SMB 파일 공유): iSCSI 블록 저장소를 대신하지 못해요.",
+      "B": "**EBS + S3 백업**: EBS는 EC2용이라 회사 서버가 직접 못 써요.",
+      "C": "**저장된 볼륨**: 데이터 전체를 회사에 둬서 회사 저장소가 그대로 필요해요."
     },
-    "services": ["AWS Storage Gateway", "볼륨 게이트웨이"],
-    "sections": [16],
-    "key": "온프레미스 iSCSI 스토리지 서버 줄이기 + '자주 사용되는 데이터에 대한 짧은 대기 시간' + 최소 변경 → 캐시 볼륨 게이트웨이",
+    "services": [
+      "AWS Storage Gateway",
+      "볼륨 게이트웨이"
+    ],
+    "sections": [
+      16
+    ],
+    "key": "iSCSI + 자주 쓰는 것만 로컬 나오면 → 캐시된 볼륨 / 전체를 로컬에 두고 백업만 AWS 나오면 → 저장된 볼륨",
     "marks": {
-      "stem": ["네트워크 스토리지 서버", "자주 사용되는 데이터에 대한 짧은 대기 시간", "온프레미스 서버에 대한 종속성을 줄여야"],
-      "A": ["Amazon S3 파일 게이트웨이"],
-      "B": ["Amazon EBS", "스토리지를 배포"],
-      "C": ["저장된 볼륨으로 구성된"],
-      "D": ["캐시된 볼륨으로 구성된"]
+      "stem": [
+        "네트워크 스토리지 서버",
+        "자주 사용되는 데이터에 대한 짧은 대기 시간",
+        "온프레미스 서버에 대한 종속성을 줄여야"
+      ],
+      "A": [
+        "Amazon S3 파일 게이트웨이"
+      ],
+      "B": [
+        "Amazon EBS",
+        "스토리지를 배포"
+      ],
+      "C": [
+        "저장된 볼륨으로 구성된"
+      ],
+      "D": [
+        "캐시된 볼륨으로 구성된"
+      ]
     }
   },
   "606": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "처음 30일은 자주 읽으니 S3 Standard에 두고, 그 뒤 S3 Standard-IA로 옮겨 비용을 줄여요.",
-      "Standard-IA는 여러 AZ에 저장돼 '객체 내구성을 극대화'하고 바로 꺼낼 수 있어 언제든지 쉽게 사용해요."
+      "**Standard → 30일 뒤 Standard-IA**(수명 주기 규칙): 처음 30일 이내에 객체에 자주 액세스하니 Standard에 뒀다가 덜 쓰는 칸으로 옮겨요.",
+      "Standard-IA는 여러 AZ에 저장해서 '객체 내구성을 극대화'하고 바로 꺼낼 수 있어요."
     ],
     "wrong": {
-      "A": "S3 Glacier는 꺼내는 데 시간이 걸려 언제든 바로 쓸 수 없어요.",
-      "C": "One Zone-IA는 AZ 하나에만 저장해서 내구성이 낮아요.",
-      "D": "접근 패턴을 이미 알아서 Intelligent-Tiering 모니터링 요금만 더 들어요."
+      "A": "**30일 뒤 Glacier**: 꺼내는 데 시간이 걸려 언제든 바로 못 써요.",
+      "C": "**30일 뒤 One Zone-IA**: AZ 하나에만 저장해서 내구성이 낮아요.",
+      "D": "**Intelligent-Tiering**: 접근 패턴을 이미 알아서 모니터링 요금만 더 들어요."
     },
-    "services": ["S3 수명 주기", "S3 Standard-IA"],
-    "sections": [13],
-    "key": "'객체 내구성을 극대화' + '언제든지 쉽게 사용' + 처음 30일 자주 → Standard 후 30일 뒤 Standard-IA",
+    "services": [
+      "S3 수명 주기",
+      "S3 Standard-IA"
+    ],
+    "sections": [
+      13
+    ],
+    "key": "덜 쓰지만 바로 꺼내야 함 + 내구성 나오면 → Standard-IA (One Zone-IA는 AZ 하나)",
     "marks": {
-      "stem": ["객체 내구성을 극대화", "언제든지 쉽게 사용", "처음 30일 이내에 객체에 자주 액세스"],
-      "A": ["30일 후에 객체를 S3 Glacier로 전환"],
-      "B": ["S3 Standard-IA"],
-      "C": ["S3 One Zone-IA"],
-      "D": ["S3 Intelligent-Tiering"]
+      "stem": [
+        "객체 내구성을 극대화",
+        "언제든지 쉽게 사용",
+        "처음 30일 이내에 객체에 자주 액세스"
+      ],
+      "A": [
+        "30일 후에 객체를 S3 Glacier로 전환"
+      ],
+      "B": [
+        "S3 Standard-IA"
+      ],
+      "C": [
+        "S3 One Zone-IA"
+      ],
+      "D": [
+        "S3 Intelligent-Tiering"
+      ]
     }
   },
   "607": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "Amazon S3는 큰 파일을 싸게 저장하는 객체 스토리지예요. 6MB 문서는 S3에 두고 DB엔 메타데이터만 저장해요.",
-      "S3는 고가용성·고내구성이고 GB당 EBS보다 훨씬 싸 '가장 비용 효율적'이에요."
+      "**문서는 S3, DB엔 메타데이터만**(S3 = 큰 파일을 싸게 저장): 6MB '이진 대형 개체(BLOB)'를 DB 밖으로 빼서 DB가 가벼워져요.",
+      "S3는 고가용성이고 GB당 EBS보다 훨씬 싸서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "마그네틱 스토리지로 바꾸면 성능이 더 나빠져요.",
-      "B": "프로비저닝된 IOPS로 바꾸면 비용이 크게 오르고, DB 안 BLOB 문제도 그대로예요.",
-      "D": "DynamoDB 항목은 최대 400KB라 6MB 문서를 담을 수 없어요."
+      "A": "**마그네틱 스토리지**: 성능이 더 나빠져요.",
+      "B": "**프로비저닝된 IOPS + 큰 인스턴스**: 비용이 크게 오르고 DB 안 BLOB 문제도 그대로예요.",
+      "D": "**DynamoDB로 이전**: 항목은 최대 400KB라 6MB 문서를 못 담아요."
     },
     "fixes": [
-      ["24Ti로", "24TiB로"]
+      [
+        "24Ti로",
+        "24TiB로"
+      ]
     ],
-    "services": ["Amazon S3", "Amazon RDS"],
-    "sections": [12, 9],
-    "key": "Oracle RDS에 6MB BLOB 문서로 DB가 커져 느림·비쌈 + 가용성·탄력성 + 가장 비용 효율적 → 문서는 S3, DB엔 메타데이터",
+    "services": [
+      "Amazon S3",
+      "Amazon RDS"
+    ],
+    "sections": [
+      12,
+      9
+    ],
+    "key": "DB에 큰 파일(BLOB) 저장으로 느림 나오면 → 파일은 S3, DB엔 경로(메타데이터)만",
     "marks": {
-      "stem": ["이진 대형 개체(BLOB)", "성능이 저하되고 스토리지 비용이 증가", "가장 비용 효율적"],
-      "A": ["스토리지 유형을 마그네틱으로 변경"],
-      "B": ["스토리지 유형을 프로비저닝된 IOPS로 변경"],
-      "C": ["S3 버킷에 문서를 저장", "개체 메타데이터"],
-      "D": ["Amazon DynamoDB 테이블"]
+      "stem": [
+        "이진 대형 개체(BLOB)",
+        "성능이 저하되고 스토리지 비용이 증가",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "스토리지 유형을 마그네틱으로 변경"
+      ],
+      "B": [
+        "스토리지 유형을 프로비저닝된 IOPS로 변경"
+      ],
+      "C": [
+        "S3 버킷에 문서를 저장",
+        "개체 메타데이터"
+      ],
+      "D": [
+        "Amazon DynamoDB 테이블"
+      ]
     }
   },
   "608": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "AWS WAF IP 세트 규칙은 정한 IP에서 오는 요청만 허용하거나 막아요. 웹 ACL을 ALB에 붙여요.",
-      "IP 세트는 하나에 최대 1만 개라 여러 세트로 20,000개 이상의 소매점도 관리해요."
+      "**AWS WAF IP 세트 규칙**(정한 IP에서 오는 요청만 허용·차단하는 웹 방화벽 규칙): 웹 ACL을 ALB에 붙여 등록한 IP 주소로만 접속을 제한해요.",
+      "IP 세트 하나에 최대 1만 개라 여러 세트로 2만 곳 넘는 매장도 관리해요."
     ],
     "wrong": {
-      "B": "Firewall Manager는 여러 계정에 WAF 규칙을 배포하는 관리 도구예요. IP 규칙 자체는 결국 WAF로 만들어야 해요.",
-      "C": "ALB에는 Lambda 인증 기능이 없어서 IP 검사를 직접 만들어야 해요.",
-      "D": "네트워크 ACL은 규칙 수가 적어(최대 40) 2만 개 넘는 IP를 넣을 수 없어요."
+      "B": "**Firewall Manager**(여러 계정에 WAF 규칙 배포): IP 규칙 자체는 결국 WAF로 만들어야 해요.",
+      "C": "**ALB Lambda 인증**: ALB엔 그런 기능이 없어 IP 검사를 직접 만들어야 해요.",
+      "D": "**네트워크 ACL**: 규칙 수가 적어서(최대 40) 2만 개 넘는 IP를 못 넣어요."
     },
     "fixes": [
-      ["ALConfigure 방화벽 규칙을 관리하여 AL로의", "ALB에 대한 방화벽 규칙을 관리하도록 구성하여 ALB로의"]
+      [
+        "ALConfigure 방화벽 규칙을 관리하여 AL로의",
+        "ALB에 대한 방화벽 규칙을 관리하도록 구성하여 ALB로의"
+      ]
     ],
-    "services": ["AWS WAF", "Application Load Balancer"],
-    "sections": [26],
-    "key": "20,000개 이상 매장의 '등록한 IP 주소로만 접속을 제한' + ALB → ALB에 AWS WAF 웹 ACL + IP 세트 규칙",
+    "services": [
+      "AWS WAF",
+      "Application Load Balancer"
+    ],
+    "sections": [
+      26
+    ],
+    "key": "많은 IP 허용·차단(ALB·CloudFront·API Gateway) 나오면 → WAF IP 세트",
     "marks": {
-      "stem": ["등록한 IP 주소로만 접속을 제한", "20,000개 이상의 소매점"],
-      "A": ["AWS WAF 웹 ACL을 ALB와 연결", "IP 규칙 세트"],
-      "B": ["AWS Firewall Manager"],
-      "C": ["AWS Lambda 인증 기능"],
-      "D": ["네트워크 ACL의 수신 규칙"]
+      "stem": [
+        "등록한 IP 주소로만 접속을 제한",
+        "20,000개 이상의 소매점"
+      ],
+      "A": [
+        "AWS WAF 웹 ACL을 ALB와 연결",
+        "IP 규칙 세트"
+      ],
+      "B": [
+        "AWS Firewall Manager"
+      ],
+      "C": [
+        "AWS Lambda 인증 기능"
+      ],
+      "D": [
+        "네트워크 ACL의 수신 규칙"
+      ]
     }
   },
   "609": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "Lake Formation 데이터 필터는 행·셀 단위로 보이는 데이터를 제한하는 기능이에요.",
+      "**Lake Formation 데이터 필터**(행·셀 단위로 보이는 데이터를 제한): 중요한 정보가 포함된 데이터 부분만 가려요.",
       "데이터를 지우거나 복사하지 않고 접근만 막아요."
     ],
     "wrong": {
-      "A": "테이블 접근 권한을 주면 테이블 전체가 보여 민감한 부분까지 노출돼요.",
-      "C": "수집 전에 민감 정보를 지우면 필요한 사람도 못 쓰고, Lambda도 관리해야 해요.",
-      "D": "주기적으로 지우면 그사이 민감 정보가 노출되고, 데이터도 잃어요."
+      "A": "**테이블 접근 IAM 역할**: 테이블 전체가 보여서 민감한 부분까지 노출돼요.",
+      "C": "**수집 전 Lambda로 지우기**: 필요한 사람도 못 쓰고 Lambda도 관리해야 해요.",
+      "D": "**주기적으로 지우기**: 그사이 노출되고 데이터도 잃어요."
     },
-    "services": ["AWS Lake Formation"],
-    "sections": [22],
-    "key": "Lake Formation에서 중요한 정보가 포함된 데이터 부분에 대한 액세스를 방지 → 데이터 필터로 행·셀 수준 보안",
+    "services": [
+      "AWS Lake Formation"
+    ],
+    "sections": [
+      22
+    ],
+    "key": "데이터 레이크 일부 행·열만 가리기 나오면 → Lake Formation 데이터 필터(행·셀 수준 보안)",
     "marks": {
-      "stem": ["중요한 정보가 포함된 데이터 부분"],
-      "A": ["테이블에 액세스할 수 있는 권한"],
-      "B": ["행 수준 보안 및 셀 수준 보안"],
-      "C": ["민감한 정보를 제거하는 AWS Lambda 함수"],
-      "D": ["주기적으로 쿼리하고 제거"]
+      "stem": [
+        "중요한 정보가 포함된 데이터 부분"
+      ],
+      "A": [
+        "테이블에 액세스할 수 있는 권한"
+      ],
+      "B": [
+        "행 수준 보안 및 셀 수준 보안"
+      ],
+      "C": [
+        "민감한 정보를 제거하는 AWS Lambda 함수"
+      ],
+      "D": [
+        "주기적으로 쿼리하고 제거"
+      ]
     }
   },
   "610": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "S3용 게이트웨이 VPC 엔드포인트를 쓰면 EC2가 인터넷을 거치지 않고 S3에 올려요.",
-      "AWS Direct Connect 연결로 온프레미스 데이터 센터에 있는 서버도 인터넷 없이 EC2 출력을 받아요."
+      "**S3 게이트웨이 VPC 엔드포인트**(VPC에서 S3로 가는 사설 길): EC2가 인터넷을 안 거치고 S3에 올려요.",
+      "**AWS Direct Connect**(회사↔AWS 전용선): 온프레미스 데이터 센터에 있는 서버도 인터넷 없이 결과를 받아요."
     ],
     "wrong": {
-      "A": "EC2용 인터페이스 엔드포인트는 EC2 API를 부르는 길이에요. S3로 가는 데이터 경로는 바뀌지 않아요.",
-      "C": "Transit Gateway는 VPC와 네트워크를 잇는 허브라 S3 버킷에 직접 붙일 수 없어요.",
-      "D": "NAT 게이트웨이는 트래픽을 인터넷으로 내보내요. S3 데이터가 공용 인터넷을 지나요."
+      "A": "**EC2 인터페이스 엔드포인트**: EC2 API를 부르는 길이라 S3 데이터 경로는 그대로예요.",
+      "C": "**Transit Gateway를 S3에**: TGW는 VPC·네트워크를 잇는 허브라 S3에 직접 못 붙여요.",
+      "D": "**NAT 게이트웨이 프록시**: 트래픽이 인터넷으로 나가서 S3 데이터가 공용 인터넷을 지나요."
     },
-    "services": ["VPC 엔드포인트", "AWS Direct Connect"],
-    "sections": [27],
-    "key": "EC2→S3 데이터가 '공용 인터넷을 통해 전송되어서는 안 됩니다' + 온프레미스 데이터 센터 서버가 출력 사용 → S3 게이트웨이 엔드포인트 + Direct Connect",
+    "services": [
+      "VPC 엔드포인트",
+      "AWS Direct Connect"
+    ],
+    "sections": [
+      27
+    ],
+    "key": "VPC → S3 인터넷 없이 나오면 → S3 게이트웨이 엔드포인트 / 회사 → AWS 인터넷 없이 나오면 → Direct Connect",
     "marks": {
-      "stem": ["공용 인터넷을 통해 전송되어서는 안 됩니다", "온프레미스 데이터 센터에 있는 서버"],
-      "A": ["Amazon EC2용 인터페이스 VPC 엔드포인트"],
-      "B": ["Amazon S3용 게이트웨이 VPC 엔드포인트", "AWS Direct Connect 연결"],
-      "C": ["AWS Transit Gateway 연결"],
-      "D": ["NAT 게이트웨이에 대한 경로"]
+      "stem": [
+        "공용 인터넷을 통해 전송되어서는 안 됩니다",
+        "온프레미스 데이터 센터에 있는 서버"
+      ],
+      "A": [
+        "Amazon EC2용 인터페이스 VPC 엔드포인트"
+      ],
+      "B": [
+        "Amazon S3용 게이트웨이 VPC 엔드포인트",
+        "AWS Direct Connect 연결"
+      ],
+      "C": [
+        "AWS Transit Gateway 연결"
+      ],
+      "D": [
+        "NAT 게이트웨이에 대한 경로"
+      ]
     }
   },
   "611": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "Amazon Kinesis Data Streams는 데이터가 몰려도 먼저 받아 쌓아 두는 스트리밍 서비스예요. 요청을 거절하지 않아요.",
-      "AWS Lambda 함수를 사용하여 데이터를 처리하면 샤드에 맞춰 늘어 '보다 확장 가능한' 구조예요."
+      "**Kinesis Data Streams**(몰려오는 데이터를 먼저 받아 쌓아 두는 스트리밍 서비스): '데이터 볼륨이 급증'해도 요청을 거절하지 않아요.",
+      "**Lambda 처리**: 쌓인 데이터를 Lambda가 꺼내 처리하고 함께 늘어서 '보다 확장 가능한' 구조예요."
     ],
     "wrong": {
-      "B": "할당량 제한이 있는 사용량 계획은 넘치는 요청을 거절해서 오류가 남아요.",
-      "C": "SNS는 메시지를 보관하지 않고, EC2 Auto Scaling은 급증에 늦게 반응해요.",
-      "D": "EC2 기반 ECS는 급증할 때 확장이 늦어 요청을 놓칠 수 있어요."
+      "B": "**API Gateway 사용량 계획**: 할당량을 넘는 요청을 거절해서 오류가 남아요.",
+      "C": "**SNS + EC2 Auto Scaling**: SNS는 메시지를 보관하지 않고 EC2는 급증에 늦게 반응해요.",
+      "D": "**ECS(EC2 시작 유형)**: 급증할 때 확장이 늦어 요청을 놓칠 수 있어요."
     },
-    "services": ["Amazon Kinesis Data Streams", "AWS Lambda"],
-    "sections": [17, 20],
-    "key": "REST로 데이터 받다가 급증 때 '503 서비스를 사용할 수 없음' + '보다 확장 가능한' → Kinesis Data Streams 수집 + Lambda 처리",
+    "services": [
+      "Amazon Kinesis Data Streams",
+      "AWS Lambda"
+    ],
+    "sections": [
+      17,
+      20
+    ],
+    "key": "급증으로 503 오류 + 데이터 받기 나오면 → Kinesis·SQS로 먼저 받고 비동기 처리",
     "marks": {
-      "stem": ["503 서비스를 사용할 수 없음", "데이터 볼륨이 급증", "보다 확장 가능한"],
-      "A": ["Amazon Kinesis Data Streams", "AWS Lambda 함수를 사용하여 데이터를 처리"],
-      "B": ["할당량 제한이 있는 사용량 계획"],
-      "C": ["Amazon Simple 알림 서비스"],
-      "D": ["EC2 시작 유형"]
+      "stem": [
+        "503 서비스를 사용할 수 없음",
+        "데이터 볼륨이 급증",
+        "보다 확장 가능한"
+      ],
+      "A": [
+        "Amazon Kinesis Data Streams",
+        "AWS Lambda 함수를 사용하여 데이터를 처리"
+      ],
+      "B": [
+        "할당량 제한이 있는 사용량 계획"
+      ],
+      "C": [
+        "Amazon Simple 알림 서비스"
+      ],
+      "D": [
+        "EC2 시작 유형"
+      ]
     }
   },
   "612": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "S3용 VPC 엔드포인트는 프라이빗 서브넷의 EC2가 AWS 내부망으로 S3에 닿게 해요. 인터넷을 쓰지 않아요.",
-      "버킷 정책에 그 엔드포인트(aws:SourceVpce)만 허용하면 민감한 정보 접근을 더 좁혀요."
+      "**S3 VPC 엔드포인트**(VPC에서 S3로 가는 AWS 내부 길): '프라이빗 서브넷' EC2가 인터넷을 안 쓰고 S3에 닿아요.",
+      "버킷 정책에서 그 엔드포인트(aws:SourceVpce)만 허용하면 접근을 더 좁혀요."
     ],
     "wrong": {
-      "A": "인터넷 게이트웨이는 VPC를 인터넷에 연결하는 장치예요. 인터넷을 쓰지 말라는 조건을 어겨요.",
-      "B": "VPN은 온프레미스와 VPC를 잇는 연결이에요. VPC 안 EC2가 S3로 가는 길을 만들지 않아요.",
-      "C": "NAT 게이트웨이는 프라이빗 서브넷 트래픽을 인터넷으로 내보내요. 인터넷을 거치게 돼요."
+      "A": "**인터넷 게이트웨이**: VPC를 인터넷에 잇는 장치라 인터넷을 쓰지 말라는 조건을 어겨요.",
+      "B": "**VPN 연결**: 회사↔VPC 연결이라 VPC 안 EC2가 S3로 가는 길을 안 만들어요.",
+      "C": "**NAT 게이트웨이**: 트래픽을 인터넷으로 내보내서 인터넷을 거쳐요."
     },
-    "services": ["VPC 엔드포인트", "S3 버킷 정책"],
-    "sections": [27, 14],
-    "key": "프라이빗 EC2가 S3 민감 정보 처리 + S3 버킷에 연결하기 위해 인터넷을 사용해서는 안 됩니다 → S3 VPC 엔드포인트 + 버킷 정책",
+    "services": [
+      "VPC 엔드포인트",
+      "S3 버킷 정책"
+    ],
+    "sections": [
+      27,
+      14
+    ],
+    "key": "프라이빗 서브넷 → S3, 인터넷 금지 나오면 → S3 VPC 엔드포인트 + 버킷 정책 aws:SourceVpce",
     "marks": {
-      "stem": ["인터넷을 사용해서는 안 됩니다", "프라이빗 서브넷"],
-      "A": ["인터넷 게이트웨이"],
-      "B": ["VPN 연결"],
-      "C": ["NAT 게이트웨이"],
-      "D": ["VPC 엔드포인트"]
+      "stem": [
+        "인터넷을 사용해서는 안 됩니다",
+        "프라이빗 서브넷"
+      ],
+      "A": [
+        "인터넷 게이트웨이"
+      ],
+      "B": [
+        "VPN 연결"
+      ],
+      "C": [
+        "NAT 게이트웨이"
+      ],
+      "D": [
+        "VPC 엔드포인트"
+      ]
     }
   },
   "613": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "EKS 비밀 암호화는 Kubernetes 비밀을 KMS 키로 암호화해 etcd에 저장하는 설정이에요.",
-      "설정만 하면 돼서 '최소한의 운영 오버헤드'예요."
+      "**EKS KMS 비밀 암호화**(Kubernetes 비밀을 KMS 열쇠로 잠가 etcd에 저장): Kubernetes 비밀 객체를 암호화해요.",
+      "설정만 켜면 돼서 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "앱 코드에서 암호화하려면 코드를 고치고 관리해야 해요.",
-      "C": "암호화용 Lambda 함수를 직접 만들고 관리해야 해서 운영 부담이 커요.",
-      "D": "Parameter Store로 옮겨도 Kubernetes 비밀 자체는 암호화되지 않고, 앱도 바꿔야 해요."
+      "A": "**앱 코드에서 암호화**: 코드를 고치고 관리해야 해요.",
+      "C": "**Lambda로 암호화**: 함수를 직접 만들고 관리해야 해요.",
+      "D": "**Parameter Store로 이동**: Kubernetes 비밀 자체는 암호화되지 않고 앱도 바꿔야 해요."
     },
     "fixes": [
-      ["AWS Lambda tuncuon을", "AWS Lambda 함수를"],
-      ["어떤 솔루션이 이러한 요구 사항을 충족합니까? 최소한의", "최소한의"]
+      [
+        "AWS Lambda tuncuon을",
+        "AWS Lambda 함수를"
+      ],
+      [
+        "어떤 솔루션이 이러한 요구 사항을 충족합니까? 최소한의",
+        "최소한의"
+      ]
     ],
-    "services": ["Amazon EKS", "AWS KMS"],
-    "sections": [18, 26],
-    "key": "EKS 'Kubernetes 비밀 객체' 암호화 + 최소 운영 → KMS로 EKS 비밀 암호화 켜기",
+    "services": [
+      "Amazon EKS",
+      "AWS KMS"
+    ],
+    "sections": [
+      18,
+      26
+    ],
+    "key": "'EKS Secret 암호화' 나오면 → EKS KMS 비밀 암호화 켜기",
     "marks": {
-      "stem": ["Kubernetes 비밀 객체", "최소한의 운영 오버헤드"],
-      "A": ["컨테이너 애플리케이션"],
-      "B": ["EKS 클러스터에서 비밀 암호화를 활성화"],
-      "C": ["AWS Lambda 함수"],
-      "D": ["Parameter Store"]
+      "stem": [
+        "Kubernetes 비밀 객체",
+        "최소한의 운영 오버헤드"
+      ],
+      "A": [
+        "컨테이너 애플리케이션"
+      ],
+      "B": [
+        "EKS 클러스터에서 비밀 암호화를 활성화"
+      ],
+      "C": [
+        "AWS Lambda 함수"
+      ],
+      "D": [
+        "Parameter Store"
+      ]
     }
   },
   "614": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "앱 서버 Auto Scaling 그룹을 대상으로 Application Load Balancer를 배포하면 웹 서버가 ALB로 보내고 서버 수가 바뀌어도 자동으로 나눠요.",
-      "앱 서버 보안 그룹이 ALB 보안 그룹에서 오는 트래픽만 허용하면 웹 서버 경로로만 접근할 수 있어요."
+      "**ALB + 앱 서버 Auto Scaling 그룹**: 웹 서버가 ALB로 보내면 서버 수가 바뀌어도 자동으로 나눠요.",
+      "**보안 그룹 참조**: 앱 서버 보안 그룹이 ALB 보안 그룹에서 오는 것만 허용하면 웹 서버만 액세스할 수 있도록 돼요."
     ],
     "wrong": {
-      "A": "PrivateLink는 서비스를 다른 VPC·계정에 사설로 노출하는 기술이에요. 같은 VPC 안에서 접근을 좁히는 도구가 아니에요.",
-      "B": "VPC 엔드포인트는 AWS 서비스에 사설로 닿는 길이에요. 앱 서버 앞에 둘 대상이 아니에요.",
-      "C": "NLB로 앱 서버에 트래픽을 나누는 것 자체는 되지만, 접근 제한을 네트워크 ACL로 해요. ACL은 서브넷 단위로 IP를 거르는 방화벽이라 웹 서버 IP가 계속 바뀌는 Auto Scaling 환경에서 정확히 막기 어려워요."
+      "A": "**PrivateLink + 네트워크 ACL**: PrivateLink는 다른 VPC·계정에 사설로 서비스를 내놓는 기술이라 같은 VPC 안 제한용이 아니에요.",
+      "B": "**VPC 엔드포인트**: AWS 서비스에 사설로 닿는 길이라 앱 서버 앞에 둘 게 아니에요.",
+      "C": "**NLB + 네트워크 ACL**: ACL은 IP로 거르는데 Auto Scaling 환경에선 웹 서버 IP가 계속 바뀌어 정확히 막기 어려워요."
     },
-    "services": ["Application Load Balancer", "보안 그룹"],
-    "sections": [8, 27],
-    "key": "앱 서버를 '웹 서버만 액세스할 수 있도록' 제한 + 앱 서버 ASG → 앱 ASG 대상 그룹의 ALB + 보안 그룹",
+    "services": [
+      "Application Load Balancer",
+      "보안 그룹"
+    ],
+    "sections": [
+      8,
+      27
+    ],
+    "key": "'특정 계층에서만 접근 허용' 나오면 → 보안 그룹이 상대 보안 그룹을 참조",
     "marks": {
-      "stem": ["웹 서버만 액세스할 수 있도록", "Auto Scaling 그룹"],
-      "A": ["AWS PrivateLink"],
-      "B": ["VPC 엔드포인트"],
-      "C": ["네트워크 ACL"],
-      "D": ["Application Load Balancer", "보안 그룹"]
+      "stem": [
+        "웹 서버만 액세스할 수 있도록",
+        "Auto Scaling 그룹"
+      ],
+      "A": [
+        "AWS PrivateLink"
+      ],
+      "B": [
+        "VPC 엔드포인트"
+      ],
+      "C": [
+        "네트워크 ACL"
+      ],
+      "D": [
+        "Application Load Balancer",
+        "보안 그룹"
+      ]
     }
   },
   "615": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "CloudWatch Container Insights는 EKS 클러스터·노드·포드·서비스의 지표와 로그를 모아 요약해 줘요.",
+      "**CloudWatch Container Insights**(컨테이너 클러스터·포드·서비스 지표와 로그를 모아 요약): EKS의 측정항목과 로그를 수집, 집계, 요약해요.",
       "CloudWatch 콘솔이라는 '중앙 위치'에서 한 번에 보여 줘요."
     ],
     "wrong": {
-      "A": "CloudWatch 에이전트만으로는 컨테이너·서비스 단위로 요약한 화면이 바로 생기지 않아요.",
-      "B": "App Mesh는 서비스 간 통신 관리 도구라 지표·로그 요약 콘솔이 없어요.",
-      "C": "CloudTrail은 API 호출 기록이라 앱 지표와 로그를 모으지 않아요."
+      "A": "**CloudWatch 에이전트만**: 컨테이너·서비스 단위로 요약한 화면이 바로 생기지 않아요.",
+      "B": "**App Mesh**(서비스 간 통신 관리): 지표·로그 요약 콘솔이 없어요.",
+      "C": "**CloudTrail + OpenSearch**: CloudTrail은 API 호출 기록이라 앱 지표·로그를 안 모아요."
     },
-    "services": ["CloudWatch Container Insights", "Amazon EKS"],
-    "sections": [24, 18],
-    "notes": ["AWS App Mesh는 2024년 9월부터 새 고객이 쓸 수 없고 2026년 9월에 지원이 끝났어요. 대신 Amazon ECS Service Connect 등을 써요. 시험에는 여전히 나올 수 있어요."],
-    "key": "EKS 마이크로서비스 '측정항목과 로그를 수집, 집계, 요약' + '중앙 위치' → CloudWatch Container Insights",
+    "services": [
+      "CloudWatch Container Insights",
+      "Amazon EKS"
+    ],
+    "sections": [
+      24,
+      18
+    ],
+    "notes": [
+      "AWS App Mesh는 2024년 9월부터 새 고객이 쓸 수 없고 2026년 9월에 지원이 끝났어요. 대신 Amazon ECS Service Connect 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "key": "ECS·EKS 컨테이너 지표·로그 모아 보기 나오면 → CloudWatch Container Insights",
     "marks": {
-      "stem": ["측정항목과 로그를 수집, 집계, 요약", "중앙 위치"],
-      "A": ["Amazon CloudWatch 에이전트"],
-      "B": ["AWS App Mesh"],
-      "C": ["AWS CloudTrail"],
-      "D": ["CloudWatch Container Insights"]
+      "stem": [
+        "측정항목과 로그를 수집, 집계, 요약",
+        "중앙 위치"
+      ],
+      "A": [
+        "Amazon CloudWatch 에이전트"
+      ],
+      "B": [
+        "AWS App Mesh"
+      ],
+      "C": [
+        "AWS CloudTrail"
+      ],
+      "D": [
+        "CloudWatch Container Insights"
+      ]
     }
   },
   "616": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "Amazon GuardDuty는 계정 활동·워크로드·S3 접근 기록을 계속 분석해 악의적인 활동을 찾아요.",
-      "결과를 AWS Security Hub로 보내 '대시보드에 정보를 표시'해요."
+      "**Amazon GuardDuty**(계정 활동·워크로드·S3 접근 기록을 계속 분석하는 위협 탐지): '악의적인 활동'을 쉬지 않고 감시해요.",
+      "**AWS Security Hub**(보안 결과 모아 보는 화면): 결과를 보내 '대시보드에 정보를 표시'해요."
     ],
     "wrong": {
-      "A": "Macie는 S3 민감 데이터를 찾는 서비스라 위협 활동을 탐지하지 않아요.",
-      "B": "Inspector는 취약점 스캔 도구라 악의적인 활동을 모니터링하지 않아요.",
-      "D": "AWS Config는 구성 변경만 추적해서 위협을 탐지하지 않아요."
+      "A": "**Macie + Config**: Macie는 S3 민감 데이터 찾기라 위협을 탐지하지 않아요.",
+      "B": "**Inspector + CloudTrail**: Inspector는 취약점 검사라 악의적 활동을 감시하지 않아요.",
+      "D": "**Config + EventBridge**: Config는 설정 변경만 추적해요."
     },
-    "services": ["Amazon GuardDuty", "AWS Security Hub"],
-    "sections": [26],
-    "key": "계정·워크로드·S3 접근의 '악의적인 활동'을 '지속적으로 모니터링' + '대시보드에 정보를 표시' → GuardDuty + Security Hub",
+    "services": [
+      "Amazon GuardDuty",
+      "AWS Security Hub"
+    ],
+    "sections": [
+      26
+    ],
+    "key": "'악의적 활동·위협 탐지 나오면 → GuardDuty / 보안 결과 한곳에' 나오면 → Security Hub",
     "marks": {
-      "stem": ["악의적인 활동", "지속적으로 모니터링", "대시보드에 정보를 표시"],
-      "A": ["Amazon Macie"],
-      "B": ["Amazon Inspector"],
-      "C": ["Amazon GuardDuty", "AWS Security Hub"],
-      "D": ["AWS Config"]
+      "stem": [
+        "악의적인 활동",
+        "지속적으로 모니터링",
+        "대시보드에 정보를 표시"
+      ],
+      "A": [
+        "Amazon Macie"
+      ],
+      "B": [
+        "Amazon Inspector"
+      ],
+      "C": [
+        "Amazon GuardDuty",
+        "AWS Security Hub"
+      ],
+      "D": [
+        "AWS Config"
+      ]
     }
   },
   "617": {
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "correct": [
-      "Amazon EFS는 AWS의 여러 리소스가 NFS로 함께 마운트하는 파일 시스템이에요.",
-      "온프레미스에 DataSync 에이전트를 두고 작업을 돌리면 서비스를 멈추지 않고 200GB를 옮겨요. 바뀐 부분만 다시 보낼 수도 있어요."
+      "**Amazon EFS**(여러 리소스가 NFS로 함께 쓰는 파일 시스템): AWS의 여러 리소스가 'NFS 프로토콜'로 데이터에 접근해요.",
+      "**DataSync 에이전트**(회사에 두는 이사 도우미): 기존 서비스를 중단하지 않고 200GB를 옮기고 바뀐 부분만 다시 보낼 수도 있어요."
     ],
     "wrong": {
-      "A": "FSx for Lustre는 NFS가 아니라 Lustre 클라이언트로 마운트해요. 'NFS 프로토콜' 조건을 못 지키고, 200GB 일반 공유엔 비싸요.",
-      "C": "S3는 객체 스토리지라 NFS로 바로 마운트할 수 없어요. 여러 리소스가 NFS로 함께 쓰는 조건을 못 지켜요.",
-      "D": "OS 복사 명령으로 손수 옮기면 옮기는 동안 바뀐 파일을 맞추기 어려워요. 서비스를 멈추지 않고 옮기기 힘들어요."
+      "A": "**FSx for Lustre**: Lustre 클라이언트로 탑재해서 NFS가 아니고 일반 공유엔 비싸요.",
+      "C": "**S3 버킷**(객체 저장소): NFS로 바로 탑재할 수 없어요.",
+      "D": "**OS 복사 명령**: 옮기는 동안 바뀐 파일을 맞추기 어려워 서비스를 멈추지 않고 옮기기 힘들어요."
     },
-    "services": ["Amazon EFS", "AWS DataSync"],
-    "sections": [7, 28],
-    "key": "NFS 200GB를 '기존 서비스를 중단하지 않고' 이전 + AWS 여러 리소스가 'NFS 프로토콜' + 가장 비용 효율적 → EFS + DataSync 에이전트",
+    "services": [
+      "Amazon EFS",
+      "AWS DataSync"
+    ],
+    "sections": [
+      7,
+      28
+    ],
+    "key": "NFS 공유 파일 + 회사에서 온라인 이전 나오면 → EFS + DataSync",
     "marks": {
-      "stem": ["기존 서비스를 중단하지 않고", "NFS 프로토콜", "가장 비용 효율적"],
-      "A": ["Lustre 파일 시스템용 Amazon FSx"],
-      "B": ["Amazon EFS", "파일 시스템을 생성"],
-      "C": ["Amazon S3 버킷"],
-      "D": ["운영 체제 복사 명령을 수동으로"],
-      "E": ["AWS DataSync 에이전트를 설치"]
+      "stem": [
+        "기존 서비스를 중단하지 않고",
+        "NFS 프로토콜",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "Lustre 파일 시스템용 Amazon FSx"
+      ],
+      "B": [
+        "Amazon EFS",
+        "파일 시스템을 생성"
+      ],
+      "C": [
+        "Amazon S3 버킷"
+      ],
+      "D": [
+        "운영 체제 복사 명령을 수동으로"
+      ],
+      "E": [
+        "AWS DataSync 에이전트를 설치"
+      ]
     }
   },
   "618": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "FSx for Windows 다중 AZ 배포는 다른 AZ의 대기 서버로 동기 복제해요. 유지 관리나 장애 때도 데이터를 거의 잃지 않아요.",
-      "AWS Backup으로 us-west-2 리전에 복제하고 대상 볼트에 규정 준수 모드로 Vault Lock(최소 5년)을 걸어 5년 동안 어떤 사용자도 삭제해서는 안 되게 해요."
+      "**FSx for Windows 다중 AZ**(다른 AZ 예비 서버로 동기 복제): 유지 관리나 장애 때도 데이터를 거의 안 잃어서 5분의 복구 지점 목표(RPO)를 맞춰요.",
+      "**Backup 교차 리전 복사 + 규정 준수 모드 Vault Lock**(누구도 못 푸는 잠금): us-west-2 리전에 복제하고 5년 동안 아무도 못 지워요."
     ],
     "wrong": {
-      "A": "단일 AZ는 유지 관리·장애 때 멈추고, 마지막 백업 이후 데이터를 잃어요.",
-      "B": "거버넌스 모드 잠금은 권한이 있으면 풀 수 있어 삭제를 완전히 막지 못해요.",
-      "D": "단일 AZ에 거버넌스 모드라 5분 RPO도, 5년 삭제 금지도 지키지 못해요."
+      "A": "**단일 AZ + 규정 준수 모드**: 단일 AZ는 유지 관리·장애 때 멈추고 마지막 백업 이후 데이터를 잃어요.",
+      "B": "**다중 AZ + 거버넌스 모드**: 거버넌스 모드는 권한이 있으면 풀 수 있어 삭제를 완전히 못 막아요.",
+      "D": "**단일 AZ + 거버넌스 모드**: RPO도, 삭제 금지도 못 지켜요."
     },
-    "services": ["Amazon FSx for Windows File Server", "AWS Backup"],
-    "sections": [16, 28],
-    "key": "FSx for Windows RPO 5분 + us-west-2 복제 + '5년 동안 어떤 사용자도 삭제해서는' → 다중 AZ + AWS Backup 교차 리전 복사 + 규정 준수 모드 Vault Lock",
+    "services": [
+      "Amazon FSx for Windows File Server",
+      "AWS Backup"
+    ],
+    "sections": [
+      16,
+      28
+    ],
+    "key": "'아무도(루트도) 삭제 불가 나오면 → 규정 준수 모드 / 특정 권한자는 해제 가능' 나오면 → 거버넌스 모드",
     "marks": {
-      "stem": ["5분의 복구 지점 목표(RPO)", "us-west-2 리전에 복제", "5년 동안 어떤 사용자도 삭제해서는"],
-      "A": ["단일 AZ 2 배포 유형"],
-      "B": ["거버넌스 모드"],
-      "C": ["다중 AZ 배포 유형", "규정 준수 모드"],
-      "D": ["단일 AZ 2 배포 유형이 있는", "거버넌스 모드"]
+      "stem": [
+        "5분의 복구 지점 목표(RPO)",
+        "us-west-2 리전에 복제",
+        "5년 동안 어떤 사용자도 삭제해서는"
+      ],
+      "A": [
+        "단일 AZ 2 배포 유형"
+      ],
+      "B": [
+        "거버넌스 모드"
+      ],
+      "C": [
+        "다중 AZ 배포 유형",
+        "규정 준수 모드"
+      ],
+      "D": [
+        "단일 AZ 2 배포 유형이 있는",
+        "거버넌스 모드"
+      ]
     }
   },
   "619": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "서비스 제어 정책(SCP)은 멤버 계정 루트 사용자에게도 적용돼요.",
-      "CloudTrail 변경을 거부하는 SCP를 붙이면 개발자가 루트 권한을 가져도 CloudTrail 설정을 바꾸지 못해요."
+      "**서비스 제어 정책(SCP)**(조직이 멤버 계정에 거는 권한 상한, 루트 사용자에게도 적용): 개발자가 '루트 사용자 수준 액세스'를 가져도 막혀요.",
+      "CloudTrail 변경을 거부하는 SCP를 붙이면 설정을 못 바꿔요."
     ],
     "wrong": {
-      "A": "IAM 정책은 루트 사용자에게 붙일 수 없어요.",
-      "B": "개발자 계정 안에 만든 추적은 그 계정 루트가 지울 수 있어요. 설정이 바뀌지 않는다고 보장하지 못해요.",
-      "D": "서비스 연결 역할로는 루트 권한을 가진 사용자의 변경을 막지 못해요."
+      "A": "**루트 사용자에 IAM 정책**: IAM 정책은 루트 사용자에게 붙일 수 없어요.",
+      "B": "**개발자 계정 안 추적**: 그 계정 루트가 지울 수 있어요.",
+      "D": "**서비스 연결 역할**: 루트 권한 사용자의 변경을 막지 못해요."
     },
-    "services": ["서비스 제어 정책", "AWS CloudTrail"],
-    "sections": [25, 24],
-    "key": "개발자가 '루트 사용자 수준 액세스' + 'CloudTrail 구성이 수정되지 않았는지' → CloudTrail 변경 금지 SCP를 개발자 계정에",
+    "services": [
+      "서비스 제어 정책",
+      "AWS CloudTrail"
+    ],
+    "sections": [
+      25,
+      24
+    ],
+    "key": "'멤버 계정 루트도 못 하게' 나오면 → SCP",
     "marks": {
-      "stem": ["루트 사용자 수준 액세스", "CloudTrail 구성이 수정되지 않았는지"],
-      "A": ["루트 사용자에게 연결"],
-      "B": ["개발자 계정 내에서 CloudTrail에 새 추적"],
-      "C": ["서비스 제어 정책(SCP)"],
-      "D": ["서비스 연결 역할"]
+      "stem": [
+        "루트 사용자 수준 액세스",
+        "CloudTrail 구성이 수정되지 않았는지"
+      ],
+      "A": [
+        "루트 사용자에게 연결"
+      ],
+      "B": [
+        "개발자 계정 내에서 CloudTrail에 새 추적"
+      ],
+      "C": [
+        "서비스 제어 정책(SCP)"
+      ],
+      "D": [
+        "서비스 연결 역할"
+      ]
     }
   },
   "620": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "프로비저닝된 IOPS SSD(io1·io2) EBS는 정한 IOPS를 꾸준히 내서 지연이 짧고 일정해요.",
-      "EBS는 AZ 안에서 복제돼 '내구성 있는 스토리지'예요."
+      "**프로비저닝된 IOPS SSD(io1·io2) EBS**(정한 IOPS를 꾸준히 내는 고성능 디스크): 일관되고 지연 시간이 짧은 성능을 줘요.",
+      "EBS는 AZ 안에서 복제돼서 '내구성 있는 스토리지'예요."
     ],
     "wrong": {
-      "A": "인스턴스 스토어는 인스턴스가 멈추면 데이터가 사라져요.",
-      "B": "Memcached는 메모리 캐시라 데이터가 사라질 수 있어요.",
-      "D": "처리량 최적화 HDD는 큰 순차 작업용이라 지연이 짧지 않아요."
+      "A": "**인스턴스 스토어**(서버에 붙은 임시 디스크): 인스턴스가 멈추면 데이터가 사라져요.",
+      "B": "**ElastiCache Memcached**(메모리 캐시): 데이터가 사라질 수 있어요.",
+      "D": "**처리량 최적화 HDD**: 큰 순차 작업용이라 지연이 짧지 않아요."
     },
-    "services": ["Amazon EBS", "프로비저닝된 IOPS SSD"],
-    "sections": [7],
-    "key": "중요 앱에 '내구성 있는 스토리지' + '일관되고 지연 시간이 짧은 성능' → 프로비저닝된 IOPS SSD EBS",
+    "services": [
+      "Amazon EBS",
+      "프로비저닝된 IOPS SSD"
+    ],
+    "sections": [
+      7
+    ],
+    "key": "일정한 고성능 IOPS + 내구성 나오면 → io1·io2 EBS",
     "marks": {
-      "stem": ["내구성 있는 스토리지", "일관되고 지연 시간이 짧은 성능"],
-      "A": ["인스턴스 스토어 볼륨"],
-      "B": ["Memcached 클러스터용"],
-      "C": ["프로비저닝된 IOPS SSD"],
-      "D": ["처리량 최적화 HDD"]
+      "stem": [
+        "내구성 있는 스토리지",
+        "일관되고 지연 시간이 짧은 성능"
+      ],
+      "A": [
+        "인스턴스 스토어 볼륨"
+      ],
+      "B": [
+        "Memcached 클러스터용"
+      ],
+      "C": [
+        "프로비저닝된 IOPS SSD"
+      ],
+      "D": [
+        "처리량 최적화 HDD"
+      ]
     }
   },
   "621": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "S3 교차 리전 복제는 새 객체를 다른 리전 버킷으로 자동 복사하는 기능이에요.",
-      "코드나 운영 작업이 없어 '최소한의 운영 노력'이에요."
+      "**S3 교차 리전 복제**(새 파일을 다른 리전 버킷으로 자동 복사): 'us-east-1 지역'에 새 사진 사본을 둬요.",
+      "코드나 운영 작업이 없어서 '최소한의 운영 노력'이에요."
     ],
     "wrong": {
-      "B": "CORS는 브라우저의 다른 출처 요청을 허용하는 설정이라 객체를 복사하지 않아요.",
-      "C": "S3 수명 주기는 같은 버킷 안에서 클래스를 바꾸거나 지울 뿐, 다른 리전으로 복사하지 않아요.",
-      "D": "Lambda로 복사하면 복사 코드를 직접 만들고 관리해야 해서 운영 부담이 커요."
+      "B": "**CORS 설정**(브라우저의 다른 출처 요청 허용): 파일을 복사하지 않아요.",
+      "C": "**수명 주기 규칙**: 같은 버킷 안에서 클래스를 바꾸거나 지울 뿐 다른 리전으로 복사하지 않아요.",
+      "D": "**이벤트 + Lambda 복사**: 복사 코드를 직접 만들고 관리해야 해요."
     },
-    "services": ["S3 교차 리전 복제"],
-    "sections": [13],
-    "key": "us-west-1 버킷의 '모든 새 사진의 사본'을 us-east-1에 + 최소 운영 → S3 교차 리전 복제",
+    "services": [
+      "S3 교차 리전 복제"
+    ],
+    "sections": [
+      13
+    ],
+    "key": "'다른 리전에 자동 사본' 나오면 → S3 교차 리전 복제(CRR, 버전 관리 필요)",
     "marks": {
-      "stem": ["모든 새 사진의 사본", "us-east-1 지역", "최소한의 운영 노력"],
-      "A": ["S3 교차 리전 복제"],
-      "B": ["CORS(교차 원본 리소스 공유)"],
-      "C": ["S3 수명 주기 규칙"],
-      "D": ["AWS Lambda 함수"]
+      "stem": [
+        "모든 새 사진의 사본",
+        "us-east-1 지역",
+        "최소한의 운영 노력"
+      ],
+      "A": [
+        "S3 교차 리전 복제"
+      ],
+      "B": [
+        "CORS(교차 원본 리소스 공유)"
+      ],
+      "C": [
+        "S3 수명 주기 규칙"
+      ],
+      "D": [
+        "AWS Lambda 함수"
+      ]
     }
   },
   "622": {
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "correct": [
-      "DynamoDB는 스키마가 유연한 NoSQL DB라 속성을 자유롭게 바꿀 수 있어요. 온디맨드 용량은 트래픽이 갑자기 몰려도 바로 받아요.",
-      "정적 콘텐츠를 Amazon S3 버킷에 배포하고 Amazon CloudFront 배포로 내보내 '가장 뛰어난 확장성'을 얻어요."
+      "**DynamoDB 온디맨드**(스키마가 유연한 NoSQL + 요청한 만큼 내고 급증도 바로 받음): '스키마를 빠르게 발전'시켜요. '아침에 4시간' 몰리는 사용자도 받아요.",
+      "**S3 + CloudFront**(파일 저장소 + 전 세계 캐시): 정적 페이지를 서버 없이 내보내 '가장 뛰어난 확장성'을 얻어요."
     ],
     "wrong": {
-      "B": "Aurora는 관계형 DB라 스키마를 바꾸는 일이 DynamoDB보다 번거로워요.",
-      "C": "DynamoDB Auto Scaling은 급증을 몇 분 늦게 따라가요. 아침 폭증엔 온디맨드가 더 빨라요.",
-      "E": "EC2 웹 서버와 EFS는 관리가 필요하고, S3+CloudFront만큼 확장되지 않아요."
+      "B": "**Aurora 서버리스**: 관계형 DB라 스키마 변경이 DynamoDB보다 번거로워요.",
+      "C": "**DynamoDB Auto Scaling**: 급증을 몇 분 늦게 따라가서 아침 폭증엔 온디맨드가 빨라요.",
+      "E": "**EC2 웹 서버 + EFS**: 관리가 필요하고 S3+CloudFront만큼 확장되지 않아요."
     },
-    "services": ["Amazon DynamoDB", "Amazon S3", "Amazon CloudFront"],
-    "sections": [19, 15],
-    "key": "정적 단일 페이지 + '아침에 4시간' 수백만 사용자 + '스키마를 빠르게 발전' + '가장 뛰어난 확장성' → DynamoDB 온디맨드 + S3 + CloudFront",
+    "services": [
+      "Amazon DynamoDB",
+      "Amazon S3",
+      "Amazon CloudFront"
+    ],
+    "sections": [
+      19,
+      15
+    ],
+    "key": "'스키마 유연 + 급증 나오면 → DynamoDB 온디맨드 / 정적 사이트' 나오면 → S3 + CloudFront",
     "marks": {
-      "stem": ["스키마를 빠르게 발전", "가장 뛰어난 확장성", "아침에 4시간"],
-      "A": ["온디맨드 용량"],
-      "B": ["Amazon Aurora를 데이터베이스 솔루션으로"],
-      "C": ["DynamoDB Auto Scaling"],
-      "D": ["정적 콘텐츠를 Amazon S3 버킷에 배포", "Amazon CloudFront 배포"],
-      "E": ["Amazon EFS"]
+      "stem": [
+        "스키마를 빠르게 발전",
+        "가장 뛰어난 확장성",
+        "아침에 4시간"
+      ],
+      "A": [
+        "온디맨드 용량"
+      ],
+      "B": [
+        "Amazon Aurora를 데이터베이스 솔루션으로"
+      ],
+      "C": [
+        "DynamoDB Auto Scaling"
+      ],
+      "D": [
+        "정적 콘텐츠를 Amazon S3 버킷에 배포",
+        "Amazon CloudFront 배포"
+      ],
+      "E": [
+        "Amazon EFS"
+      ]
     }
   },
   "623": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "AWS WAF는 SQL 주입과 XSS 같은 웹 공격을 막는 방화벽이에요. API Gateway 단계에 바로 붙여요.",
-      "다른 서비스를 안 더해 '가장 운영 효율적'이에요."
+      "**AWS WAF**(웹 공격을 걸러 내는 방화벽): SQL 주입 및 크로스 사이트 스크립팅을 막아요.",
+      "API Gateway 단계에 바로 붙여서 다른 서비스를 더하지 않아 '가장 운영 효율적'이에요."
     ],
     "wrong": {
-      "A": "AWS Shield는 DDoS 방어 서비스라 SQL 주입이나 XSS를 막지 못해요.",
-      "C": "Shield는 DDoS 방어 서비스라 CloudFront에 붙여도 SQL 주입이나 XSS를 막지 못해요.",
-      "D": "CloudFront에 WAF를 붙여도 막을 수는 있지만, 구성 요소가 하나 늘어요."
+      "A": "**AWS Shield**(DDoS 방어): SQL 주입이나 XSS를 못 막아요.",
+      "C": "**CloudFront + Shield**: Shield는 DDoS 방어라 붙여도 SQL 주입·XSS를 못 막아요.",
+      "D": "**CloudFront + WAF**: 막을 순 있지만 구성 요소가 하나 늘어요."
     },
-    "services": ["AWS WAF", "Amazon API Gateway"],
-    "sections": [26, 19],
-    "key": "API Gateway REST API를 'SQL 주입 및 크로스 사이트 스크립팅'에서 보호 + 가장 운영 효율적 → API Gateway에 AWS WAF",
+    "services": [
+      "AWS WAF",
+      "Amazon API Gateway"
+    ],
+    "sections": [
+      26,
+      19
+    ],
+    "key": "'SQL 주입·XSS' 나오면 → WAF / 'DDoS' 나오면 → Shield",
     "marks": {
-      "stem": ["SQL 주입 및 크로스 사이트 스크립팅", "가장 운영 효율적"],
-      "A": ["AWS Shield"],
-      "B": ["AWS WAF"],
-      "C": ["CloudFront에서 AWS Shield를 구성"],
-      "D": ["CloudFront에서 AWS WAF를 구성"]
+      "stem": [
+        "SQL 주입 및 크로스 사이트 스크립팅",
+        "가장 운영 효율적"
+      ],
+      "A": [
+        "AWS Shield"
+      ],
+      "B": [
+        "AWS WAF"
+      ],
+      "C": [
+        "CloudFront에서 AWS Shield를 구성"
+      ],
+      "D": [
+        "CloudFront에서 AWS WAF를 구성"
+      ]
     }
   },
   "624": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "SAML 2.0 페더레이션은 회사 AD를 IdP로 써서 기존 계정으로 AWS에 로그인하게 해요. 사용자가 ID를 따로 관리하지 않아요.",
-      "Active Directory 사용자 그룹을 권한이 정해진 IAM 역할에 매핑해요."
+      "**SAML 2.0 페더레이션**(회사 AD를 신원 확인처(IdP)로 써서 기존 계정으로 AWS 로그인): 사용자가 ID를 따로 관리할 필요가 없어요.",
+      "Active Directory 사용자 그룹을 권한이 정해진 IAM 역할에 연결해요."
     ],
     "wrong": {
-      "A": "사용자마다 IAM 사용자를 만들면 AWS용 ID가 하나 더 생겨요. 따로 관리하지 않으려는 조건과 어긋나요.",
-      "B": "Cognito는 앱 사용자용이고, AD 사용자 풀이라는 기능도 없어요.",
-      "C": "교차 계정 역할은 계정 사이 접근용이라 AD 사용자를 인증해 주지 않아요."
+      "A": "**사용자마다 IAM 사용자**: AWS용 ID가 하나 더 생겨요.",
+      "B": "**Cognito AD 사용자 풀**: Cognito는 앱 사용자용이고 그런 기능도 없어요.",
+      "C": "**교차 계정 역할**: 계정 사이 접근용이라 AD 사용자를 인증하지 않아요."
     },
     "fixes": [
-      ["SAML(Security Assertion Markup Language) 2 0 기반", "SAML(Security Assertion Markup Language) 2.0 기반"]
+      [
+        "SAML(Security Assertion Markup Language) 2 0 기반",
+        "SAML(Security Assertion Markup Language) 2.0 기반"
+      ]
     ],
-    "services": ["IAM 역할", "페더레이션", "SAML 2.0"],
-    "sections": [25],
-    "key": "'Active Directory 사용자 그룹' 1,500명 + 다른 ID를 유지하지 않기 → SAML 2.0 페더레이션 + 역할을 AD 그룹에 매핑",
+    "services": [
+      "IAM 역할",
+      "페더레이션",
+      "SAML 2.0"
+    ],
+    "sections": [
+      25
+    ],
+    "key": "회사 AD 계정으로 AWS 로그인 나오면 → SAML 2.0 페더레이션(또는 IAM Identity Center)",
     "marks": {
-      "stem": ["Active Directory 사용자 그룹", "다른 ID를 유지해야 하는 것을 원하지 않습니다"],
-      "A": ["각 사용자에 대해 IAM 사용자를 생성"],
-      "B": ["Active Directory 사용자 풀"],
-      "C": ["교차 계정 역할을 정의"],
-      "D": ["2.0 기반 페더레이션"]
+      "stem": [
+        "Active Directory 사용자 그룹",
+        "다른 ID를 유지해야 하는 것을 원하지 않습니다"
+      ],
+      "A": [
+        "각 사용자에 대해 IAM 사용자를 생성"
+      ],
+      "B": [
+        "Active Directory 사용자 풀"
+      ],
+      "C": [
+        "교차 계정 역할을 정의"
+      ],
+      "D": [
+        "2.0 기반 페더레이션"
+      ]
     }
   },
   "625": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "Route 53 지리적 위치 라우팅은 사용자의 국가·대륙에 따라 정해 둔 대상으로 보내요.",
-      "권한이 없는 지역은 다른 콘텐츠나 차단 페이지로 보내요."
+      "**Route 53 지리적 위치 라우팅**(사용자 나라·대륙에 따라 보낼 곳을 정함): 지역마다 '올바른 콘텐츠'로 보내요.",
+      "권한이 없는 지역은 다른 콘텐츠나 차단 페이지로 보내서 '다양한 배포 권한'을 지켜요."
     ],
     "wrong": {
-      "A": "CloudFront에 WAF를 붙이면 국가 차단은 되지만, 지역마다 다른 콘텐츠로 보내는 라우팅은 아니에요.",
-      "B": "ALB에 WAF를 붙이면 막을 뿐, 지역별로 다른 콘텐츠로 보내지 못해요.",
-      "D": "지리 근접 라우팅은 거리 기준이라 국가 경계를 지키지 못해요."
+      "A": "**CloudFront + WAF**: 나라 차단은 되지만 지역마다 다른 콘텐츠로 보내는 라우팅은 아니에요.",
+      "B": "**ALB + WAF**: 막을 뿐 지역별로 다른 콘텐츠로 보내지 못해요.",
+      "D": "**지리 근접 라우팅**: 거리 기준이라 나라 경계를 못 지켜요."
     },
-    "services": ["Amazon Route 53", "지리 위치 라우팅"],
-    "sections": [10],
-    "key": "여러 ALB 웹사이트 + 국가별 '다양한 배포 권한' + '올바른 콘텐츠' → Route 53 지리적 위치 라우팅",
+    "services": [
+      "Amazon Route 53",
+      "지리 위치 라우팅"
+    ],
+    "sections": [
+      10
+    ],
+    "key": "나라별 배포 권한(라이선스) 나오면 → 지리적 위치 라우팅 / '거리 기준 + 쏠림 조절' 나오면 → 지리 근접 라우팅",
     "marks": {
-      "stem": ["다양한 배포 권한", "올바른 콘텐츠"],
-      "A": ["AWS WAF로 Amazon CloudFront"],
-      "B": ["AWS WAF로 Application"],
-      "C": ["지리적 위치 정책"],
-      "D": ["지리 근접 라우팅 정책"]
+      "stem": [
+        "다양한 배포 권한",
+        "올바른 콘텐츠"
+      ],
+      "A": [
+        "AWS WAF로 Amazon CloudFront"
+      ],
+      "B": [
+        "AWS WAF로 Application"
+      ],
+      "C": [
+        "지리적 위치 정책"
+      ],
+      "D": [
+        "지리 근접 라우팅 정책"
+      ]
     }
   },
   "626": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "AWS DataSync는 온프레미스에서 S3로 옮기면서 전송 중·후에 데이터 무결성을 자동으로 확인해요.",
+      "**AWS DataSync**(회사 저장소 → AWS 온라인 이사 서비스): 옮기면서 데이터 무결성을 자동으로 검증해요.",
       "작업이 끝나면 원본과 대상을 비교해 결과를 알려 줘요."
     ],
     "wrong": {
-      "A": "Snowball Edge는 배송하는 오프라인 장치라 온라인 전송 설정이 아니에요.",
-      "C": "S3 파일 게이트웨이는 파일 공유를 S3에 이어 줄 뿐, 옮긴 뒤 무결성을 확인하지 않아요.",
-      "D": "온프레미스에 두는 Transfer Acceleration 장치는 없고, 무결성 검증 기능도 없어요."
+      "A": "**Snowball Edge**: 배송하는 오프라인 장치라 온라인 전송 설정이 아니에요.",
+      "C": "**S3 파일 게이트웨이**: 파일 공유를 S3에 이어 줄 뿐 옮긴 뒤 무결성을 확인하지 않아요.",
+      "D": "**Transfer Acceleration 장치**: 회사에 두는 그런 장치는 없고 검증 기능도 없어요."
     },
     "fixes": [
-      ["AWS Snowball Edge 디바이스 주문 S3", "AWS Snowball Edge 디바이스를 주문합니다. S3"]
+      [
+        "AWS Snowball Edge 디바이스 주문 S3",
+        "AWS Snowball Edge 디바이스를 주문합니다. S3"
+      ]
     ],
-    "services": ["AWS DataSync"],
-    "sections": [28],
-    "notes": ["Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."],
-    "key": "온프레미스 → S3 이전 + 전송 후 데이터 무결성을 자동으로 검증 → DataSync 에이전트",
+    "services": [
+      "AWS DataSync"
+    ],
+    "sections": [
+      28
+    ],
+    "notes": [
+      "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "key": "온라인 이전 + 무결성 자동 검증 나오면 → DataSync",
     "marks": {
-      "stem": ["데이터 무결성을 자동으로 검증"],
-      "A": ["AWS Snowball Edge 디바이스"],
-      "B": ["AWS DataSync 에이전트"],
-      "C": ["Amazon S3 파일 게이트웨이"],
-      "D": ["액셀러레이터"]
+      "stem": [
+        "데이터 무결성을 자동으로 검증"
+      ],
+      "A": [
+        "AWS Snowball Edge 디바이스"
+      ],
+      "B": [
+        "AWS DataSync 에이전트"
+      ],
+      "C": [
+        "Amazon S3 파일 게이트웨이"
+      ],
+      "D": [
+        "액셀러레이터"
+      ]
     }
   },
   "627": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "Amazon Route 53은 AWS가 운영하는 DNS 서비스예요. 영역 파일을 가져오면 호스팅 영역이 만들어져요.",
-      "Route 53은 100% 가용성 SLA 관리형 DNS라 '가용성을 최대화'해요."
+      "**Amazon Route 53**(AWS가 운영하는 DNS 서비스): 영역 파일을 가져오면 '200개의 영역'이 호스팅 영역으로 만들어져요.",
+      "100% 가용성 SLA 관리형이라 서버 관리 없이 '가용성을 최대화'해요."
     ],
     "wrong": {
-      "B": "EC2 한 대에 DNS를 두면 단일 장애 지점이고 관리 부담도 커요.",
-      "C": "AWS SMS는 서버를 옮기는 서비스라 DNS 서버를 계속 운영해야 해요. 게다가 2022년 3월 31일에 종료됐어요.",
-      "D": "DNS 서버를 직접 관리해야 하고, 원하는 용량이 1이라 가용성도 낮아요."
+      "B": "**EC2 한 대 DNS**: 단일 장애 지점이고 관리 부담도 커요.",
+      "C": "**AWS SMS로 서버 이전**: DNS 서버를 계속 운영해야 하고 SMS는 2022년 3월 31일에 종료됐어요.",
+      "D": "**EC2 Auto Scaling DNS**: 직접 관리해야 하고 원하는 용량이 1이라 가용성도 낮아요."
     },
     "mismatch": "PDF 정답(D)은 EC2 Auto Scaling 그룹에서 DNS 서버를 직접 운영하는 방식이라 운영 오버헤드가 크고 가용성도 낮아요. Route 53은 영역 파일 가져오기를 지원하는 관리형 DNS라서 요구 사항(가용성 최대, 운영 최소)에 맞는 A로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-creating-import.html"],
-    "fixes": [
-      ["Amazon Route 53 콘솔 가져오기 영역 파일에서", "Amazon Route 53 콘솔에서 영역 파일을 가져와"],
-      ["영역 타일을", "영역 파일을"]
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-creating-import.html"
     ],
-    "services": ["Amazon Route 53"],
-    "sections": [10],
+    "fixes": [
+      [
+        "Amazon Route 53 콘솔 가져오기 영역 파일에서",
+        "Amazon Route 53 콘솔에서 영역 파일을 가져와"
+      ],
+      [
+        "영역 타일을",
+        "영역 파일을"
+      ]
+    ],
+    "services": [
+      "Amazon Route 53"
+    ],
+    "sections": [
+      10
+    ],
     "notes": [
       "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요(2022년 1월 1일부터 새 이전 작업은 시작할 수 없었어요). 대신 AWS Transform MGN(2026년 6월 이름 변경, 예전 AWS Application Migration Service)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
     ],
-    "key": "DNS 서버 2대(약 200개 영역) 이전 + '운영 오버헤드를 최소화' + '가용성을 최대화' → Route 53에 영역 파일 가져와 호스팅 영역 200개",
+    "key": "DNS 서버 이전 + 관리 최소 나오면 → Route 53 호스팅 영역",
     "marks": {
-      "stem": ["200개의 영역", "운영 오버헤드를 최소화", "가용성을 최대화"],
-      "A": ["영역 파일을 가져와"],
-      "B": ["하나의 대규모 Amazon EC2 인스턴스"],
-      "C": ["AWS 서버 마이그레이션 서비스(AWS SMS)"],
-      "D": ["자동 확장 그룹에서 Amazon EC2 인스턴스를 시작"]
+      "stem": [
+        "200개의 영역",
+        "운영 오버헤드를 최소화",
+        "가용성을 최대화"
+      ],
+      "A": [
+        "영역 파일을 가져와"
+      ],
+      "B": [
+        "하나의 대규모 Amazon EC2 인스턴스"
+      ],
+      "C": [
+        "AWS 서버 마이그레이션 서비스(AWS SMS)"
+      ],
+      "D": [
+        "자동 확장 그룹에서 Amazon EC2 인스턴스를 시작"
+      ]
     }
   },
   "628": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "S3 스토리지 렌즈는 여러 계정·리전 버킷의 지표를 모아 보여 줘요. 불완전한 멀티파트 업로드의 바이트와 객체 수 지표도 있어요.",
-      "Organizations와 연동해 한 대시보드로 봐서 운영이 적어요."
+      "**S3 스토리지 렌즈**(여러 계정·리전 버킷 지표를 모아 보는 대시보드): 불완전한 멀티파트 업로드 바이트·객체 수 지표가 있어요.",
+      "Organizations와 연동해 '여러 AWS 계정'을 한 화면에서 봐서 운영이 적어요."
     ],
     "wrong": {
-      "A": "AWS Config는 리소스 설정을 기록·평가하는 서비스예요. 불완전한 업로드 수를 세는 기능이 없어요.",
-      "B": "SCP는 권한 상한을 정하는 정책이라 보고 기능이 없어요.",
-      "D": "다중 리전 액세스 포인트는 여러 리전 버킷에 들어가는 입구예요. 업로드 상태를 보고하지 않아요."
+      "A": "**AWS Config 규칙**(설정 기록·평가): 불완전한 업로드 수를 세는 기능이 없어요.",
+      "B": "**SCP**(권한 상한 정책): 보고 기능이 없어요.",
+      "D": "**다중 리전 액세스 포인트**(여러 리전 버킷 입구): 업로드 상태를 보고하지 않아요."
     },
-    "services": ["S3 Storage Lens", "멀티파트 업로드"],
-    "sections": [13],
-    "key": "여러 계정·리전 S3의 불완전한 멀티파트 업로드를 보고 + 최소 운영 → S3 Storage Lens",
+    "services": [
+      "S3 Storage Lens",
+      "멀티파트 업로드"
+    ],
+    "sections": [
+      13
+    ],
+    "key": "S3 사용량·비용 지표를 조직 전체로 나오면 → S3 Storage Lens",
     "marks": {
-      "stem": ["불완전한 멀티파트 업로드에 대해 보고", "여러 AWS 계정"],
-      "A": ["AWS Config"],
-      "B": ["SCP(서비스 제어 정책)"],
-      "C": ["S3 스토리지 렌즈"],
-      "D": ["S3 다중 지역 액세스 포인트"]
+      "stem": [
+        "불완전한 멀티파트 업로드에 대해 보고",
+        "여러 AWS 계정"
+      ],
+      "A": [
+        "AWS Config"
+      ],
+      "B": [
+        "SCP(서비스 제어 정책)"
+      ],
+      "C": [
+        "S3 스토리지 렌즈"
+      ],
+      "D": [
+        "S3 다중 지역 액세스 포인트"
+      ]
     }
   },
   "629": {
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "correct": [
-      "Amazon RDS 블루/그린 배포는 프로덕션을 복제한 그린 환경을 따로 만들어 새 버전을 시험하게 해요.",
-      "준비되면 보통 1분 안에 전환하고 복제로 맞춰져 '데이터 손실 없이' 최소한의 운영 오버헤드로 끝나요."
+      "**RDS 블루/그린 배포**(운영 DB를 복제한 새 환경에서 시험하고 갈아타기): 새 버전으로 '업그레이드하고 테스트'해요.",
+      "준비되면 보통 1분 안에 전환하고 복제로 맞춰져서 '데이터 손실 없이' 끝나요."
     ],
     "wrong": {
-      "A": "수동 스냅샷만 찍고 바로 업그레이드하면 테스트 없이 프로덕션을 바꾸게 돼요.",
-      "B": "백업·복원은 오래 걸리고, 그사이 들어온 데이터가 어긋나요.",
-      "C": "DMS 복제는 설정하고 관리할 게 많아요."
+      "A": "**스냅샷 후 바로 업그레이드**: 테스트 없이 운영 DB를 바꾸게 돼요.",
+      "B": "**백업·복원**: 오래 걸리고 그사이 들어온 데이터가 어긋나요.",
+      "C": "**DMS 복제**: 설정하고 관리할 게 많아요."
     },
-    "services": ["Amazon RDS", "블루/그린 배포"],
-    "sections": [9],
-    "key": "RDS MySQL 버전 업그레이드를 '데이터 손실 없이' '업그레이드하고 테스트' + 빠르고 최소 운영 → RDS 블루/그린 배포",
+    "services": [
+      "Amazon RDS",
+      "블루/그린 배포"
+    ],
+    "sections": [
+      9
+    ],
+    "key": "DB 버전 업그레이드 + 테스트 + 빠른 전환 나오면 → RDS 블루/그린 배포",
     "marks": {
-      "stem": ["데이터 손실 없이", "업그레이드하고 테스트", "최소한의 운영 오버헤드"],
-      "A": ["RDS 수동 스냅샷"],
-      "B": ["기본 백업 및 복원"],
-      "C": ["AWS Database Migration Service"],
-      "D": ["Amazon RDS 블루/그린 배포"]
+      "stem": [
+        "데이터 손실 없이",
+        "업그레이드하고 테스트",
+        "최소한의 운영 오버헤드"
+      ],
+      "A": [
+        "RDS 수동 스냅샷"
+      ],
+      "B": [
+        "기본 백업 및 복원"
+      ],
+      "C": [
+        "AWS Database Migration Service"
+      ],
+      "D": [
+        "Amazon RDS 블루/그린 배포"
+      ]
     }
   },
   "630": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "ECS Fargate 작업은 실행 시간 제한 없이 2시간 작업을 끝까지 돌리고, 서버를 관리할 필요도 없어요.",
-      "EventBridge 일정으로 ECS Fargate 작업을 매일 돌리면 2시간만 요금이 나와 '가장 비용 효율적'이에요."
+      "**ECS Fargate 작업**(서버 없이 컨테이너 실행, 시간 제한 없음): '최대 2시간' 걸리는 작업을 끝까지 돌려요.",
+      "**EventBridge 예약 이벤트**: 매일 실행하면 2시간만 요금이 나와서 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "A": "하루 2시간만 쓰는데 예약 인스턴스는 24시간 요금을 내요.",
-      "B": "Lambda는 최대 실행 시간이 30분(2026년 11월 변경, 예전 15분)이라 2시간 작업을 끝내지 못해요.",
-      "D": "EC2 기반 ECS는 컨테이너용 EC2를 계속 켜 둬야 해요."
+      "A": "**EC2 예약 인스턴스 + 크론**: 하루 2시간만 쓰는데 24시간 요금을 내요.",
+      "B": "**Lambda**: 최대 실행 시간이 30분(2026년 11월 변경, 예전 15분)이라 2시간 작업을 못 끝내요.",
+      "D": "**EC2 기반 ECS**: 컨테이너용 EC2를 계속 켜 둬야 해요."
     },
     "mismatch": "PDF 정답(D)은 ECS 작업을 EC2 위에서 돌리는데, 하루 한 번 2시간 작업을 위해 EC2 인스턴스를 늘 켜 두면 Fargate보다 비싸요. Fargate는 작업이 도는 시간만 요금을 내고 EventBridge 예약 작업을 지원해서 C로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/scheduled_tasks.html", "https://aws.amazon.com/fargate/pricing/"],
-    "services": ["Amazon ECS", "AWS Fargate", "Amazon EventBridge"],
-    "sections": [18],
-    "notes": ["Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."],
-    "key": "하루 한 번 '최대 2시간' 작업 + 중단되면 처음부터 + 가장 비용 효율적 → EventBridge 예약 → ECS Fargate 작업",
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/scheduled_tasks.html",
+      "https://aws.amazon.com/fargate/pricing/"
+    ],
+    "services": [
+      "Amazon ECS",
+      "AWS Fargate",
+      "Amazon EventBridge"
+    ],
+    "sections": [
+      18
+    ],
+    "notes": [
+      "Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."
+    ],
+    "key": "Lambda 시간 한도(30분, 예전 15분) 넘는 작업 + 서버 없이 나오면 → ECS Fargate (+ EventBridge 일정)",
     "marks": {
-      "stem": ["최대 2시간", "가장 비용 효율적"],
-      "A": ["Amazon EC2 예약 인스턴스"],
-      "B": ["AWS Lambda 함수"],
-      "C": ["Fargate 작업"],
-      "D": ["Amazon EC2에서 실행되는 Amazon ECS"]
+      "stem": [
+        "최대 2시간",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "Amazon EC2 예약 인스턴스"
+      ],
+      "B": [
+        "AWS Lambda 함수"
+      ],
+      "C": [
+        "Fargate 작업"
+      ],
+      "D": [
+        "Amazon EC2에서 실행되는 Amazon ECS"
+      ]
     }
   },
   "631": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "Amazon Neptune은 데이터 사이의 관계를 저장하고 분석하는 그래프 DB예요.",
-      "Neptune Streams가 그래프 변경을 기록해 따로 스트림을 안 돌리고 데이터베이스의 변경 사항을 모니터링해 '최소한의 운영 오버헤드'예요."
+      "**Amazon Neptune**(데이터 사이 관계를 저장·분석하는 그래프 DB): 데이터 엔터티 간의 관계를 분석해서 추천해요.",
+      "**Neptune Streams**(그래프 변경 기록): 스트림을 따로 안 돌리고 변경을 감시해서 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "Kinesis Data Streams는 따로 운영하는 스트리밍 서비스예요. Neptune 변경을 넣는 연결을 직접 만들어야 해서 운영 부담이 커요.",
-      "C": "QLDB는 변경 이력을 남기는 원장 DB라 관계 분석과 추천에 맞지 않아요.",
-      "D": "QLDB는 변경 이력을 남기는 원장 DB라 Neptune Streams를 쓸 수 없고, 관계 분석에도 맞지 않아요."
+      "A": "**Neptune + Kinesis Data Streams**: 따로 운영하는 스트림이라 연결을 직접 만들어야 해요.",
+      "C": "**QLDB + Kinesis**: QLDB는 변경 이력을 남기는 원장 DB라 관계 분석·추천에 안 맞아요.",
+      "D": "**QLDB + Neptune Streams**: QLDB엔 Neptune Streams를 못 쓰고 관계 분석에도 안 맞아요."
     },
     "mismatch": "PDF 정답(C, QLDB)은 원장 데이터베이스라 데이터 사이 관계를 분석해 추천하는 용도와 맞지 않아요. 관계 분석은 그래프 DB인 Neptune이 맞고, 변경 감지는 Neptune Streams가 기본 기능으로 제공해서 B로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/neptune/latest/userguide/streams.html"],
-    "notes": ["Amazon QLDB는 2025년 7월에 지원이 끝났어요. 대신 Aurora PostgreSQL 등을 써요. 시험에는 여전히 나올 수 있어요."],
-    "services": ["Amazon Neptune", "Neptune Streams"],
-    "sections": [21],
-    "key": "사용자·관계·상호 작용 + '데이터베이스의 변경 사항을 모니터링' + 관계를 분석하고 추천 + 최소 운영 → Neptune + Neptune Streams",
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/neptune/latest/userguide/streams.html"
+    ],
+    "notes": [
+      "Amazon QLDB는 2025년 7월에 지원이 끝났어요. 대신 Aurora PostgreSQL 등을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "services": [
+      "Amazon Neptune",
+      "Neptune Streams"
+    ],
+    "sections": [
+      21
+    ],
+    "key": "관계·친구 추천·소셜 그래프 나오면 → Neptune / '변경 불가 원장' 나오면 → QLDB(2025-07 지원 종료)",
     "marks": {
-      "stem": ["데이터 엔터티 간의 관계를 분석", "데이터베이스의 변경 사항을 모니터링", "최소한의 운영 오버헤드"],
-      "A": ["Kinesis Data Streams"],
-      "B": ["Amazon Neptune", "Neptune Streams"],
-      "C": ["Quantum Ledger Database"],
-      "D": ["Quantum Ledger Database"]
+      "stem": [
+        "데이터 엔터티 간의 관계를 분석",
+        "데이터베이스의 변경 사항을 모니터링",
+        "최소한의 운영 오버헤드"
+      ],
+      "A": [
+        "Kinesis Data Streams"
+      ],
+      "B": [
+        "Amazon Neptune",
+        "Neptune Streams"
+      ],
+      "C": [
+        "Quantum Ledger Database"
+      ],
+      "D": [
+        "Quantum Ledger Database"
+      ]
     }
   },
   "632": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "Amazon EFS는 여러 AZ의 Linux EC2가 함께 마운트하는 공유 파일 시스템이에요.",
-      "용량이 자동으로 늘어 '계속 증가'하는 데이터도 미리 준비할 필요가 없어요."
+      "**Amazon EFS**(여러 AZ의 Linux EC2가 함께 쓰는 공유 파일 시스템): '여러 가용 영역' 인스턴스가 같이 읽고 고쳐요.",
+      "용량이 자동으로 늘어서 '계속 증가'하는 데이터도 미리 준비할 필요가 없어요."
     ],
     "wrong": {
-      "A": "S3 Glacier는 보관용이라 매시간 분석하고 고치는 데이터에 맞지 않아요.",
-      "B": "EBS 볼륨은 한 AZ에 묶여 여러 AZ의 인스턴스가 함께 쓰지 못해요.",
-      "D": "EBS 다중 연결도 같은 AZ에서만 되고, 크기를 직접 늘려야 해요."
+      "A": "**S3 Glacier**(보관용): 매시간 분석하고 고치는 데이터에 안 맞아요.",
+      "B": "**EBS 볼륨**: 한 AZ에 묶여 여러 AZ 인스턴스가 함께 못 써요.",
+      "D": "**io EBS 공유**: 다중 연결도 같은 AZ에서만 되고 크기를 직접 늘려야 해요."
     },
-    "services": ["Amazon EFS"],
-    "sections": [7],
-    "notes": ["단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 12월 15일부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."],
-    "key": "'여러 가용 영역'의 여러 Linux EC2가 매시간 분석·수정 + 저장 공간 '계속 증가' → EFS",
+    "services": [
+      "Amazon EFS"
+    ],
+    "sections": [
+      7
+    ],
+    "notes": [
+      "단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 12월 15일부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."
+    ],
+    "key": "여러 AZ Linux 공유 + 용량 자동 증가 나오면 → EFS",
     "marks": {
-      "stem": ["여러 가용 영역", "계속 증가"],
-      "A": ["Amazon S3 Glacier에 데이터를 저장"],
-      "B": ["Amazon EBS", "볼륨에 데이터를 저장"],
-      "C": ["Amazon EFS", "파일 시스템에 데이터를 저장"],
-      "D": ["프로비저닝된 IOPS 볼륨"]
+      "stem": [
+        "여러 가용 영역",
+        "계속 증가"
+      ],
+      "A": [
+        "Amazon S3 Glacier에 데이터를 저장"
+      ],
+      "B": [
+        "Amazon EBS",
+        "볼륨에 데이터를 저장"
+      ],
+      "C": [
+        "Amazon EFS",
+        "파일 시스템에 데이터를 저장"
+      ],
+      "D": [
+        "프로비저닝된 IOPS 볼륨"
+      ]
     }
   },
   "633": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "원본에서 읽기 전용 복제본을 생성하고 읽기 쿼리를 그쪽으로 보내면 기본 DB 부담이 줄어요.",
-      "성능 저하의 원인이 DB 쿼리라서 읽기를 나누는 게 맞아요."
+      "**읽기 전용 복제본**(주 DB를 따라 복사하는 읽기용 DB): 읽기 쿼리를 그쪽으로 보내면 주 DB 부담이 줄어요.",
+      "데이터베이스 쿼리가 성능 저하의 주요 원인이라서 읽기를 나누는 게 맞아요."
     ],
     "wrong": {
-      "A": "다중 AZ 인스턴스 배포의 대기 복제본은 장애 조치용이라 읽기를 받지 않아요.",
-      "B": "Transfer Acceleration은 S3 업로드를 빠르게 하는 기능이에요. RDS에는 없는 설정이에요.",
-      "D": "Kinesis Data Firehose는 데이터를 저장소로 흘려보내는 서비스예요. DB 쿼리 부하를 줄이지 못해요."
+      "A": "**다중 AZ 예비에서 읽기**: 다중 AZ 인스턴스의 예비는 장애 조치용이라 읽기를 안 받아요.",
+      "B": "**Transfer Acceleration**(S3 업로드 가속): RDS엔 없는 설정이에요.",
+      "D": "**Kinesis Data Firehose**(데이터 배달): DB 쿼리 부하를 못 줄여요."
     },
-    "services": ["Amazon RDS", "읽기 전용 복제본"],
-    "sections": [9],
-    "notes": ["Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."],
-    "key": "RDS PostgreSQL 다중 AZ + '데이터베이스 쿼리가 성능 저하의 주요 원인' → 읽기 전용 복제본으로 읽기 분산",
+    "services": [
+      "Amazon RDS",
+      "읽기 전용 복제본"
+    ],
+    "sections": [
+      9
+    ],
+    "notes": [
+      "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
+    ],
+    "key": "'DB 읽기 부하' 나오면 → 읽기 전용 복제본 (다중 AZ 예비는 읽기 불가)",
     "marks": {
-      "stem": ["데이터베이스 쿼리가 성능 저하의 주요 원인"],
-      "A": ["다중 AZ 대기 복제본에서 읽기 트래픽"],
-      "B": ["Transfer Acceleration"],
-      "C": ["읽기 전용 복제본"],
-      "D": ["Amazon Kinesis Data Firehose"]
+      "stem": [
+        "데이터베이스 쿼리가 성능 저하의 주요 원인"
+      ],
+      "A": [
+        "다중 AZ 대기 복제본에서 읽기 트래픽"
+      ],
+      "B": [
+        "Transfer Acceleration"
+      ],
+      "C": [
+        "읽기 전용 복제본"
+      ],
+      "D": [
+        "Amazon Kinesis Data Firehose"
+      ]
     }
   },
   "634": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "S3 버킷 정책으로 다른 계정에 접근을 허용하면, 각 대행사는 자기 IAM으로 분석가를 관리해요.",
-      "복사도 외부 사용자 생성도 없어 보안과 운영 효율성을 극대화해요."
+      "**S3 교차 계정 액세스**(버킷 정책으로 다른 계정에 접근 허락): 각 대행사는 자기 IAM으로 분석가를 관리해요.",
+      "복사도 외부 사용자 생성도 없어서 보안과 운영 효율성을 극대화해요."
     ],
     "wrong": {
-      "A": "S3에는 글로벌 테이블 기능이 없어요(DynamoDB 기능이에요).",
-      "B": "버킷을 공개하면 누구나 데이터를 읽을 수 있어요.",
-      "D": "외부 분석가마다 IAM 사용자를 만들면 관리 부담과 위험이 커요."
+      "A": "**S3 글로벌 테이블**: S3엔 그런 기능이 없어요(DynamoDB 기능이에요).",
+      "B": "**버킷 잠시 공개**: 누구나 데이터를 읽을 수 있어요.",
+      "D": "**분석가마다 IAM 사용자**: 관리 부담과 위험이 커요."
     },
-    "services": ["S3 버킷 정책", "교차 계정 액세스"],
-    "sections": [14, 25],
-    "key": "S3 데이터를 외부 대행사 계정에 읽기 액세스 + '보안과 운영 효율성을 극대화' → 대행사 계정에 S3 교차 계정 액세스",
+    "services": [
+      "S3 버킷 정책",
+      "교차 계정 액세스"
+    ],
+    "sections": [
+      14,
+      25
+    ],
+    "key": "다른 회사(계정)와 S3 공유 나오면 → 버킷 정책 교차 계정 액세스",
     "marks": {
-      "stem": ["읽기 액세스 권한", "보안과 운영 효율성을 극대화"],
-      "A": ["S3 글로벌 테이블"],
-      "B": ["S3 버킷을 제한된 시간 동안 공개"],
-      "C": ["교차 계정 액세스"],
-      "D": ["각 분석가에 대해 IAM 사용자를 설정"]
+      "stem": [
+        "읽기 액세스 권한",
+        "보안과 운영 효율성을 극대화"
+      ],
+      "A": [
+        "S3 글로벌 테이블"
+      ],
+      "B": [
+        "S3 버킷을 제한된 시간 동안 공개"
+      ],
+      "C": [
+        "교차 계정 액세스"
+      ],
+      "D": [
+        "각 분석가에 대해 IAM 사용자를 설정"
+      ]
     }
   },
   "635": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "NetApp SnapMirror는 FSx for ONTAP 볼륨을 다른 리전으로 복제하는 ONTAP 기능이에요. 보조 리전도 FSx for ONTAP이라 '동일한 프로토콜'인 CIFS·NFS로 접근해요.",
-      "ONTAP 기본 기능이라 코드가 없어 '최소한의 운영 오버헤드'예요."
+      "**NetApp SnapMirror**(FSx for ONTAP 볼륨을 다른 리전으로 복제하는 ONTAP 기능): 보조 리전도 FSx for ONTAP이라 '동일한 프로토콜'인 CIFS·NFS로 접근해요.",
+      "ONTAP 기본 기능이라 코드가 없어서 '최소한의 운영 오버헤드'예요."
     ],
     "wrong": {
-      "A": "S3는 CIFS·NFS로 접근할 수 없고, Lambda도 관리해야 해요.",
-      "B": "백업에서 새 파일 시스템을 만들면 복구가 느리고 단계가 많아요.",
-      "D": "EFS는 NFS만 지원해서 CIFS(SMB)를 쓸 수 없어요."
+      "A": "**Lambda → S3 복제**: S3는 CIFS·NFS로 접근할 수 없고 Lambda도 관리해야 해요.",
+      "B": "**Backup으로 복사 후 복원**: 복구가 느리고 단계가 많아요.",
+      "D": "**EFS로 이전**: EFS는 NFS만 지원해서 CIFS(SMB)를 못 써요."
     },
-    "services": ["Amazon FSx for NetApp ONTAP"],
-    "sections": [16, 28],
-    "key": "FSx for ONTAP 'CIFS 및 NFS' DR + 보조 리전도 '동일한 프로토콜' + 최소 운영 → 보조 리전 FSx for ONTAP + NetApp SnapMirror",
+    "services": [
+      "Amazon FSx for NetApp ONTAP"
+    ],
+    "sections": [
+      16,
+      28
+    ],
+    "key": "FSx for ONTAP 리전 간 복제 나오면 → SnapMirror",
     "marks": {
-      "stem": ["CIFS 및 NFS", "동일한 프로토콜", "최소한의 운영 오버헤드"],
-      "A": ["Amazon S3 버킷에 복사하는 AWS 람다 함수"],
-      "B": ["백업에서 새 FSx for ONTAP 인스턴스를 생성"],
-      "C": ["NetApp SnapMirror"],
-      "D": ["Amazon EFS"]
+      "stem": [
+        "CIFS 및 NFS",
+        "동일한 프로토콜",
+        "최소한의 운영 오버헤드"
+      ],
+      "A": [
+        "Amazon S3 버킷에 복사하는 AWS 람다 함수"
+      ],
+      "B": [
+        "백업에서 새 FSx for ONTAP 인스턴스를 생성"
+      ],
+      "C": [
+        "NetApp SnapMirror"
+      ],
+      "D": [
+        "Amazon EFS"
+      ]
     }
   },
   "636": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "SNS 구독으로 S3 이벤트를 SQS 대기열에 보내면, 대기열이 Lambda를 트리거해요.",
-      "몰려도 대기열에 쌓였다가 처리돼 '확장 가능한 방식으로' 동작하고 실패한 이벤트도 다시 처리돼요."
+      "**SNS → SQS → Lambda**(알림을 대기열에 쌓고 대기열이 함수 실행): S3 이벤트가 몰려도 대기열에 쌓였다가 처리돼요.",
+      "'확장 가능한 방식으로' 동작하고 실패한 이벤트도 다시 처리돼요."
     ],
     "wrong": {
-      "A": "Lambda 전에 ECS를 거치면 필요 없는 단계와 서버 관리가 늘어요.",
-      "B": "EKS는 Kubernetes 클러스터를 운영하는 서비스예요. Lambda 앞에 끼우면 클러스터 관리만 늘고 확장에도 도움이 안 돼요.",
-      "D": "AWS SMS는 서버 이전 서비스라 이벤트를 처리하지 않고, 2022년 3월 31일에 종료됐어요."
+      "A": "**ECS 거쳐 Lambda**: 필요 없는 단계와 서버 관리가 늘어요.",
+      "B": "**EKS 거쳐 Lambda**: 클러스터 관리만 늘고 확장에 도움이 안 돼요.",
+      "D": "**AWS SMS로 전송**: 서버 이전 서비스라 이벤트를 처리하지 않고 2022년 3월 31일에 종료됐어요."
     },
     "fixes": [
-      ["SOS 대기열을", "SQS 대기열을"]
+      [
+        "SOS 대기열을",
+        "SQS 대기열을"
+      ]
     ],
-    "services": ["Amazon SNS", "Amazon SQS", "AWS Lambda"],
-    "sections": [17, 20],
+    "services": [
+      "Amazon SNS",
+      "Amazon SQS",
+      "AWS Lambda"
+    ],
+    "sections": [
+      17,
+      20
+    ],
     "notes": [
       "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요(2022년 1월 1일부터 새 이전 작업은 시작할 수 없었어요). 대신 AWS Transform MGN(2026년 6월 이름 변경, 예전 AWS Application Migration Service)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
     ],
-    "key": "S3 이벤트 → SNS + '확장 가능한 방식으로' 처리 → SNS 구독 SQS 대기열 → Lambda 트리거",
+    "key": "'이벤트 몰림 대비·확장' 나오면 → SQS 대기열을 사이에 두기",
     "marks": {
-      "stem": ["확장 가능한 방식으로"],
-      "A": ["Elastic Container Service"],
-      "B": ["Elastic Kubernetes Service"],
-      "C": ["Amazon Simple Queue Service"],
-      "D": ["AWS 서버 마이그레이션 서비스(AWS SMS)"]
+      "stem": [
+        "확장 가능한 방식으로"
+      ],
+      "A": [
+        "Elastic Container Service"
+      ],
+      "B": [
+        "Elastic Kubernetes Service"
+      ],
+      "C": [
+        "Amazon Simple Queue Service"
+      ],
+      "D": [
+        "AWS 서버 마이그레이션 서비스(AWS SMS)"
+      ]
     }
   },
   "637": {
-    "answer": ["B", "C"],
+    "answer": [
+      "B",
+      "C"
+    ],
     "correct": [
-      "AWS Lambda는 요청이 없으면 비용이 없고, 갑자기 몰리면 동시 실행을 자동으로 늘려요.",
-      "Amazon DynamoDB는 '간단한 키-값 요청'에 맞고 데이터가 늘어도 자동으로 확장돼요."
+      "**AWS Lambda**(요청 올 때만 실행되는 함수): 요청이 없으면 비용이 없고 초당 0건의 요청에서 500건 이상으로 몰려도 바로 늘어요.",
+      "**Amazon DynamoDB**(키-값 NoSQL DB): '간단한 키-값 요청'에 맞고 데이터가 늘어도 자동으로 확장돼요."
     ],
     "wrong": {
-      "A": "Fargate는 작업을 늘리는 데 시간이 걸려 갑작스런 급증에 Lambda보다 느려요.",
-      "D": "EC2 Auto Scaling은 인스턴스를 띄우는 데 몇 분이 걸려 급증을 바로 따라가지 못해요.",
-      "E": "Aurora는 관계형 DB라 단순 키-값 조회엔 과하고, 확장도 DynamoDB만큼 즉각적이지 않아요."
+      "A": "**Fargate**: 작업을 늘리는 데 시간이 걸려 급증에 Lambda보다 느려요.",
+      "D": "**EC2 Auto Scaling**: 인스턴스를 띄우는 데 몇 분이 걸려요.",
+      "E": "**Aurora MySQL**: 관계형이라 단순 키-값 조회엔 과하고 확장도 덜 즉각적이에요."
     },
-    "services": ["AWS Lambda", "Amazon DynamoDB"],
-    "sections": [19],
-    "key": "요청이 '초당 0건의 요청에서 500건 이상'으로 급변 + 데이터 증가 예측 불가 + '간단한 키-값 요청' → Lambda + DynamoDB",
+    "services": [
+      "AWS Lambda",
+      "Amazon DynamoDB"
+    ],
+    "sections": [
+      19
+    ],
+    "key": "'0에서 급증 + 키-값' 나오면 → Lambda + DynamoDB",
     "marks": {
-      "stem": ["초당 0건의 요청에서 500건 이상", "간단한 키-값 요청"],
-      "A": ["AWS Fargate"],
-      "B": ["AWS Lambda"],
-      "C": ["Amazon DynamoDB"],
-      "D": ["Amazon EC2 Auto Scaling"],
-      "E": ["MySQL-compatible Amazon Aurora"]
+      "stem": [
+        "초당 0건의 요청에서 500건 이상",
+        "간단한 키-값 요청"
+      ],
+      "A": [
+        "AWS Fargate"
+      ],
+      "B": [
+        "AWS Lambda"
+      ],
+      "C": [
+        "Amazon DynamoDB"
+      ],
+      "D": [
+        "Amazon EC2 Auto Scaling"
+      ],
+      "E": [
+        "MySQL-compatible Amazon Aurora"
+      ]
     }
   },
   "638": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "S3 미리 서명된 URL은 정해진 시간 동안 특정 객체를 받게 허락하는 URL이에요. 직원에게 AWS 계정이 없어도 돼요.",
-      "서버를 안 돌려 '운영 오버헤드를 최소화'해요."
+      "**S3 미리 서명된 URL**(정해진 시간 동안 특정 파일을 받게 허락하는 주소): 직원에게 AWS 계정이 없어도 '안전한 솔루션'으로 공유해요.",
+      "Lambda로 만들면 서버를 안 돌려서 '운영 오버헤드를 최소화'해요."
     ],
     "wrong": {
-      "B": "전 세계 직원마다 IAM 사용자를 만들면 관리할 계정이 크게 늘어요. 운영 부담이 커요.",
-      "C": "S3 파일 게이트웨이는 게이트웨이를 운영해야 하고 직원 PC마다 마운트해야 해요. 복잡하고 손이 많이 가요.",
-      "D": "SFTP 엔드포인트와 자격 증명을 따로 관리해야 해요."
+      "B": "**직원마다 IAM 사용자**: 관리할 계정이 크게 늘어요.",
+      "C": "**S3 파일 게이트웨이**: 게이트웨이를 운영하고 PC마다 탑재해야 해서 복잡해요.",
+      "D": "**Transfer Family SFTP**: 엔드포인트와 자격 증명을 따로 관리해야 해요."
     },
-    "services": ["S3 미리 서명된 URL", "AWS Lambda"],
-    "sections": [14, 20],
-    "key": "S3 연구 데이터를 전 세계 직원과 안전한 공유 + '운영 오버헤드를 최소화' → Lambda로 S3 미리 서명된 URL",
+    "services": [
+      "S3 미리 서명된 URL",
+      "AWS Lambda"
+    ],
+    "sections": [
+      14,
+      20
+    ],
+    "key": "S3 파일을 임시로 안전하게 공유 나오면 → 미리 서명된 URL",
     "marks": {
-      "stem": ["안전한 솔루션", "운영 오버헤드를 최소화"],
-      "A": ["S3 사전 지정 URL"],
-      "B": ["각 직원에 대해 IAM 사용자를 만듭니다"],
-      "C": ["S3 파일 게이트웨이"],
-      "D": ["AWS Transfer Family SFTP 엔드포인트"]
+      "stem": [
+        "안전한 솔루션",
+        "운영 오버헤드를 최소화"
+      ],
+      "A": [
+        "S3 사전 지정 URL"
+      ],
+      "B": [
+        "각 직원에 대해 IAM 사용자를 만듭니다"
+      ],
+      "C": [
+        "S3 파일 게이트웨이"
+      ],
+      "D": [
+        "AWS Transfer Family SFTP 엔드포인트"
+      ]
     }
   },
   "639": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "ALB 고정 세션(스티키 세션)이 켜져 있으면 같은 사용자의 요청이 같은 인스턴스로만 가요. 그래서 한 대에 몰렸어요.",
-      "ALB에서 세션 선호도(스티키 세션)를 비활성화하면 요청을 고르게 나눠요."
+      "**원인: 고정 세션(스티키 세션)**(같은 사용자를 계속 같은 서버로 보냄): 그래서 하나의 EC2 인스턴스에 편중됐어요.",
+      "ALB에서 고정 세션을 끄면 요청을 고르게 나눠요."
     ],
     "wrong": {
-      "B": "NLB로 바꿔도 몰림의 원인인 고정 세션 문제를 풀지 못해요.",
-      "C": "인스턴스를 늘려도 고정 세션 때문에 여전히 한 대에 몰릴 수 있어요.",
-      "D": "상태 확인 빈도는 비정상 인스턴스를 빼는 속도일 뿐, 몰림과 관계없어요."
+      "B": "**NLB로 교체**: 몰림의 원인인 고정 세션 문제를 못 풀어요.",
+      "C": "**인스턴스 늘리기**: 고정 세션 때문에 여전히 한 대에 몰릴 수 있어요.",
+      "D": "**상태 확인 빈도**: 비정상 서버를 빼는 속도일 뿐 몰림과 관계없어요."
     },
-    "services": ["Application Load Balancer", "고정 세션"],
-    "sections": [8],
-    "key": "ALB 뒤 트래픽이 '하나의 EC2 인스턴스에 편중' → 세션 선호도(스티키 세션) 끄기",
+    "services": [
+      "Application Load Balancer",
+      "고정 세션"
+    ],
+    "sections": [
+      8
+    ],
+    "key": "한 인스턴스에만 트래픽 몰림(ALB) 나오면 → 고정 세션 끄기",
     "marks": {
-      "stem": ["하나의 EC2 인스턴스에 편중"],
-      "A": ["세션 선호도(스티키 세션)를 비활성화"],
-      "B": ["네트워크 로드 밸런서"],
-      "C": ["EC2 인스턴스 수 늘리기"],
-      "D": ["상태 확인 빈도 조정"]
+      "stem": [
+        "하나의 EC2 인스턴스에 편중"
+      ],
+      "A": [
+        "세션 선호도(스티키 세션)를 비활성화"
+      ],
+      "B": [
+        "네트워크 로드 밸런서"
+      ],
+      "C": [
+        "EC2 인스턴스 수 늘리기"
+      ],
+      "D": [
+        "상태 확인 빈도 조정"
+      ]
     }
   },
   "640": {
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "correct": [
-      "Lambda 실행 역할은 함수에 권한을 주는 IAM 역할이에요. kms:Decrypt 권한이 있는 역할을 함수에 연결해요.",
-      "AWS 키 관리 서비스(AWS KMS) 키 정책에서도 Lambda IAM 역할에 대한 암호 해독 권한을 줘야 '필요한 권한'이 갖춰져요."
+      "**KMS 키 정책에서 Lambda IAM 역할 허용**: 열쇠 쪽에서 그 역할에 암호 해독을 허락해요.",
+      "**kms:Decrypt 권한 있는 실행 역할 연결**(실행 역할 = 함수에 권한을 주는 IAM 역할): 이 둘이 있어야 '필요한 권한'이 갖춰져요."
     ],
     "wrong": {
-      "A": "Lambda 리소스 정책은 누가 함수를 호출할지 정해요. KMS 권한과 관계없어요.",
-      "C": "KMS 키 정책의 보안 주체는 Lambda 리소스 정책이 아니라 IAM 역할이어야 해요.",
-      "D": "IAM 정책은 함수가 아니라 실행 역할에 붙여요."
+      "A": "**함수 리소스 정책에 권한**: 리소스 정책은 누가 함수를 부를지 정해서 KMS 권한과 관계없어요.",
+      "C": "**키 정책에서 리소스 정책 허용**: 키 정책의 대상은 IAM 역할이어야 해요.",
+      "D": "**함수에 IAM 정책 첨부**: IAM 정책은 함수가 아니라 실행 역할에 붙여요."
     },
     "mismatch": "PDF 정답(C, E)의 C는 KMS 키 정책에서 'Lambda 리소스 정책'에 권한을 준다고 하는데, 키 정책의 보안 주체는 IAM 역할이에요. AWS 문서에 따르면 키 정책에서 Lambda 실행 역할을 허용하고(B), 실행 역할에 kms:Decrypt를 줘야(E) 해서 B, E로 했어요.",
-    "mismatchLinks": ["https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"],
-    "services": ["AWS Lambda", "AWS KMS"],
-    "sections": [19, 26],
-    "key": "Lambda가 KMS 키로 암호화된 S3 파일 복호화 '필요한 권한' → 키 정책에서 Lambda IAM 역할 허용 + kms:Decrypt 실행 역할",
+    "mismatchLinks": [
+      "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+    ],
+    "services": [
+      "AWS Lambda",
+      "AWS KMS"
+    ],
+    "sections": [
+      19,
+      26
+    ],
+    "key": "Lambda가 KMS 암호 해독 나오면 → 실행 역할 권한 + KMS 키 정책",
     "marks": {
-      "stem": ["AWS 키 관리 서비스(AWS KMS) 키", "필요한 권한"],
-      "A": ["람다 함수의 리소스 정책"],
-      "B": ["Lambda IAM 역할에 대한 암호 해독 권한"],
-      "C": ["Lambda 리소스 정책에 대한 암호 해독 권한"],
-      "D": ["이 정책을 Lambda 함수에 첨부"],
-      "E": ["실행 역할을 Lambda 함수에 연결"]
+      "stem": [
+        "AWS 키 관리 서비스(AWS KMS) 키",
+        "필요한 권한"
+      ],
+      "A": [
+        "람다 함수의 리소스 정책"
+      ],
+      "B": [
+        "Lambda IAM 역할에 대한 암호 해독 권한"
+      ],
+      "C": [
+        "Lambda 리소스 정책에 대한 암호 해독 권한"
+      ],
+      "D": [
+        "이 정책을 Lambda 함수에 첨부"
+      ],
+      "E": [
+        "실행 역할을 Lambda 함수에 연결"
+      ]
     }
   },
   "641": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "관리 계정에서 CUR(비용 및 사용량 보고서)을 켜면 모든 멤버 계정 비용이 S3 한 곳에 모여요.",
-      "Amazon Athena로 '한 달에 한 번' 쿼리한 만큼만 내서 가장 확장 가능하고 비용 효율적이에요."
+      "**관리 계정 비용 및 사용량 보고서(CUR) → S3**: '모든 구성원 계정' 비용이 S3 한 곳에 모여요.",
+      "**Amazon Athena**(S3 파일을 SQL로 조회, 쓴 만큼만): '한 달에 한 번' 쿼리라 가장 확장 가능하고 싸요."
     ],
     "wrong": {
-      "A": "CUR은 Kinesis로 보낼 수 없고, EMR은 한 달에 한 번 분석엔 비싸요.",
-      "C": "멤버 계정마다 켤 필요 없이 관리 계정에서 모으면 되고, Redshift는 한 달에 한 번 쿼리엔 비싸요.",
-      "D": "CUR은 Kinesis로 보낼 수 없고, 멤버 계정마다 설정할 필요도 없어요."
+      "A": "**Kinesis + EMR**: CUR은 Kinesis로 못 보내고 EMR은 한 달 한 번 분석엔 비싸요.",
+      "C": "**멤버 계정마다 + Redshift**: 관리 계정에서 모으면 되고 Redshift는 한 달 한 번 쿼리엔 비싸요.",
+      "D": "**멤버 계정 + Kinesis + QuickSight**: CUR은 Kinesis로 못 보내고 멤버 계정마다 설정할 필요도 없어요."
     },
-    "services": ["비용 및 사용 보고서", "Amazon Athena"],
-    "sections": [30, 22],
-    "key": "관리 계정에서 '모든 구성원 계정'의 CUR을 '한 달에 한 번' 쿼리 + '가장 확장 가능하고 비용 효율적' → 관리 계정 CUR → S3 → Athena",
+    "services": [
+      "비용 및 사용 보고서",
+      "Amazon Athena"
+    ],
+    "sections": [
+      30,
+      22
+    ],
+    "key": "'조직 전체 비용 상세 분석' 나오면 → 관리 계정 CUR → S3 → Athena",
     "marks": {
-      "stem": ["모든 구성원 계정", "한 달에 한 번", "가장 확장 가능하고 비용 효율적"],
-      "A": ["Amazon Kinesis에 보고서를 전달", "Amazon EMR"],
-      "B": ["Amazon S3에 보고서를 전달", "Amazon Athena"],
-      "C": ["회원 계정", "Amazon Redshift"],
-      "D": ["회원 계정에 대한 비용 및 사용량 보고서를 사용하도록", "Amazon Kinesis에 보고서를 전달"]
+      "stem": [
+        "모든 구성원 계정",
+        "한 달에 한 번",
+        "가장 확장 가능하고 비용 효율적"
+      ],
+      "A": [
+        "Amazon Kinesis에 보고서를 전달",
+        "Amazon EMR"
+      ],
+      "B": [
+        "Amazon S3에 보고서를 전달",
+        "Amazon Athena"
+      ],
+      "C": [
+        "회원 계정",
+        "Amazon Redshift"
+      ],
+      "D": [
+        "회원 계정에 대한 비용 및 사용량 보고서를 사용하도록",
+        "Amazon Kinesis에 보고서를 전달"
+      ]
     }
   },
   "642": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "NLB는 UDP를 지원하는 4계층 로드 밸런서예요. Auto Scaling 그룹에 연결하면 인스턴스가 자동으로 등록·해제돼요.",
-      "트래픽이 늘거나 줄면 Auto Scaling이 인스턴스 수를 바꾸고 NLB가 바로 트래픽을 나눠요."
+      "**NLB + Auto Scaling 그룹**(UDP 지원 4계층 로드 밸런서): 게임의 'UDP 패킷'을 받아 나눠요.",
+      "트래픽에 따라 Auto Scaling이 서버 수를 바꾸면 NLB가 자동으로 등록·해제해서 '확장 및 축소'가 돼요."
     ],
     "wrong": {
-      "B": "ALB는 UDP를 지원하지 않아요.",
-      "C": "Route 53 가중치 레코드는 인스턴스가 바뀔 때마다 직접 고쳐야 하고, 실시간 분산이 아니에요.",
-      "D": "NAT 인스턴스는 나가는 트래픽용이라 들어오는 UDP를 나누지 못해요."
+      "B": "**ALB**: UDP를 지원하지 않아요.",
+      "C": "**Route 53 가중치 레코드**: 서버가 바뀔 때마다 직접 고쳐야 하고 실시간 분산이 아니에요.",
+      "D": "**NAT 인스턴스 포트 전달**: 나가는 트래픽용이라 들어오는 UDP를 못 나눠요."
     },
-    "services": ["Network Load Balancer", "EC2 Auto Scaling"],
-    "sections": [8],
-    "key": "ASG EC2 게임이 'UDP 패킷' + 트래픽에 따라 확장·축소 → ASG에 Network Load Balancer 연결",
+    "services": [
+      "Network Load Balancer",
+      "EC2 Auto Scaling"
+    ],
+    "sections": [
+      8
+    ],
+    "key": "'UDP' 나오면 → NLB (ALB는 HTTP·HTTPS만)",
     "marks": {
-      "stem": ["UDP 패킷", "확장 및 축소"],
-      "A": ["Network Load Balancer 연결"],
-      "B": ["Application Load Balancer"],
-      "C": ["가중치 정책이 있는 Amazon Route 53"],
-      "D": ["NAT 인스턴스"]
+      "stem": [
+        "UDP 패킷",
+        "확장 및 축소"
+      ],
+      "A": [
+        "Network Load Balancer 연결"
+      ],
+      "B": [
+        "Application Load Balancer"
+      ],
+      "C": [
+        "가중치 정책이 있는 Amazon Route 53"
+      ],
+      "D": [
+        "NAT 인스턴스"
+      ]
     }
   },
   "643": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "Amazon Athena는 S3에 있는 로그를 표준 SQL로 바로 쿼리하고, 스캔한 만큼만 요금을 내요.",
-      "스캔한 만큼만 내서 '일주일에 한 번씩 온디맨드' 분석에 가장 비용 효율적이에요."
+      "**S3 + Amazon Athena**(로그를 S3에 두고 SQL로 바로 조회): '표준 SQL'로 모든 사이트 로그를 분석해요.",
+      "읽은 만큼만 내서 '일주일에 한 번씩 온디맨드' 분석에 가장 싸요."
     ],
     "wrong": {
-      "B": "RDS는 계속 켜져 있어 비싸고, 매일 쌓이는 대량 로그엔 맞지 않아요.",
-      "C": "OpenSearch 클러스터는 늘 켜져 있어 가끔 하는 분석엔 비싸요.",
-      "D": "EMR 클러스터를 계속 운영해야 해서 비싸요."
+      "B": "**RDS**: 계속 켜져 있어 비싸고 매일 쌓이는 대량 로그엔 안 맞아요.",
+      "C": "**OpenSearch**: 클러스터가 늘 켜져 있어 가끔 하는 분석엔 비싸요.",
+      "D": "**EMR 클러스터**: 계속 운영해야 해서 비싸요."
     },
-    "services": ["Amazon S3", "Amazon Athena"],
-    "sections": [22],
-    "key": "매일 수십 GB 로그 + '일주일에 한 번씩 온디맨드' 분석 + '표준 SQL' + 가장 비용 효율적 → S3 + Athena",
+    "services": [
+      "Amazon S3",
+      "Amazon Athena"
+    ],
+    "sections": [
+      22
+    ],
+    "key": "가끔 SQL 분석 + 로그 + 저렴 나오면 → S3 + Athena",
     "marks": {
-      "stem": ["일주일에 한 번씩 온디맨드", "표준 SQL", "가장 비용 효율적"],
-      "A": ["Amazon S3에 로그를 저장", "Amazon Athena"],
-      "B": ["로그를 Amazon RDS에 저장"],
-      "C": ["Amazon OpenSearch Service"],
-      "D": ["로그를 Amazon EMR 클러스터에 저장"]
+      "stem": [
+        "일주일에 한 번씩 온디맨드",
+        "표준 SQL",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "Amazon S3에 로그를 저장",
+        "Amazon Athena"
+      ],
+      "B": [
+        "로그를 Amazon RDS에 저장"
+      ],
+      "C": [
+        "Amazon OpenSearch Service"
+      ],
+      "D": [
+        "로그를 Amazon EMR 클러스터에 저장"
+      ]
     }
   },
   "644": {
-    "answer": ["A", "E"],
+    "answer": [
+      "A",
+      "E"
+    ],
     "correct": [
-      "ACM에서 example.com 인증서와 *.example.com 와일드카드 인증서를 받으면 최상위와 모든 하위 도메인을 HTTPS로 보호해요.",
-      "DNS 공급업체에 필요한 DNS 레코드를 추가하는 DNS 검증으로 소유권을 확인하면 자동 갱신도 돼요."
+      "**ACM 공인 인증서 example.com + *.example.com**(최상위 + 모든 하위 도메인용): 나라별 '하위 도메인'까지 HTTPS로 전송 중인 웹사이트 데이터를 암호화해요.",
+      "**DNS 검증**(DNS에 레코드를 넣어 소유권 확인): 자동 갱신도 돼요."
     ],
     "wrong": {
-      "B": "비공개(사설) 인증서는 일반 브라우저가 믿지 않아요.",
-      "C": "최상위 도메인 인증서만으로는 하위 도메인을 보호하지 못해요.",
-      "D": "이메일 검증에서 DNS 검증으로 바꾸는 방식은 없어요. 처음부터 DNS 검증을 써요."
+      "B": "**비공개(사설) 인증서**: 일반 브라우저가 믿지 않아요.",
+      "C": "**최상위 도메인 인증서만**: 하위 도메인을 보호하지 못해요.",
+      "D": "**이메일 검증 → DNS 전환**: 그런 방식은 없고 처음부터 DNS 검증을 써요."
     },
-    "services": ["AWS Certificate Manager", "Application Load Balancer"],
-    "sections": [26],
-    "key": "example.com, country1.example.com 같은 하위 도메인들 + ALB '전송 중인 웹사이트 데이터를 암호화' → ACM 공인 example.com + *.example.com 와일드카드 + DNS 검증",
+    "services": [
+      "AWS Certificate Manager",
+      "Application Load Balancer"
+    ],
+    "sections": [
+      26
+    ],
+    "key": "여러 하위 도메인 HTTPS 나오면 → 와일드카드 인증서(*.도메인) + DNS 검증",
     "marks": {
-      "stem": ["하위 도메인", "전송 중인 웹사이트 데이터를 암호화"],
-      "A": ["*.example.com에 대한 와일드카드 인증서"],
-      "B": ["비공개 인증서"],
-      "C": ["공개 및 비공개 인증서"],
-      "D": ["이메일 주소로 도메인 소유권을 유효성 검사"],
-      "E": ["DNS 공급업체에 필요한 DNS 레코드를 추가"]
+      "stem": [
+        "하위 도메인",
+        "전송 중인 웹사이트 데이터를 암호화"
+      ],
+      "A": [
+        "*.example.com에 대한 와일드카드 인증서"
+      ],
+      "B": [
+        "비공개 인증서"
+      ],
+      "C": [
+        "공개 및 비공개 인증서"
+      ],
+      "D": [
+        "이메일 주소로 도메인 소유권을 유효성 검사"
+      ],
+      "E": [
+        "DNS 공급업체에 필요한 DNS 레코드를 추가"
+      ]
     }
   },
   "645": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "KMS 외부 키 저장소(XKS)는 AWS 밖 외부 키 관리자에 있는 키로 암호화·복호화하게 해 줘요.",
-      "XKS 프록시 규격을 지원하는 여러 공급업체의 다양한 외부 키 관리자를 쓰고 KMS 연동 서비스와 그대로 이어져요."
+      "**KMS 외부 키 저장소(XKS)**(AWS 밖 외부 키 관리자에 있는 키로 암호화·복호화): 키를 AWS 클라우드 외부에 보관해요.",
+      "XKS 규격을 지원하는 여러 공급업체의 다양한 외부 키 관리자를 쓰고 KMS 연동 서비스와 그대로 이어져요."
     ],
     "wrong": {
-      "A": "CloudHSM 키 저장소의 키는 AWS 안 CloudHSM에 있어요.",
-      "C": "기본 KMS 관리형 키 저장소의 키는 AWS 안에 있어요.",
-      "D": "CloudHSM 기반 사용자 지정 키 저장소도 키가 AWS 안에 있어요."
+      "A": "**CloudHSM 키 저장소**: 키가 AWS 안 CloudHSM에 있어요.",
+      "C": "**기본 KMS 키 저장소**: 키가 AWS 안에 있어요.",
+      "D": "**CloudHSM 사용자 지정 키 저장소**: 이것도 키가 AWS 안에 있어요."
     },
-    "services": ["AWS KMS", "외부 키 저장소"],
-    "sections": [26],
-    "key": "키를 AWS 클라우드 외부에 보관 + '여러 공급업체의 다양한 외부 키 관리자' + 최소 운영 → KMS 외부 키 저장소(XKS)",
+    "services": [
+      "AWS KMS",
+      "외부 키 저장소"
+    ],
+    "sections": [
+      26
+    ],
+    "key": "'키를 AWS 밖에 보관 나오면 → KMS 외부 키 저장소(XKS) / 전용 HSM' 나오면 → CloudHSM",
     "marks": {
-      "stem": ["AWS 클라우드 외부에 보관", "여러 공급업체의 다양한 외부 키 관리자"],
-      "A": ["AWS CloudHSM 키 저장소"],
-      "B": ["외부 키 저장소"],
-      "C": ["관리형 키 저장소"],
-      "D": ["사용자 지정 키 저장소"]
+      "stem": [
+        "AWS 클라우드 외부에 보관",
+        "여러 공급업체의 다양한 외부 키 관리자"
+      ],
+      "A": [
+        "AWS CloudHSM 키 저장소"
+      ],
+      "B": [
+        "외부 키 저장소"
+      ],
+      "C": [
+        "관리형 키 저장소"
+      ],
+      "D": [
+        "사용자 지정 키 저장소"
+      ]
     }
   },
   "646": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "Amazon FSx for Lustre는 많은 EC2가 함께 병렬로 읽고 쓰는 고성능 파일 시스템이에요. 지연이 밀리초 미만이에요.",
-      "파일 시스템을 Amazon S3 버킷에 연결해 결과를 내보내면 엔지니어가 '수동 후처리'를 할 수 있어요."
+      "**Amazon FSx for Lustre**(수백 대 EC2가 함께 병렬로 읽고 쓰는 고성능 파일 시스템, 지연 1ms 미만): 공유 파일 시스템에 대한 병렬 액세스와 '1ms 이내'를 맞춰요.",
+      "S3 버킷에 연결해 결과를 내보내면 엔지니어가 '수동 후처리'를 해요."
     ],
     "wrong": {
-      "A": "EFS는 여러 서버가 함께 쓰는 범용 파일 시스템이에요. 수백 대가 동시에 읽는 HPC에서 Lustre만큼 지연과 처리량을 내기 어려워요.",
-      "B": "S3는 기본으로 파일 시스템처럼 마운트되지 않고, 1ms 이내 지연도 나오지 않아요.",
-      "D": "AWS RAM은 리소스를 다른 계정과 공유하는 서비스라 공유 파일 시스템을 주지 않아요."
+      "A": "**Amazon EFS**: 범용 공유 파일 시스템이라 수백 대 HPC에서 Lustre만큼 지연·처리량을 못 내요.",
+      "B": "**S3 버킷 탑재**: 기본으로 파일 시스템처럼 탑재되지 않고 1ms 지연도 안 나와요.",
+      "D": "**AWS RAM으로 S3 공유**(계정 간 리소스 공유): 공유 파일 시스템을 주지 않아요."
     },
-    "services": ["Amazon FSx for Lustre", "Amazon S3"],
-    "sections": [16],
-    "key": "HPC 수백 EC2 '공유 파일 시스템에 대한 병렬 액세스' + '1ms 이내' + 처리 후 데이터 접근 → FSx for Lustre + S3 연결",
+    "services": [
+      "Amazon FSx for Lustre",
+      "Amazon S3"
+    ],
+    "sections": [
+      16
+    ],
+    "key": "HPC·병렬 처리 + 밀리초 미만 + S3 연동 나오면 → FSx for Lustre",
     "marks": {
-      "stem": ["공유 파일 시스템에 대한 병렬 액세스", "1ms 이내", "수동 후처리"],
-      "A": ["Amazon Elastic File System"],
-      "B": ["Amazon S3 버킷을 마운트"],
-      "C": ["Lustre용 Amazon FSx", "Amazon S3 버킷"],
-      "D": ["AWS 리소스 액세스 관리자"]
+      "stem": [
+        "공유 파일 시스템에 대한 병렬 액세스",
+        "1ms 이내",
+        "수동 후처리"
+      ],
+      "A": [
+        "Amazon Elastic File System"
+      ],
+      "B": [
+        "Amazon S3 버킷을 마운트"
+      ],
+      "C": [
+        "Lustre용 Amazon FSx",
+        "Amazon S3 버킷"
+      ],
+      "D": [
+        "AWS 리소스 액세스 관리자"
+      ]
     }
   },
   "647": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "AWS Global Accelerator는 고정 애니캐스트 IP로 가까운 엣지에서 받아 전용망으로 보내 '대기 시간을 최소화'하고 UDP(VoIP)도 지원해요.",
-      "상태 확인으로 리전 장애를 감지하면 몇 초 만에 다른 리전으로 넘겨요. 고정 IP라 기기의 DNS 캐시와 상관없이 동작해요."
+      "**AWS Global Accelerator**(고정 IP로 가까운 지점에서 받아 AWS 전용망으로 보냄, UDP 지원): VoIP 사용자의 '대기 시간을 최소화'해요.",
+      "상태 확인으로 리전 장애를 감지하면 몇 초 만에 다른 리전으로 넘겨요. 고정 IP라 IP 주소 캐싱에 의존하지 않고 동작해요."
     ],
     "wrong": {
-      "B": "Route 53은 DNS라 기기가 예전 IP를 캐시하면 장애 조치가 늦어져요. IP 캐싱에 기대지 않는다는 조건을 못 지켜요.",
-      "C": "CloudFront는 UDP를 지원하지 않아 VoIP에 맞지 않고, 리전 간 자동 장애 조치 장치도 아니에요.",
-      "D": "ALB는 한 리전 안에서만 동작해서 리전 간 장애 조치를 못 하고, UDP도 지원하지 않아요."
+      "B": "**Route 53 지리적 위치**: DNS라 기기가 예전 IP를 캐시하면 장애 조치가 늦어져요.",
+      "C": "**CloudFront 여러 원본**: UDP를 지원하지 않고 리전 간 자동 장애 조치 장치도 아니에요.",
+      "D": "**ALB 경로 기반 라우팅**: 한 리전 안에서만 동작하고 UDP도 지원하지 않아요."
     },
     "fixes": [
-      ["VoIP(Voice over IP)를 사용하여 애플리케이션을 구축하고 있습니다. 능력.", "VoIP(Voice over IP) 기능이 있는 애플리케이션을 구축하고 있습니다."]
+      [
+        "VoIP(Voice over IP)를 사용하여 애플리케이션을 구축하고 있습니다. 능력.",
+        "VoIP(Voice over IP) 기능이 있는 애플리케이션을 구축하고 있습니다."
+      ]
     ],
-    "services": ["AWS Global Accelerator"],
-    "sections": [15],
-    "key": "VoIP 전 세계 + 리전 전체에 걸쳐 자동화된 장애 조치 + 'IP 주소 캐싱에 의존하지 않고' 지연 최소 → Global Accelerator + 상태 확인",
+    "services": [
+      "AWS Global Accelerator"
+    ],
+    "sections": [
+      15
+    ],
+    "key": "DNS 캐시 없이 빠른 리전 장애 조치 + 고정 IP 나오면 → Global Accelerator",
     "marks": {
-      "stem": ["AWS 리전 전체에 걸쳐 자동화된 장애 조치", "IP 주소 캐싱에 의존하지 않고", "대기 시간을 최소화"],
-      "A": ["AWS Global Accelerator"],
-      "B": ["지리적 위치 라우팅 정책"],
-      "C": ["Amazon CloudFront 배포"],
-      "D": ["경로 기반 라우팅을 사용하는"]
+      "stem": [
+        "AWS 리전 전체에 걸쳐 자동화된 장애 조치",
+        "IP 주소 캐싱에 의존하지 않고",
+        "대기 시간을 최소화"
+      ],
+      "A": [
+        "AWS Global Accelerator"
+      ],
+      "B": [
+        "지리적 위치 라우팅 정책"
+      ],
+      "C": [
+        "Amazon CloudFront 배포"
+      ],
+      "D": [
+        "경로 기반 라우팅을 사용하는"
+      ]
     }
   },
   "648": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "Amazon FSx for Lustre는 수천 대가 동시에 접근하는 고성능 파일 시스템이에요. 지연이 밀리초 미만이고 처리량이 커요.",
-      "Lustre 퍼시스턴트 파일 시스템은 서버가 실패해도 데이터를 복제·복구해 '고가용성 클라우드 스토리지'로 맞아요."
+      "**FSx for Lustre**(수천 대가 동시에 접근하는 고성능 파일 시스템): '밀리초 미만의 지연 시간'에 처리량도 커요.",
+      "**퍼시스턴트 파일 시스템**(데이터를 복제·복구하는 오래 쓰는 유형): 서버가 실패해도 데이터가 남아 고가용성 저장소로 맞아요."
     ],
     "wrong": {
-      "A": "스크래치 파일 시스템은 임시 처리용이라 서버가 실패할 때 데이터가 복제되지 않아요.",
-      "C": "EFS 버스팅 모드는 높은 처리량을 계속 유지하기 어렵고, 지연도 Lustre보다 길어요.",
-      "D": "EFS 프로비저닝 모드도 수천 대 HPC 병렬 처리에서 Lustre만큼 짧은 지연을 내기 어려워요."
+      "A": "**Lustre 스크래치**(임시 처리용): 서버가 실패하면 데이터가 복제되지 않아요.",
+      "C": "**EFS 버스팅 모드**: 높은 처리량을 계속 유지하기 어렵고 지연도 Lustre보다 길어요.",
+      "D": "**EFS 프로비저닝 모드**: 수천 대 HPC 병렬 처리에서 Lustre만큼 짧은 지연을 못 내요."
     },
-    "services": ["Amazon FSx for Lustre"],
-    "sections": [16],
-    "key": "밀리초 미만 + '대량의 지속적인 처리량' + 고가용성 + 수천 개의 컴퓨팅 인스턴스 동시 접근 → FSx for Lustre 영구(Persistent)",
+    "services": [
+      "Amazon FSx for Lustre"
+    ],
+    "sections": [
+      16
+    ],
+    "key": "Lustre + 오래 보관·고가용성 나오면 → 퍼시스턴트 / '임시·저렴' 나오면 → 스크래치",
     "marks": {
-      "stem": ["밀리초 미만의 지연 시간", "대량의 지속적인 처리량", "고가용성 클라우드 스토리지"],
-      "A": ["Lustre 스크래치 파일 시스템"],
-      "B": ["Lustre 퍼시스턴트 파일 시스템"],
-      "C": ["버스팅 처리량 모드"],
-      "D": ["프로비저닝된 처리량 모드"]
+      "stem": [
+        "밀리초 미만의 지연 시간",
+        "대량의 지속적인 처리량",
+        "고가용성 클라우드 스토리지"
+      ],
+      "A": [
+        "Lustre 스크래치 파일 시스템"
+      ],
+      "B": [
+        "Lustre 퍼시스턴트 파일 시스템"
+      ],
+      "C": [
+        "버스팅 처리량 모드"
+      ],
+      "D": [
+        "프로비저닝된 처리량 모드"
+      ]
     }
   },
   "649": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "gp3는 볼륨 크기와 상관없이 IOPS를 따로 정할 수 있는 범용 SSD예요.",
-      "'15,000 IOPS'를 gp3로 프로비저닝하면 io1보다 훨씬 싸 가장 비용 효율적이에요."
+      "**gp3 범용 SSD**(크기와 상관없이 IOPS를 따로 정함): 디스크 스토리지 용량과 무관하게 IOPS를 정해요.",
+      "'15,000 IOPS'를 gp3로 정하면 io1보다 훨씬 싸요."
     ],
     "wrong": {
-      "A": "gp2는 볼륨 크기에 따라 IOPS가 정해져요. IOPS를 따로 프로비저닝할 수 없어요.",
-      "B": "io1은 IOPS를 따로 정하는 고성능 SSD예요. 15,000 IOPS를 내려면 gp3보다 IOPS 요금이 훨씬 비싸요.",
-      "D": "마그네틱은 예전 HDD 볼륨이라 IOPS가 아주 낮고 따로 프로비저닝할 수도 없어요."
+      "A": "**gp2**: 크기에 따라 IOPS가 정해져서 따로 정할 수 없어요.",
+      "B": "**io1**: IOPS를 따로 정할 순 있지만 같은 IOPS에 gp3보다 훨씬 비싸요.",
+      "D": "**마그네틱**(예전 HDD): IOPS가 아주 낮고 따로 정할 수도 없어요."
     },
-    "services": ["Amazon RDS", "범용 SSD"],
-    "sections": [9, 7],
-    "key": "RDS PostgreSQL 피크 '15,000 IOPS' + '디스크 스토리지 용량과 무관하게' IOPS + 가장 비용 효율적 → gp3에 15,000 IOPS",
+    "services": [
+      "Amazon RDS",
+      "범용 SSD"
+    ],
+    "sections": [
+      9,
+      7
+    ],
+    "key": "IOPS를 크기와 따로 + 저렴 나오면 → gp3 (최대 80,000 IOPS, 2025-09 변경, 예전 16,000)",
     "marks": {
-      "stem": ["15,000 IOPS", "디스크 스토리지 용량과 무관하게", "가장 비용 효율적"],
-      "A": ["범용 SSD(gp2)"],
-      "B": ["프로비저닝된 IOPS SSD(io1)"],
-      "C": ["범용 SSD(gp3)"],
-      "D": ["EBS 마그네틱 볼륨"]
+      "stem": [
+        "15,000 IOPS",
+        "디스크 스토리지 용량과 무관하게",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "범용 SSD(gp2)"
+      ],
+      "B": [
+        "프로비저닝된 IOPS SSD(io1)"
+      ],
+      "C": [
+        "범용 SSD(gp3)"
+      ],
+      "D": [
+        "EBS 마그네틱 볼륨"
+      ]
     }
   },
   "650": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "RDS for SQL Server로 옮기면 백업·패치를 AWS가 맡아 운영 부담이 줄어요.",
-      "RDS for SQL Server Enterprise Edition 읽기 전용 복제본에서 보고서를 돌리면 트랜잭션 처리에 영향을 주지 않아요."
+      "**RDS for SQL Server**(백업·패치를 AWS가 맡는 관리형 DB): 관리형 서비스로 전환하여 운영 오버헤드를 줄이려고 하는 목표에 맞아요.",
+      "**읽기 전용 복제본**: Enterprise Edition 복제본에서 '분석 처리를 위한 보고서'를 돌려 거래 처리에 영향을 안 줘요."
     ],
     "wrong": {
-      "B": "EC2에 SQL Server를 깔면 OS와 DB를 직접 관리해요. 관리형 서비스로 옮기려는 목적과 반대예요.",
-      "C": "DynamoDB로 가면 앱과 모델을 다시 만들어야 하고, 온디맨드 복제본이라는 기능도 없어요.",
-      "D": "Aurora MySQL로 바꾸면 SQL Server 쿼리와 코드를 크게 고쳐야 해요. 마이그레이션 부담이 커요."
+      "B": "**EC2 SQL Server**: OS와 DB를 직접 관리해서 관리형으로 옮기는 목적과 반대예요.",
+      "C": "**DynamoDB**: 앱과 모델을 다시 만들어야 하고 온디맨드 복제본이란 기능도 없어요.",
+      "D": "**Aurora MySQL**: SQL Server 쿼리와 코드를 크게 고쳐야 해요."
     },
-    "services": ["Amazon RDS", "읽기 전용 복제본"],
-    "sections": [9],
-    "key": "SQL Server Enterprise 트랜잭션 + 같은 DB로 '분석 처리를 위한 보고서' + 관리형 서비스·최소 운영 → RDS for SQL Server + 읽기 전용 복제본",
+    "services": [
+      "Amazon RDS",
+      "읽기 전용 복제본"
+    ],
+    "sections": [
+      9
+    ],
+    "key": "SQL Server를 관리형으로 + 보고서 분리 나오면 → RDS for SQL Server + 읽기 전용 복제본",
     "marks": {
-      "stem": ["분석 처리를 위한 보고서", "관리형 서비스로 전환하여 운영 오버헤드를 줄이려고"],
-      "A": ["SQL Server용 Amazon RDS"],
-      "B": ["Amazon EC2의 Microsoft"],
-      "C": ["DynamoDB 온디맨드 복제본"],
-      "D": ["Amazon Aurora MySQL"]
+      "stem": [
+        "분석 처리를 위한 보고서",
+        "관리형 서비스로 전환하여 운영 오버헤드를 줄이려고"
+      ],
+      "A": [
+        "SQL Server용 Amazon RDS"
+      ],
+      "B": [
+        "Amazon EC2의 Microsoft"
+      ],
+      "C": [
+        "DynamoDB 온디맨드 복제본"
+      ],
+      "D": [
+        "Amazon Aurora MySQL"
+      ]
     }
-  }
+  },
+  "_묶음": "10묶음 Q586~Q650"
 }

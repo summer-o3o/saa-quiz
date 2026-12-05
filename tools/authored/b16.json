@@ -1,113 +1,215 @@
 {
-  "_묶음": "16묶음 Q921~Q925 (새 기출: 기출2 비용 관리 문제 3~7)",
   "921": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "운영 환경은 높은 가용성이 필요해서 그대로 두고 AZ마다 NAT 게이트웨이를 유지해요.",
-      "나머지 환경은 잠시 인터넷이 끊겨도 괜찮아서 NAT 게이트웨이를 하나 지우고 두 프라이빗 서브넷이 남은 하나를 같이 써요. NAT 시간당 요금이 줄어요."
+      "**운영 환경은 그대로**: 운영 환경은 높은 가용성이 필요해서 AZ마다 NAT 게이트웨이를 유지해요.",
+      "**나머지 환경은 NAT 하나만**: 잠시 인터넷이 끊겨도 괜찮아서 하나를 지우고 두 프라이빗 서브넷이 남은 NAT를 같이 써요. NAT 시간당 요금이 줄어요."
     ],
     "wrong": {
-      "A": "모든 환경을 AZ 하나로 줄이면 운영 환경까지 가용성이 떨어져요.",
-      "B": "NAT 인스턴스는 패치와 장애 대응을 직접 해야 하는 방식이에요. 운영 환경의 가용성도 떨어뜨려요.",
-      "D": "Transit Gateway는 인터넷 출구가 아니라서 NAT를 대신하지 못하고, 연결 요금만 늘어요."
+      "A": "**모든 환경 AZ 하나로**: 운영 환경까지 가용성이 떨어져요.",
+      "B": "**NAT 인스턴스로 교체**: 패치·장애 대응을 직접 해야 하고 운영 가용성도 떨어져요.",
+      "D": "**환경마다 Transit Gateway**: 인터넷 출구가 아니라 NAT를 대신 못 하고 요금만 늘어요."
     },
-    "services": ["NAT 게이트웨이"],
-    "sections": [27],
-    "key": "운영·스테이징·개발·QA 환경(각 NAT 2개) + 운영 환경은 높은 가용성 + 나머지는 AZ 장애 시 인터넷 끊겨도 됨 + 비용 절감 → 운영은 유지, 나머지는 NAT 하나 지우고 공유",
+    "services": [
+      "NAT 게이트웨이"
+    ],
+    "sections": [
+      27
+    ],
+    "key": "NAT 비용 절감 + 가용성 덜 중요한 환경 나오면 → NAT 게이트웨이 하나로 공유",
     "marks": {
-      "stem": ["운영 환경은 높은 가용성이 필요", "잠시 인터넷 연결이 끊겨도 괜찮습니다", "NAT 게이트웨이 2개"],
-      "A": ["가용 영역 수를 하나로 줄입니다"],
-      "B": ["t4g.large NAT 인스턴스"],
-      "C": ["운영 환경은 그대로 둡니다", "NAT 게이트웨이 하나를 지우고"],
-      "D": ["Transit Gateway를 하나 만들고"]
+      "stem": [
+        "운영 환경은 높은 가용성이 필요",
+        "잠시 인터넷 연결이 끊겨도 괜찮습니다",
+        "NAT 게이트웨이 2개"
+      ],
+      "A": [
+        "가용 영역 수를 하나로 줄입니다"
+      ],
+      "B": [
+        "t4g.large NAT 인스턴스"
+      ],
+      "C": [
+        "운영 환경은 그대로 둡니다",
+        "NAT 게이트웨이 하나를 지우고"
+      ],
+      "D": [
+        "Transit Gateway를 하나 만들고"
+      ]
     }
   },
   "922": {
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "correct": [
-      "AWS Compute Optimizer는 실제 사용량을 분석해 EBS 볼륨 유형·크기·IOPS·처리량을 추천하고, 예상 월별 절감액도 보여 줘요.",
-      "Compute Optimizer가 분석과 계산을 모두 해 줘서 사람이 볼륨을 하나씩 볼 필요가 없어요."
+      "**AWS Compute Optimizer**(실제 사용량을 분석해 리소스 유형·크기를 추천): EBS 볼륨 유형·크기 변경안과 함께 예상 월별 절감액을 보여 줘요.",
+      "분석과 계산을 모두 해 줘서 볼륨을 하나씩 볼 필요가 없어요."
     ],
     "wrong": {
-      "A": "지표를 볼륨마다 내려받아 분석하면 수백 개를 사람이 해야 해요.",
-      "C": "Inspector는 취약점 검사 도구라 볼륨 비용 권장 사항을 주지 않아요.",
-      "D": "Systems Manager 인벤토리는 소프트웨어·구성 정보를 모을 뿐, 비용 권장 사항을 주지 않아요."
+      "A": "**CloudWatch 지표 직접 분석**: 수백 개를 사람이 해야 해요.",
+      "C": "**Inspector 보고서**: 취약점 검사라 비용 권장 사항을 안 줘요.",
+      "D": "**Systems Manager 인벤토리**: 소프트웨어·구성 정보만 모아요."
     },
-    "services": ["Amazon EBS", "AWS Compute Optimizer"],
-    "sections": [7, 19],
-    "key": "EBS 수백 개 비용 과다 + 볼륨별 유형·크기 변경안과 함께 예상 월별 절감액 + 최소 운영 → AWS Compute Optimizer EBS 권장 사항",
+    "services": [
+      "Amazon EBS",
+      "AWS Compute Optimizer"
+    ],
+    "sections": [
+      7,
+      19
+    ],
+    "key": "EC2·EBS·Lambda 크기 적정화 추천 + 절감액 나오면 → Compute Optimizer",
     "marks": {
-      "stem": ["볼륨 유형·크기 변경안과 함께 예상 월별 절감액", "운영 부담을 최소화"],
-      "A": ["CloudWatch 지표를 볼륨마다 내려받아"],
-      "B": ["AWS Compute Optimizer"],
-      "C": ["Amazon Inspector 보고서"],
-      "D": ["Systems Manager 인벤토리 보고서"]
+      "stem": [
+        "볼륨 유형·크기 변경안과 함께 예상 월별 절감액",
+        "운영 부담을 최소화"
+      ],
+      "A": [
+        "CloudWatch 지표를 볼륨마다 내려받아"
+      ],
+      "B": [
+        "AWS Compute Optimizer"
+      ],
+      "C": [
+        "Amazon Inspector 보고서"
+      ],
+      "D": [
+        "Systems Manager 인벤토리 보고서"
+      ]
     }
   },
   "923": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "Compute Savings Plans는 시간당 사용 금액을 약정해 EC2·Fargate·Lambda를 할인받는 방식이에요. 24시간 도는 운영 환경에 맞아요.",
-      "'평일 업무 시간에만' 쓰는 개발 환경은 온디맨드로 쓰다 쓰지 않는 시간에는 인스턴스를 중지해 가장 비용 효율적이에요."
+      "**운영 환경 Compute Savings Plans**(시간당 금액 약정으로 EC2·Fargate·Lambda 할인): '24시간 쉬지 않고' 도는 운영 환경에 맞아요.",
+      "**개발 환경은 온디맨드 + 안 쓸 때 중지**: '평일 업무 시간에만' 쓰니 약정 없이 쓴 만큼만 내요."
     ],
     "wrong": {
-      "B": "예약 인스턴스는 꺼 둬도 약정 요금이 나가서 업무 시간에만 쓰는 개발 환경엔 낭비예요.",
-      "C": "전용 호스트는 비싸고, 개발 환경에 약정을 걸면 쓰지 않는 시간에도 요금이 나가요.",
-      "D": "24시간 도는 운영 환경을 할인 없이 온디맨드로 쓰면 비용이 줄지 않아요."
+      "B": "**둘 다 예약 인스턴스**: 꺼 둬도 약정 요금이 나가서 개발 환경엔 낭비예요.",
+      "C": "**운영 전용 호스트 + 개발 Savings Plans**: 전용 호스트는 비싸고 개발에 약정을 걸면 안 쓸 때도 요금이 나가요.",
+      "D": "**운영 온디맨드**: 24시간 도는 걸 할인 없이 쓰면 비용이 안 줄어요."
     },
-    "services": ["Savings Plans"],
-    "sections": [5],
-    "key": "운영 EC2는 '24시간 쉬지 않고' + Lambda 사용 / 개발은 '평일 업무 시간에만' + 가장 비용 효율적 → 운영 Compute Savings Plans + 개발 온디맨드 + 안 쓸 때 중지",
+    "services": [
+      "Savings Plans"
+    ],
+    "sections": [
+      5
+    ],
+    "key": "'24시간 상시' 나오면 → Savings Plans·RI / '일부 시간만' 나오면 → 온디맨드 + 중지",
     "marks": {
-      "stem": ["24시간 쉬지 않고", "평일 업무 시간에만", "가장 비용 효율적"],
-      "A": ["운영 환경에는 Compute Savings Plans", "쓰지 않는 시간에는 인스턴스를 중지"],
-      "B": ["운영 환경과 개발 환경 모두 예약 인스턴스"],
-      "C": ["운영 환경에는 전용 호스트"],
-      "D": ["운영 환경은 온디맨드 인스턴스로"]
+      "stem": [
+        "24시간 쉬지 않고",
+        "평일 업무 시간에만",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "운영 환경에는 Compute Savings Plans",
+        "쓰지 않는 시간에는 인스턴스를 중지"
+      ],
+      "B": [
+        "운영 환경과 개발 환경 모두 예약 인스턴스"
+      ],
+      "C": [
+        "운영 환경에는 전용 호스트"
+      ],
+      "D": [
+        "운영 환경은 온디맨드 인스턴스로"
+      ]
     }
   },
   "924": {
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "correct": [
-      "Amazon Athena는 S3에 있는 CUR 파일을 서버 없이 SQL로 조회해요. 날마다 데이터 전송 비용을 뽑아요.",
-      "그 결과로 Amazon QuickSight 대시보드를 만들어 공유해 경영진용 '맞춤형 대시보드'를 줘요."
+      "**Amazon Athena로 CUR 조회**: S3의 비용 보고서를 서버 없이 SQL로 읽어 '날마다 데이터 전송 비용'을 뽑아요.",
+      "**Amazon QuickSight 대시보드**: 그 결과로 경영진용 '맞춤형 대시보드'를 만들어 공유해요."
     ],
     "wrong": {
-      "A": "CloudWatch 대시보드는 지표 화면이고, DataSync는 데이터 이동 도구라 CUR을 조회하지 못해요.",
-      "B": "DataSync는 데이터를 옮기는 도구라 쿼리를 하지 못해요.",
-      "D": "CloudWatch 대시보드는 모니터링 화면이라 비용 보고서 대시보드에 맞지 않아요."
+      "A": "**CloudWatch + DataSync**: CloudWatch는 지표 화면이고 DataSync는 이동 도구라 CUR을 조회 못 해요.",
+      "B": "**QuickSight + DataSync**: DataSync는 데이터를 옮길 뿐 쿼리를 못 해요.",
+      "D": "**CloudWatch + Athena**: CloudWatch 대시보드는 모니터링 화면이라 비용 보고서용이 아니에요."
     },
-    "services": ["Amazon S3", "Amazon Athena", "Amazon QuickSight", "비용 및 사용 보고서"],
-    "sections": [12, 22, 30],
-    "key": "40개 계정 CUR을 S3로 → 분석 계정 복제 + 경영진용 '날마다 데이터 전송 비용' '맞춤형 대시보드' → Athena로 CUR 조회 + QuickSight 대시보드",
+    "services": [
+      "Amazon S3",
+      "Amazon Athena",
+      "Amazon QuickSight",
+      "비용 및 사용 보고서"
+    ],
+    "sections": [
+      12,
+      22,
+      30
+    ],
+    "key": "비용 보고서(CUR) 맞춤 대시보드 나오면 → Athena + QuickSight",
     "marks": {
-      "stem": ["날마다 데이터 전송 비용", "맞춤형 대시보드"],
-      "A": ["Amazon CloudWatch 대시보드", "AWS DataSync"],
-      "B": ["AWS DataSync로 보고서를 조회"],
-      "C": ["Amazon QuickSight 대시보드", "Amazon Athena로 보고서를 조회"],
-      "D": ["Amazon CloudWatch 대시보드", "Amazon Athena로 보고서를 조회"]
+      "stem": [
+        "날마다 데이터 전송 비용",
+        "맞춤형 대시보드"
+      ],
+      "A": [
+        "Amazon CloudWatch 대시보드",
+        "AWS DataSync"
+      ],
+      "B": [
+        "AWS DataSync로 보고서를 조회"
+      ],
+      "C": [
+        "Amazon QuickSight 대시보드",
+        "Amazon Athena로 보고서를 조회"
+      ],
+      "D": [
+        "Amazon CloudWatch 대시보드",
+        "Amazon Athena로 보고서를 조회"
+      ]
     }
   },
   "925": {
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "correct": [
-      "AWS Budgets는 비용이 정한 예산을 넘으면 알림을 보내 주는 서비스예요. 계정마다 월별·EC2 범위 예산을 만들면 SNS로 알려요.",
-      "설정만으로 돼서 알림 기능을 직접 만들 필요가 없고 '가장 비용 효율적'이에요."
+      "**AWS Budgets**(비용이 예산을 넘으면 알림): 계정마다 월별·EC2 범위 예산을 만들어 계정별로 정한 금액을 넘으면 SNS로 알려요.",
+      "설정만으로 돼서 알림 기능을 직접 안 만들고 '가장 비용 효율적'이에요."
     ],
     "wrong": {
-      "B": "Cost Explorer는 비용을 조회·분석하는 도구라 임계값을 넘을 때 알림을 보내는 기능이 없어요.",
-      "C": "기간을 월별로 바꿔도 Cost Explorer에는 알림 기능이 없어요.",
-      "D": "CUR·Athena·EventBridge로 알림을 직접 만들면 개발이 필요하고 비용도 더 들어요."
+      "B": "**Cost Explorer 일별 보고서 + SES**: Cost Explorer는 조회·분석 도구라 알림 기능이 없어요.",
+      "C": "**Cost Explorer 월별 보고서 + SES**: 기간을 바꿔도 알림 기능이 없어요.",
+      "D": "**CUR + Athena + EventBridge**: 알림을 직접 만들어야 하고 비용도 더 들어요."
     },
-    "services": ["Amazon SNS", "AWS Budgets"],
-    "sections": [17, 30],
-    "key": "스튜디오별 계정 + 월 EC2 비용이 '계정별로 정한 금액을 넘으면' 알림 + '알림 기능을 직접 개발하지 않으려고' + 가장 비용 효율적 → AWS Budgets(월별·EC2 범위) + SNS",
+    "services": [
+      "Amazon SNS",
+      "AWS Budgets"
+    ],
+    "sections": [
+      17,
+      30
+    ],
+    "key": "'예산 초과 알림' 나오면 → AWS Budgets / '비용 분석·예측' 나오면 → Cost Explorer",
     "marks": {
-      "stem": ["계정별로 정한 금액을 넘으면", "알림 기능을 직접 개발하지 않으려고", "가장 비용 효율적"],
-      "A": ["AWS Budgets로 계정마다 비용 예산"],
-      "B": ["서비스별 일별 비용 보고서"],
-      "C": ["서비스별 월별 비용 보고서"],
-      "D": ["Athena 쿼리를 예약 실행"]
+      "stem": [
+        "계정별로 정한 금액을 넘으면",
+        "알림 기능을 직접 개발하지 않으려고",
+        "가장 비용 효율적"
+      ],
+      "A": [
+        "AWS Budgets로 계정마다 비용 예산"
+      ],
+      "B": [
+        "서비스별 일별 비용 보고서"
+      ],
+      "C": [
+        "서비스별 월별 비용 보고서"
+      ],
+      "D": [
+        "Athena 쿼리를 예약 실행"
+      ]
     }
-  }
+  },
+  "_묶음": "16묶음 Q921~Q925 (새 기출: 기출2 비용 관리 문제 3~7)"
 }
