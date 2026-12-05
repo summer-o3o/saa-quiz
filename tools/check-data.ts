@@ -21,6 +21,7 @@ const warns: string[] = []
 import { choiceProblems } from './choice-check.ts'
 import { missingRetiredNotes, type RetiredService } from './retired-check.ts'
 import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-check.ts'
+import { loadGlossary, processGlosses } from './gloss.ts'
 const err = (m: string) => errors.push(m)
 /** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
 const noKeyList: string[] = []
@@ -28,6 +29,8 @@ const noKeyList: string[] = []
 const keysMissing: string[] = []
 const linkWarns: string[] = []
 const fragWarns: string[] = []
+/** 한 문제 안에서 용어집 용어가 처음 나오는데 (쉬운 뜻)이 없는 곳 */
+const glossWarns: string[] = []
 /** 해설에서 따옴표로 인용할 수 있는 문제 키워드 최대 길이 (긴 조각은 풀어 쓴다) */
 const QUOTE_MAX = 14
 const parenBalanced = (s: string) => (s.match(/\(/g) ?? []).length === (s.match(/\)/g) ?? []).length
@@ -147,6 +150,7 @@ function main() {
   if (!parsed.success) err(`타입 검사 실패: ${parsed.error.message}`)
 
   const alts = glossaryAlternatives()
+  const glossary = loadGlossary(ROOT)
   for (const q of bank.questions) {
     const tag = `Q${q.numbers.join('=')}`
     const labels = q.choices.map((c) => c.label)
@@ -229,6 +233,11 @@ function main() {
         for (const k of ks) if (keyUnlinked(k, w)) linkWarns.push(`${q.order}번(${tag}) 빨간 ${l} '${k}'`)
       }
     }
+    // 용어 뜻풀이: 한 문제 안에서 용어집 용어(tools/glossary.json)가 처음 나오면 바로 뒤에 (쉬운 뜻)이 있어야 한다
+    {
+      const g = processGlosses({ correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer }, { stem: q.keys?.stem ?? [], choices: q.keys?.choices ?? {} }, glossary, false)
+      for (const m of g.missing) glossWarns.push(`${q.order}번(${tag}) ${m}`)
+    }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
     if (pdfDiff && !q.mismatch) err(`${tag}: PDF 정답 ${q.pdfAnswer}와 다른데 mismatch 표시가 없음`)
     if (q.mismatch && q.mismatch.links.length === 0) err(`${tag}: PDF 정답과 다름 — 근거 링크가 없음`)
@@ -268,6 +277,8 @@ function main() {
   for (const l of fragWarns) console.log(`  · ${l}`)
   console.log(`형광펜-해설 연결 경고 (${linkWarns.length}) — 실패 아님, 해설에 그 조건 설명이 있는지 확인할 목록`)
   for (const l of linkWarns) console.log(`  · ${l}`)
+  console.log(`뜻풀이 빠짐 경고 (${glossWarns.length}) — 문제 안에서 처음 나온 용어 뒤에 (쉬운 뜻)이 없음, 용어집 tools/glossary.json · 채우기 npx tsx tools/gloss-fill.ts`)
+  for (const l of glossWarns) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))
   if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
   report()

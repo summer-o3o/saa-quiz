@@ -1,0 +1,1375 @@
+{
+  "_설명": "해설 뜻풀이 용어집. 키 = 용어, gloss = 쉬운 뜻(15자 안팎), aliases = 같은 뜻풀이를 쓰는 다른 표기. tools/gloss-fill.ts가 해설에 넣고 check-data가 빠진 곳을 경고한다.",
+  "terms": {
+    "S3": {
+      "gloss": "파일 저장소",
+      "aliases": [
+        "Amazon S3"
+      ]
+    },
+    "S3 Standard": {
+      "gloss": "자주 쓰는 파일용 기본 저장 등급"
+    },
+    "S3 Standard-IA": {
+      "gloss": "가끔 꺼내는 파일용 싼 저장 등급",
+      "aliases": [
+        "Standard-IA"
+      ]
+    },
+    "S3 One Zone-IA": {
+      "gloss": "AZ 한 곳에만 두는 더 싼 등급",
+      "aliases": [
+        "One Zone-IA"
+      ]
+    },
+    "S3 Intelligent-Tiering": {
+      "gloss": "사용 빈도 따라 등급 자동 변경",
+      "aliases": [
+        "Intelligent-Tiering"
+      ]
+    },
+    "S3 Glacier": {
+      "gloss": "오래 보관용 아주 싼 저장 등급",
+      "aliases": [
+        "Glacier",
+        "Amazon S3 Glacier"
+      ]
+    },
+    "S3 Glacier Instant Retrieval": {
+      "gloss": "바로 꺼낼 수 있는 보관 등급",
+      "aliases": [
+        "Glacier Instant Retrieval"
+      ]
+    },
+    "S3 Glacier Flexible Retrieval": {
+      "gloss": "몇 분~몇 시간 걸려 꺼내는 보관 등급",
+      "aliases": [
+        "Glacier Flexible Retrieval",
+        "Flexible Retrieval"
+      ]
+    },
+    "S3 Glacier Deep Archive": {
+      "gloss": "가장 싼 장기 보관 등급, 꺼내는 데 몇 시간",
+      "aliases": [
+        "Glacier Deep Archive",
+        "Deep Archive"
+      ]
+    },
+    "S3 Transfer Acceleration": {
+      "gloss": "먼 곳에서 S3로 빨리 올리는 기능",
+      "aliases": [
+        "Transfer Acceleration"
+      ]
+    },
+    "S3 Storage Lens": {
+      "gloss": "S3 사용량 한눈에 보기"
+    },
+    "S3 File Gateway": {
+      "gloss": "회사 서버가 S3를 공유 폴더처럼 쓰기",
+      "aliases": [
+        "S3 파일 게이트웨이",
+        "파일 게이트웨이"
+      ]
+    },
+    "S3 Object Lambda": {
+      "gloss": "꺼낼 때 코드로 파일 바꾸기"
+    },
+    "EC2": {
+      "gloss": "AWS의 가상 서버",
+      "aliases": [
+        "Amazon EC2"
+      ]
+    },
+    "EC2 Auto Scaling": {
+      "gloss": "서버 수를 부하 따라 자동 조절"
+    },
+    "Auto Scaling": {
+      "gloss": "부하 따라 개수 자동 조절"
+    },
+    "Application Auto Scaling": {
+      "gloss": "EC2 말고 다른 리소스 자동 조절"
+    },
+    "Aurora Auto Scaling": {
+      "gloss": "Aurora 읽기 전용 복제본 수 자동 조절"
+    },
+    "EC2 Image Builder": {
+      "gloss": "서버 이미지 자동 제작"
+    },
+    "AMI": {
+      "gloss": "서버를 찍어 낸 이미지 틀"
+    },
+    "EBS": {
+      "gloss": "EC2 한 대에 붙이는 디스크",
+      "aliases": [
+        "Amazon EBS"
+      ]
+    },
+    "gp2": {
+      "gloss": "예전 범용 SSD 디스크"
+    },
+    "gp3": {
+      "gloss": "범용 SSD 디스크, 성능 따로 설정"
+    },
+    "io1": {
+      "gloss": "고성능 SSD 디스크"
+    },
+    "io2": {
+      "gloss": "더 튼튼한 고성능 SSD 디스크"
+    },
+    "io2 Block Express": {
+      "gloss": "가장 빠른 SSD 디스크"
+    },
+    "EFS": {
+      "gloss": "여러 서버가 함께 쓰는 리눅스 파일 공유",
+      "aliases": [
+        "Amazon EFS"
+      ]
+    },
+    "FSx": {
+      "gloss": "관리형 파일 서버",
+      "aliases": [
+        "Amazon FSx"
+      ]
+    },
+    "FSx for Windows File Server": {
+      "gloss": "윈도우 파일 공유 서버",
+      "aliases": [
+        "FSx for Windows"
+      ]
+    },
+    "FSx for Lustre": {
+      "gloss": "슈퍼컴퓨터용 초고속 파일 시스템"
+    },
+    "FSx for NetApp ONTAP": {
+      "gloss": "NetApp 방식 파일 서버",
+      "aliases": [
+        "FSx for ONTAP"
+      ]
+    },
+    "FSx for OpenZFS": {
+      "gloss": "ZFS 방식 파일 서버"
+    },
+    "FSx File Gateway": {
+      "gloss": "회사에서 FSx를 빠르게 쓰는 중계기"
+    },
+    "Storage Gateway": {
+      "gloss": "회사 서버와 AWS 저장소를 잇는 중계기",
+      "aliases": [
+        "AWS Storage Gateway"
+      ]
+    },
+    "볼륨 게이트웨이": {
+      "gloss": "회사용 블록 디스크, S3에 백업"
+    },
+    "테이프 게이트웨이": {
+      "gloss": "테이프 백업을 S3로 바꾸는 중계기"
+    },
+    "Lambda": {
+      "gloss": "서버 없이 코드 실행",
+      "aliases": [
+        "AWS Lambda"
+      ]
+    },
+    "Lambda SnapStart": {
+      "gloss": "Lambda 첫 실행을 빠르게"
+    },
+    "Fargate": {
+      "gloss": "서버 관리 없이 컨테이너 실행",
+      "aliases": [
+        "AWS Fargate"
+      ]
+    },
+    "ECS": {
+      "gloss": "컨테이너 실행·관리 서비스",
+      "aliases": [
+        "Amazon ECS"
+      ]
+    },
+    "EKS": {
+      "gloss": "AWS가 관리하는 쿠버네티스",
+      "aliases": [
+        "Amazon EKS"
+      ]
+    },
+    "EKS Anywhere": {
+      "gloss": "회사 서버에서 돌리는 EKS"
+    },
+    "ECR": {
+      "gloss": "컨테이너 이미지 저장소"
+    },
+    "Kubernetes": {
+      "gloss": "컨테이너 여러 개 관리 도구"
+    },
+    "Elastic Beanstalk": {
+      "gloss": "코드만 올리면 서버 자동 구성",
+      "aliases": [
+        "AWS Elastic Beanstalk",
+        "Beanstalk"
+      ]
+    },
+    "App Runner": {
+      "gloss": "코드로 웹 서비스 바로 띄우기"
+    },
+    "Lightsail": {
+      "gloss": "쉬운 저가 서버 묶음"
+    },
+    "AWS Batch": {
+      "gloss": "대량 일괄 작업 실행"
+    },
+    "ParallelCluster": {
+      "gloss": "고성능 계산 클러스터 구성"
+    },
+    "Amplify": {
+      "gloss": "웹·모바일 앱 빠른 배포",
+      "aliases": [
+        "AWS Amplify"
+      ]
+    },
+    "RDS": {
+      "gloss": "AWS가 관리하는 DB",
+      "aliases": [
+        "Amazon RDS"
+      ]
+    },
+    "RDS Proxy": {
+      "gloss": "DB 연결을 모아 다시 쓰는 중간 관리자",
+      "aliases": [
+        "Amazon RDS Proxy"
+      ]
+    },
+    "RDS Custom": {
+      "gloss": "OS까지 손댈 수 있는 RDS"
+    },
+    "Aurora": {
+      "gloss": "AWS가 만든 빠른 관리형 DB",
+      "aliases": [
+        "Amazon Aurora"
+      ]
+    },
+    "Aurora Serverless": {
+      "gloss": "쓰는 만큼 자동 조절되는 Aurora"
+    },
+    "Aurora Global Database": {
+      "gloss": "여러 리전에 복사되는 Aurora"
+    },
+    "DynamoDB": {
+      "gloss": "서버 없는 키-값 NoSQL DB",
+      "aliases": [
+        "Amazon DynamoDB"
+      ]
+    },
+    "DynamoDB Accelerator": {
+      "gloss": "DynamoDB 앞 메모리 캐시",
+      "aliases": [
+        "DAX"
+      ]
+    },
+    "DynamoDB Streams": {
+      "gloss": "DynamoDB 변경 기록 흐름"
+    },
+    "ElastiCache": {
+      "gloss": "자주 읽는 데이터를 메모리에 두는 캐시",
+      "aliases": [
+        "Amazon ElastiCache"
+      ]
+    },
+    "ElastiCache for Redis": {
+      "gloss": "복제·백업 되는 메모리 캐시",
+      "aliases": [
+        "ElastiCache Redis"
+      ]
+    },
+    "ElastiCache for Memcached": {
+      "gloss": "단순하고 빠른 메모리 캐시",
+      "aliases": [
+        "ElastiCache Memcached"
+      ]
+    },
+    "Redshift": {
+      "gloss": "분석용 데이터 웨어하우스",
+      "aliases": [
+        "Amazon Redshift"
+      ]
+    },
+    "Redshift Spectrum": {
+      "gloss": "Redshift에서 S3 파일 바로 조회"
+    },
+    "DocumentDB": {
+      "gloss": "MongoDB 호환 문서 DB",
+      "aliases": [
+        "Amazon DocumentDB"
+      ]
+    },
+    "Neptune": {
+      "gloss": "관계망을 다루는 그래프 DB",
+      "aliases": [
+        "Amazon Neptune"
+      ]
+    },
+    "Keyspaces": {
+      "gloss": "Cassandra 호환 DB",
+      "aliases": [
+        "Amazon Keyspaces"
+      ]
+    },
+    "Timestream": {
+      "gloss": "시간 순서 데이터 DB",
+      "aliases": [
+        "Amazon Timestream"
+      ]
+    },
+    "QLDB": {
+      "gloss": "바꿀 수 없는 거래 기록 DB"
+    },
+    "DMS": {
+      "gloss": "DB를 다른 곳으로 옮기는 도구",
+      "aliases": [
+        "AWS DMS",
+        "Database Migration Service"
+      ]
+    },
+    "SCT": {
+      "gloss": "DB 구조를 다른 DB용으로 변환",
+      "aliases": [
+        "AWS SCT",
+        "Schema Conversion Tool"
+      ]
+    },
+    "VPC": {
+      "gloss": "내 전용 가상 네트워크",
+      "aliases": [
+        "Amazon VPC"
+      ]
+    },
+    "AZ": {
+      "gloss": "가용 영역, 따로 떨어진 데이터 센터"
+    },
+    "서브넷": {
+      "gloss": "VPC를 나눈 작은 네트워크"
+    },
+    "퍼블릭 서브넷": {
+      "gloss": "인터넷과 바로 통하는 서브넷"
+    },
+    "프라이빗 서브넷": {
+      "gloss": "인터넷에서 직접 못 들어오는 서브넷"
+    },
+    "보안 그룹": {
+      "gloss": "서버별 방화벽"
+    },
+    "네트워크 ACL": {
+      "gloss": "서브넷 단위 방화벽",
+      "aliases": [
+        "NACL"
+      ]
+    },
+    "라우팅 테이블": {
+      "gloss": "트래픽 갈 길 표"
+    },
+    "인터넷 게이트웨이": {
+      "gloss": "VPC와 인터넷을 잇는 문"
+    },
+    "NAT 게이트웨이": {
+      "gloss": "프라이빗 서버의 인터넷 출구, 밖에서는 못 들어옴"
+    },
+    "NAT 인스턴스": {
+      "gloss": "직접 운영하는 NAT 서버"
+    },
+    "게이트웨이 엔드포인트": {
+      "gloss": "인터넷 없이 S3·DynamoDB로 가는 무료 길",
+      "aliases": [
+        "S3 게이트웨이 엔드포인트"
+      ]
+    },
+    "인터페이스 엔드포인트": {
+      "gloss": "인터넷 없이 AWS 서비스로 가는 사설 길"
+    },
+    "VPC 엔드포인트": {
+      "gloss": "인터넷 없이 AWS 서비스로 가는 길"
+    },
+    "VPC 피어링": {
+      "gloss": "VPC 두 개를 직접 연결"
+    },
+    "PrivateLink": {
+      "gloss": "다른 VPC 서비스에 사설로 연결",
+      "aliases": [
+        "AWS PrivateLink"
+      ]
+    },
+    "Transit Gateway": {
+      "gloss": "여러 VPC·회사망을 잇는 중앙 허브",
+      "aliases": [
+        "AWS Transit Gateway"
+      ]
+    },
+    "Direct Connect": {
+      "gloss": "회사와 AWS를 잇는 전용선",
+      "aliases": [
+        "AWS Direct Connect"
+      ]
+    },
+    "Site-to-Site VPN": {
+      "gloss": "회사망과 VPC를 인터넷 암호화 터널로 연결",
+      "aliases": [
+        "AWS Site-to-Site VPN"
+      ]
+    },
+    "Client VPN": {
+      "gloss": "개인 PC가 VPC에 붙는 VPN",
+      "aliases": [
+        "AWS Client VPN"
+      ]
+    },
+    "VPN": {
+      "gloss": "인터넷 위 암호화 터널"
+    },
+    "가상 프라이빗 게이트웨이": {
+      "gloss": "VPC 쪽 VPN 연결 지점"
+    },
+    "고객 게이트웨이": {
+      "gloss": "회사 쪽 VPN 장비"
+    },
+    "배스천 호스트": {
+      "gloss": "프라이빗 서버로 들어가는 경유 서버"
+    },
+    "Elastic IP": {
+      "gloss": "바뀌지 않는 고정 공인 IP"
+    },
+    "Network Firewall": {
+      "gloss": "VPC 전체를 지키는 방화벽",
+      "aliases": [
+        "AWS Network Firewall"
+      ]
+    },
+    "ALB": {
+      "gloss": "웹 요청 나누는 로드 밸런서",
+      "aliases": [
+        "Application Load Balancer"
+      ]
+    },
+    "NLB": {
+      "gloss": "빠른 TCP·UDP 로드 밸런서",
+      "aliases": [
+        "Network Load Balancer"
+      ]
+    },
+    "GWLB": {
+      "gloss": "보안 장비로 트래픽 보내는 로드 밸런서",
+      "aliases": [
+        "Gateway Load Balancer"
+      ]
+    },
+    "ELB": {
+      "gloss": "요청을 서버 여러 대에 나누기",
+      "aliases": [
+        "Elastic Load Balancing"
+      ]
+    },
+    "로드 밸런서": {
+      "gloss": "요청을 여러 서버에 나누는 장치"
+    },
+    "CloudFront": {
+      "gloss": "전 세계 캐시 서버",
+      "aliases": [
+        "Amazon CloudFront"
+      ]
+    },
+    "CloudFront Functions": {
+      "gloss": "CloudFront에서 도는 가벼운 코드"
+    },
+    "Lambda@Edge": {
+      "gloss": "CloudFront 지점에서 도는 Lambda"
+    },
+    "OAC": {
+      "gloss": "CloudFront만 S3를 읽게 하는 설정"
+    },
+    "OAI": {
+      "gloss": "예전 CloudFront 전용 S3 접근 방식"
+    },
+    "Global Accelerator": {
+      "gloss": "AWS 전용망으로 접속 가속, 고정 IP",
+      "aliases": [
+        "AWS Global Accelerator"
+      ]
+    },
+    "Route 53": {
+      "gloss": "AWS 도메인 주소록",
+      "aliases": [
+        "Amazon Route 53"
+      ]
+    },
+    "Route 53 Resolver": {
+      "gloss": "VPC와 회사망 사이 주소 찾기"
+    },
+    "API Gateway": {
+      "gloss": "API 주소를 만들어 주는 관문",
+      "aliases": [
+        "Amazon API Gateway"
+      ]
+    },
+    "AppSync": {
+      "gloss": "GraphQL API 서비스",
+      "aliases": [
+        "AWS AppSync"
+      ]
+    },
+    "SQS": {
+      "gloss": "메시지를 쌓아 두는 대기열",
+      "aliases": [
+        "Amazon SQS"
+      ]
+    },
+    "SQS FIFO": {
+      "gloss": "순서 지키고 한 번만 보내는 대기열"
+    },
+    "SNS": {
+      "gloss": "알림을 여러 곳에 뿌리기",
+      "aliases": [
+        "Amazon SNS"
+      ]
+    },
+    "SNS FIFO": {
+      "gloss": "순서 지키는 SNS"
+    },
+    "EventBridge": {
+      "gloss": "이벤트·일정 따라 작업 연결",
+      "aliases": [
+        "Amazon EventBridge"
+      ]
+    },
+    "Step Functions": {
+      "gloss": "여러 작업 순서 흐름 관리",
+      "aliases": [
+        "AWS Step Functions"
+      ]
+    },
+    "Amazon MQ": {
+      "gloss": "RabbitMQ·ActiveMQ 관리형 메시지 브로커"
+    },
+    "MSK": {
+      "gloss": "AWS가 관리하는 Kafka",
+      "aliases": [
+        "Amazon MSK"
+      ]
+    },
+    "SES": {
+      "gloss": "이메일 대량 발송",
+      "aliases": [
+        "Amazon SES"
+      ]
+    },
+    "Pinpoint": {
+      "gloss": "마케팅 메시지 발송",
+      "aliases": [
+        "Amazon Pinpoint"
+      ]
+    },
+    "AppFlow": {
+      "gloss": "SaaS 데이터를 AWS로 옮기기",
+      "aliases": [
+        "Amazon AppFlow"
+      ]
+    },
+    "Kinesis": {
+      "gloss": "실시간 데이터 흐름 처리",
+      "aliases": [
+        "Amazon Kinesis"
+      ]
+    },
+    "Kinesis Data Streams": {
+      "gloss": "실시간 데이터 흐름 받기",
+      "aliases": [
+        "Data Streams"
+      ]
+    },
+    "Kinesis Data Firehose": {
+      "gloss": "실시간 데이터를 저장소로 자동 배달",
+      "aliases": [
+        "Data Firehose",
+        "Amazon Data Firehose",
+        "Firehose"
+      ]
+    },
+    "Kinesis Data Analytics": {
+      "gloss": "흐르는 데이터 실시간 분석",
+      "aliases": [
+        "Data Analytics"
+      ]
+    },
+    "Kinesis Video Streams": {
+      "gloss": "실시간 영상 흐름 받기"
+    },
+    "Athena": {
+      "gloss": "S3 파일에 바로 SQL 조회",
+      "aliases": [
+        "Amazon Athena"
+      ]
+    },
+    "Glue": {
+      "gloss": "데이터 정리·변환(ETL) 서비스",
+      "aliases": [
+        "AWS Glue"
+      ]
+    },
+    "Glue ETL": {
+      "gloss": "Glue로 데이터 변환 작업",
+      "aliases": [
+        "AWS Glue ETL"
+      ]
+    },
+    "Glue Studio": {
+      "gloss": "Glue 작업을 화면으로 만들기"
+    },
+    "EMR": {
+      "gloss": "빅데이터 처리 클러스터",
+      "aliases": [
+        "Amazon EMR"
+      ]
+    },
+    "QuickSight": {
+      "gloss": "그래프·대시보드 BI 도구",
+      "aliases": [
+        "Amazon QuickSight"
+      ]
+    },
+    "OpenSearch": {
+      "gloss": "검색·로그 분석 엔진",
+      "aliases": [
+        "Amazon OpenSearch Service",
+        "OpenSearch Service"
+      ]
+    },
+    "Lake Formation": {
+      "gloss": "데이터 레이크 구성·권한 관리",
+      "aliases": [
+        "AWS Lake Formation"
+      ]
+    },
+    "Data Pipeline": {
+      "gloss": "예전 데이터 이동 일정 도구"
+    },
+    "SageMaker": {
+      "gloss": "머신러닝 모델 만들고 운영",
+      "aliases": [
+        "Amazon SageMaker"
+      ]
+    },
+    "Rekognition": {
+      "gloss": "사진·영상 속 얼굴·물체 인식",
+      "aliases": [
+        "Amazon Rekognition"
+      ]
+    },
+    "Textract": {
+      "gloss": "문서 사진에서 글자 뽑기",
+      "aliases": [
+        "Amazon Textract"
+      ]
+    },
+    "Transcribe": {
+      "gloss": "말을 글로 받아쓰기",
+      "aliases": [
+        "Amazon Transcribe"
+      ]
+    },
+    "Translate": {
+      "gloss": "자동 번역",
+      "aliases": [
+        "Amazon Translate"
+      ]
+    },
+    "Comprehend": {
+      "gloss": "글의 뜻·감정 분석",
+      "aliases": [
+        "Amazon Comprehend"
+      ]
+    },
+    "Comprehend Medical": {
+      "gloss": "의료 글에서 정보 뽑기",
+      "aliases": [
+        "Amazon Comprehend Medical"
+      ]
+    },
+    "Polly": {
+      "gloss": "글을 말소리로",
+      "aliases": [
+        "Amazon Polly"
+      ]
+    },
+    "Lex": {
+      "gloss": "챗봇 만들기",
+      "aliases": [
+        "Amazon Lex"
+      ]
+    },
+    "Kendra": {
+      "gloss": "사내 문서 똑똑한 검색",
+      "aliases": [
+        "Amazon Kendra"
+      ]
+    },
+    "Amazon Connect": {
+      "gloss": "클라우드 콜센터"
+    },
+    "IAM": {
+      "gloss": "사용자·권한 관리",
+      "aliases": [
+        "AWS IAM"
+      ]
+    },
+    "IAM Identity Center": {
+      "gloss": "여러 계정 한 번 로그인",
+      "aliases": [
+        "Identity Center",
+        "AWS IAM Identity Center"
+      ]
+    },
+    "Cognito": {
+      "gloss": "앱 회원 가입·로그인",
+      "aliases": [
+        "Amazon Cognito"
+      ]
+    },
+    "Directory Service": {
+      "gloss": "관리형 Active Directory",
+      "aliases": [
+        "AWS Directory Service"
+      ]
+    },
+    "Active Directory": {
+      "gloss": "윈도우 사용자·권한 관리"
+    },
+    "Organizations": {
+      "gloss": "여러 AWS 계정 묶어 관리",
+      "aliases": [
+        "AWS Organizations"
+      ]
+    },
+    "SCP": {
+      "gloss": "계정마다 할 수 있는 일 제한"
+    },
+    "서비스 제어 정책": {
+      "gloss": "계정마다 할 수 있는 일 제한"
+    },
+    "Control Tower": {
+      "gloss": "다중 계정 환경 자동 구성",
+      "aliases": [
+        "AWS Control Tower"
+      ]
+    },
+    "RAM": {
+      "gloss": "리소스를 다른 계정과 공유",
+      "aliases": [
+        "AWS RAM",
+        "Resource Access Manager"
+      ]
+    },
+    "STS": {
+      "gloss": "임시 자격 증명 발급",
+      "aliases": [
+        "AWS STS"
+      ]
+    },
+    "KMS": {
+      "gloss": "암호화 키 관리",
+      "aliases": [
+        "AWS KMS"
+      ]
+    },
+    "CloudHSM": {
+      "gloss": "전용 암호화 하드웨어",
+      "aliases": [
+        "AWS CloudHSM"
+      ]
+    },
+    "ACM": {
+      "gloss": "HTTPS 인증서 발급·갱신",
+      "aliases": [
+        "AWS Certificate Manager",
+        "Certificate Manager"
+      ]
+    },
+    "Secrets Manager": {
+      "gloss": "비밀번호 금고 + 자동 교체",
+      "aliases": [
+        "AWS Secrets Manager"
+      ]
+    },
+    "Parameter Store": {
+      "gloss": "설정값·비밀값 보관"
+    },
+    "SSE-S3": {
+      "gloss": "S3가 키 관리하는 기본 암호화"
+    },
+    "SSE-KMS": {
+      "gloss": "KMS 키로 S3 암호화"
+    },
+    "SSE-C": {
+      "gloss": "내가 준 키로 S3 암호화"
+    },
+    "WAF": {
+      "gloss": "웹 공격 막는 방화벽",
+      "aliases": [
+        "AWS WAF"
+      ]
+    },
+    "Shield": {
+      "gloss": "DDoS 공격 방어",
+      "aliases": [
+        "AWS Shield"
+      ]
+    },
+    "Shield Standard": {
+      "gloss": "무료 기본 DDoS 방어",
+      "aliases": [
+        "AWS Shield Standard"
+      ]
+    },
+    "Shield Advanced": {
+      "gloss": "유료 고급 DDoS 방어·지원",
+      "aliases": [
+        "AWS Shield Advanced"
+      ]
+    },
+    "Firewall Manager": {
+      "gloss": "여러 계정 방화벽 규칙 한 번에",
+      "aliases": [
+        "AWS Firewall Manager"
+      ]
+    },
+    "GuardDuty": {
+      "gloss": "수상한 활동 자동 탐지",
+      "aliases": [
+        "Amazon GuardDuty"
+      ]
+    },
+    "Inspector": {
+      "gloss": "서버·컨테이너 취약점 검사",
+      "aliases": [
+        "Amazon Inspector"
+      ]
+    },
+    "Macie": {
+      "gloss": "S3 속 개인정보 찾기",
+      "aliases": [
+        "Amazon Macie"
+      ]
+    },
+    "Detective": {
+      "gloss": "보안 사건 원인 추적",
+      "aliases": [
+        "Amazon Detective"
+      ]
+    },
+    "Security Hub": {
+      "gloss": "보안 경고 한곳에 모으기",
+      "aliases": [
+        "AWS Security Hub"
+      ]
+    },
+    "Audit Manager": {
+      "gloss": "감사 증거 자동 수집",
+      "aliases": [
+        "AWS Audit Manager"
+      ]
+    },
+    "Artifact": {
+      "gloss": "AWS 규정 준수 보고서 받기",
+      "aliases": [
+        "AWS Artifact"
+      ]
+    },
+    "CloudWatch": {
+      "gloss": "지표·로그 모니터링",
+      "aliases": [
+        "Amazon CloudWatch"
+      ]
+    },
+    "CloudWatch Logs": {
+      "gloss": "로그 모아 보관·검색"
+    },
+    "CloudWatch Logs Insights": {
+      "gloss": "로그를 쿼리로 검색"
+    },
+    "Container Insights": {
+      "gloss": "컨테이너 지표 모니터링"
+    },
+    "CloudTrail": {
+      "gloss": "누가 언제 어떤 API를 불렀는지 기록",
+      "aliases": [
+        "AWS CloudTrail"
+      ]
+    },
+    "AWS Config": {
+      "gloss": "리소스 설정 기록·규칙 검사",
+      "aliases": [
+        "Config"
+      ]
+    },
+    "Systems Manager": {
+      "gloss": "서버 여러 대 한꺼번에 관리",
+      "aliases": [
+        "AWS Systems Manager"
+      ]
+    },
+    "Session Manager": {
+      "gloss": "SSH 없이 브라우저로 서버 접속",
+      "aliases": [
+        "Systems Manager Session Manager"
+      ]
+    },
+    "Run Command": {
+      "gloss": "여러 서버에 명령 한 번에",
+      "aliases": [
+        "Systems Manager Run Command"
+      ]
+    },
+    "Patch Manager": {
+      "gloss": "서버 보안 패치 자동",
+      "aliases": [
+        "Systems Manager Patch Manager"
+      ]
+    },
+    "CloudFormation": {
+      "gloss": "코드로 인프라 자동 생성",
+      "aliases": [
+        "AWS CloudFormation"
+      ]
+    },
+    "Service Catalog": {
+      "gloss": "승인된 구성만 골라 쓰게 하기",
+      "aliases": [
+        "AWS Service Catalog"
+      ]
+    },
+    "Trusted Advisor": {
+      "gloss": "비용·보안 개선 추천",
+      "aliases": [
+        "AWS Trusted Advisor"
+      ]
+    },
+    "Compute Optimizer": {
+      "gloss": "알맞은 서버 크기 추천",
+      "aliases": [
+        "AWS Compute Optimizer"
+      ]
+    },
+    "Cost Explorer": {
+      "gloss": "비용 그래프·예측",
+      "aliases": [
+        "AWS Cost Explorer"
+      ]
+    },
+    "AWS Budgets": {
+      "gloss": "예산 넘으면 알림",
+      "aliases": [
+        "Budgets"
+      ]
+    },
+    "Savings Plans": {
+      "gloss": "약정하면 할인"
+    },
+    "Compute Savings Plans": {
+      "gloss": "서버 종류 상관없이 약정 할인",
+      "aliases": [
+        "Compute Savings Plan"
+      ]
+    },
+    "EC2 Instance Savings Plans": {
+      "gloss": "특정 서버 패밀리 약정 할인",
+      "aliases": [
+        "EC2 Instance Savings Plan"
+      ]
+    },
+    "예약 인스턴스": {
+      "gloss": "1·3년 약정 할인 서버"
+    },
+    "스팟 인스턴스": {
+      "gloss": "남는 서버 싸게, 중간에 뺏길 수 있음"
+    },
+    "온디맨드 인스턴스": {
+      "gloss": "약정 없이 쓴 만큼 내는 서버"
+    },
+    "전용 호스트": {
+      "gloss": "물리 서버 한 대 통째로"
+    },
+    "전용 인스턴스": {
+      "gloss": "남과 안 섞이는 하드웨어의 서버"
+    },
+    "온디맨드 용량 예약": {
+      "gloss": "특정 AZ에 서버 자리 확보"
+    },
+    "배치 그룹": {
+      "gloss": "서버 놓는 위치 정하기"
+    },
+    "클러스터 배치 그룹": {
+      "gloss": "서버를 한곳에 모아 빠른 통신"
+    },
+    "분산 배치 그룹": {
+      "gloss": "서버를 다른 하드웨어에 흩어 두기"
+    },
+    "파티션 배치 그룹": {
+      "gloss": "서버를 랙 묶음별로 나눠 두기"
+    },
+    "인스턴스 스토어": {
+      "gloss": "서버에 딸린 임시 디스크"
+    },
+    "AWS Backup": {
+      "gloss": "여러 서비스 백업 한곳에서",
+      "aliases": [
+        "Backup"
+      ]
+    },
+    "Data Lifecycle Manager": {
+      "gloss": "EBS 스냅샷 자동 생성·삭제",
+      "aliases": [
+        "DLM"
+      ]
+    },
+    "Elastic Disaster Recovery": {
+      "gloss": "서버를 AWS로 계속 복제해 재해 대비",
+      "aliases": [
+        "AWS Elastic Disaster Recovery"
+      ]
+    },
+    "DataSync": {
+      "gloss": "대량 파일을 온라인으로 옮기기",
+      "aliases": [
+        "AWS DataSync"
+      ]
+    },
+    "Transfer Family": {
+      "gloss": "SFTP·FTP로 S3에 올리기",
+      "aliases": [
+        "AWS Transfer Family"
+      ]
+    },
+    "Snowball": {
+      "gloss": "데이터를 장치에 담아 택배로 보내기",
+      "aliases": [
+        "AWS Snowball"
+      ]
+    },
+    "Snowball Edge": {
+      "gloss": "데이터를 장치에 담아 택배로 보내기",
+      "aliases": [
+        "AWS Snowball Edge"
+      ]
+    },
+    "Snowcone": {
+      "gloss": "작은 데이터 운반 장치",
+      "aliases": [
+        "AWS Snowcone"
+      ]
+    },
+    "Snowmobile": {
+      "gloss": "트럭으로 엑사바이트 운반"
+    },
+    "Application Migration Service": {
+      "gloss": "서버를 그대로 AWS로 옮기기",
+      "aliases": [
+        "AWS Application Migration Service",
+        "MGN"
+      ]
+    },
+    "AWS SMS": {
+      "gloss": "예전 서버 이전 도구, 종료됨",
+      "aliases": [
+        "Server Migration Service"
+      ]
+    },
+    "Elastic Transcoder": {
+      "gloss": "예전 영상 변환 서비스"
+    },
+    "Outposts": {
+      "gloss": "회사 안에 두는 AWS 장비",
+      "aliases": [
+        "AWS Outposts"
+      ]
+    },
+    "WorkSpaces": {
+      "gloss": "클라우드 가상 PC",
+      "aliases": [
+        "Amazon WorkSpaces"
+      ]
+    },
+    "읽기 전용 복제본": {
+      "gloss": "읽기만 받는 DB 복사본"
+    },
+    "다중 AZ": {
+      "gloss": "다른 AZ에 대기 DB 두기"
+    },
+    "스냅샷": {
+      "gloss": "특정 시점 백업본"
+    },
+    "교차 리전 복제": {
+      "gloss": "다른 리전 버킷으로 자동 복사"
+    },
+    "멀티파트 업로드": {
+      "gloss": "큰 파일을 조각내 동시에 올리기"
+    },
+    "미리 서명된 URL": {
+      "gloss": "잠깐만 쓰는 접근 링크"
+    },
+    "버킷 정책": {
+      "gloss": "버킷에 붙이는 접근 규칙"
+    },
+    "수명 주기 정책": {
+      "gloss": "기간 지나면 자동 이동·삭제",
+      "aliases": [
+        "수명 주기 규칙"
+      ]
+    },
+    "버전 관리": {
+      "gloss": "덮어써도 예전 판 보관"
+    },
+    "객체 잠금": {
+      "gloss": "정해진 기간 삭제·수정 금지"
+    },
+    "다중 연결": {
+      "gloss": "EBS 하나를 여러 서버에 붙이기",
+      "aliases": [
+        "EBS 다중 연결"
+      ]
+    },
+    "상태 확인": {
+      "gloss": "서버가 살아 있는지 검사"
+    },
+    "시작 템플릿": {
+      "gloss": "새 서버 설정 틀"
+    },
+    "대상 추적 조정": {
+      "gloss": "목표값 맞춰 개수 자동 조절",
+      "aliases": [
+        "대상 추적"
+      ]
+    },
+    "단계 조정": {
+      "gloss": "경보 크기 따라 단계별 조절"
+    },
+    "예약된 조정": {
+      "gloss": "정한 시간에 개수 조절"
+    },
+    "예측 조정": {
+      "gloss": "과거 패턴으로 미리 조절"
+    },
+    "프로비저닝된 동시성": {
+      "gloss": "Lambda를 미리 데워 두기"
+    },
+    "예약된 동시성": {
+      "gloss": "Lambda 동시 실행 수 확보·제한"
+    },
+    "고객 관리형 키": {
+      "gloss": "내가 만들고 관리하는 KMS 키"
+    },
+    "AWS 관리형 키": {
+      "gloss": "AWS가 대신 관리하는 KMS 키"
+    },
+    "글로벌 테이블": {
+      "gloss": "여러 리전에 복제되는 DynamoDB 표"
+    },
+    "팬아웃": {
+      "gloss": "메시지 하나를 여러 곳에 복사"
+    },
+    "권한 경계": {
+      "gloss": "줄 수 있는 권한의 최대치"
+    },
+    "인스턴스 프로파일": {
+      "gloss": "EC2에 역할을 붙이는 통",
+      "aliases": [
+        "인스턴스 프로필"
+      ]
+    },
+    "정적 웹 사이트 호스팅": {
+      "gloss": "S3에서 HTML 바로 서비스"
+    },
+    "호스팅 영역": {
+      "gloss": "도메인 주소 기록 묶음"
+    },
+    "프라이빗 호스팅 영역": {
+      "gloss": "VPC 안에서만 쓰는 도메인 주소록"
+    },
+    "단순 라우팅": {
+      "gloss": "주소 하나에 값 하나로 답하기"
+    },
+    "가중치 기반 라우팅": {
+      "gloss": "정한 비율대로 나눠 보내기",
+      "aliases": [
+        "가중치 라우팅"
+      ]
+    },
+    "지연 시간 기반 라우팅": {
+      "gloss": "가장 빠른 리전으로 보내기",
+      "aliases": [
+        "지연 시간 라우팅"
+      ]
+    },
+    "장애 조치 라우팅": {
+      "gloss": "주 서버 죽으면 예비로 보내기"
+    },
+    "지리적 위치 라우팅": {
+      "gloss": "사용자 나라·대륙 따라 보내기"
+    },
+    "지리 근접 라우팅": {
+      "gloss": "거리와 치우침 값으로 보내기"
+    },
+    "다중값 응답 라우팅": {
+      "gloss": "살아 있는 주소 여러 개로 답하기"
+    },
+    "수동 조정": {
+      "gloss": "사람이 직접 개수 바꾸기"
+    },
+    "단순 조정": {
+      "gloss": "경보 하나에 정한 만큼 조절"
+    },
+    "강력한 일관성 읽기": {
+      "gloss": "방금 쓴 값을 바로 읽기",
+      "aliases": [
+        "강력하게 일관된 읽기"
+      ]
+    },
+    "최종적 일관된 읽기": {
+      "gloss": "잠깐 옛 값이 보일 수 있는 읽기",
+      "aliases": [
+        "최종적 일관성 읽기"
+      ]
+    },
+    "글로벌 보조 인덱스": {
+      "gloss": "다른 키로 찾는 DynamoDB 색인",
+      "aliases": [
+        "GSI"
+      ]
+    },
+    "로컬 보조 인덱스": {
+      "gloss": "같은 파티션 키, 다른 정렬 키 색인",
+      "aliases": [
+        "LSI"
+      ]
+    },
+    "거버넌스 모드": {
+      "gloss": "권한 있으면 풀 수 있는 잠금"
+    },
+    "규정 준수 모드": {
+      "gloss": "누구도 못 푸는 잠금"
+    },
+    "볼트 잠금": {
+      "gloss": "한번 걸면 못 바꾸는 Glacier 보관함 잠금"
+    },
+    "법적 보존": {
+      "gloss": "기간 없이 풀 때까지 삭제 금지"
+    },
+    "휴지통": {
+      "gloss": "지운 스냅샷·AMI 되살리기"
+    },
+    "저장 볼륨": {
+      "gloss": "전체 데이터는 회사에, 백업은 S3",
+      "aliases": [
+        "저장된 볼륨"
+      ]
+    },
+    "캐시 볼륨": {
+      "gloss": "전체 데이터는 S3에, 자주 쓰는 것만 회사에"
+    },
+    "신뢰 정책": {
+      "gloss": "누가 이 역할을 쓸 수 있는지"
+    },
+    "키 정책": {
+      "gloss": "KMS 키에 붙는 접근 규칙"
+    },
+    "리소스 기반 정책": {
+      "gloss": "리소스에 붙여 누가 쓸지 정하기",
+      "aliases": [
+        "리소스 정책"
+      ]
+    },
+    "용량 예약": {
+      "gloss": "서버 자리를 미리 확보"
+    },
+    "마그네틱": {
+      "gloss": "예전 하드디스크 볼륨",
+      "aliases": [
+        "마그네틱 스토리지"
+      ]
+    },
+    "코어 노드": {
+      "gloss": "EMR에서 데이터 저장·처리 서버"
+    },
+    "Migration Hub": {
+      "gloss": "이전 진행 상황 한곳에서 보기",
+      "aliases": [
+        "AWS Migration Hub"
+      ]
+    },
+    "Rekognition Video": {
+      "gloss": "영상 속 얼굴·물체 인식"
+    },
+    "가격 계산기": {
+      "gloss": "AWS 요금 미리 계산",
+      "aliases": [
+        "AWS 요금 계산기",
+        "Pricing Calculator"
+      ]
+    },
+    "비용 및 사용 보고서": {
+      "gloss": "가장 자세한 요금 내역 파일",
+      "aliases": [
+        "Cost and Usage Report",
+        "CUR"
+      ]
+    },
+    "지정 시간 복구": {
+      "gloss": "원하는 시각으로 DB 되돌리기",
+      "aliases": [
+        "특정 시점 복구"
+      ]
+    },
+    "자동 백업": {
+      "gloss": "매일 스냅샷 + 로그, 최대 35일"
+    },
+    "해석기 규칙": {
+      "gloss": "어떤 도메인을 어디서 찾을지 정하기"
+    },
+    "인바운드 엔드포인트": {
+      "gloss": "회사망이 VPC 주소를 묻는 입구"
+    },
+    "아웃바운드 엔드포인트": {
+      "gloss": "VPC가 회사망 주소를 묻는 출구"
+    },
+    "유지 관리 기간": {
+      "gloss": "AWS가 패치하는 정해진 시간"
+    },
+    "롤링 배포": {
+      "gloss": "몇 대씩 차례로 새 버전 배포"
+    },
+    "Support API": {
+      "gloss": "AWS 지원 기능을 코드로 쓰기"
+    },
+    "피어링": {
+      "gloss": "두 네트워크를 직접 연결"
+    },
+    "IMDS": {
+      "gloss": "EC2가 자기 정보를 묻는 내부 주소"
+    },
+    "샤드": {
+      "gloss": "데이터를 나눠 담는 조각"
+    },
+    "ECS on EC2": {
+      "gloss": "내 EC2 위에서 ECS 컨테이너 실행"
+    },
+    "ECS on Fargate": {
+      "gloss": "서버 관리 없이 ECS 컨테이너 실행",
+      "aliases": [
+        "Fargate ECS",
+        "ECS Fargate"
+      ]
+    },
+    "EKS on Fargate": {
+      "gloss": "서버 관리 없이 EKS 컨테이너 실행"
+    },
+    "Auto Scaling 그룹": {
+      "gloss": "같은 설정 서버 묶음, 개수 자동 조절",
+      "aliases": [
+        "ASG"
+      ]
+    }
+  }
+}
