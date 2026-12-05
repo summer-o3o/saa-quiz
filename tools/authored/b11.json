@@ -543,7 +543,7 @@
     },
     "services": ["AWS Storage Gateway", "볼륨 게이트웨이"],
     "sections": [16],
-    "notes": ["단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 10월부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."],
+    "notes": ["단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 12월 15일부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."],
     "key": "온프레미스 '스토리지 용량이 부족' + '대역폭 비용을 최소화' + '추가 비용 없이 데이터를 즉시 검색' → 캐시 볼륨 Storage Gateway",
     "marks": {
       "stem": ["스토리지 용량이 부족", "대역폭 비용을 최소화", "추가 비용 없이 데이터를 즉시 검색"],
@@ -1104,15 +1104,15 @@
   "706": {
     "answer": ["C"],
     "correct": [
-      "Amazon S3 Standard는 여러 AZ에 저장되고 정적 웹사이트로 이미지를 바로 내보낼 수 있어요. 서버가 필요 없어요.",
-      "각 이미지가 '1년에 한두 번'이어도 전체 요청 수와 IA 검색 요금을 따지면 이 문제 기준 Standard가 가장 비용 효율적이에요."
+      "Amazon S3는 여러 AZ에 저장되고 정적 웹 사이트로 이미지를 바로 내보낼 수 있어서 서버가 필요 없어요. 덤프 정답은 S3 Standard예요.",
+      "다만 요금만 보면 Standard-IA가 더 쌀 수 있어요. 저장 단가가 Standard의 약 절반이고, '1년에 한두 번' 꺼낼 때만 검색 요금이 붙거든요."
     ],
     "wrong": {
       "A": "EBS는 한 AZ의 EC2에 붙는 디스크예요. 그 AZ가 멈추면 이미지를 못 주고, 웹 서버도 직접 관리해야 해요.",
       "B": "EFS와 EC2는 비싸고 서버 관리가 필요해요.",
-      "D": "Standard-IA는 저장은 싸지만 꺼낼 때마다 검색 요금이 붙어요. 이 문제 기준 정답은 Standard예요."
+      "D": "S3 Standard-IA는 저장 단가가 싼 대신 꺼낼 때마다 GB당 검색 요금을 내는 클래스예요. 덤프는 오답으로 보지만, '1년에 한두 번'만 읽으면 AWS 요금으로는 이 보기가 더 싸다는 의견이 많아요."
     },
-    "ambiguous": "접근이 드물어 S3 Standard-IA(D)가 더 싸다는 의견도 많아요. 이 문제는 PDF 정답(C)을 따랐어요.",
+    "ambiguous": "덤프 정답은 C(S3 Standard)지만, AWS 요금 기준으로는 D(S3 Standard-IA)가 맞다는 의견이 많아요. PDF 정답을 따랐어요.",
     "fixes": [
       ["가용성이 높은 이미지를 원합니다. 이미지를 저장하고 사용자에게 전달하는 솔루션입니다.", "이미지를 저장하고 사용자에게 전달하는 고가용성 솔루션을 원합니다."],
       ["Standard-InfrequentAccess", "Standard-Infrequent Access"]
@@ -1126,7 +1126,14 @@
       "B": ["Amazon EFS", "이미지를 저장"],
       "C": ["Amazon S3 Standard에 이미지를 저장"],
       "D": ["S3 Standard-IA", "이미지를 저장"]
-    }
+    },
+    "notes": [
+      "덤프 정답은 C, AWS 요금 기준으로는 D가 맞다는 의견이 많아요.",
+      "저장 단가: us-east-1 기준 Standard GB당 월 0.023달러, Standard-IA 월 0.0125달러로 IA가 약 절반이에요.",
+      "검색 요금: Standard-IA는 꺼낼 때 GB당 0.01달러를 내요. 1년에 두 번 읽어도 GB당 연 0.02달러라, 저장비 차이(연 약 0.126달러)보다 작아요.",
+      "최소 조건: Standard-IA는 최소 30일, 객체당 최소 128KB로 요금을 매겨요. 오래 두는 큰 이미지라면 손해가 없어요. 시험에서 이 문제가 나오면 덤프 정답 C를 고르는 편이 안전해요."
+    ],
+    "links": ["https://aws.amazon.com/s3/pricing/", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"]
   },
   "707": {
     "answer": ["C"],

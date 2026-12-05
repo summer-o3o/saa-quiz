@@ -25,10 +25,11 @@
 - 용어는 AWS 한국어 공식 문서 표기 "한국어(영어)"로, 줄임말은 "한국어(영어 전체, 줄임말)". 표기는 `aws-course/notes/용어집.md`를 따른다. 원래 영어로 부르는 서비스 이름은 영어 그대로.
 - 쉬운 한국어, 짧은 문장. 독자는 AWS를 처음 배우는 프론트엔드 개발자.
 - 최근 바뀐 숫자 규칙: 최근 2년 안에 바뀐 한도는 최신 값과 예전 값을 함께 쓴다. "최대 50TB (2025년 12월 변경, 예전 5TB). 시험 보기에 50TB가 없으면 5TB를 골라요."
-  - Lambda 최대 실행 시간 30분(2026-11, 예전 15분),  S3 객체 50TB(예전 5TB), SQS 메시지 1,024KB(2025-08, 예전 256KB), Kinesis 레코드 10MiB(2025-10, 예전 1MiB), Aurora 256TB(2025-07, 예전 128TB), Aurora Global Database 보조 리전 10개(2025-05, 예전 5개), gp3 80,000 IOPS·2,000MiB/s·64TiB(2025-09, 예전 16,000·1,000·16TiB)
+  - Lambda 최대 실행 시간 30분(2026-11, 예전 15분),  S3 객체 50TB(예전 5TB), SQS 메시지 1,024KB(2025-08, 예전 256KB), Kinesis 레코드 10MiB(2025-10, 예전 1MiB), Aurora 256TB(2025-07, 예전 128TB), Aurora Global Database 보조 리전 10개(2025-05, 예전 5개), gp3 80,000 IOPS·2,000MiB/s·64TiB(2025-09, 예전 16,000·1,000·16TiB), EventBridge 이벤트 1MB(2026-01, 예전 256KB), Cost Explorer 예측 18개월(2025-11, 예전 12개월)
 - 서비스 종료·신규 가입 중단 규칙: 문제에서 빼지 않고 "참고: 언제부터 새 고객이 쓸 수 없음, 대신 쓰는 서비스" 한 줄 + "시험에는 여전히 나올 수 있음".
-  - Snowball Edge(2025-11 새 주문 불가 → DataSync 등), S3 Object Lambda(2025-10), 단독형 S3 Glacier 볼트·볼트 잠금(2025-10 → S3 Glacier 스토리지 클래스·객체 잠금)
+  - Snowball Edge(2025-11 새 주문 불가 → DataSync 등), S3 Object Lambda(2025-11-07), 단독형 S3 Glacier 볼트·볼트 잠금(2025-12-15 → S3 Glacier 스토리지 클래스·객체 잠금)
 - SMS MFA는 지원 종료(보기에 나오면 오답).
+- AWS Server Migration Service(SMS)는 2022-03-31 종료(2022-01-01부터 새 이전 작업 불가). 후속 AWS Application Migration Service는 2026-06에 AWS Transform MGN으로 이름이 바뀜.
 
 ## 정답 판단
 - AWS 공식 문서 기준. PDF 정답과 다르면 `pdfMismatch` + 근거 링크, 확신이 낮으면 `ambiguous`.

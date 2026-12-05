@@ -787,7 +787,7 @@
       "C": "버킷 세 개에 변환본을 두면 바뀔 때마다 세 곳을 맞춰야 하고 저장 비용도 늘어요.",
       "D": "테이블 세 개에 변환본을 따로 두면 원본이 바뀔 때마다 세 곳을 맞춰야 해요. 운영할 게 늘어요."
     },
-    "notes": ["S3 Object Lambda는 2025년 10월부터 새 고객이 쓸 수 없어요. 대신 Lambda와 API Gateway 등으로 직접 변환 계층을 만들어요. 시험에는 여전히 나올 수 있어요."],
+    "notes": ["S3 Object Lambda는 2025년 11월 7일부터 새 고객이 쓸 수 없어요. 대신 Lambda와 API Gateway 등으로 직접 변환 계층을 만들어요. 시험에는 여전히 나올 수 있어요."],
     "services": ["S3 Object Lambda"],
     "sections": [13],
     "key": "한 앱만 PII를 처리 + 나머지는 처리하기 전에 PII를 제거 + 최소 운영 → S3 + S3 Object Lambda",

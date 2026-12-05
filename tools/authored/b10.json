@@ -945,7 +945,7 @@
     ],
     "wrong": {
       "B": "EC2 한 대에 DNS를 두면 단일 장애 지점이고 관리 부담도 커요.",
-      "C": "DNS 서버를 계속 운영해야 하고, AWS SMS는 2023년 3월에 지원이 끝났어요.",
+      "C": "AWS SMS는 서버를 옮기는 서비스라 DNS 서버를 계속 운영해야 해요. 게다가 2022년 3월 31일에 종료됐어요.",
       "D": "DNS 서버를 직접 관리해야 하고, 원하는 용량이 1이라 가용성도 낮아요."
     },
     "mismatch": "PDF 정답(D)은 EC2 Auto Scaling 그룹에서 DNS 서버를 직접 운영하는 방식이라 운영 오버헤드가 크고 가용성도 낮아요. Route 53은 영역 파일 가져오기를 지원하는 관리형 DNS라서 요구 사항(가용성 최대, 운영 최소)에 맞는 A로 했어요.",
@@ -957,7 +957,7 @@
     "services": ["Amazon Route 53"],
     "sections": [10],
     "notes": [
-      "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요. 대신 AWS Application Migration Service(MGN, 2026년 6월부터 이름이 AWS Transform MGN)를 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+      "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요(2022년 1월 1일부터 새 이전 작업은 시작할 수 없었어요). 대신 AWS Transform MGN(2026년 6월 이름 변경, 예전 AWS Application Migration Service)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
     ],
     "key": "DNS 서버 2대(약 200개 영역) 이전 + '운영 오버헤드를 최소화' + '가용성을 최대화' → Route 53에 영역 파일 가져와 호스팅 영역 200개",
     "marks": {
@@ -1075,7 +1075,7 @@
     },
     "services": ["Amazon EFS"],
     "sections": [7],
-    "notes": ["단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 10월부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."],
+    "notes": ["단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 12월 15일부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."],
     "key": "'여러 가용 영역'의 여러 Linux EC2가 매시간 분석·수정 + 저장 공간 '계속 증가' → EFS",
     "marks": {
       "stem": ["여러 가용 영역", "계속 증가"],
@@ -1161,7 +1161,7 @@
     "wrong": {
       "A": "Lambda 전에 ECS를 거치면 필요 없는 단계와 서버 관리가 늘어요.",
       "B": "EKS는 Kubernetes 클러스터를 운영하는 서비스예요. Lambda 앞에 끼우면 클러스터 관리만 늘고 확장에도 도움이 안 돼요.",
-      "D": "AWS SMS는 서버 이전 서비스라 이벤트를 처리하지 않고, 2023년 3월에 지원이 끝났어요."
+      "D": "AWS SMS는 서버 이전 서비스라 이벤트를 처리하지 않고, 2022년 3월 31일에 종료됐어요."
     },
     "fixes": [
       ["SOS 대기열을", "SQS 대기열을"]
@@ -1169,7 +1169,7 @@
     "services": ["Amazon SNS", "Amazon SQS", "AWS Lambda"],
     "sections": [17, 20],
     "notes": [
-      "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요. 대신 AWS Application Migration Service(MGN, 2026년 6월부터 이름이 AWS Transform MGN)를 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
+      "AWS Server Migration Service(SMS)는 2022년 3월 31일에 종료됐어요(2022년 1월 1일부터 새 이전 작업은 시작할 수 없었어요). 대신 AWS Transform MGN(2026년 6월 이름 변경, 예전 AWS Application Migration Service)을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
     ],
     "key": "S3 이벤트 → SNS + '확장 가능한 방식으로' 처리 → SNS 구독 SQS 대기열 → Lambda 트리거",
     "marks": {

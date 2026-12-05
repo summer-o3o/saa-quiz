@@ -93,7 +93,7 @@
   "525": {
     "answer": ["A"],
     "correct": [
-      "AWS Cost Explorer API는 비용 데이터를 코드로 가져오는 API예요. GetCostForecast로 앞으로 12개월 비용도 예측해요.",
+      "AWS Cost Explorer API는 비용 데이터를 코드로 가져오는 API예요. GetCostForecast는 최대 18개월(2025년 11월 변경, 예전 12개월)까지 예측해서 12개월 예측도 돼요.",
       "페이지 매김으로 나눠 받아 대시보드에 바로 넣어요."
     ],
     "wrong": {

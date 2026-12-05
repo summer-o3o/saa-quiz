@@ -197,7 +197,7 @@
     "wrong": {
       "A": "복사용 Lambda를 관리해야 하고, S3 이벤트 알림은 SageMaker Pipelines를 대상으로 지원하지 않아요.",
       "B": "대상은 EventBridge로 맞지만 복사를 코드로 하면 관리 부담이 생겨요.",
-      "C": "S3 이벤트 알림의 대상은 SNS·SQS·Lambda뿐이라 SageMaker Pipelines를 직접 부를 수 없어요."
+      "C": "S3 이벤트 알림은 SNS·SQS·Lambda(또는 EventBridge)로 보내는 기능이에요. SageMaker Pipelines를 바로 부를 수는 없어요."
     },
     "services": ["S3 복제", "Amazon EventBridge", "Amazon SageMaker"],
     "sections": [13, 24],
