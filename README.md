@@ -18,13 +18,9 @@
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/01-home-phone.png" width="200" alt="홈 화면" />
-  <img src="docs/screenshots/01d-topic-new-phone.png" width="200" alt="유형별 풀기" />
-  <img src="docs/screenshots/16-chips-phone.png" width="200" alt="해설 앞 키워드 칩: 노랑은 정답 보기, 빨강은 오답 보기" />
-  <img src="docs/screenshots/14-highlight-phone.png" width="200" alt="형광펜: 노랑은 문제 조건·정답, 빨강은 오답 키워드" />
-  <img src="docs/screenshots/02-correct-phone.png" width="200" alt="정답 화면" />
-  <img src="docs/screenshots/06-exam-phone.png" width="200" alt="실전 모드" />
-  <img src="docs/screenshots/09a-dark-home-phone.png" width="200" alt="다크 모드" />
+  <img src="docs/screenshots/01-home-phone.png" width="220" alt="홈 화면" />
+  <img src="docs/screenshots/16-chips-phone.png" width="220" alt="해설: 정답 보기 키워드는 노란 칩, 오답 보기 키워드는 빨간 칩" />
+  <img src="docs/screenshots/06-exam-phone.png" width="220" alt="실전 모드 문제 번호표" />
 </p>
 
 ---
@@ -61,20 +57,7 @@
 - **그림으로만 된 보기**(IAM 정책 JSON)는 글자로 옮겨 코드 블록으로 보여 주고, 원본 그림은 눌러서 크게 볼 수 있어요.
 - **영어 원문으로 남아 있던 문제**는 번역하고 "영어 원문 보기"로 원문도 볼 수 있어요.
 
-<p align="center">
-  <img src="docs/screenshots/03-wrong-phone.png" width="200" alt="오답 해설" />
-  <img src="docs/screenshots/q477-phone.png" width="200" alt="코드 블록 보기" />
-  <img src="docs/screenshots/07-result-phone.png" width="200" alt="실전 결과" />
-  <img src="docs/screenshots/08a-note-phone.png" width="200" alt="오답노트" />
-  <img src="docs/screenshots/08e-note-topic-phone.png" width="200" alt="오답노트 유형별" />
-</p>
 
-<p align="center">
-  <img src="docs/screenshots/13a-resume-swipe-phone.png" width="200" alt="이어 풀기 카드를 밀어서 휴지통 보기" />
-  <img src="docs/screenshots/15a-sticky-stem-phone.png" width="200" alt="내리면 문제 글이 한 줄로 따라옴" />
-  <img src="docs/screenshots/15b-sticky-stem-open-phone.png" width="200" alt="누르면 문제 글 전체 펼침" />
-  <img src="docs/screenshots/13b-resume-delete-modal-phone.png" width="200" alt="이어 풀기 지우기 확인 창" />
-</p>
 
 ## 폰에 설치하기
 
