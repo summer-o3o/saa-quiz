@@ -39,7 +39,11 @@
       "D": [
         "4년 후 파일을 S3 Glacier로 이동"
       ]
-    }
+    },
+    "core": [
+      "S3 수명 주기",
+      "S3 Standard-IA"
+    ]
   },
   "67": {
     "answer": [
@@ -79,7 +83,10 @@
         "ChangeMessageVisibility",
         "가시성 시간 초과"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS"
+    ]
   },
   "68": {
     "answer": [
@@ -120,7 +127,10 @@
       "D": [
         "Direct Connect 장애 조치 속성"
       ]
-    }
+    },
+    "core": [
+      "AWS Direct Connect"
+    ]
   },
   "69": {
     "answer": [
@@ -165,7 +175,10 @@
       "D": [
         "Amazon S3에 씁니다"
       ]
-    }
+    },
+    "core": [
+      "EC2 Auto Scaling"
+    ]
   },
   "70": {
     "answer": [
@@ -212,6 +225,9 @@
         "Cloud Watch",
         "CloudWatch"
       ]
+    ],
+    "core": [
+      "Application Load Balancer"
     ]
   },
   "71": {
@@ -253,7 +269,10 @@
       "D": [
         "스냅샷을 15분마다 예약"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB"
+    ]
   },
   "72": {
     "answer": [
@@ -293,7 +312,10 @@
       "D": [
         "S3 VPC 게이트웨이 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "73": {
     "answer": [
@@ -337,7 +359,11 @@
       "E": [
         "배스천 호스트의 공용 IP 주소"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹",
+      "배스천 호스트"
+    ]
   },
   "74": {
     "answer": [
@@ -381,7 +407,10 @@
       "E": [
         "포트 443 및 1433에서 인바운드"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹"
+    ]
   },
   "75": {
     "answer": [
@@ -425,7 +454,12 @@
       "D": [
         "통신 오류가 감지되면 확장"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Lambda",
+      "Amazon SQS"
+    ]
   },
   "76": {
     "answer": [
@@ -469,7 +503,11 @@
       "D": [
         "Database Migration Service"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync",
+      "AWS Direct Connect"
+    ]
   },
   "77": {
     "answer": [
@@ -517,7 +555,12 @@
       "D": [
         "AWS Glue로 보내도록"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "Amazon Kinesis Data Firehose",
+      "AWS Lambda"
+    ]
   },
   "78": {
     "answer": [
@@ -558,7 +601,10 @@
       "D": [
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "AWS Backup"
+    ]
   },
   "79": {
     "answer": [
@@ -598,7 +644,10 @@
       "D": [
         "전역 테이블"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB"
+    ]
   },
   "80": {
     "answer": [
@@ -641,7 +690,10 @@
       "D": [
         "Amazon S3 버킷으로 AMI를 내보내고"
       ]
-    }
+    },
+    "core": [
+      "Amazon EC2 AMI"
+    ]
   },
   "81": {
     "answer": [
@@ -687,7 +739,10 @@
       "D": [
         "SNS 주제에 게시된 메시지 수"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS"
+    ]
   },
   "82": {
     "answer": [
@@ -729,7 +784,11 @@
       "D": [
         "모든 인증서를 감지하는"
       ]
-    }
+    },
+    "core": [
+      "AWS Config",
+      "Amazon SNS"
+    ]
   },
   "83": {
     "answer": [
@@ -770,7 +829,10 @@
       "D": [
         "지리 근접 라우팅 정책"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront"
+    ]
   },
   "84": {
     "answer": [
@@ -821,6 +883,10 @@
         "회사는 개발을 중지하고 사용하지 않을 때 EC2 인스턴스를 테스트하는 자동화를 구현할 계획입니다.",
         "회사는 사용하지 않을 때 개발 및 테스트 EC2 인스턴스를 중지하는 자동화를 구현할 계획입니다."
       ]
+    ],
+    "core": [
+      "예약 인스턴스",
+      "온디맨드 인스턴스"
     ]
   },
   "85": {
@@ -860,7 +926,11 @@
       "D": [
         "읽기 전용 모드에서 볼륨을 마운트"
       ]
-    }
+    },
+    "core": [
+      "S3 객체 잠금",
+      "S3 버전 관리"
+    ]
   },
   "86": {
     "answer": [
@@ -899,7 +969,10 @@
       "D": [
         "암호화된 파일"
       ]
-    }
+    },
+    "core": [
+      "AWS Secrets Manager"
+    ]
   },
   "87": {
     "answer": [
@@ -944,7 +1017,11 @@
         "Amazon SQS",
         "FIFO 대기열"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "AWS Lambda"
+    ]
   },
   "88": {
     "answer": [
@@ -983,7 +1060,10 @@
       "D": [
         "S3 Intelligent-Tiering"
       ]
-    }
+    },
+    "core": [
+      "S3 요청자 지불"
+    ]
   },
   "89": {
     "answer": [
@@ -1023,7 +1103,11 @@
       "D": [
         "KMS 키에 액세스하지 못하도록"
       ]
-    }
+    },
+    "core": [
+      "S3 버전 관리",
+      "MFA 삭제"
+    ]
   },
   "90": {
     "answer": [
@@ -1063,7 +1147,10 @@
       "D": [
         "Amazon ElastiCache"
       ]
-    }
+    },
+    "core": [
+      "읽기 전용 복제본"
+    ]
   },
   "91": {
     "answer": [
@@ -1102,7 +1189,10 @@
       "D": [
         "NAT 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "92": {
     "answer": [
@@ -1148,7 +1238,10 @@
       "E": [
         "NAT 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "S3 버킷 정책"
+    ]
   },
   "93": {
     "answer": [
@@ -1189,7 +1282,11 @@
       "D": [
         "mysqldump 유틸리티"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora",
+      "Aurora 복제본"
+    ]
   },
   "94": {
     "answer": [
@@ -1234,7 +1331,12 @@
       "D": [
         "Kinesis Data Streams"
       ]
-    }
+    },
+    "core": [
+      "S3 이벤트 알림",
+      "Amazon SQS",
+      "AWS Lambda"
+    ]
   },
   "95": {
     "answer": [
@@ -1274,7 +1376,10 @@
       "D": [
         "동일한 컴퓨팅 및 스토리지 리소스"
       ]
-    }
+    },
+    "core": [
+      "읽기 전용 복제본"
+    ]
   },
   "96": {
     "answer": [
@@ -1314,7 +1419,10 @@
       "D": [
         "종료할 수 없습니다"
       ]
-    }
+    },
+    "core": [
+      "IAM 정책"
+    ]
   },
   "97": {
     "answer": [
@@ -1356,7 +1464,10 @@
       "D": [
         "Windows 파일 서버용 Amazon FSx"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Windows File Server"
+    ]
   },
   "98": {
     "answer": [
@@ -1396,7 +1507,10 @@
       "D": [
         "읽은 직후 SQS 대기열에서 각 메시지를 삭제"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS"
+    ]
   },
   "99": {
     "answer": [
@@ -1435,7 +1549,10 @@
       "D": [
         "Lustre 파일 시스템용 Amazon FSx"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Lustre"
+    ]
   },
   "100": {
     "answer": [
@@ -1478,7 +1595,11 @@
       "D": [
         "(Amazon EBS) 볼륨"
       ]
-    }
+    },
+    "core": [
+      "AWS KMS",
+      "Amazon S3"
+    ]
   },
   "101": {
     "answer": [
@@ -1519,7 +1640,11 @@
       "D": [
         "송신 전용 인터넷 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "NAT 게이트웨이",
+      "라우팅 테이블"
+    ]
   },
   "102": {
     "answer": [
@@ -1566,7 +1691,11 @@
       "E": [
         "온프레미스 SFTP 서버에 적합한 위치"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync",
+      "Amazon EFS"
+    ]
   },
   "103": {
     "answer": [
@@ -1605,7 +1734,10 @@
       "D": [
         "FindMatches"
       ]
-    }
+    },
+    "core": [
+      "AWS Glue"
+    ]
   },
   "104": {
     "answer": [
@@ -1651,7 +1783,11 @@
       "E": [
         "EC2 스팟 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "AWS Shield Advanced",
+      "Amazon CloudFront"
+    ]
   },
   "105": {
     "answer": [
@@ -1694,7 +1830,11 @@
         "리소스 기반 정책",
         "Service: events.amazonaws.com"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "리소스 기반 정책"
+    ]
   },
   "106": {
     "answer": [
@@ -1736,7 +1876,11 @@
       "D": [
         "자동 교체 기능"
       ]
-    }
+    },
+    "core": [
+      "AWS KMS",
+      "S3 서버 측 암호화"
+    ]
   },
   "107": {
     "answer": [
@@ -1780,7 +1924,11 @@
       "D": [
         "Kinesis Data Analytics"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Lambda"
+    ]
   },
   "108": {
     "answer": [
@@ -1825,6 +1973,11 @@
     },
     "notes": [
       "실제 RDS 이벤트 알림은 인스턴스 이벤트만 보내고 행 변경은 알리지 않아요. 이 문제는 SNS 하나에서 여러 SQS로 퍼뜨리는 팬아웃 구조를 묻는 것으로 보면 돼요."
+    ],
+    "core": [
+      "Amazon SNS",
+      "Amazon SQS",
+      "Amazon RDS"
     ]
   },
   "109": {
@@ -1869,7 +2022,11 @@
         "법적 보존",
         "s3:PutObjectLegalHold"
       ]
-    }
+    },
+    "core": [
+      "S3 객체 잠금",
+      "법적 보존"
+    ]
   },
   "110": {
     "answer": [
@@ -1917,7 +2074,11 @@
       "E": [
         "일정에 따라 AWS Lambda 함수를 호출"
       ]
-    }
+    },
+    "core": [
+      "S3 미리 서명된 URL",
+      "S3 이벤트 알림"
+    ]
   },
   "111": {
     "answer": [
@@ -1961,7 +2122,11 @@
         "Auto Scaling 그룹",
         "다중 AZ가 활성화된 MySQL용 Amazon RDS"
       ]
-    }
+    },
+    "core": [
+      "Amazon MQ",
+      "Amazon RDS"
+    ]
   },
   "112": {
     "answer": [
@@ -2004,7 +2169,12 @@
       "D": [
         "AWS ParallelCluster"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "AWS Fargate",
+      "Application Load Balancer"
+    ]
   },
   "113": {
     "answer": [
@@ -2029,8 +2199,7 @@
     ],
     "sections": [
       16,
-      22,
-      28
+      22
     ],
     "key": "'회선 여유 없음 + 수십 TB' 나오면 → Snowball Edge\n'서버 없는 데이터 변환(ETL)' 나오면 → AWS Glue",
     "marks": {
@@ -2059,6 +2228,10 @@
         "회사는 데이터 이전이 완료되고 가능한 한 빨리 이전 프로세스를 시작해야 할 때까지 응용 프로그램을 일시 중지할 계획입니다.",
         "회사는 데이터 이전이 끝날 때까지 응용 프로그램을 일시 중지할 계획이며, 이전 작업은 가능한 한 빨리 시작해야 합니다."
       ]
+    ],
+    "core": [
+      "AWS Snowball Edge",
+      "AWS Glue"
     ]
   },
   "114": {
@@ -2103,7 +2276,11 @@
       "D": [
         "EC2 인스턴스 수를 3개로"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "Amazon S3"
+    ]
   },
   "115": {
     "answer": [
@@ -2143,7 +2320,11 @@
       "D": [
         "AWS Direct Connect 연결"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트",
+      "Amazon S3"
+    ]
   },
   "116": {
     "answer": [
@@ -2190,7 +2371,11 @@
       "E": [
         "Auto Scaling 그룹"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "S3 정적 웹 사이트 호스팅"
+    ]
   },
   "117": {
     "answer": [
@@ -2234,7 +2419,11 @@
       "D": [
         "Amazon Kinesis Agent를 설치"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudWatch Logs",
+      "Amazon OpenSearch Service"
+    ]
   },
   "118": {
     "answer": [
@@ -2274,7 +2463,10 @@
       "D": [
         "Amazon S3"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "119": {
     "answer": [
@@ -2321,7 +2513,11 @@
       "D": [
         "한 리전에서 AWS Shield"
       ]
-    }
+    },
+    "core": [
+      "AWS Firewall Manager",
+      "AWS WAF"
+    ]
   },
   "120": {
     "answer": [
@@ -2362,7 +2558,10 @@
       "D": [
         "2개의 ALB"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator"
+    ]
   },
   "121": {
     "answer": [
@@ -2403,7 +2602,10 @@
       "D": [
         "Amazon S3 버킷에 스냅샷을 복사"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "122": {
     "answer": [
@@ -2442,7 +2644,10 @@
       "D": [
         "IAM 정책"
       ]
-    }
+    },
+    "core": [
+      "AWS KMS"
+    ]
   },
   "123": {
     "answer": [
@@ -2483,7 +2688,11 @@
       "D": [
         "HTTPS 리스너"
       ]
-    }
+    },
+    "core": [
+      "Application Load Balancer",
+      "AWS Certificate Manager"
+    ]
   },
   "124": {
     "answer": [
@@ -2526,7 +2735,10 @@
       "D": [
         "AWS Lambda"
       ]
-    }
+    },
+    "core": [
+      "스팟 인스턴스"
+    ]
   },
   "125": {
     "answer": [
@@ -2578,7 +2790,12 @@
         "2개의 퍼블릭 서브넷, 2개의 프라이빗 서브넷",
         "2개의 NAT 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "Amazon VPC",
+      "NAT 게이트웨이",
+      "Application Load Balancer"
+    ]
   },
   "126": {
     "answer": [
@@ -2628,7 +2845,11 @@
       "D": [
         "S3 One Zone-Infrequent Access"
       ]
-    }
+    },
+    "core": [
+      "S3 수명 주기",
+      "S3 Glacier Deep Archive"
+    ]
   },
   "127": {
     "answer": [
@@ -2673,7 +2894,12 @@
         "Amazon EC2 인스턴스 스토어",
         "Amazon S3 Glacier"
       ]
-    }
+    },
+    "core": [
+      "인스턴스 스토어",
+      "Amazon S3",
+      "S3 Glacier"
+    ]
   },
   "128": {
     "answer": [
@@ -2714,7 +2940,11 @@
       "D": [
         "관리형 노드 그룹에서 온디맨드 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Amazon EKS",
+      "스팟 인스턴스"
+    ]
   },
   "129": {
     "answer": [
@@ -2760,7 +2990,12 @@
       "E": [
         "AWS Fargate"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora",
+      "Amazon ECS",
+      "AWS Fargate"
+    ]
   },
   "130": {
     "answer": [
@@ -2799,7 +3034,10 @@
       "D": [
         "예약된 조정 작업"
       ]
-    }
+    },
+    "core": [
+      "EC2 Auto Scaling"
+    ]
   },
   "_묶음": "2묶음 Q66~Q130"
 }

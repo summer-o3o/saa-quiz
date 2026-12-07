@@ -37,7 +37,10 @@
       "D": [
         "새 마스터 계정을 이전 조직의 구성원으로"
       ]
-    }
+    },
+    "core": [
+      "AWS Organizations"
+    ]
   },
   "587": {
     "answer": [
@@ -85,7 +88,12 @@
       "D": [
         "게이트웨이 로드 밸런서(GWLB)"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "Amazon Kinesis Data Firehose",
+      "Lambda 권한 부여자"
+    ]
   },
   "588": {
     "answer": [
@@ -127,7 +135,10 @@
       "D": [
         "자동 스냅샷을 다른 리전으로 복사"
       ]
-    }
+    },
+    "core": [
+      "스냅샷"
+    ]
   },
   "589": {
     "answer": [
@@ -166,7 +177,10 @@
       "D": [
         "Amazon RDS를 사용하여 세션 상태"
       ]
-    }
+    },
+    "core": [
+      "Amazon ElastiCache"
+    ]
   },
   "590": {
     "answer": [
@@ -210,7 +224,10 @@
       "D": [
         "DB 인스턴스의 크기를 조정"
       ]
-    }
+    },
+    "core": [
+      "읽기 전용 복제본"
+    ]
   },
   "591": {
     "answer": [
@@ -256,7 +273,11 @@
       "D": [
         "Amazon API Gateway"
       ]
-    }
+    },
+    "core": [
+      "AWS Load Balancer Controller",
+      "Application Load Balancer"
+    ]
   },
   "592": {
     "answer": [
@@ -299,7 +320,12 @@
         "지리적 제한",
         "서명된 URL"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "지리적 제한",
+      "서명된 URL"
+    ]
   },
   "593": {
     "answer": [
@@ -338,7 +364,10 @@
       "D": [
         "Auto Scaling이 활성화된"
       ]
-    }
+    },
+    "core": [
+      "Amazon ElastiCache"
+    ]
   },
   "594": {
     "answer": [
@@ -380,7 +409,11 @@
       "D": [
         "용량 예약"
       ]
-    }
+    },
+    "core": [
+      "최대 절전 모드",
+      "EC2 Auto Scaling 웜 풀"
+    ]
   },
   "595": {
     "answer": [
@@ -420,7 +453,10 @@
       "D": [
         "일정 조정"
       ]
-    }
+    },
+    "core": [
+      "EC2 Auto Scaling"
+    ]
   },
   "596": {
     "answer": [
@@ -459,7 +495,10 @@
       "D": [
         "Amazon Redshift"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora Serverless v2"
+    ]
   },
   "597": {
     "answer": [
@@ -499,7 +538,10 @@
       "D": [
         "Lambda 함수 메모리"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda"
+    ]
   },
   "598": {
     "answer": [
@@ -524,8 +566,7 @@
     ],
     "sections": [
       16,
-      22,
-      28
+      22
     ],
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
@@ -555,7 +596,12 @@
       "F": [
         "Amazon Athena"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway",
+      "AWS Glue",
+      "Amazon Athena"
+    ]
   },
   "599": {
     "answer": [
@@ -609,7 +655,10 @@
       "F": [
         "Amazon ECS 클러스터에 추가 용량"
       ]
-    }
+    },
+    "core": [
+      "AWS Outposts"
+    ]
   },
   "600": {
     "answer": [
@@ -649,7 +698,10 @@
       "D": [
         "Amazon API Gateway API"
       ]
-    }
+    },
+    "core": [
+      "Network Load Balancer"
+    ]
   },
   "601": {
     "answer": [
@@ -691,7 +743,11 @@
       "D": [
         "pg_dump 유틸리티"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora",
+      "Amazon RDS"
+    ]
   },
   "602": {
     "answer": [
@@ -730,7 +786,10 @@
       "D": [
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "AWS Backup"
+    ]
   },
   "603": {
     "answer": [
@@ -769,7 +828,10 @@
       "D": [
         "여러 AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "AWS Step Functions"
+    ]
   },
   "604": {
     "answer": [
@@ -791,8 +853,7 @@
       "AWS Snowball"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "PB급 + 느린 회선 + 짧은 기한 나오면 → Snowball (참고: Snowball Edge는 2025-11부터 새 주문 불가)",
     "marks": {
@@ -813,7 +874,10 @@
       "D": [
         "여러 AWS Snowball 디바이스를 주문"
       ]
-    }
+    },
+    "core": [
+      "AWS Snowball"
+    ]
   },
   "605": {
     "answer": [
@@ -833,8 +897,7 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "iSCSI + 자주 쓰는 것만 로컬 나오면 → 캐시된 볼륨 / 전체를 로컬에 두고 백업만 AWS 나오면 → 저장된 볼륨",
     "marks": {
@@ -856,7 +919,11 @@
       "D": [
         "캐시된 볼륨으로 구성된"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway",
+      "볼륨 게이트웨이"
+    ]
   },
   "606": {
     "answer": [
@@ -903,6 +970,10 @@
         "언제든지 언제든지",
         "언제든지"
       ]
+    ],
+    "core": [
+      "S3 수명 주기",
+      "S3 Standard-IA"
     ]
   },
   "607": {
@@ -952,7 +1023,10 @@
       "D": [
         "Amazon DynamoDB 테이블"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "608": {
     "answer": [
@@ -999,7 +1073,10 @@
       "D": [
         "네트워크 ACL의 수신 규칙"
       ]
-    }
+    },
+    "core": [
+      "AWS WAF"
+    ]
   },
   "609": {
     "answer": [
@@ -1043,6 +1120,9 @@
         "액세스를 방지하기 위한 보안 솔루션이 필요합니다.",
         "액세스를 방지하기 위한 보안 솔루션이 필요합니다. 어떤 솔루션이 이러한 요구 사항을 충족합니까?"
       ]
+    ],
+    "core": [
+      "AWS Lake Formation"
     ]
   },
   "610": {
@@ -1084,7 +1164,11 @@
       "D": [
         "NAT 게이트웨이에 대한 경로"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트",
+      "AWS Direct Connect"
+    ]
   },
   "611": {
     "answer": [
@@ -1133,6 +1217,10 @@
         "Amazon Simple 알림 서비스",
         "Amazon Simple Notification Service"
       ]
+    ],
+    "core": [
+      "Amazon Kinesis Data Streams",
+      "AWS Lambda"
     ]
   },
   "612": {
@@ -1174,7 +1262,11 @@
       "D": [
         "VPC 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트",
+      "S3 버킷 정책"
+    ]
   },
   "613": {
     "answer": [
@@ -1229,7 +1321,11 @@
       "D": [
         "Parameter Store"
       ]
-    }
+    },
+    "core": [
+      "Amazon EKS",
+      "AWS KMS"
+    ]
   },
   "614": {
     "answer": [
@@ -1271,7 +1367,11 @@
         "Application Load Balancer",
         "보안 그룹"
       ]
-    }
+    },
+    "core": [
+      "Application Load Balancer",
+      "보안 그룹"
+    ]
   },
   "615": {
     "answer": [
@@ -1315,7 +1415,11 @@
       "D": [
         "CloudWatch Container Insights"
       ]
-    }
+    },
+    "core": [
+      "CloudWatch Container Insights",
+      "Amazon EKS"
+    ]
   },
   "616": {
     "answer": [
@@ -1357,7 +1461,11 @@
       "D": [
         "AWS Config"
       ]
-    }
+    },
+    "core": [
+      "Amazon GuardDuty",
+      "AWS Security Hub"
+    ]
   },
   "617": {
     "answer": [
@@ -1404,7 +1512,11 @@
       "E": [
         "AWS DataSync 에이전트를 설치"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS",
+      "AWS DataSync"
+    ]
   },
   "618": {
     "answer": [
@@ -1448,7 +1560,11 @@
         "단일 AZ 2 배포 유형이 있는",
         "거버넌스 모드"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Windows File Server",
+      "AWS Backup"
+    ]
   },
   "619": {
     "answer": [
@@ -1489,7 +1605,11 @@
       "D": [
         "서비스 연결 역할"
       ]
-    }
+    },
+    "core": [
+      "서비스 제어 정책",
+      "AWS CloudTrail"
+    ]
   },
   "620": {
     "answer": [
@@ -1529,7 +1649,11 @@
       "D": [
         "처리량 최적화 HDD"
       ]
-    }
+    },
+    "core": [
+      "Amazon EBS",
+      "프로비저닝된 IOPS SSD"
+    ]
   },
   "621": {
     "answer": [
@@ -1569,7 +1693,10 @@
       "D": [
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "S3 교차 리전 복제"
+    ]
   },
   "622": {
     "answer": [
@@ -1617,7 +1744,11 @@
       "E": [
         "Amazon EFS"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB",
+      "Amazon S3"
+    ]
   },
   "623": {
     "answer": [
@@ -1658,7 +1789,10 @@
       "D": [
         "CloudFront에서 AWS WAF를 구성"
       ]
-    }
+    },
+    "core": [
+      "AWS WAF"
+    ]
   },
   "624": {
     "answer": [
@@ -1705,7 +1839,10 @@
       "D": [
         "2.0 기반 페더레이션"
       ]
-    }
+    },
+    "core": [
+      "페더레이션"
+    ]
   },
   "625": {
     "answer": [
@@ -1745,7 +1882,10 @@
       "D": [
         "지리 근접 라우팅 정책"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53"
+    ]
   },
   "626": {
     "answer": [
@@ -1792,7 +1932,10 @@
       "D": [
         "액셀러레이터"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync"
+    ]
   },
   "627": {
     "answer": [
@@ -1853,7 +1996,10 @@
       "D": [
         "자동 확장 그룹에서 Amazon EC2 인스턴스를 시작"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53"
+    ]
   },
   "628": {
     "answer": [
@@ -1893,7 +2039,10 @@
       "D": [
         "S3 다중 지역 액세스 포인트"
       ]
-    }
+    },
+    "core": [
+      "멀티파트 업로드"
+    ]
   },
   "629": {
     "answer": [
@@ -1934,7 +2083,11 @@
       "D": [
         "Amazon RDS 블루/그린 배포"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "블루/그린 배포"
+    ]
   },
   "630": {
     "answer": [
@@ -1983,7 +2136,12 @@
       "D": [
         "Amazon EC2에서 실행되는 Amazon ECS"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "AWS Fargate",
+      "Amazon EventBridge"
+    ]
   },
   "631": {
     "answer": [
@@ -2032,7 +2190,11 @@
       "D": [
         "Quantum Ledger Database"
       ]
-    }
+    },
+    "core": [
+      "Amazon Neptune",
+      "Neptune Streams"
+    ]
   },
   "632": {
     "answer": [
@@ -2076,7 +2238,10 @@
       "D": [
         "프로비저닝된 IOPS 볼륨"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS"
+    ]
   },
   "633": {
     "answer": [
@@ -2118,7 +2283,10 @@
       "D": [
         "Amazon Kinesis Data Firehose"
       ]
-    }
+    },
+    "core": [
+      "읽기 전용 복제본"
+    ]
   },
   "634": {
     "answer": [
@@ -2159,7 +2327,10 @@
       "D": [
         "각 분석가에 대해 IAM 사용자를 설정"
       ]
-    }
+    },
+    "core": [
+      "교차 계정 액세스"
+    ]
   },
   "635": {
     "answer": [
@@ -2214,6 +2385,9 @@
         "Amazon Elastic 파일 시스템",
         "Amazon Elastic File System"
       ]
+    ],
+    "core": [
+      "Amazon FSx for NetApp ONTAP"
     ]
   },
   "636": {
@@ -2276,7 +2450,12 @@
       "D": [
         "AWS Server Migration Service(AWS SMS)"
       ]
-    }
+    },
+    "core": [
+      "Amazon SNS",
+      "Amazon SQS",
+      "AWS Lambda"
+    ]
   },
   "637": {
     "answer": [
@@ -2320,7 +2499,11 @@
       "E": [
         "MySQL-compatible Amazon Aurora"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "Amazon DynamoDB"
+    ]
   },
   "638": {
     "answer": [
@@ -2371,6 +2554,9 @@
         "AWS 람다",
         "AWS Lambda"
       ]
+    ],
+    "core": [
+      "AWS Lambda"
     ]
   },
   "639": {
@@ -2420,6 +2606,9 @@
         "네트워크 로드 밸런서",
         "Network Load Balancer"
       ]
+    ],
+    "core": [
+      "Application Load Balancer"
     ]
   },
   "640": {
@@ -2487,6 +2676,10 @@
         "람다 함수",
         "Lambda 함수"
       ]
+    ],
+    "core": [
+      "AWS Lambda",
+      "AWS KMS"
     ]
   },
   "641": {
@@ -2539,6 +2732,9 @@
         "AWS 조직 관리 계정",
         "AWS Organizations 관리 계정"
       ]
+    ],
+    "core": [
+      "Amazon Athena"
     ]
   },
   "642": {
@@ -2579,7 +2775,10 @@
       "D": [
         "NAT 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Network Load Balancer"
+    ]
   },
   "643": {
     "answer": [
@@ -2621,7 +2820,11 @@
       "D": [
         "로그를 Amazon EMR 클러스터에 저장"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3",
+      "Amazon Athena"
+    ]
   },
   "644": {
     "answer": [
@@ -2671,6 +2874,9 @@
         "애플리케이션 로드 밸런서",
         "Application Load Balancer"
       ]
+    ],
+    "core": [
+      "AWS Certificate Manager"
     ]
   },
   "645": {
@@ -2717,6 +2923,10 @@
         "AWS 키 관리 서비스",
         "AWS Key Management Service"
       ]
+    ],
+    "core": [
+      "AWS KMS",
+      "외부 키 저장소"
     ]
   },
   "646": {
@@ -2759,7 +2969,10 @@
       "D": [
         "AWS 리소스 액세스 관리자"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "647": {
     "answer": [
@@ -2805,7 +3018,10 @@
       "D": [
         "경로 기반 라우팅을 사용하는"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator"
+    ]
   },
   "648": {
     "answer": [
@@ -2851,6 +3067,9 @@
         "Amazon Elastic 파일 시스템",
         "Amazon Elastic File System"
       ]
+    ],
+    "core": [
+      "Amazon FSx for Lustre"
     ]
   },
   "649": {
@@ -2893,7 +3112,10 @@
       "D": [
         "EBS 마그네틱 볼륨"
       ]
-    }
+    },
+    "core": [
+      "범용 SSD"
+    ]
   },
   "650": {
     "answer": [
@@ -2933,7 +3155,10 @@
       "D": [
         "Amazon Aurora MySQL"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "_묶음": "10묶음 Q586~Q650"
 }

@@ -79,6 +79,8 @@ export const QuestionSchema = z.object({
   pdfExplanation: z.array(z.string()),
   sourceUrl: z.string().optional(),
   services: z.array(z.string()).min(1),
+  /** 정답 핵심 서비스 (첫 PDF 문제의 유형을 정함, src/data/topics.ts CORE_RULES) */
+  core: z.array(z.string()).optional(),
   sections: z.array(z.number().int().min(1).max(33)).min(1),
   flags: z.object({
     /** 예전 시험(SAA-C02) 출처 문제 */

@@ -40,7 +40,12 @@
       "D": [
         "AWS Certificate Manager(ACM)"
       ]
-    }
+    },
+    "core": [
+      "IAM 역할",
+      "AWS STS",
+      "Amazon DynamoDB"
+    ]
   },
   "522": {
     "answer": [
@@ -89,7 +94,10 @@
       "E": [
         "AWS App Mesh"
       ]
-    }
+    },
+    "core": [
+      "Cluster Autoscaler"
+    ]
   },
   "523": {
     "answer": [
@@ -129,7 +137,10 @@
       "D": [
         "Amazon Athena Federated Query"
       ]
-    }
+    },
+    "core": [
+      "Amazon Athena"
+    ]
   },
   "524": {
     "answer": [
@@ -170,7 +181,11 @@
       "D": [
         "Amazon QuickSight"
       ]
-    }
+    },
+    "core": [
+      "Amazon Athena",
+      "AWS CloudTrail"
+    ]
   },
   "525": {
     "answer": [
@@ -209,7 +224,10 @@
       "D": [
         "SMTP"
       ]
-    }
+    },
+    "core": [
+      "AWS Cost Explorer"
+    ]
   },
   "526": {
     "answer": [
@@ -249,7 +267,10 @@
       "D": [
         "Amazon RDS 프록시"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS Proxy"
+    ]
   },
   "527": {
     "answer": [
@@ -293,7 +314,11 @@
         "Amazon Aurora 글로벌 데이터베이스",
         "보조를 기본으로 승격"
       ]
-    }
+    },
+    "core": [
+      "Aurora 글로벌 데이터베이스",
+      "Amazon Route 53"
+    ]
   },
   "528": {
     "answer": [
@@ -319,8 +344,7 @@
     ],
     "sections": [
       16,
-      20,
-      28
+      20
     ],
     "notes": [
       "Lambda 최대 실행 시간은 2026년 11월부터 30분이에요(예전 15분). 시험 문제는 15분 기준이라 답은 그대로예요."
@@ -346,7 +370,11 @@
         "Amazon S3 Standard에 수신 파일을 저장",
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "AWS Transfer Family",
+      "AWS Lambda"
+    ]
   },
   "529": {
     "answer": [
@@ -395,7 +423,10 @@
       "D": [
         "Amazon CloudWatch Logs"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "530": {
     "answer": [
@@ -435,7 +466,10 @@
       "D": [
         "Amazon API Gateway 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator"
+    ]
   },
   "531": {
     "answer": [
@@ -476,7 +510,11 @@
       "D": [
         "SQS 대기열의 공개 호스트 이름"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "Lambda 함수 URL"
+    ]
   },
   "532": {
     "answer": [
@@ -529,7 +567,11 @@
       "F": [
         "REST API용 사용자 정의 도메인 이름"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53",
+      "AWS Certificate Manager"
+    ]
   },
   "533": {
     "answer": [
@@ -574,7 +616,12 @@
       "D": [
         "Amazon GuardDuty"
       ]
-    }
+    },
+    "core": [
+      "Amazon Macie",
+      "Amazon EventBridge",
+      "Amazon SNS"
+    ]
   },
   "534": {
     "answer": [
@@ -616,7 +663,10 @@
       "D": [
         "S3 One Zone-IA"
       ]
-    }
+    },
+    "core": [
+      "S3 Glacier"
+    ]
   },
   "535": {
     "answer": [
@@ -657,7 +707,11 @@
         "alias/aws/ebs",
         "볼륨 암호화"
       ]
-    }
+    },
+    "core": [
+      "Amazon EKS",
+      "AWS KMS"
+    ]
   },
   "536": {
     "answer": [
@@ -699,7 +753,10 @@
         "2개의 읽기 가능한 대기 인스턴스",
         "읽기 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "537": {
     "answer": [
@@ -749,7 +806,11 @@
       "D": [
         "단일 가용 영역에서 MySQL 데이터베이스"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "Amazon ElastiCache"
+    ]
   },
   "538": {
     "answer": [
@@ -789,7 +850,11 @@
       "D": [
         "시간 제한 액세스 정책"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "지리적 제한"
+    ]
   },
   "539": {
     "answer": [
@@ -836,7 +901,10 @@
       "D": [
         "매일 밤 백업"
       ]
-    }
+    },
+    "core": [
+      "AWS Elastic Disaster Recovery"
+    ]
   },
   "540": {
     "answer": [
@@ -879,7 +947,10 @@
         "Amazon Aurora 데이터베이스",
         "판독기 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora"
+    ]
   },
   "541": {
     "answer": [
@@ -932,7 +1003,13 @@
       "F": [
         "PHP, CSS 및 JS"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Lambda",
+      "Amazon Cognito",
+      "AWS Amplify"
+    ]
   },
   "542": {
     "answer": [
@@ -972,7 +1049,10 @@
       "D": [
         "필드 수준 암호화"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront"
+    ]
   },
   "543": {
     "answer": [
@@ -1028,7 +1108,10 @@
       "E": [
         "기존 AWS 계정의 AWS Organizations"
       ]
-    }
+    },
+    "core": [
+      "AWS Organizations"
+    ]
   },
   "544": {
     "answer": [
@@ -1068,7 +1151,10 @@
       "D": [
         "Route 53 별칭 레코드가"
       ]
-    }
+    },
+    "core": [
+      "카나리아 릴리스"
+    ]
   },
   "545": {
     "answer": [
@@ -1111,7 +1197,10 @@
       "D": [
         "다중값 응답 라우팅 정책"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53"
+    ]
   },
   "546": {
     "answer": [
@@ -1131,8 +1220,7 @@
       "테이프 게이트웨이"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "물리 테이프 대체 + 기존 백업 소프트웨어 유지 나오면 → 테이프 게이트웨이(VTL)",
     "marks": {
@@ -1155,7 +1243,10 @@
       "D": [
         "iSCSI-가상 테이프 라이브러리(VTL)"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway"
+    ]
   },
   "547": {
     "answer": [
@@ -1198,7 +1289,10 @@
       "D": [
         "Database Migration Service"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Firehose"
+    ]
   },
   "548": {
     "answer": [
@@ -1238,7 +1332,11 @@
       "D": [
         "AWS Service Catalog에 제품 목록"
       ]
-    }
+    },
+    "core": [
+      "서비스 제어 정책",
+      "AWS Organizations"
+    ]
   },
   "549": {
     "answer": [
@@ -1283,7 +1381,10 @@
       "D": [
         "가상 프라이빗 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "NAT 게이트웨이"
+    ]
   },
   "550": {
     "answer": [
@@ -1327,7 +1428,11 @@
       "E": [
         "Lambda 리소스 정책을 허용"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "AWS KMS"
+    ]
   },
   "551": {
     "answer": [
@@ -1368,7 +1473,11 @@
       "D": [
         "S3 Glacier Deep Archive로 전환"
       ]
-    }
+    },
+    "core": [
+      "S3 수명 주기",
+      "S3 Glacier"
+    ]
   },
   "552": {
     "answer": [
@@ -1407,7 +1516,10 @@
       "D": [
         "EC2 Instance Savings Plan"
       ]
-    }
+    },
+    "core": [
+      "Savings Plans"
+    ]
   },
   "553": {
     "answer": [
@@ -1448,7 +1560,10 @@
       "D": [
         "Amazon GuardDuty"
       ]
-    }
+    },
+    "core": [
+      "Amazon Macie"
+    ]
   },
   "554": {
     "answer": [
@@ -1487,7 +1602,10 @@
       "D": [
         "고성능 컴퓨팅(HPC) 최적화"
       ]
-    }
+    },
+    "core": [
+      "메모리 최적화"
+    ]
   },
   "555": {
     "answer": [
@@ -1528,7 +1646,11 @@
       "D": [
         "Amazon SQS용 게이트웨이 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트",
+      "Amazon SQS"
+    ]
   },
   "556": {
     "answer": [
@@ -1571,7 +1693,10 @@
       "D": [
         "GetAtt 기능"
       ]
-    }
+    },
+    "core": [
+      "IAM 역할"
+    ]
   },
   "557": {
     "answer": [
@@ -1612,7 +1737,11 @@
       "D": [
         "AWS Lake Formation"
       ]
-    }
+    },
+    "core": [
+      "Amazon EMR",
+      "Amazon Redshift"
+    ]
   },
   "558": {
     "answer": [
@@ -1651,7 +1780,10 @@
       "D": [
         "1GB AWS Direct Connect"
       ]
-    }
+    },
+    "core": [
+      "VPC 피어링"
+    ]
   },
   "559": {
     "answer": [
@@ -1696,7 +1828,10 @@
       "E": [
         "조직 마스터 계정에서 선택한 태그를 활성화"
       ]
-    }
+    },
+    "core": [
+      "비용 할당 태그"
+    ]
   },
   "560": {
     "answer": [
@@ -1735,7 +1870,10 @@
       "D": [
         "스택에서 드리프트 감지 작업"
       ]
-    }
+    },
+    "core": [
+      "AWS Control Tower"
+    ]
   },
   "561": {
     "answer": [
@@ -1774,7 +1912,10 @@
       "D": [
         "Amazon DynamoDB 스트림"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB Accelerator"
+    ]
   },
   "562": {
     "answer": [
@@ -1818,7 +1959,10 @@
       "E": [
         "보안 그룹 항목"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB"
+    ]
   },
   "563": {
     "answer": [
@@ -1858,7 +2002,11 @@
       "D": [
         "Amazon EKS Anywhere"
       ]
-    }
+    },
+    "core": [
+      "Amazon EKS",
+      "EKS 커넥터"
+    ]
   },
   "564": {
     "answer": [
@@ -1901,7 +2049,12 @@
       "D": [
         "Windows 파일 권한"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "AWS KMS",
+      "클라이언트 측 암호화"
+    ]
   },
   "565": {
     "answer": [
@@ -1944,7 +2097,12 @@
       "D": [
         "Amazon DynamoDB"
       ]
-    }
+    },
+    "core": [
+      "AWS DMS",
+      "Amazon Aurora",
+      "Aurora Auto Scaling"
+    ]
   },
   "566": {
     "answer": [
@@ -1984,7 +2142,10 @@
       "D": [
         "EBS 볼륨을 동기화"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS"
+    ]
   },
   "567": {
     "answer": [
@@ -2029,7 +2190,12 @@
         "Amazon EFS",
         "공유 파일 시스템"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Lambda",
+      "Amazon DynamoDB"
+    ]
   },
   "568": {
     "answer": [
@@ -2070,7 +2236,11 @@
       "D": [
         "AWS Storage Gateway"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3",
+      "Amazon CloudFront"
+    ]
   },
   "569": {
     "answer": [
@@ -2110,7 +2280,10 @@
       "D": [
         "AWS CloudTrail의 추적"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudWatch"
+    ]
   },
   "570": {
     "answer": [
@@ -2151,7 +2324,10 @@
       "D": [
         "자동 조정"
       ]
-    }
+    },
+    "core": [
+      "EC2 Auto Scaling"
+    ]
   },
   "571": {
     "answer": [
@@ -2204,7 +2380,11 @@
       "D": [
         "Lambda 함수 URL"
       ]
-    }
+    },
+    "core": [
+      "AWS Certificate Manager",
+      "Amazon API Gateway"
+    ]
   },
   "572": {
     "answer": [
@@ -2244,7 +2424,10 @@
       "D": [
         "2GiB의 메모리로 Amazon RDS"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora Serverless v2"
+    ]
   },
   "573": {
     "answer": [
@@ -2285,7 +2468,11 @@
       "D": [
         "Lambda SnapStart"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "Lambda SnapStart"
+    ]
   },
   "574": {
     "answer": [
@@ -2324,7 +2511,10 @@
       "D": [
         "Amazon ECS"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora Serverless v2"
+    ]
   },
   "575": {
     "answer": [
@@ -2365,7 +2555,11 @@
       "D": [
         "리전 간 읽기 전용 복제본"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "다중 AZ DB 클러스터"
+    ]
   },
   "576": {
     "answer": [
@@ -2404,7 +2598,10 @@
       "D": [
         "엣지 최적화 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway"
+    ]
   },
   "577": {
     "answer": [
@@ -2445,7 +2642,10 @@
       "D": [
         "이메일 유효성 검사"
       ]
-    }
+    },
+    "core": [
+      "AWS Certificate Manager"
+    ]
   },
   "578": {
     "answer": [
@@ -2484,7 +2684,10 @@
       "D": [
         "Redis용 Amazon ElastiCache"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB Accelerator"
+    ]
   },
   "579": {
     "answer": [
@@ -2525,7 +2728,10 @@
       "D": [
         "Upfront 예약 DB 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Instance Scheduler on AWS"
+    ]
   },
   "580": {
     "answer": [
@@ -2567,7 +2773,10 @@
         "Amazon EBS",
         "GP3 볼륨"
       ]
-    }
+    },
+    "core": [
+      "Amazon EBS"
+    ]
   },
   "581": {
     "answer": [
@@ -2609,7 +2818,10 @@
       "D": [
         "2개의 스팟 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "온디맨드 인스턴스"
+    ]
   },
   "582": {
     "answer": [
@@ -2652,7 +2864,10 @@
       "D": [
         "가중치 기반 라우팅 정책"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53"
+    ]
   },
   "583": {
     "answer": [
@@ -2677,8 +2892,7 @@
     ],
     "sections": [
       16,
-      13,
-      28
+      13
     ],
     "key": "PB급 + 느린 회선 + 기한 나오면 → Snowball (참고: Snowball Edge는 2025-11부터 새 주문 불가)",
     "marks": {
@@ -2699,7 +2913,12 @@
       "D": [
         "온프레미스 테이프 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "AWS Snowball",
+      "테이프 게이트웨이",
+      "S3 Glacier Deep Archive"
+    ]
   },
   "584": {
     "answer": [
@@ -2737,7 +2956,10 @@
       "D": [
         "공유 테넌시"
       ]
-    }
+    },
+    "core": [
+      "배치 그룹"
+    ]
   },
   "585": {
     "answer": [
@@ -2776,7 +2998,10 @@
       "D": [
         "용량 예약"
       ]
-    }
+    },
+    "core": [
+      "온디맨드 용량 예약"
+    ]
   },
   "_묶음": "9묶음 Q521~Q585"
 }

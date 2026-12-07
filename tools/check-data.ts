@@ -23,7 +23,7 @@ import { missingRetiredNotes, type RetiredService } from './retired-check.ts'
 import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-check.ts'
 import { loadGlossary, processGlosses } from './gloss.ts'
 import { ALIASES, tagConflicts } from './service-tags.ts'
-import { topicsOf } from '../src/data/topics.ts'
+import { topicOfService } from '../src/data/topics.ts'
 const err = (m: string) => errors.push(m)
 /** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
 const noKeyList: string[] = []
@@ -285,17 +285,19 @@ function main() {
   const allTags = new Set(bank.questions.flatMap((q) => q.services))
   for (const g of tagConflicts(allTags)) err(`서비스 태그 표기만 다른 같은 서비스: ${g.join(' / ')} → 하나로 통일 (tools/service-tags.ts)`)
   for (const q of bank.questions) for (const t of q.services) if (ALIASES[t]) err(`${q.order}번(Q${q.numbers[0]}): 서비스 태그 '${t}' → '${ALIASES[t]}'로 쓰기`)
-  // 정답 핵심이 전송 서비스인데 '데이터 전송' 유형(섹션 28 또는 새 기출 분류)에 안 들어간 문제 (인프런 분류 기준)
-  const TRANSFER = /DataSync|Snowball|Snowcone|Snow Family|Storage Gateway|파일 게이트웨이|볼륨 게이트웨이|테이프 게이트웨이|Transfer Family|AWS DMS|Database Migration Service|Application Migration Service|Schema Conversion Tool/
-  const transferWarns: string[] = []
+  // 유형 분류: 첫 PDF 문제는 정답 핵심 서비스(core)로 유형을 정한다 (src/data/topics.ts CORE_RULES, 인프런 강사 분류)
+  const coreMissing: string[] = []
+  const coreUnknown: string[] = []
   for (const q of bank.questions) {
     if (q.source) continue // 새 기출은 인프런 분류(source)가 유형을 정한다
-    const answerText = q.choices.filter((c) => q.answer.includes(c.label)).map((c) => c.text).join(' ')
-    const core = q.services.filter((t) => TRANSFER.test(t) && answerText.includes(t.replace(/^(Amazon|AWS)\s+/, '').replace(/\s*\(.*\)$/, '')))
-    if (core.length && !topicsOf(q).includes('transfer')) transferWarns.push(`${q.order}번(Q${q.numbers[0]}) ${core.join(', ')} · 지금 유형: ${topicsOf(q).join(', ')}`)
+    if (!q.core?.length) { coreMissing.push(`${q.order}번(Q${q.numbers[0]})`); continue }
+    for (const c of q.core) if (!q.services.includes(c)) err(`${q.order}번(Q${q.numbers[0]}): 핵심 서비스 '${c}'가 services 태그에 없음`)
+    const unknown = q.core.filter((c) => !topicOfService(c))
+    if (unknown.length === q.core.length) coreUnknown.push(`${q.order}번(Q${q.numbers[0]}) ${unknown.join(', ')} → 섹션으로 대신`)
   }
-  console.log(`데이터 전송 유형 경고 (${transferWarns.length}) — 정답 핵심이 전송 서비스인데 '데이터 전송' 유형이 아님 (섹션 28 추가 검토, src/data/topics.ts)`)
-  for (const l of transferWarns) console.log(`  · ${l}`)
+  for (const m of coreMissing) err(`${m}: 정답 핵심 서비스(core)가 없음`)
+  console.log(`유형 규칙 경고 (${coreUnknown.length}) — 핵심 서비스가 규칙 표에 없어 섹션으로 유형을 대신한 문제 (src/data/topics.ts CORE_RULES에 추가 검토)`)
+  for (const l of coreUnknown) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))
   if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
   report()

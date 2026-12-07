@@ -34,6 +34,13 @@ describe('유형별 풀기', () => {
     expect(topicsOf({ sections: [27, 13, 14] })).toEqual(['s3', 'network'])
     expect(topicsOf({ sections: [5], services: ['스팟 인스턴스'] })).toEqual(['compute1', 'cost'])
     expect(topicsOf({ sections: [99] })).toEqual(['compute3'])
+    // 첫 PDF 문제는 정답 핵심 서비스(core)가 섹션보다 먼저 (인프런 강사 분류)
+    expect(topicsOf({ sections: [16], core: ['AWS DataSync'] })).toEqual(['transfer'])
+    expect(topicsOf({ sections: [15], core: ['Amazon CloudFront'] })).toEqual(['security'])
+    expect(topicsOf({ sections: [15], core: ['AWS Global Accelerator'] })).toEqual(['compute1'])
+    expect(topicsOf({ sections: [28], core: ['AWS Backup'] })).toEqual(['compute3'])
+    expect(topicsOf({ sections: [13], core: ['S3 이벤트 알림', 'AWS Lambda'] })).toEqual(['compute2', 'compute3'])
+    expect(topicsOf({ sections: [27], core: ['모르는 서비스'] })).toEqual(['network'])
   })
   it('모든 섹션(1~33)이 유형 하나에만 들어감', () => {
     const all = TOPICS.flatMap((t) => t.sections)

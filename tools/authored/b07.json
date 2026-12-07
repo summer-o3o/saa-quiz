@@ -40,7 +40,11 @@
       "D": [
         "2시간마다 EC2 인스턴스의"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "자동 백업"
+    ]
   },
   "392": {
     "answer": [
@@ -79,7 +83,10 @@
       "D": [
         "0.0.0.0/0에서 포트 3306"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹"
+    ]
   },
   "393": {
     "answer": [
@@ -119,7 +126,11 @@
       "D": [
         "Amazon Connect 고객 응대 흐름"
       ]
-    }
+    },
+    "core": [
+      "Amazon Transcribe",
+      "AWS Lambda"
+    ]
   },
   "394": {
     "answer": [
@@ -164,7 +175,10 @@
       "D": [
         "두 개의 1,000GB gp3 볼륨"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "395": {
     "answer": [
@@ -216,6 +230,9 @@
         "AWS 구성",
         "AWS Config"
       ]
+    ],
+    "core": [
+      "AWS CloudTrail"
     ]
   },
   "396": {
@@ -257,7 +274,10 @@
       "D": [
         "웹 ACL을 EC2 인스턴스와 연결"
       ]
-    }
+    },
+    "core": [
+      "AWS Shield Advanced"
+    ]
   },
   "397": {
     "answer": [
@@ -301,7 +321,12 @@
       "D": [
         "Amazon EC2 시작 유형"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "AWS Fargate",
+      "Amazon EventBridge"
+    ]
   },
   "398": {
     "answer": [
@@ -323,8 +348,7 @@
       "AWS Snowball Edge"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "'수백 TB + 짧은 기한 + 느린 회선' 나오면 → Snowball 여러 대",
     "marks": {
@@ -345,7 +369,10 @@
       "D": [
         "10Gbps AWS Direct Connect"
       ]
-    }
+    },
+    "core": [
+      "AWS Snowball Edge"
+    ]
   },
   "399": {
     "answer": [
@@ -386,7 +413,11 @@
       "D": [
         "Lambda@Edge"
       ]
-    }
+    },
+    "core": [
+      "AWS WAF",
+      "Amazon API Gateway"
+    ]
   },
   "400": {
     "answer": [
@@ -427,7 +458,10 @@
       "D": [
         "매분 테이블을 스캔"
       ]
-    }
+    },
+    "core": [
+      "Amazon SNS"
+    ]
   },
   "401": {
     "answer": [
@@ -470,7 +504,10 @@
       "D": [
         "다중 연결"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "402": {
     "answer": [
@@ -510,7 +547,10 @@
       "D": [
         "S3 버전 관리를 켜서"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Streams"
+    ]
   },
   "403": {
     "answer": [
@@ -551,7 +591,11 @@
       "D": [
         "IAM 실행 역할"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "IAM 역할"
+    ]
   },
   "404": {
     "answer": [
@@ -594,7 +638,11 @@
         "대기열을 생성",
         "Lambda에 대한 이벤트 소스"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "AWS Lambda"
+    ]
   },
   "405": {
     "answer": [
@@ -639,7 +687,11 @@
       "E": [
         "주말 동안 0"
       ]
-    }
+    },
+    "core": [
+      "대상 추적 조정",
+      "예약된 조정"
+    ]
   },
   "406": {
     "answer": [
@@ -682,7 +734,10 @@
       "E": [
         "모든 트래픽을 거부하는 규칙"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹"
+    ]
   },
   "407": {
     "answer": [
@@ -721,7 +776,10 @@
       "D": [
         "Amazon FSx for Lustre"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Lustre"
+    ]
   },
   "408": {
     "answer": [
@@ -773,7 +831,12 @@
         "Route 53 장애 조치 라우팅 정책",
         "Application Load Balancer(ALB)"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator",
+      "Network Load Balancer",
+      "Amazon ECS"
+    ]
   },
   "409": {
     "answer": [
@@ -813,7 +876,10 @@
       "D": [
         "Amazon Elastic File System"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Windows File Server"
+    ]
   },
   "410": {
     "answer": [
@@ -853,7 +919,10 @@
         "AWS KMS",
         "키 정책"
       ]
-    }
+    },
+    "core": [
+      "EBS 암호화"
+    ]
   },
   "411": {
     "answer": [
@@ -893,7 +962,10 @@
       "D": [
         "Amazon EC2에 배포된 MySQL"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora Serverless"
+    ]
   },
   "412": {
     "answer": [
@@ -935,7 +1007,11 @@
         "계정 수준에서 S3 퍼블릭 액세스 차단",
         "서비스 제어 정책(SCP)"
       ]
-    }
+    },
+    "core": [
+      "S3 퍼블릭 액세스 차단",
+      "서비스 제어 정책"
+    ]
   },
   "413": {
     "answer": [
@@ -974,7 +1050,10 @@
       "D": [
         "Auto Scaling 그룹에 인스턴스를 배치"
       ]
-    }
+    },
+    "core": [
+      "Amazon SES"
+    ]
   },
   "414": {
     "answer": [
@@ -994,8 +1073,7 @@
       "S3 파일 게이트웨이"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "'회사 파일 공유에 쓰면 S3로 자동 업로드' 나오면 → S3 파일 게이트웨이",
     "marks": {
@@ -1022,6 +1100,9 @@
         "SFTP용 AWS 전송",
         "AWS Transfer Family(SFTP)"
       ]
+    ],
+    "core": [
+      "S3 파일 게이트웨이"
     ]
   },
   "415": {
@@ -1063,7 +1144,11 @@
       "D": [
         "S3 One Zone-Infrequent Access"
       ]
-    }
+    },
+    "core": [
+      "S3 Intelligent-Tiering",
+      "S3 수명 주기"
+    ]
   },
   "416": {
     "answer": [
@@ -1108,7 +1193,11 @@
       "E": [
         "다중 AZ 배포"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "읽기 전용 복제본"
+    ]
   },
   "417": {
     "answer": [
@@ -1159,7 +1248,10 @@
       "D": [
         "Lambda 서비스 VPC에 Lambda 함수를 유지"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda"
+    ]
   },
   "418": {
     "answer": [
@@ -1200,7 +1292,10 @@
       "D": [
         "프로덕션 계정에 사용자를 생성"
       ]
-    }
+    },
+    "core": [
+      "신뢰 정책"
+    ]
   },
   "419": {
     "answer": [
@@ -1246,7 +1341,10 @@
       "E": [
         "기본 EBS 볼륨 암호화 설정"
       ]
-    }
+    },
+    "core": [
+      "서비스 제어 정책"
+    ]
   },
   "420": {
     "answer": [
@@ -1299,7 +1397,11 @@
         "다중 AZ DB 클러스터 배포",
         "리더 엔드포인트"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "다중 AZ DB 클러스터"
+    ]
   },
   "421": {
     "answer": [
@@ -1320,8 +1422,7 @@
     ],
     "sections": [
       16,
-      7,
-      28
+      7
     ],
     "key": "'관리형 SFTP + IP 제한' 나오면 → Transfer Family VPC 엔드포인트(인터넷 연결) + 보안 그룹\n'POSIX 권한 유지' 나오면 → EFS 저장소",
     "marks": {
@@ -1344,7 +1445,11 @@
       "D": [
         "프라이빗 서브넷에서 내부 액세스 권한"
       ]
-    }
+    },
+    "core": [
+      "AWS Transfer Family",
+      "Amazon EFS"
+    ]
   },
   "422": {
     "answer": [
@@ -1392,7 +1497,11 @@
         "대기열로 보냅니다",
         "대기열 크기에 따라 서비스의 클러스터와 복사본"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "Amazon ECS"
+    ]
   },
   "423": {
     "answer": [
@@ -1436,7 +1545,10 @@
       "E": [
         "Amazon EC2 리소스"
       ]
-    }
+    },
+    "core": [
+      "IAM 정책"
+    ]
   },
   "424": {
     "answer": [
@@ -1477,7 +1589,11 @@
       "D": [
         "프런트엔드 노드에 스팟 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "예약 인스턴스",
+      "스팟 인스턴스"
+    ]
   },
   "425": {
     "answer": [
@@ -1521,7 +1637,10 @@
       "D": [
         "io1 볼륨 유형"
       ]
-    }
+    },
+    "core": [
+      "Amazon EBS"
+    ]
   },
   "426": {
     "answer": [
@@ -1567,7 +1686,11 @@
       "D": [
         "관리 이벤트를 기록"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync",
+      "AWS CloudTrail"
+    ]
   },
   "427": {
     "answer": [
@@ -1607,7 +1730,10 @@
       "D": [
         "EC2 인스턴스에 MySQL 서버를 설치"
       ]
-    }
+    },
+    "core": [
+      "AWS Elastic Beanstalk"
+    ]
   },
   "428": {
     "answer": [
@@ -1649,7 +1775,11 @@
       "D": [
         "DynamoDB를 신뢰할 수 있는 서비스로"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "IAM 역할"
+    ]
   },
   "429": {
     "answer": [
@@ -1691,7 +1821,10 @@
         "MFA",
         "로그인한 경우에만 us-east-1 리전"
       ]
-    }
+    },
+    "core": [
+      "MFA"
+    ]
   },
   "430": {
     "answer": [
@@ -1742,7 +1875,12 @@
       "E": [
         "Reduced Redundancy Storage"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "S3 수명 주기",
+      "S3 Glacier"
+    ]
   },
   "431": {
     "answer": [
@@ -1781,7 +1919,10 @@
       "D": [
         "읽기 전용 복제본"
       ]
-    }
+    },
+    "core": [
+      "Amazon ElastiCache"
+    ]
   },
   "432": {
     "answer": [
@@ -1825,7 +1966,11 @@
       "D": [
         "계산된 필드를 사용하여 모델을 구축"
       ]
-    }
+    },
+    "core": [
+      "Amazon SageMaker",
+      "Amazon QuickSight"
+    ]
   },
   "433": {
     "answer": [
@@ -1865,7 +2010,10 @@
       "D": [
         "사용자 지정 Amazon CloudWatch 로그"
       ]
-    }
+    },
+    "core": [
+      "서비스 제어 정책"
+    ]
   },
   "434": {
     "answer": [
@@ -1909,7 +2057,10 @@
       "D": [
         "Amazon CloudWatch 경보"
       ]
-    }
+    },
+    "core": [
+      "DynamoDB 글로벌 테이블"
+    ]
   },
   "435": {
     "answer": [
@@ -1956,7 +2107,11 @@
       "D": [
         "1GB 전용 AWS Direct Connect"
       ]
-    }
+    },
+    "core": [
+      "AWS Snowball Edge",
+      "AWS DMS"
+    ]
   },
   "436": {
     "answer": [
@@ -2001,7 +2156,10 @@
       "D": [
         "온디맨드 DB 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "437": {
     "answer": [
@@ -2043,7 +2201,10 @@
       "D": [
         "Amazon GuardDuty"
       ]
-    }
+    },
+    "core": [
+      "AWS WAF"
+    ]
   },
   "438": {
     "answer": [
@@ -2087,7 +2248,10 @@
         "AWS KMS",
         "암호화 키에 대한 액세스"
       ]
-    }
+    },
+    "core": [
+      "AWS KMS"
+    ]
   },
   "439": {
     "answer": [
@@ -2136,7 +2300,10 @@
       "D": [
         "사이트 간 VPN 연결"
       ]
-    }
+    },
+    "core": [
+      "Amazon VPC"
+    ]
   },
   "440": {
     "answer": [
@@ -2184,7 +2351,11 @@
         "AWS DMS",
         "사용하여 데이터베이스 덤프를 Aurora로"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora",
+      "Amazon RDS"
+    ]
   },
   "441": {
     "answer": [
@@ -2225,7 +2396,11 @@
       "D": [
         "AWS Lambda 함수를 생성하여 정적 웹 사이트"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Amazon S3"
+    ]
   },
   "442": {
     "answer": [
@@ -2265,7 +2440,10 @@
       "D": [
         "Lake Formation 태그 기반 액세스 제어"
       ]
-    }
+    },
+    "core": [
+      "AWS Lake Formation"
+    ]
   },
   "443": {
     "answer": [
@@ -2305,7 +2483,10 @@
       "D": [
         "Amazon ElastiCache와 함께"
       ]
-    }
+    },
+    "core": [
+      "S3 Transfer Acceleration"
+    ]
   },
   "444": {
     "answer": [
@@ -2356,6 +2537,10 @@
         "웹 서버를 실행하는 Amazon RDS DB 인스턴스 1개와 수동으로 프로비저닝된",
         "Amazon RDS DB 인스턴스 1개와, 웹 서버를 실행하며 수동으로 프로비저닝된"
       ]
+    ],
+    "core": [
+      "EC2 Auto Scaling",
+      "Application Load Balancer"
     ]
   },
   "445": {
@@ -2411,7 +2596,10 @@
       "D": [
         "테이프에 데이터를 백업"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync"
+    ]
   },
   "446": {
     "answer": [
@@ -2454,7 +2642,11 @@
         "규정 준수 보존 모드",
         "S3 배치 작업"
       ]
-    }
+    },
+    "core": [
+      "S3 객체 잠금",
+      "S3 배치 작업"
+    ]
   },
   "447": {
     "answer": [
@@ -2496,7 +2688,10 @@
       "D": [
         "기본 지역"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53"
+    ]
   },
   "448": {
     "answer": [
@@ -2536,7 +2731,10 @@
       "D": [
         "두 번째 VPC 피어링 연결"
       ]
-    }
+    },
+    "core": [
+      "고객 게이트웨이"
+    ]
   },
   "449": {
     "answer": [
@@ -2586,7 +2784,10 @@
       "D": [
         "애플리케이션 코드를 다시 작성"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS Custom"
+    ]
   },
   "450": {
     "answer": [
@@ -2641,7 +2842,11 @@
       "F": [
         "다중 AZ 클러스터 배포"
       ]
-    }
+    },
+    "core": [
+      "Amazon VPC",
+      "Amazon RDS"
+    ]
   },
   "451": {
     "answer": [
@@ -2693,7 +2898,11 @@
       "F": [
         "이동하는 데이터의 암호화"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS",
+      "Amazon ECS"
+    ]
   },
   "452": {
     "answer": [
@@ -2736,7 +2945,11 @@
       "D": [
         "EC2 인스턴스를 중지"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "Amazon EventBridge"
+    ]
   },
   "453": {
     "answer": [
@@ -2776,7 +2989,11 @@
       "D": [
         "규정 준수 모드에서 볼트 잠금"
       ]
-    }
+    },
+    "core": [
+      "AWS Backup",
+      "백업 볼트"
+    ]
   },
   "454": {
     "answer": [
@@ -2815,7 +3032,10 @@
       "D": [
         "AWS X-Ray"
       ]
-    }
+    },
+    "core": [
+      "Workload Discovery on AWS"
+    ]
   },
   "455": {
     "answer": [
@@ -2865,7 +3085,10 @@
       "F": [
         "적절한 SCP(서비스 제어 정책)"
       ]
-    }
+    },
+    "core": [
+      "서비스 제어 정책"
+    ]
   },
   "_묶음": "7묶음 Q391~Q455"
 }

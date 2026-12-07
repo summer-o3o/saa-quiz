@@ -42,7 +42,11 @@
       "D": [
         "EBS 스냅샷"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3",
+      "S3 Transfer Acceleration"
+    ]
   },
   "2": {
     "answer": [
@@ -84,7 +88,11 @@
       "D": [
         "임시 Apache Spark 클러스터"
       ]
-    }
+    },
+    "core": [
+      "Amazon Athena",
+      "Amazon S3"
+    ]
   },
   "3": {
     "answer": [
@@ -133,6 +141,9 @@
         "aws PrincipalOrgID",
         "aws:PrincipalOrgID"
       ]
+    ],
+    "core": [
+      "Amazon S3"
     ]
   },
   "4": {
@@ -173,7 +184,11 @@
       "D": [
         "Amazon API Gateway API"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트",
+      "Amazon S3"
+    ]
   },
   "5": {
     "answer": [
@@ -214,7 +229,11 @@
       "D": [
         "두 서버 모두에 요청을 보내도록"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS",
+      "Amazon EBS"
+    ]
   },
   "6": {
     "answer": [
@@ -238,8 +257,7 @@
       "Amazon S3"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "'수십 TB 이상 + 네트워크 대역폭 아끼기' 나오면 → Snowball 계열 (오프라인 전송)",
     "marks": {
@@ -260,7 +278,11 @@
       "D": [
         "AWS Direct Connect"
       ]
-    }
+    },
+    "core": [
+      "AWS Snowball Edge",
+      "Amazon S3"
+    ]
   },
   "7": {
     "answer": [
@@ -304,7 +326,11 @@
       "D": [
         "주제에 메시지를 게시"
       ]
-    }
+    },
+    "core": [
+      "Amazon SNS",
+      "Amazon SQS"
+    ]
   },
   "8": {
     "answer": [
@@ -345,7 +371,11 @@
       "D": [
         "EventBridge"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "EC2 Auto Scaling"
+    ]
   },
   "9": {
     "answer": [
@@ -366,8 +396,7 @@
     ],
     "sections": [
       16,
-      13,
-      28
+      13
     ],
     "key": "'회사 파일 서버 공간을 S3로 늘리기 + 최근 파일은 빠르게' 나오면 → S3 파일 게이트웨이",
     "marks": {
@@ -389,7 +418,10 @@
       "D": [
         "각 사용자의 컴퓨터에 유틸리티를 설치"
       ]
-    }
+    },
+    "core": [
+      "S3 Glacier"
+    ]
   },
   "10": {
     "answer": [
@@ -430,7 +462,12 @@
       "D": [
         "SQS 표준 대기열"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS FIFO",
+      "Amazon API Gateway",
+      "AWS Lambda"
+    ]
   },
   "11": {
     "answer": [
@@ -471,7 +508,10 @@
       "D": [
         "새 EBS 볼륨"
       ]
-    }
+    },
+    "core": [
+      "AWS Secrets Manager"
+    ]
   },
   "12": {
     "answer": [
@@ -513,7 +553,11 @@
       "D": [
         "두 개의 도메인 이름"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Amazon S3"
+    ]
   },
   "13": {
     "answer": [
@@ -555,7 +599,10 @@
       "D": [
         "DynamoDB 전역 테이블에 암호를 저장"
       ]
-    }
+    },
+    "core": [
+      "AWS Secrets Manager"
+    ]
   },
   "14": {
     "answer": [
@@ -604,6 +651,10 @@
         "Amazon RDS 사용 다른 가용 영역",
         "Amazon RDS를 사용합니다. 다른 가용 영역"
       ]
+    ],
+    "core": [
+      "Amazon Aurora",
+      "Aurora Auto Scaling"
     ]
   },
   "15": {
@@ -645,7 +696,10 @@
       "D": [
         "AWS Firewall Manager"
       ]
-    }
+    },
+    "core": [
+      "Amazon VPC"
+    ]
   },
   "16": {
     "answer": [
@@ -686,7 +740,10 @@
       "D": [
         "Athena 연합 쿼리"
       ]
-    }
+    },
+    "core": [
+      "Amazon QuickSight"
+    ]
   },
   "17": {
     "answer": [
@@ -727,7 +784,11 @@
       "D": [
         "사용자 계정을 EC2 인스턴스에 연결"
       ]
-    }
+    },
+    "core": [
+      "IAM",
+      "Amazon EC2"
+    ]
   },
   "18": {
     "answer": [
@@ -775,7 +836,11 @@
       "E": [
         "애플리케이션 소유자의 이메일 주소"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "AWS Lambda"
+    ]
   },
   "19": {
     "answer": [
@@ -817,7 +882,10 @@
       "D": [
         "게이트웨이 로드 밸런서"
       ]
-    }
+    },
+    "core": [
+      "Amazon VPC"
+    ]
   },
   "20": {
     "answer": [
@@ -858,7 +926,11 @@
       "D": [
         "EBS 빠른 스냅샷 복원"
       ]
-    }
+    },
+    "core": [
+      "Amazon EBS",
+      "EBS 스냅샷"
+    ]
   },
   "21": {
     "answer": [
@@ -905,7 +977,11 @@
         "API Gateway 및 AWS Lambda",
         "Amazon DynamoDB"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3",
+      "Amazon CloudFront"
+    ]
   },
   "22": {
     "answer": [
@@ -946,7 +1022,10 @@
       "D": [
         "S3 One Zone-Infrequent Access"
       ]
-    }
+    },
+    "core": [
+      "S3 Intelligent-Tiering"
+    ]
   },
   "23": {
     "answer": [
@@ -987,7 +1066,11 @@
       "D": [
         "S3 One Zone-IA"
       ]
-    }
+    },
+    "core": [
+      "S3 수명 주기",
+      "S3 Glacier Deep Archive"
+    ]
   },
   "24": {
     "answer": [
@@ -1028,7 +1111,10 @@
         "AWS 비용 및 사용 보고서",
         "Amazon QuickSight"
       ]
-    }
+    },
+    "core": [
+      "AWS Cost Explorer"
+    ]
   },
   "25": {
     "answer": [
@@ -1077,7 +1163,11 @@
         "Amazon SQS",
         "대기열을 사용하여 Lambda 함수를 통합"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "AWS Lambda"
+    ]
   },
   "26": {
     "answer": [
@@ -1121,6 +1211,9 @@
         "Cloud Watch",
         "CloudWatch"
       ]
+    ],
+    "core": [
+      "AWS Config"
     ]
   },
   "27": {
@@ -1161,7 +1254,10 @@
       "D": [
         "배스천 서버"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudWatch"
+    ]
   },
   "28": {
     "answer": [
@@ -1205,7 +1301,10 @@
       "D": [
         "ID 공급자(IdP)"
       ]
-    }
+    },
+    "core": [
+      "AWS Directory Service"
+    ]
   },
   "29": {
     "answer": [
@@ -1248,7 +1347,11 @@
       "D": [
         "가중치 레코드"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator",
+      "Network Load Balancer"
+    ]
   },
   "30": {
     "answer": [
@@ -1289,7 +1392,10 @@
       "D": [
         "저용량 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "31": {
     "answer": [
@@ -1334,6 +1440,9 @@
         "모든 Amazon EC2 인스턴스를 보장하기를 원합니다. Amazon RDS DB 인스턴스. Amazon Redshift 클러스터는 태그로 구성됩니다.",
         "모든 Amazon EC2 인스턴스, Amazon RDS DB 인스턴스, Amazon Redshift 클러스터가 반드시 태그로 구성되기를 원합니다."
       ]
+    ],
+    "core": [
+      "AWS Config"
     ]
   },
   "32": {
@@ -1373,7 +1482,10 @@
       "D": [
         "Express.js 프레임워크"
       ]
-    }
+    },
+    "core": [
+      "S3 정적 웹 사이트 호스팅"
+    ]
   },
   "33": {
     "answer": [
@@ -1421,7 +1533,11 @@
       "D": [
         "일괄 처리된 트랜잭션 데이터"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Streams",
+      "AWS Lambda"
+    ]
   },
   "34": {
     "answer": [
@@ -1462,7 +1578,11 @@
       "D": [
         "Amazon CloudWatch를 사용하여 API 호출"
       ]
-    }
+    },
+    "core": [
+      "AWS Config",
+      "AWS CloudTrail"
+    ]
   },
   "35": {
     "answer": [
@@ -1503,7 +1623,10 @@
         "AWS Shield Advanced",
         "ELB를 할당"
       ]
-    }
+    },
+    "core": [
+      "AWS Shield Advanced"
+    ]
   },
   "36": {
     "answer": [
@@ -1546,7 +1669,11 @@
       "D": [
         "각 리전에서 고객 관리형 KMS 키"
       ]
-    }
+    },
+    "core": [
+      "AWS KMS",
+      "S3 복제"
+    ]
   },
   "37": {
     "answer": [
@@ -1587,7 +1714,10 @@
       "D": [
         "AWS Site-to-Site VPN 연결"
       ]
-    }
+    },
+    "core": [
+      "AWS Systems Manager Session Manager"
+    ]
   },
   "38": {
     "answer": [
@@ -1629,7 +1759,11 @@
       "D": [
         "S3 Transfer Acceleration"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Amazon S3"
+    ]
   },
   "39": {
     "answer": [
@@ -1670,7 +1804,10 @@
       "D": [
         "읽기 전용 복제본"
       ]
-    }
+    },
+    "core": [
+      "프로비저닝된 IOPS SSD"
+    ]
   },
   "40": {
     "answer": [
@@ -1717,7 +1854,12 @@
       "D": [
         "표준 대기열"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Firehose",
+      "S3 수명 주기",
+      "S3 Glacier"
+    ]
   },
   "41": {
     "answer": [
@@ -1766,6 +1908,11 @@
         "Cloud Watch",
         "CloudWatch"
       ]
+    ],
+    "core": [
+      "Amazon AppFlow",
+      "S3 이벤트 알림",
+      "Amazon SNS"
     ]
   },
   "42": {
@@ -1806,7 +1953,10 @@
       "D": [
         "EC2 전용 호스트"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트"
+    ]
   },
   "43": {
     "answer": [
@@ -1849,7 +1999,10 @@
       "D": [
         "S3 서비스 제한 제거"
       ]
-    }
+    },
+    "core": [
+      "AWS Direct Connect"
+    ]
   },
   "44": {
     "answer": [
@@ -1893,7 +2046,11 @@
       "E": [
         "수명 주기 정책"
       ]
-    }
+    },
+    "core": [
+      "S3 버전 관리",
+      "MFA 삭제"
+    ]
   },
   "45": {
     "answer": [
@@ -1939,7 +2096,12 @@
         "Amazon SQS",
         "대기열에서 읽도록"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS",
+      "Amazon SNS",
+      "AWS Lambda"
+    ]
   },
   "46": {
     "answer": [
@@ -1985,7 +2147,11 @@
       "D": [
         "사용자 지정 스캔 알고리즘"
       ]
-    }
+    },
+    "core": [
+      "Amazon Macie",
+      "Amazon SNS"
+    ]
   },
   "47": {
     "answer": [
@@ -2025,7 +2191,10 @@
       "D": [
         "3개의 가용 영역을 지정하는 온디맨드 용량 예약"
       ]
-    }
+    },
+    "core": [
+      "온디맨드 용량 예약"
+    ]
   },
   "48": {
     "answer": [
@@ -2066,7 +2235,10 @@
       "D": [
         "Amazon Elastic File System"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS"
+    ]
   },
   "49": {
     "answer": [
@@ -2114,7 +2286,12 @@
       "D": [
         "Amazon RDS에 검색 메타데이터"
       ]
-    }
+    },
+    "core": [
+      "S3 Intelligent-Tiering",
+      "S3 수명 주기",
+      "Amazon Athena"
+    ]
   },
   "50": {
     "answer": [
@@ -2154,7 +2331,10 @@
         "Run Command",
         "사용자 지정 명령"
       ]
-    }
+    },
+    "core": [
+      "AWS Systems Manager Run Command"
+    ]
   },
   "51": {
     "answer": [
@@ -2206,7 +2386,12 @@
         "Amazon SNS",
         "주제를 생성"
       ]
-    }
+    },
+    "core": [
+      "Amazon SES",
+      "Amazon EventBridge",
+      "AWS Lambda"
+    ]
   },
   "52": {
     "answer": [
@@ -2248,7 +2433,10 @@
       "D": [
         "Amazon EBS"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS"
+    ]
   },
   "53": {
     "answer": [
@@ -2293,7 +2481,11 @@
         "S3 One Zone-Infrequent Access",
         "거버넌스 모드"
       ]
-    }
+    },
+    "core": [
+      "S3 수명 주기",
+      "S3 Glacier Deep Archive"
+    ]
   },
   "54": {
     "answer": [
@@ -2333,7 +2525,10 @@
       "D": [
         "Amazon Elastic File System"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Windows File Server"
+    ]
   },
   "55": {
     "answer": [
@@ -2372,7 +2567,10 @@
       "D": [
         "새로운 피어링 연결"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹"
+    ]
   },
   "56": {
     "answer": [
@@ -2414,7 +2612,11 @@
       "D": [
         "us-east-1 리전"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Certificate Manager"
+    ]
   },
   "57": {
     "answer": [
@@ -2459,6 +2661,9 @@
         "레이블을 지정하려면 정답을 사용합니다.",
         "레이블을 지정하려면 Amazon SageMaker Ground Truth를 사용합니다."
       ]
+    ],
+    "core": [
+      "Amazon Rekognition"
     ]
   },
   "58": {
@@ -2498,7 +2703,11 @@
       "D": [
         "최적화된 Amazon 머신 이미지(AMI)"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "AWS Fargate"
+    ]
   },
   "59": {
     "answer": [
@@ -2551,6 +2760,11 @@
         "S3 버킷에 추가될 때. AWS Lambda",
         "S3 버킷에 추가될 때 AWS Lambda"
       ]
+    ],
+    "core": [
+      "Amazon Kinesis Data Streams",
+      "Amazon Kinesis Data Firehose",
+      "Amazon Redshift"
     ]
   },
   "60": {
@@ -2590,7 +2804,10 @@
       "D": [
         "Network Load Balancer"
       ]
-    }
+    },
+    "core": [
+      "Application Load Balancer"
+    ]
   },
   "61": {
     "answer": [
@@ -2631,7 +2848,10 @@
       "D": [
         "Parameter Store"
       ]
-    }
+    },
+    "core": [
+      "AWS Secrets Manager"
+    ]
   },
   "62": {
     "answer": [
@@ -2678,7 +2898,10 @@
         "인증서를 가져옵니다",
         "인증서를 수동으로 교체"
       ]
-    }
+    },
+    "core": [
+      "AWS Certificate Manager"
+    ]
   },
   "63": {
     "answer": [
@@ -2728,7 +2951,11 @@
       "D": [
         "Amazon EFS"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3",
+      "AWS Lambda"
+    ]
   },
   "64": {
     "answer": [
@@ -2772,7 +2999,10 @@
       "D": [
         "Amazon FSx 파일 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Windows File Server"
+    ]
   },
   "65": {
     "answer": [
@@ -2814,7 +3044,11 @@
       "D": [
         "Amazon Rekognition"
       ]
-    }
+    },
+    "core": [
+      "Amazon Textract",
+      "Amazon Comprehend Medical"
+    ]
   },
   "_묶음": "1묶음 Q1~Q65 (실전 1세트)"
 }

@@ -41,7 +41,11 @@
       "D": [
         "360일 후에 S3 Glacier 유연한 검색"
       ]
-    }
+    },
+    "core": [
+      "S3 Glacier Instant Retrieval",
+      "S3 Glacier Deep Archive"
+    ]
   },
   "652": {
     "answer": [
@@ -94,6 +98,9 @@
         "On-Demand 인스턴스에서 기본 노드를 실행하고 스팟 인스턴스에서 코어 노드 및 작업 노드를 실행하는 트랜지션 클러스터를",
         "온디맨드 인스턴스에서 기본 노드를 실행하고 스팟 인스턴스에서 코어 노드 및 작업 노드를 실행하는 임시 클러스터를"
       ]
+    ],
+    "core": [
+      "스팟 인스턴스"
     ]
   },
   "654": {
@@ -134,7 +141,11 @@
       "D": [
         "Amazon Redshift로 전환"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS Proxy",
+      "Amazon Aurora"
+    ]
   },
   "656": {
     "answer": [
@@ -177,7 +188,10 @@
       "D": [
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "AWS ParallelCluster"
+    ]
   },
   "658": {
     "answer": [
@@ -224,7 +238,11 @@
       "E": [
         "Amazon DynamoDB 테이블"
       ]
-    }
+    },
+    "core": [
+      "Application Load Balancer",
+      "Amazon RDS"
+    ]
   },
   "659": {
     "answer": [
@@ -270,7 +288,11 @@
       "D": [
         "온디맨드 인스턴스만 포함하는 관리형 노드 그룹"
       ]
-    }
+    },
+    "core": [
+      "관리형 노드 그룹",
+      "스팟 인스턴스"
+    ]
   },
   "660": {
     "answer": [
@@ -292,8 +314,7 @@
     ],
     "sections": [
       16,
-      13,
-      28
+      13
     ],
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
@@ -318,7 +339,12 @@
       "D": [
         "각 사용자에 대해 Amazon S3에 대한 액세스"
       ]
-    }
+    },
+    "core": [
+      "S3 파일 게이트웨이",
+      "S3 수명 주기",
+      "S3 Glacier Deep Archive"
+    ]
   },
   "661": {
     "answer": [
@@ -358,7 +384,10 @@
       "D": [
         "Amazon EC2 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync"
+    ]
   },
   "662": {
     "answer": [
@@ -403,7 +432,10 @@
       "D": [
         "AWS Key Management Service"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "664": {
     "answer": [
@@ -448,7 +480,10 @@
       "E": [
         "NetApp ONTAP 파일 시스템용"
       ]
-    }
+    },
+    "core": [
+      "배치 그룹"
+    ]
   },
   "666": {
     "answer": [
@@ -491,7 +526,11 @@
       "D": [
         "기본값으로 리소스에 태그를 지정"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "Amazon EventBridge"
+    ]
   },
   "667": {
     "answer": [
@@ -532,7 +571,10 @@
       "D": [
         "EBS 스냅샷을 잠급니다"
       ]
-    }
+    },
+    "core": [
+      "Amazon EBS"
+    ]
   },
   "668": {
     "answer": [
@@ -572,7 +614,11 @@
       "D": [
         "사용자 지정 자격 증명 브로커"
       ]
-    }
+    },
+    "core": [
+      "AWS STS",
+      "자격 증명 브로커"
+    ]
   },
   "669": {
     "answer": [
@@ -613,7 +659,10 @@
       "D": [
         "EC2 인스턴스에 대한 보안 그룹"
       ]
-    }
+    },
+    "core": [
+      "AWS WAF"
+    ]
   },
   "670": {
     "answer": [
@@ -658,7 +707,11 @@
       "D": [
         "일괄 배포 전략"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "마이크로서비스"
+    ]
   },
   "671": {
     "answer": [
@@ -700,7 +753,11 @@
       "D": [
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "작업 배치 전략"
+    ]
   },
   "672": {
     "answer": [
@@ -744,7 +801,12 @@
         "프로비저닝된 동시성",
         "메모리를 늘리십시오"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "프로비저닝된 동시성",
+      "AWS Compute Optimizer"
+    ]
   },
   "673": {
     "answer": [
@@ -796,7 +858,11 @@
       "E": [
         "Amazon Forecast 예측기를 교육"
       ]
-    }
+    },
+    "core": [
+      "Amazon Forecast",
+      "AWS Lambda"
+    ]
   },
   "674": {
     "answer": [
@@ -845,7 +911,12 @@
       "D": [
         "CloudFront 배포에 AWS WAF를 배포"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator",
+      "Application Load Balancer",
+      "AWS WAF"
+    ]
   },
   "675": {
     "answer": [
@@ -892,7 +963,10 @@
         "트래픽 증가에 따라 확장",
         "사전 구성된 Amazon 머신 이미지(AMI)"
       ]
-    }
+    },
+    "core": [
+      "시작 템플릿"
+    ]
   },
   "676": {
     "answer": [
@@ -934,7 +1008,11 @@
       "D": [
         "다양한 데이터베이스 계정"
       ]
-    }
+    },
+    "core": [
+      "AWS WAF",
+      "Amazon RDS"
+    ]
   },
   "677": {
     "answer": [
@@ -977,7 +1055,11 @@
       "D": [
         "Database Migration Service"
       ]
-    }
+    },
+    "core": [
+      "AWS Migration Hub",
+      "AWS Application Discovery Service"
+    ]
   },
   "678": {
     "answer": [
@@ -1025,6 +1107,9 @@
         "Amazon Simple 알림 서비스",
         "Amazon Simple Notification Service"
       ]
+    ],
+    "core": [
+      "Amazon SQS"
     ]
   },
   "679": {
@@ -1045,8 +1130,7 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "notes": [
       "단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 12월 15일부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."
@@ -1070,7 +1154,10 @@
       "D": [
         "AWS Direct Connect"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway"
+    ]
   },
   "681": {
     "answer": [
@@ -1110,7 +1197,10 @@
       "D": [
         "AWS에서 제공하는 루트 인증서"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "682": {
     "answer": [
@@ -1149,7 +1239,10 @@
       "D": [
         "Redis용 Amazon ElastiCache 클러스터"
       ]
-    }
+    },
+    "core": [
+      "Amazon ElastiCache"
+    ]
   },
   "683": {
     "answer": [
@@ -1196,6 +1289,10 @@
         "Amazon Simple 알림 서비스",
         "Amazon Simple Notification Service"
       ]
+    ],
+    "core": [
+      "AWS Config",
+      "Amazon SNS"
     ]
   },
   "684": {
@@ -1219,8 +1316,7 @@
     ],
     "sections": [
       16,
-      8,
-      28
+      8
     ],
     "key": "'SFTP 받기 + 관리형' 나오면 → AWS Transfer Family (+ S3)",
     "marks": {
@@ -1253,6 +1349,10 @@
         "SFTP용 AWS 전송",
         "AWS Transfer Family(SFTP)"
       ]
+    ],
+    "core": [
+      "AWS Transfer Family",
+      "Amazon S3"
     ]
   },
   "685": {
@@ -1293,7 +1393,10 @@
       "D": [
         "별도의 AWS 지역에 있는 EC2 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Network Load Balancer"
+    ]
   },
   "686": {
     "answer": [
@@ -1333,7 +1436,11 @@
       "D": [
         "Amazon Rekognition Video"
       ]
-    }
+    },
+    "core": [
+      "Amazon Rekognition",
+      "AWS Lambda"
+    ]
   },
   "687": {
     "answer": [
@@ -1372,7 +1479,10 @@
       "D": [
         "최종적 일관된 읽기"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB"
+    ]
   },
   "688": {
     "answer": [
@@ -1423,6 +1533,9 @@
         "EMR Serveriess",
         "EMR Serverless"
       ]
+    ],
+    "core": [
+      "AWS Glue DataBrew"
     ]
   },
   "689": {
@@ -1463,7 +1576,10 @@
       "D": [
         "Route 53 퍼블릭 호스팅 영역"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53 Resolver"
+    ]
   },
   "690": {
     "answer": [
@@ -1503,7 +1619,10 @@
       "D": [
         "Amazon CloudFront 배포"
       ]
-    }
+    },
+    "core": [
+      "AWS Shield Advanced"
+    ]
   },
   "691": {
     "answer": [
@@ -1554,6 +1673,10 @@
         "모든 용기에 동일한 용량을 사용하십시오.",
         "모든 컨테이너에 동일한 볼륨을 사용하십시오."
       ]
+    ],
+    "core": [
+      "Amazon EFS",
+      "Amazon EKS"
     ]
   },
   "692": {
@@ -1597,7 +1720,11 @@
       "D": [
         "퍼블릭 서브넷의 Amazon Aurora MySQL"
       ]
-    }
+    },
+    "core": [
+      "Amazon EC2",
+      "Amazon RDS"
+    ]
   },
   "693": {
     "answer": [
@@ -1636,7 +1763,10 @@
       "D": [
         "Amazon CloudFront의 여러 배포판"
       ]
-    }
+    },
+    "core": [
+      "S3 Transfer Acceleration"
+    ]
   },
   "694": {
     "answer": [
@@ -1676,7 +1806,10 @@
       "D": [
         "AWS Direct Connect 연결"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync"
+    ]
   },
   "695": {
     "answer": [
@@ -1719,7 +1852,10 @@
       "D": [
         "VPC 외부에 Lambda 함수를 배포"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda"
+    ]
   },
   "696": {
     "answer": [
@@ -1763,7 +1899,10 @@
       "D": [
         "AWS Direct Connect 연결"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Firehose"
+    ]
   },
   "697": {
     "answer": [
@@ -1827,7 +1966,11 @@
       "D": [
         "Amazon DynamoDB"
       ]
-    }
+    },
+    "core": [
+      "Amazon Aurora",
+      "Aurora 복제본"
+    ]
   },
   "698": {
     "answer": [
@@ -1868,7 +2011,10 @@
       "D": [
         "NLB(Network Load Balancer)"
       ]
-    }
+    },
+    "core": [
+      "Amazon MSK"
+    ]
   },
   "699": {
     "answer": [
@@ -1908,7 +2054,10 @@
       "D": [
         "각 워크로드에 API 호출"
       ]
-    }
+    },
+    "core": [
+      "AWS Health"
+    ]
   },
   "700": {
     "answer": [
@@ -1947,7 +2096,10 @@
       "D": [
         "AWS Lambda 함수"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS Proxy"
+    ]
   },
   "701": {
     "answer": [
@@ -1987,7 +2139,10 @@
       "D": [
         "인스턴스 스토어 볼륨"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS"
+    ]
   },
   "702": {
     "answer": [
@@ -2032,7 +2187,11 @@
       "D": [
         "새로운 피어링 연결"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹",
+      "Amazon RDS"
+    ]
   },
   "704": {
     "answer": [
@@ -2079,7 +2238,10 @@
       "E": [
         "Amazon CloudWatch 경보"
       ]
-    }
+    },
+    "core": [
+      "Amazon Route 53"
+    ]
   },
   "705": {
     "answer": [
@@ -2118,7 +2280,10 @@
       "D": [
         "Amazon CloudWatch"
       ]
-    }
+    },
+    "core": [
+      "AWS Cost Anomaly Detection"
+    ]
   },
   "706": {
     "answer": [
@@ -2182,6 +2347,9 @@
     "links": [
       "https://aws.amazon.com/s3/pricing/",
       "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    ],
+    "core": [
+      "Amazon S3"
     ]
   },
   "707": {
@@ -2234,7 +2402,11 @@
       "D": [
         "공개 액세스를 허용"
       ]
-    }
+    },
+    "core": [
+      "S3 미리 서명된 URL",
+      "AWS CloudFormation"
+    ]
   },
   "708": {
     "answer": [
@@ -2285,7 +2457,11 @@
       "D": [
         "Athena 노트북"
       ]
-    }
+    },
+    "core": [
+      "Amazon Athena",
+      "AWS CloudTrail"
+    ]
   },
   "709": {
     "answer": [
@@ -2336,7 +2512,10 @@
       "D": [
         "Auto Scaling 그룹에 넣습니다"
       ]
-    }
+    },
+    "core": [
+      "읽기 전용 복제본"
+    ]
   },
   "710": {
     "answer": [
@@ -2384,7 +2563,10 @@
       "D": [
         "\"arn:aws:s3:::AdminTools/*\""
       ]
-    }
+    },
+    "core": [
+      "Amazon S3"
+    ]
   },
   "711": {
     "answer": [
@@ -2429,7 +2611,11 @@
       "D": [
         "하루에 한 번 EBS 스냅샷"
       ]
-    }
+    },
+    "core": [
+      "S3 Transfer Acceleration",
+      "멀티파트 업로드"
+    ]
   },
   "712": {
     "answer": [
@@ -2471,7 +2657,11 @@
       "D": [
         "스프레드 배치 그룹"
       ]
-    }
+    },
+    "core": [
+      "배치 그룹",
+      "EBS 다중 연결"
+    ]
   },
   "713": {
     "answer": [
@@ -2530,7 +2720,10 @@
       "D": [
         "Amazon RDS 프록시를 사용하여 프록시를 생성"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda"
+    ]
   },
   "714": {
     "answer": [
@@ -2578,7 +2771,11 @@
         "2개의 EC2 인스턴스를 포함하는",
         "RDS 예약 DB 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "온디맨드 인스턴스",
+      "예약 DB 인스턴스"
+    ]
   },
   "715": {
     "answer": [
@@ -2628,7 +2825,11 @@
       "D": [
         "Amazon CloudFront"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Amazon S3"
+    ]
   },
   "_묶음": "11묶음 Q651~Q715"
 }

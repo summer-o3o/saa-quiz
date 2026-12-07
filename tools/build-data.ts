@@ -40,6 +40,8 @@ export const AuthoredSchema = z.object({
   correct: z.array(z.string()).min(1),
   wrong: z.record(z.string(), z.string()),
   services: z.array(z.string()).min(1),
+  /** 정답 핵심 서비스 1~2개 (유형 분류용, 첫 PDF 문제는 필수) */
+  core: z.array(z.string()).optional(),
   sections: z.array(z.number().int()).min(1),
   notes: z.array(z.string()).optional(),
   /** 키워드 요약 한 줄 (문제 키워드 → 정답 키워드) */
@@ -213,6 +215,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     pdfExplanation,
     ...(r.sourceUrl ? { sourceUrl: r.sourceUrl } : {}),
     services: a.services,
+    ...(a.core ? { core: a.core } : {}),
     sections: a.sections,
     flags: { legacy, ...(a.retired ? { retired: a.retired } : {}), ...(n >= NEW_FROM ? { new: true } : {}) },
   }

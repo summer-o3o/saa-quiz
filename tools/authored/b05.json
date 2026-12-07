@@ -41,7 +41,11 @@
       "E": [
         "경로 기반 라우팅을 설정하도록 NLB"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Lambda@Edge"
+    ]
   },
   "262": {
     "answer": [
@@ -83,7 +87,11 @@
       "D": [
         "Transit VPC의 보안 그룹"
       ]
-    }
+    },
+    "core": [
+      "Amazon ElastiCache",
+      "보안 그룹"
+    ]
   },
   "263": {
     "answer": [
@@ -128,7 +136,11 @@
       "E": [
         "Kubernetes 작업자 노드"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "AWS Fargate"
+    ]
   },
   "264": {
     "answer": [
@@ -169,7 +181,10 @@
       "D": [
         "Application Load Balancer(ALB)"
       ]
-    }
+    },
+    "core": [
+      "Application Load Balancer"
+    ]
   },
   "265": {
     "answer": [
@@ -211,7 +226,11 @@
       "D": [
         "EC2 인스턴스를 오리진으로"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Application Load Balancer"
+    ]
   },
   "266": {
     "answer": [
@@ -251,7 +270,10 @@
       "D": [
         "DynamoDB Accelerator(DAX)"
       ]
-    }
+    },
+    "core": [
+      "AWS Global Accelerator"
+    ]
   },
   "267": {
     "answer": [
@@ -300,7 +322,11 @@
         "Kinesis Data Firehose",
         "Kinesis Data Analytics"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Firehose",
+      "Amazon Kinesis Data Analytics"
+    ]
   },
   "268": {
     "answer": [
@@ -340,7 +366,10 @@
       "D": [
         "Amazon DynamoDB로 데이터베이스"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS Proxy"
+    ]
   },
   "269": {
     "answer": [
@@ -380,7 +409,10 @@
       "D": [
         "Amazon Redshift 클러스터"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "270": {
     "answer": [
@@ -420,7 +452,11 @@
       "D": [
         "(AWS KMS) 키를 사용하여"
       ]
-    }
+    },
+    "core": [
+      "클라이언트 측 암호화",
+      "Amazon S3"
+    ]
   },
   "271": {
     "answer": [
@@ -466,7 +502,10 @@
       "D": [
         "더 많은 EC2 인스턴스를 추가하도록 조정 정책"
       ]
-    }
+    },
+    "core": [
+      "EC2 Auto Scaling"
+    ]
   },
   "272": {
     "answer": [
@@ -508,7 +547,10 @@
       "D": [
         "각 추가 지역에서 EC2 인스턴스를 시작"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront"
+    ]
   },
   "273": {
     "answer": [
@@ -551,7 +593,10 @@
       "D": [
         "Amazon RDS 다중 AZ DB 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Aurora 글로벌 데이터베이스"
+    ]
   },
   "274": {
     "answer": [
@@ -595,7 +640,10 @@
       "D": [
         "보조 가용 영역의 EC2 인스턴스를 항상 활성 상태로"
       ]
-    }
+    },
+    "core": [
+      "AWS CloudFormation"
+    ]
   },
   "275": {
     "answer": [
@@ -647,6 +695,9 @@
         "최소 및 최대 수용 인원을 20 명으로",
         "최소 및 최대 용량을 인스턴스 20개로"
       ]
+    ],
+    "core": [
+      "EC2 Auto Scaling"
     ]
   },
   "276": {
@@ -694,7 +745,10 @@
       "E": [
         "평균 여유 메모리"
       ]
-    }
+    },
+    "core": [
+      "Amazon RDS"
+    ]
   },
   "277": {
     "answer": [
@@ -736,7 +790,11 @@
         "Amazon S3",
         "임시로 이동"
       ]
-    }
+    },
+    "core": [
+      "Amazon S3",
+      "Amazon EBS"
+    ]
   },
   "278": {
     "answer": [
@@ -785,7 +843,11 @@
         "Amazon SNS",
         "구독을 통해 월별 알림"
       ]
-    }
+    },
+    "core": [
+      "Amazon DynamoDB",
+      "Amazon Macie"
+    ]
   },
   "279": {
     "answer": [
@@ -827,7 +889,11 @@
       "D": [
         "AWS CLI"
       ]
-    }
+    },
+    "core": [
+      "AWS Backup",
+      "Amazon DynamoDB"
+    ]
   },
   "280": {
     "answer": [
@@ -868,7 +934,11 @@
       "D": [
         "Amazon DynamoDB에서 표준 SQL"
       ]
-    }
+    },
+    "core": [
+      "Amazon Athena",
+      "Amazon QuickSight"
+    ]
   },
   "281": {
     "answer": [
@@ -908,7 +978,10 @@
       "D": [
         "변경 데이터 캡처(CDC) 작업"
       ]
-    }
+    },
+    "core": [
+      "다중 AZ 배포"
+    ]
   },
   "282": {
     "answer": [
@@ -949,7 +1022,10 @@
       "D": [
         "모든 포트에서 모든 TCP 트래픽을 허용"
       ]
-    }
+    },
+    "core": [
+      "보안 그룹"
+    ]
   },
   "283": {
     "answer": [
@@ -992,7 +1068,10 @@
       "D": [
         "NetApp ONTAP용 Amazon FSx"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for NetApp ONTAP"
+    ]
   },
   "284": {
     "answer": [
@@ -1031,7 +1110,10 @@
       "D": [
         "AWS 예산에서 비용 예산을 수정"
       ]
-    }
+    },
+    "core": [
+      "AWS Cost Explorer"
+    ]
   },
   "285": {
     "answer": [
@@ -1073,7 +1155,12 @@
       "D": [
         "t2.micro Amazon EC2 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Lambda",
+      "Amazon SES"
+    ]
   },
   "286": {
     "answer": [
@@ -1112,7 +1199,10 @@
       "D": [
         "SSL 인증서를 확인"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront"
+    ]
   },
   "287": {
     "answer": [
@@ -1157,7 +1247,11 @@
         "Amazon RDS에서 데이터베이스 계층",
         "(io2) Amazon Elastic Block"
       ]
-    }
+    },
+    "core": [
+      "Amazon EC2",
+      "Amazon FSx for Windows File Server"
+    ]
   },
   "288": {
     "answer": [
@@ -1196,7 +1290,10 @@
       "D": [
         "범용 SSD(gp3)"
       ]
-    }
+    },
+    "core": [
+      "Amazon EFS"
+    ]
   },
   "289": {
     "answer": [
@@ -1238,7 +1335,11 @@
       "D": [
         "모든 S3 버킷에 대한 읽기 액세스"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda",
+      "IAM 역할"
+    ]
   },
   "290": {
     "answer": [
@@ -1280,7 +1381,11 @@
       "D": [
         "온디맨드 인스턴스와 예약 인스턴스의 혼합"
       ]
-    }
+    },
+    "core": [
+      "스팟 인스턴스",
+      "온디맨드 인스턴스"
+    ]
   },
   "291": {
     "answer": [
@@ -1325,7 +1430,11 @@
       "E": [
         "AWS Secrets Manager"
       ]
-    }
+    },
+    "core": [
+      "서명된 URL",
+      "서명된 쿠키"
+    ]
   },
   "292": {
     "answer": [
@@ -1381,7 +1490,14 @@
       "E": [
         "Amazon RDS 쿼리 편집기"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Streams",
+      "Amazon MSK",
+      "AWS Glue",
+      "Amazon Athena",
+      "Amazon Kinesis Data Analytics"
+    ]
   },
   "293": {
     "answer": [
@@ -1404,8 +1520,7 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "'전체 데이터는 회사에 + AWS로 백업' 나오면 → 저장된 볼륨 게이트웨이\n'데이터는 AWS + 자주 쓰는 것만 회사에' 나오면 → 캐시된 볼륨",
     "marks": {
@@ -1425,7 +1540,11 @@
       "D": [
         "저장된 볼륨 게이트웨이"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway",
+      "볼륨 게이트웨이"
+    ]
   },
   "294": {
     "answer": [
@@ -1468,7 +1587,11 @@
       "D": [
         "AWS Site-to-Site VPN"
       ]
-    }
+    },
+    "core": [
+      "VPC 엔드포인트",
+      "Amazon S3"
+    ]
   },
   "295": {
     "answer": [
@@ -1511,7 +1634,10 @@
       "D": [
         "3개의 별도 Amazon DynamoDB 테이블"
       ]
-    }
+    },
+    "core": [
+      "S3 Object Lambda"
+    ]
   },
   "296": {
     "answer": [
@@ -1551,7 +1677,10 @@
       "D": [
         "10.0.1.0/24"
       ]
-    }
+    },
+    "core": [
+      "Amazon VPC"
+    ]
   },
   "297": {
     "answer": [
@@ -1594,7 +1723,11 @@
       "D": [
         "이메일 메시지를 보내기"
       ]
-    }
+    },
+    "core": [
+      "EC2 Auto Scaling",
+      "대상 추적 조정"
+    ]
   },
   "298": {
     "answer": [
@@ -1638,7 +1771,10 @@
       "D": [
         "두 가용 영역에 걸쳐 확장되는 서브넷"
       ]
-    }
+    },
+    "core": [
+      "서브넷"
+    ]
   },
   "299": {
     "answer": [
@@ -1685,7 +1821,11 @@
       "D": [
         "계층화 정책을 NONE"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Lustre",
+      "Amazon S3"
+    ]
   },
   "300": {
     "answer": [
@@ -1727,7 +1867,11 @@
       "D": [
         "Amazon EC2 온디맨드 인스턴스"
       ]
-    }
+    },
+    "core": [
+      "예약 인스턴스",
+      "Amazon Aurora"
+    ]
   },
   "301": {
     "answer": [
@@ -1773,7 +1917,10 @@
       "D": [
         "AWS Transfer Family"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync"
+    ]
   },
   "302": {
     "answer": [
@@ -1832,7 +1979,11 @@
       "E": [
         "Auto Scaling 그룹을 배포하여 비디오 파일"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "Amazon Elastic Transcoder"
+    ]
   },
   "303": {
     "answer": [
@@ -1873,7 +2024,11 @@
       "D": [
         "AWS Application Auto Scaling"
       ]
-    }
+    },
+    "core": [
+      "Amazon ECS",
+      "Application Auto Scaling"
+    ]
   },
   "304": {
     "answer": [
@@ -1916,7 +2071,10 @@
       "D": [
         "데이터베이스 마이그레이션 서비스"
       ]
-    }
+    },
+    "core": [
+      "AWS DataSync"
+    ]
   },
   "305": {
     "answer": [
@@ -1955,7 +2113,10 @@
       "D": [
         "S3 버킷을 애플리케이션 서버에 마운트"
       ]
-    }
+    },
+    "core": [
+      "Amazon FSx for Windows File Server"
+    ]
   },
   "306": {
     "answer": [
@@ -1996,7 +2157,10 @@
       "D": [
         "서로 다른 가용 영역"
       ]
-    }
+    },
+    "core": [
+      "배치 그룹"
+    ]
   },
   "307": {
     "answer": [
@@ -2016,8 +2180,7 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16,
-      28
+      16
     ],
     "key": "'iSCSI + 최근 데이터만 회사에' 나오면 → 캐시 볼륨 / 'iSCSI + 전체 데이터를 회사에' 나오면 → 저장 볼륨",
     "marks": {
@@ -2037,7 +2200,11 @@
       "D": [
         "볼륨 게이트웨이 캐시 볼륨"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway",
+      "볼륨 게이트웨이"
+    ]
   },
   "308": {
     "answer": [
@@ -2088,7 +2255,10 @@
         "Trusted Advisor 검사 항목을"
       ]
     ],
-    "ambiguous": "인스턴스가 '활성'이라 유휴 검사보다 예약 인스턴스 최적화(C)가 맞다는 의견이 있어요. PDF 정답을 따랐어요."
+    "ambiguous": "인스턴스가 '활성'이라 유휴 검사보다 예약 인스턴스 최적화(C)가 맞다는 의견이 있어요. PDF 정답을 따랐어요.",
+    "core": [
+      "AWS Trusted Advisor"
+    ]
   },
   "309": {
     "answer": [
@@ -2127,7 +2297,10 @@
       "D": [
         "AWS CloudTrail을 켭니다"
       ]
-    }
+    },
+    "core": [
+      "S3 Storage Lens"
+    ]
   },
   "310": {
     "answer": [
@@ -2167,7 +2340,10 @@
       "D": [
         "스트리밍할 수 있도록 웹 애플리케이션을 수정"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront"
+    ]
   },
   "311": {
     "answer": [
@@ -2214,7 +2390,12 @@
       "D": [
         "OpenSearch Service 클러스터"
       ]
-    }
+    },
+    "core": [
+      "Amazon SNS",
+      "Amazon SQS",
+      "메시지 필터링"
+    ]
   },
   "312": {
     "answer": [
@@ -2254,7 +2435,10 @@
       "D": [
         "다른 가용 영역"
       ]
-    }
+    },
+    "core": [
+      "AWS Backup"
+    ]
   },
   "313": {
     "answer": [
@@ -2295,7 +2479,11 @@
       "D": [
         "AWS Client VPN"
       ]
-    }
+    },
+    "core": [
+      "Amazon CloudFront",
+      "서명된 URL"
+    ]
   },
   "314": {
     "answer": [
@@ -2344,6 +2532,9 @@
         "아마존 레드시프트 스펙트럼",
         "Amazon Redshift Spectrum"
       ]
+    ],
+    "core": [
+      "Amazon Aurora Serverless"
     ]
   },
   "315": {
@@ -2386,7 +2577,10 @@
       "D": [
         "Amazon Inspector"
       ]
-    }
+    },
+    "core": [
+      "Amazon Inspector"
+    ]
   },
   "316": {
     "answer": [
@@ -2427,7 +2621,10 @@
       "D": [
         "Systems Manager Run Command"
       ]
-    }
+    },
+    "core": [
+      "AWS Lambda"
+    ]
   },
   "317": {
     "answer": [
@@ -2468,7 +2665,11 @@
       "D": [
         "Amazon EMR 클러스터"
       ]
-    }
+    },
+    "core": [
+      "AWS Glue",
+      "Amazon Redshift"
+    ]
   },
   "318": {
     "answer": [
@@ -2512,7 +2713,11 @@
       "E": [
         "이전 리소스 구성을 복원"
       ]
-    }
+    },
+    "core": [
+      "AWS CloudTrail",
+      "AWS Config"
+    ]
   },
   "319": {
     "answer": [
@@ -2551,7 +2756,10 @@
       "D": [
         "Amazon Cognito 사용자 지정 권한 부여자"
       ]
-    }
+    },
+    "core": [
+      "AWS Systems Manager Session Manager"
+    ]
   },
   "320": {
     "answer": [
@@ -2597,7 +2805,11 @@
       "D": [
         "Redis 채널"
       ]
-    }
+    },
+    "core": [
+      "Amazon Kinesis Data Streams",
+      "Amazon Kinesis Data Analytics"
+    ]
   },
   "321": {
     "answer": [
@@ -2639,7 +2851,10 @@
       "D": [
         "x-amz-server-side-encryption"
       ]
-    }
+    },
+    "core": [
+      "S3 버킷 정책"
+    ]
   },
   "322": {
     "answer": [
@@ -2680,7 +2895,10 @@
       "D": [
         "푸시 알림"
       ]
-    }
+    },
+    "core": [
+      "Amazon SQS"
+    ]
   },
   "323": {
     "answer": [
@@ -2722,7 +2940,12 @@
       "D": [
         "Site-to-Site VPN 연결"
       ]
-    }
+    },
+    "core": [
+      "Amazon API Gateway",
+      "AWS Lambda",
+      "Amazon DynamoDB"
+    ]
   },
   "324": {
     "answer": [
@@ -2764,7 +2987,11 @@
       "D": [
         "볼륨 게이트웨이 저장 볼륨"
       ]
-    }
+    },
+    "core": [
+      "AWS Storage Gateway",
+      "볼륨 게이트웨이"
+    ]
   },
   "325": {
     "answer": [
@@ -2804,7 +3031,11 @@
       "D": [
         "사용자 지정 속성 매핑"
       ]
-    }
+    },
+    "core": [
+      "Amazon Cognito",
+      "IAM 역할"
+    ]
   },
   "_묶음": "5묶음 Q261~Q325"
 }
