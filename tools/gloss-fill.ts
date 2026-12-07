@@ -12,13 +12,17 @@ import { ROOT } from './build-data.ts'
 import { loadGlossary, processGlosses } from './gloss.ts'
 
 interface AuthoredQ { answer: string[]; correct: string[]; wrong: Record<string, string> }
-interface BankQ { numbers: number[]; stem: string; choices: Array<{ text: string }> }
+interface BankQ { numbers: number[]; stem: string; choices: Array<{ label: string; text: string }> }
 
 const dry = process.argv.includes('--dry')
 const book = loadGlossary(ROOT)
 const bank = JSON.parse(readFileSync(join(ROOT, 'public/data/questions.json'), 'utf8')) as { questions: BankQ[] }
 const ctx = new Map<number, string>()
-for (const q of bank.questions) for (const n of q.numbers) ctx.set(n, [q.stem, ...q.choices.map((c) => c.text)].join('\n'))
+const chs = new Map<number, Record<string, string>>()
+for (const q of bank.questions) for (const n of q.numbers) {
+  ctx.set(n, [q.stem, ...q.choices.map((c) => c.text)].join('\n'))
+  chs.set(n, Object.fromEntries(q.choices.map((c) => [c.label, c.text])))
+}
 const dir = join(ROOT, 'tools/authored')
 const samples: string[] = []
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
@@ -26,7 +30,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   const data = JSON.parse(readFileSync(p, 'utf8')) as Record<string, AuthoredQ | string>
   for (const [n, q] of Object.entries(data)) {
     if (typeof q !== 'object') continue
-    const r = processGlosses(q, book, ctx.get(Number(n)) ?? '')
+    const r = processGlosses({ ...q, choices: chs.get(Number(n)) }, book, ctx.get(Number(n)) ?? '')
     const before = [...q.correct, ...Object.values(q.wrong)]
     const after = [...r.correct, ...Object.values(r.wrong)]
     before.forEach((b, i) => { if (b !== after[i]) samples.push(`Q${n}\n  전: ${b}\n  후: ${after[i]}`) })

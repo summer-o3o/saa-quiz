@@ -75,3 +75,26 @@ describe('processGlosses', () => {
     expect(run(['**Lambda**(함수): 됨', '끝']).correct[0]).toBe('**Lambda**(서버 없이 코드 실행): 됨')
   })
 })
+
+describe('3차 검수: 보기 문맥 · local 문맥 · 사람이 쓴 뜻 속 조각', () => {
+  const b2 = makeBook({
+    terms: {
+      'Standard-IA': { gloss: '가끔 꺼내는 파일용 싼 저장 등급', contexts: [{ any: ['EFS'], gloss: '가끔 읽는 파일용 싼 EFS 등급' }, { any: ['S3'], gloss: '가끔 꺼내는 파일용 싼 저장 등급' }] },
+      '프라이빗 서브넷': { gloss: '인터넷에서 직접 못 들어오는 서브넷', contexts: [{ any: ['온프레미스'], gloss: '회사 내부 네트워크', local: true }] },
+      Lambda: { gloss: '서버 없이 코드 실행' },
+      EC2: { gloss: 'AWS의 가상 서버' },
+    },
+  })
+  it('정답 해설은 문제 전체보다 정답 보기 글을 먼저 문맥으로 본다', () => {
+    const r = processGlosses({ answer: ['C'], correct: ['요금만 보면 Standard-IA가 더 싸요.'], wrong: {}, choices: { B: 'EFS에 저장', C: 'S3 Standard에 저장' } }, b2, 'A. EBS\nB. EFS에 저장\nC. S3 Standard에 저장')
+    expect(r.correct[0]).toContain('Standard-IA(가끔 꺼내는 파일용 싼 저장 등급)')
+  })
+  it('local 문맥은 문제 전체 낱말로 고르지 않는다', () => {
+    const r = processGlosses({ answer: ['A'], correct: ['앱은 프라이빗 서브넷에 둬요.'], wrong: {} }, b2, '온프레미스에서 옮겨요')
+    expect(r.correct[0]).toContain('프라이빗 서브넷(인터넷에서 직접 못 들어오는 서브넷)')
+  })
+  it('사람이 쓴 뜻 속 같은 용어 조각은 하나만 남긴다', () => {
+    const r = processGlosses({ answer: ['A'], correct: ['**Lambda + EC2**(둘을 묶음 / Lambda: 서버 없이 코드 실행 / EC2: AWS의 가상 서버 / Lambda: 서버 없이 코드 실행): 이유'], wrong: {} }, b2)
+    expect(r.correct[0]).toBe('**Lambda + EC2**(둘을 묶음 / Lambda: 서버 없이 코드 실행 / EC2: AWS의 가상 서버): 이유')
+  })
+})

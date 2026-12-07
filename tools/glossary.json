@@ -370,9 +370,12 @@
         {
           "any": [
             "데이터 센터",
-            "온프레미스"
+            "온프레미스",
+            "회사 사설",
+            "회사 프라이빗"
           ],
-          "gloss": "회사 내부 네트워크"
+          "gloss": "회사 내부 네트워크",
+          "local": true
         }
       ]
     },
@@ -1098,7 +1101,7 @@
       ]
     },
     "Transfer Family": {
-      "gloss": "SFTP·FTP로 파일을 받는 관리형 서버, S3·EFS에 저장",
+      "gloss": "SFTP·FTP·AS2로 파일을 주고받는 관리형 서버, S3·EFS에 저장",
       "aliases": [
         "AWS Transfer Family"
       ]
@@ -1295,6 +1298,17 @@
       "gloss": "기간 지나면 자동 이동·삭제",
       "aliases": [
         "수명 주기 규칙"
+      ],
+      "contexts": [
+        {
+          "any": [
+            "AMI",
+            "DLM",
+            "Data Lifecycle Manager",
+            "스냅샷"
+          ],
+          "gloss": "정해진 주기로 백업을 만들고 오래된 것은 자동 삭제"
+        }
       ]
     },
     "버전 관리": {
@@ -1605,7 +1619,8 @@
     "DLQ": {
       "gloss": "처리 실패 메시지 보관 대기열",
       "aliases": [
-        "배달 못한 편지 대기열"
+        "배달 못한 편지 대기열",
+        "데드 레터 큐"
       ]
     },
     "OU": {
@@ -2059,9 +2074,24 @@
       "gloss": "원본 장애 때 예비 원본으로 넘기는 묶음"
     },
     "Data API": {
-      "gloss": "HTTPS로 Aurora에 SQL 보내기",
+      "gloss": "HTTPS로 DB에 SQL 보내기",
       "aliases": [
         "RDS Data API"
+      ],
+      "contexts": [
+        {
+          "any": [
+            "Redshift"
+          ],
+          "gloss": "HTTPS로 Redshift에 SQL 보내기"
+        },
+        {
+          "any": [
+            "Aurora",
+            "RDS"
+          ],
+          "gloss": "HTTPS로 Aurora에 SQL 보내기"
+        }
       ]
     },
     "Amazon MQ for RabbitMQ": {
@@ -2104,6 +2134,51 @@
     },
     "전용 예약 호스트": {
       "gloss": "물리 서버 통째로, 1·3년 약정 할인"
+    },
+    "Direct Connect 게이트웨이": {
+      "gloss": "전용선 하나를 여러 리전·계정 VPC에 잇는 연결점",
+      "aliases": [
+        "DX 게이트웨이",
+        "Direct Connect Gateway"
+      ]
+    },
+    "SQL Server": {
+      "gloss": "마이크로소프트의 관계형 DB",
+      "aliases": [
+        "Microsoft SQL Server"
+      ]
+    },
+    "SQL Server Express": {
+      "gloss": "마이크로소프트의 무료 소형 DB"
+    },
+    "PL/SQL": {
+      "gloss": "Oracle 전용 SQL 확장 언어"
+    },
+    "HTTP/S": {
+      "gloss": "HTTP·HTTPS 웹 통신",
+      "aliases": [
+        "HTTP/HTTPS"
+      ]
+    },
+    "HTTP API": {
+      "gloss": "API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음"
+    },
+    "REST API": {
+      "gloss": "웹 주소로 데이터를 주고받는 API 방식",
+      "contexts": [
+        {
+          "any": [
+            "API Gateway"
+          ],
+          "gloss": "API Gateway의 기능 많은 기본 API 종류"
+        }
+      ]
+    },
+    "WebSocket API": {
+      "gloss": "연결을 계속 유지하는 양방향 API"
+    },
+    "API 키": {
+      "gloss": "호출자를 구분하는 열쇠 문자열"
     }
   },
   "oldGlosses": [
@@ -2400,6 +2475,7 @@
     "회사에서 FSx를 빠르게 쓰는 중계기",
     "회사와 AWS를 잇는 전용선",
     "회사용 블록 디스크, S3에 백업",
-    "흐르는 데이터 실시간 분석"
+    "흐르는 데이터 실시간 분석",
+    "SFTP·FTP로 파일을 받는 관리형 서버, S3·EFS에 저장"
   ]
 }

@@ -18,8 +18,9 @@ import { join } from 'node:path'
  * tier 0: 문제 어디에 있든 먼저 보는 문맥 (예: FSx 문제의 다중 AZ)
  * tier 1(기본): 가까운 곳 → 줄 → 문제 순서로 보는 문맥
  * weak(tier 2): 흔한 낱말(서버·앱 등) 문맥. 앞 문맥을 모두 못 찾았을 때만 본다
+ * local: 가까운 곳·덩어리·그 줄에서만 본다 (문제 전체 낱말로는 고르지 않음. 예: 사설 서브넷의 '데이터 센터' 문맥)
  */
-export interface GlossContext { any: string[]; gloss: string; weak?: boolean; tier?: 0 | 1 | 2 }
+export interface GlossContext { any: string[]; gloss: string; weak?: boolean; tier?: 0 | 1 | 2; local?: boolean }
 /** cover: 사람이 쓴 뜻풀이에 이 낱말이 있으면 이미 풀린 것으로 본다 (예: 다중 AZ → "대기") */
 export interface GlossEntry { gloss: string; aliases?: string[]; contexts?: GlossContext[]; old?: string[]; cover?: string[] }
 export interface Glossary { terms: Record<string, GlossEntry>; oldGlosses?: string[] }
@@ -43,15 +44,19 @@ export function loadGlossary(root: string): GlossBook {
   return makeBook(JSON.parse(readFileSync(join(root, 'tools/glossary.json'), 'utf8')) as Glossary)
 }
 
-/** 문맥에 맞는 뜻: 앞 단계(덩어리·가까운 곳 → 줄 → 문제)부터, 같은 단계에선 낱말이 가장 먼저 나온 문맥. tier 0이 먼저, 흔한 낱말(weak) 문맥은 맨 나중 */
-export function pickGloss(e: GlossEntry, levels: string[]): string {
+/**
+ * 문맥에 맞는 뜻: 앞 단계(덩어리·가까운 곳 → 줄 → 보기 → 문제)부터, 같은 단계에선 낱말이 가장 먼저 나온 문맥.
+ * tier 0이 먼저, 흔한 낱말(weak) 문맥은 맨 나중. local 문맥은 앞쪽 localCount 단계에서만 본다
+ */
+export function pickGloss(e: GlossEntry, levels: string[], localCount = levels.length): string {
   const tierOf = (c: GlossContext) => c.tier ?? (c.weak ? 2 : 1)
   for (const tier of [0, 1, 2]) {
-    for (const lv of levels) {
+    for (const [li, lv] of levels.entries()) {
       // 같은 단계에서는 낱말이 가장 먼저 나온 문맥
       let best: { at: number; gloss: string } | undefined
       for (const c of e.contexts ?? []) {
         if (tierOf(c) !== tier) continue
+        if (c.local && li >= localCount) continue
         for (const w of c.any) {
           const at = lv.indexOf(w)
           if (at >= 0 && (!best || at < best.at)) best = { at, gloss: c.gloss }
@@ -142,7 +147,8 @@ function spansOf(text: string): Span[] {
   return out.sort((a, b) => a.start - b.start)
 }
 
-export interface GlossLines { correct: string[]; wrong: Record<string, string>; answer: string[] }
+/** choices: 보기 글 (라벨 → 글). 정답 해설은 정답 보기 글, 오답 해설은 그 보기 글을 문제 전체보다 먼저 문맥으로 본다 */
+export interface GlossLines { correct: string[]; wrong: Record<string, string>; answer: string[]; choices?: Record<string, string> }
 export interface GlossResult {
   correct: string[]
   wrong: Record<string, string>
@@ -163,22 +169,24 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
   const done = new Set<string>()
   const changed: string[] = []
 
-  const doLine = (input: string, where: string): string => {
+  const doLine = (input: string, where: string, own: string): string => {
     let line = stripAuto(input, known)
-    const levels = (span: string, h?: Hit) => [...(h ? [line.slice(Math.max(0, h.start - 6), h.end + 12)] : []), span, line, qText]
-    const label = (h: Hit, span: string) => `${h.v.text}: ${pickGloss(h.v.entry, levels(span, h))}`
+    const near = (h?: Hit) => (h ? [line.slice(Math.max(0, h.start - 6), h.end + 12)] : [])
+    const levels = (span: string, h?: Hit) => [...near(h), span, line, own, qText]
+    const pick = (e: GlossEntry, span: string, h?: Hit) => pickGloss(e, levels(span, h), near(h).length + 2)
+    const label = (h: Hit, span: string) => `${h.v.text}: ${pick(h.v.entry, span, h)}`
     const compose = (inner: string, hs: Hit[]): string => {
       const uniq: Hit[] = []
       for (const h of hs) if (!uniq.some((u) => u.v.canon === h.v.canon)) uniq.push(h)
-      if (uniq.length === 1 && inner === uniq[0].v.text) return pickGloss(uniq[0].v.entry, levels(inner, uniq[0]))
+      if (uniq.length === 1 && inner === uniq[0].v.text) return pick(uniq[0].v.entry, inner, uniq[0])
       const parts = inner.split(/\s*\+\s*/)
-      if (parts.length === uniq.length && parts.every((p, i) => p === uniq[i].v.text)) return uniq.map((u) => pickGloss(u.v.entry, levels(u.v.text, u))).join(' + ')
+      if (parts.length === uniq.length && parts.every((p, i) => p === uniq[i].v.text)) return uniq.map((u) => pick(u.v.entry, u.v.text, u)).join(' + ')
       return uniq.map((u) => label(u, inner)).join(' / ')
     }
     // 굵은 용어가 용어집 용어 그대로면 사람이 쓴 뜻도 용어집 값으로 맞춘다 (915문제 같은 뜻)
     const bm = line.match(/^\*\*(.+?)\*\*\(([^()]*)\)/)
     const ex = bm ? vs.find((v) => v.text === bm[1]) : undefined
-    if (bm && ex) line = `**${bm[1]}**(${pickGloss(ex.entry, levels(bm[1]))})` + line.slice(bm[0].length)
+    if (bm && ex) line = `**${bm[1]}**(${pick(ex.entry, bm[1])})` + line.slice(bm[0].length)
 
     const spans = spansOf(line)
     const hits = findTerms(line, vs)
@@ -198,11 +206,28 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
           const grp = parenGroups(line.slice(sp.end))[0]
           const a = sp.end + 1
           const b = sp.end + grp[1] - 1
-          const g = line.slice(a, b)
+          // 사람이 쓴 뜻 안의 "용어: 뜻" 조각이 용어집 뜻이면 지금 문맥의 뜻으로 맞추고, 같은 용어 조각이 두 번이면 하나만 남긴다
+          const seenLab = new Set<string>()
+          const g = line.slice(a, b).split(' / ').filter((part) => {
+            const lab = part.match(/^([^:()]{1,40}): /)?.[1]
+            if (!lab) return true
+            if (seenLab.has(lab)) return false
+            seenLab.add(lab)
+            return true
+          }).map((part) => {
+            const m = part.match(/^([^:()]{1,40}): (.+)$/)
+            const v = m && known.has(m[2]) ? vs.find((x) => x.text === m[1]) : undefined
+            return m && v ? `${m[1]}: ${pick(v.entry, sp.inner)}` : part
+          }).join(' / ')
+          if (g !== line.slice(a, b)) edits.push({ a, b, text: g })
           const covered = (x: Hit) => sp.inner === x.v.text || sp.inner.endsWith(x.v.text) || g.includes(`${x.v.text}:`) ||
             [...allGlosses(x.v.entry), ...(x.v.entry.cover ?? [])].some((s) => g.includes(s))
-          const lack = fresh.filter((x) => !covered(x))
-          if (lack.length) edits.push({ a, b, text: `${g} / ${lack.map((x) => label(x, sp.inner)).join(' / ')}` })
+          const lack = fresh.filter((x, i) => !covered(x) && fresh.findIndex((y) => y.v.canon === x.v.canon) === i)
+          if (lack.length) {
+            const i = edits.findIndex((e) => e.a === a)
+            if (i >= 0) edits.splice(i, 1)
+            edits.push({ a, b, text: `${g} / ${lack.map((x) => label(x, sp.inner)).join(' / ')}` })
+          }
           continue
         }
         const isBold = line.startsWith('**', sp.start)
@@ -211,7 +236,7 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
       }
       done.add(h.v.canon)
       if (line[h.end] === '(') continue
-      edits.push({ a: h.end, b: h.end, text: `(${pickGloss(h.v.entry, levels(h.v.text, h))})` })
+      edits.push({ a: h.end, b: h.end, text: `(${pick(h.v.entry, h.v.text, h)})` })
     }
     for (const e of edits.sort((x, y) => y.a - x.a)) line = line.slice(0, e.a) + e.text + line.slice(e.b)
     if (line !== input) changed.push(where)
@@ -220,9 +245,11 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
 
   const correct = [...q.correct]
   const wrong = { ...q.wrong }
+  const ch = q.choices ?? {}
+  const ownCorrect = [...q.answer.map((a) => ch[a] ?? ''), ...q.correct.map((l) => stripAuto(l, known))].join('\n')
   for (const l of labels) {
-    if (l === firstAnswer) correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`) })
-    else if (wrong[l] !== undefined) wrong[l] = doLine(wrong[l], `오답 ${l}`)
+    if (l === firstAnswer) correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`, ownCorrect) })
+    else if (wrong[l] !== undefined) wrong[l] = doLine(wrong[l], `오답 ${l}`, ch[l] ?? '')
   }
   return { correct, wrong, changed }
 }

@@ -184,7 +184,7 @@
     ],
     "wrong": {
       "B": "**CloudFront + 긴 TTL**(CloudFront: 전 세계 캐시 서버 / TTL: 정한 시간 뒤 자동 만료): HTTP(웹 통신 규칙) 캐시용이라 자체 TCP 게임 트래픽을 못 받아요.",
-      "C": "**API Gateway**(API 주소를 만들어 주는 관문): HTTP API(프로그램끼리 부르는 창구)용이라 자체 TCP를 못 다뤄요.",
+      "C": "**API Gateway**(API 주소를 만들어 주는 관문): HTTP API(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음)용이라 자체 TCP를 못 다뤄요.",
       "D": "**다른 리전 서버 추가**: 한 리전에만 두려는 요구에 어긋나요."
     },
     "services": [

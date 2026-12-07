@@ -511,12 +511,12 @@
       "D"
     ],
     "correct": [
-      "**API Gateway REST API + API 키 + 사용량 계획**(API Gateway: API 주소를 만들어 주는 관문 / API: 프로그램끼리 부르는 창구): '제휴사마다 API 키'로 구분하고 초당 호출 수와 월 한도를 따로 걸어요.",
+      "**API Gateway REST API + API 키 + 사용량 계획**(API Gateway: API 주소를 만들어 주는 관문 / REST API: API Gateway의 기능 많은 기본 API 종류 / API 키: 호출자를 구분하는 열쇠 문자열): '제휴사마다 API 키'로 구분하고 초당 호출 수와 월 한도를 따로 걸어요.",
       "**SQS → Fargate ECS 백엔드**(SQS: 메시지를 쌓아 두는 대기열 / Fargate ECS: 서버 관리 없이 ECS 컨테이너 실행): 요청을 쌓아 두고 백엔드가 '자기 속도로 가져가' 처리하며 따로 확장돼요."
     ],
     "wrong": {
-      "A": "**HTTP API + SQS**(HTTP: 웹 통신 규칙 / API: 프로그램끼리 부르는 창구 / SQS: 메시지를 쌓아 두는 대기열): HTTP API엔 API 키·사용량 계획이 없어요.",
-      "B": "**REST API + SNS**(API: 프로그램끼리 부르는 창구 / SNS: 알림을 여러 곳에 뿌리기): SNS는 쌓지 않고 밀어 넣어서 자기 속도로 못 가져가요.",
+      "A": "**HTTP API + SQS**(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음 + 메시지를 쌓아 두는 대기열): HTTP API엔 API 키(호출자를 구분하는 열쇠 문자열)·사용량 계획이 없어요.",
+      "B": "**REST API + SNS**(API Gateway의 기능 많은 기본 API 종류 + 알림을 여러 곳에 뿌리기): SNS는 쌓지 않고 밀어 넣어서 자기 속도로 못 가져가요.",
       "C": "**HTTP API + SNS**: API 키가 없고 SNS는 대기열 역할을 못 해요."
     },
     "services": [
@@ -648,8 +648,8 @@
       "그래서 채팅 메시지를 연결된 다른 모든 사용자에게 바로 전달해요."
     ],
     "wrong": {
-      "A": "**HTTP API**(HTTP: 웹 통신 규칙 / API: 프로그램끼리 부르는 창구): 요청이 와야 응답해서 서버가 먼저 못 보내요.",
-      "C": "**REST API 프록시 통합**: 요청-응답 방식이라 다른 사용자에게 바로 못 보내요.",
+      "A": "**HTTP API**(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음): 요청이 와야 응답해서 서버가 먼저 못 보내요.",
+      "C": "**REST API 프록시 통합**(REST API: API Gateway의 기능 많은 기본 API 종류): 요청-응답 방식이라 다른 사용자에게 바로 못 보내요.",
       "D": "**Lambda 함수 URL + CloudFront**(Lambda 함수에 바로 붙는 전용 HTTPS 주소 + 전 세계 캐시 서버): 연결을 유지하지 않아요."
     },
     "services": [
@@ -684,7 +684,7 @@
       "D"
     ],
     "correct": [
-      "**API Gateway REST API + Lambda**(요청마다 함수 실행, 요청 수만큼 자동 증가 / API: 프로그램끼리 부르는 창구): '서버를 직접 관리하지 않고' 세금을 계산해요.",
+      "**API Gateway REST API + Lambda**(요청마다 함수 실행, 요청 수만큼 자동 증가 / API: 프로그램끼리 부르는 창구 / REST API: API Gateway의 기능 많은 기본 API 종류): '서버를 직접 관리하지 않고' 세금을 계산해요.",
       "1~3월에 '평소의 몇십 배'로 몰려도 자동으로 감당해요."
     ],
     "wrong": {
@@ -1017,7 +1017,7 @@
     ],
     "correct": [
       "**SQS FIFO 큐**(같은 그룹 안에서 넣은 순서대로 꺼냄 / SQS FIFO: 순서 지키고 한 번만 보내는 대기열): 주문 이벤트를 '들어온 순서대로' 처리하고, 백엔드가 멈춰도 메시지를 쌓아 둬요.",
-      "**FIFO 데드 레터 큐(DLQ)**(FIFO: 먼저 온 것 먼저 처리): 계속 실패하는 주문을 '따로 모아' 원인을 봐요."
+      "**FIFO 데드 레터 큐(DLQ)**(FIFO: 먼저 온 것 먼저 처리 / 데드 레터 큐: 처리 실패 메시지 보관 대기열): 계속 실패하는 주문을 '따로 모아' 원인을 봐요."
     ],
     "wrong": {
       "B": "**RDS Proxy**(DB 연결을 모아 다시 쓰는 중간 관리자): DB 연결 재사용일 뿐 멈춘 동안 주문을 보관하지 않아요.",
@@ -1104,13 +1104,13 @@
       "C"
     ],
     "correct": [
-      "**API Gateway REST API → SQS**(API Gateway: API 주소를 만들어 주는 관문 / API: 프로그램끼리 부르는 창구 / SQS: 메시지를 쌓아 두는 대기열): 요청이 큐에 쌓여 처리 쪽과 '느슨하게 결합'되고 요청을 잃지 않아요.",
+      "**API Gateway REST API → SQS**(API Gateway: API 주소를 만들어 주는 관문 / REST API: API Gateway의 기능 많은 기본 API 종류 / SQS: 메시지를 쌓아 두는 대기열): 요청이 큐에 쌓여 처리 쪽과 '느슨하게 결합'되고 요청을 잃지 않아요.",
       "**재드라이브 정책(maxReceiveCount) + DLQ**(DLQ: 처리 실패 메시지 보관 대기열): 정해진 횟수만큼 실패한 요청은 따로 빼 두고 Lambda가 큐를 읽어 처리해요."
     ],
     "wrong": {
       "A": "**ALB + Elastic Beanstalk**(웹 요청 나누는 로드 밸런서 + 코드만 올리면 서버 자동 구성): 쌓아 둘 큐가 없어 몰릴 때 요청을 잃을 수 있어요.",
       "B": "**ALB + Lambda**(웹 요청 나누는 로드 밸런서 + 서버 없이 코드 실행): 큐가 없어서 실패한 요청을 뺄 곳이 없어요.",
-      "D": "**HTTP API + SNS**(HTTP: 웹 통신 규칙 / API: 프로그램끼리 부르는 창구 / SNS: 알림을 여러 곳에 뿌리기): SNS는 보관하지 않아 처리 실패 때 잃을 수 있어요."
+      "D": "**HTTP API + SNS**(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음 + 알림을 여러 곳에 뿌리기): SNS는 보관하지 않아 처리 실패 때 잃을 수 있어요."
     },
     "services": [
       "AWS Lambda",
@@ -2163,8 +2163,8 @@
       "A"
     ],
     "correct": [
-      "**Direct Connect + Direct Connect 게이트웨이**(회사↔AWS 전용선 / Direct Connect: 회사와 AWS를 잇는 전용선 / Direct Connect: 회사와 AWS를 잇는 전용선): 퍼블릭 인터넷을 거치지 않고 지연이 일정한 연결이에요.",
-      "**Transit Gateway를 DX 게이트웨이와 연결**(Transit Gateway: 여러 VPC·회사망을 잇는 중앙 허브 / DX: Direct Connect 줄임말, 전용선): VPC(내 전용 가상 네트워크)가 '300개 이상'으로 늘어도 허브에 붙이기만 하면 돼서 관리 부담이 최소예요."
+      "**Direct Connect + Direct Connect 게이트웨이**(회사와 AWS를 잇는 전용선 + 전용선 하나를 여러 리전·계정 VPC에 잇는 연결점): 퍼블릭 인터넷을 거치지 않고 지연이 일정한 연결이에요.",
+      "**Transit Gateway를 DX 게이트웨이와 연결**(Transit Gateway: 여러 VPC·회사망을 잇는 중앙 허브 / DX 게이트웨이: 전용선 하나를 여러 리전·계정 VPC에 잇는 연결점): VPC(내 전용 가상 네트워크)가 '300개 이상'으로 늘어도 허브에 붙이기만 하면 돼서 관리 부담이 최소예요."
     ],
     "wrong": {
       "B": "**Site-to-Site VPN + Transit Gateway**(회사망과 VPC를 인터넷 암호화 터널로 연결 + 여러 VPC·회사망을 잇는 중앙 허브): VPN(인터넷 위 암호화 터널)은 인터넷을 거치고 지연이 일정하지 않아요.",

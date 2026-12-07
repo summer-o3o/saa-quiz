@@ -306,7 +306,7 @@
     "wrong": {
       "A": "**EC2 FTP + Glacier + 야간 Batch**(EC2: AWS의 가상 서버 / FTP: 옛 파일 전송 방식 / Glacier: 오래 보관용 아주 싼 저장 등급 / Batch: 대량 일괄 작업 실행): Glacier는 꺼내는 데 시간이 걸리고 야간 일괄이라 바로 처리하지 못해요.",
       "B": "**EC2 FTP + EBS + 야간 Batch**(EC2: AWS의 가상 서버 / FTP: 옛 파일 전송 방식 / EBS: EC2 한 대에 붙이는 디스크 / Batch: 대량 일괄 작업 실행): FTP 서버를 직접 운영하고 야간에만 처리해요.",
-      "C": "**Transfer Family → EBS**(Transfer Family: SFTP·FTP로 파일을 받는 관리형 서버, S3·EFS에 저장 / EBS: EC2 한 대에 붙이는 디스크): 저장소는 S3(파일 저장소)·EFS(여러 서버가 함께 쓰는 리눅스 파일 공유)만 되고 EBS엔 S3 이벤트도 없어요."
+      "C": "**Transfer Family → EBS**(Transfer Family: SFTP·FTP·AS2로 파일을 주고받는 관리형 서버, S3·EFS에 저장 / EBS: EC2 한 대에 붙이는 디스크): 저장소는 S3(파일 저장소)·EFS(여러 서버가 함께 쓰는 리눅스 파일 공유)만 되고 EBS엔 S3 이벤트도 없어요."
     },
     "mismatch": "PDF 정답(C)은 Transfer Family가 EBS 볼륨에 저장하고 S3 이벤트로 작업을 부른다고 하는데, Transfer Family의 저장소는 S3와 EFS뿐이에요. S3에 저장하고 S3 이벤트로 Lambda를 부르는 D가 문서와 맞고 운영도 가장 효율적이라 D로 했어요.",
     "mismatchLinks": [
@@ -407,7 +407,7 @@
     "wrong": {
       "A": "**CloudFront + 캐시**(CloudFront: 전 세계 캐시 서버): UDP(빠르지만 보장 없는 통신)를 지원하지 않고 실시간 게임 데이터는 캐시할 수 없어요.",
       "B": "**ALB로 교체**(ALB: 웹 요청 나누는 로드 밸런서): ALB는 웹 전용이라 UDP를 못 받아요.",
-      "D": "**API Gateway + 캐시**(API Gateway: API 주소를 만들어 주는 관문): HTTP(웹 통신 규칙) API(프로그램끼리 부르는 창구)용이라 TCP·UDP 게임 트래픽을 못 다뤄요."
+      "D": "**API Gateway + 캐시**(API Gateway: API 주소를 만들어 주는 관문): HTTP API(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음)용이라 TCP·UDP 게임 트래픽을 못 다뤄요."
     },
     "services": [
       "AWS Global Accelerator",
@@ -580,7 +580,7 @@
       "C"
     ],
     "correct": [
-      "**수명 주기 → Glacier Flexible Retrieval**(30일 뒤 싼 보관 칸으로): '추가 60일 동안 유지'하는 백업은 꺼내는 데 시간이 걸려도 돼요.",
+      "**수명 주기 → Glacier Flexible Retrieval**(30일 뒤 싼 보관용 저장 등급으로): '추가 60일 동안 유지'하는 백업은 꺼내는 데 시간이 걸려도 돼요.",
       "**만료 작업**: '90일 후에 삭제'해요."
     ],
     "wrong": {
@@ -1994,7 +1994,7 @@
     ],
     "wrong": {
       "B": "**ELB + EC2 Auto Scaling + S3**(요청을 서버 여러 대에 나누기 + 서버 수를 부하 따라 자동 조절 + 파일 저장소): 서버를 직접 관리해야 해요.",
-      "C": "**EC2의 SQL Server Express**(EC2: AWS의 가상 서버 / SQL: DB 조회 언어): 직접 관리하는 DB예요.",
+      "C": "**EC2의 SQL Server Express**(EC2: AWS의 가상 서버 / SQL Server Express: 마이크로소프트의 무료 소형 DB): 직접 관리하는 DB예요.",
       "D": "**EC2 + EFS**(AWS의 가상 서버 + 여러 서버가 함께 쓰는 리눅스 파일 공유): 서버 관리가 필요하고 파일 시스템은 DB보다 데이터 다루기가 불편해요."
     },
     "services": [
@@ -2157,7 +2157,7 @@
     ],
     "correct": [
       "**타사 CA 인증서를 ACM으로 가져오기**(Import / ACM: HTTPS 인증서 발급·갱신): ACM은 특정 공개 타사 인증 기관(CA) 인증서를 직접 못 만들어서 받은 걸 가져와요.",
-      "**API Gateway HTTP API 사용자 지정 도메인**(API Gateway: API 주소를 만들어 주는 관문 / HTTP: 웹 통신 규칙 / API: 프로그램끼리 부르는 창구): 그 인증서를 붙이면 TLS(통신 암호화 규칙) 1.3 연결을 지원해서 'TLSv1.3' 요구를 맞춰요."
+      "**API Gateway HTTP API 사용자 지정 도메인**(API Gateway: API 주소를 만들어 주는 관문 / HTTP API: API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음): 그 인증서를 붙이면 TLS(통신 암호화 규칙) 1.3 연결을 지원해서 'TLSv1.3' 요구를 맞춰요."
     ],
     "wrong": {
       "B": "**ACM에서 타사 CA 인증서 생성**: ACM은 자체 CA로만 발급해요.",
@@ -2334,7 +2334,7 @@
     ],
     "wrong": {
       "A": "**DynamoDB 전역 테이블**(DynamoDB: 서버 없는 키-값 NoSQL DB): PostgreSQL이 아니라서 앱을 바꿔야 해요.",
-      "B": "**다중 AZ 인스턴스 배포**(다중 AZ: 여러 AZ에 서버를 나눠 두기): 예비 인스턴스는 읽기를 받지 않아요.",
+      "B": "**다중 AZ 인스턴스 배포**(다중 AZ: 다른 AZ에 대기 DB): 예비 인스턴스는 읽기를 받지 않아요.",
       "D": "**리전 간 읽기 전용 복제본**(읽기 전용 복제본: 읽기만 받는 DB 복사본): 읽기는 늘지만 같은 리전 안 자동 장애 조치는 없어요."
     },
     "services": [
@@ -2658,7 +2658,7 @@
     ],
     "correct": [
       "**테이프 게이트웨이가 있는 Snowball**(가상 테이프를 담아 배송하는 장치 / 테이프 게이트웨이: 테이프 백업을 S3로 바꾸는 중계기): '1Gbps' 회선으로 5PB를 보내면 1년 넘게 걸려서 장치로 보내요.",
-      "**수명 주기 → Glacier Deep Archive**(가장 싼 보관 칸): 10년 보존도 가장 싸요."
+      "**수명 주기 → Glacier Deep Archive**(가장 싼 보관용 저장 등급): 10년 보존도 가장 싸요."
     ],
     "wrong": {
       "A": "**DataSync 네트워크 전송**(DataSync: 대량 파일을 온라인으로 옮기기): 1Gbps로는 '6개월 내에' 5PB를 못 옮겨요.",

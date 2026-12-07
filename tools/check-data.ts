@@ -235,7 +235,7 @@ function main() {
     }
     // 용어 뜻풀이: 문제 안에서 처음 나온 용어집 용어(tools/glossary.json) 뒤에 문맥에 맞는 (쉬운 뜻)이 있어야 한다. gloss-fill이 바꿀 줄을 경고
     {
-      const g = processGlosses({ correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer }, glossary, [q.stem, ...q.choices.map((c) => c.text)].join('\n'))
+      const g = processGlosses({ correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer, choices: Object.fromEntries(q.choices.map((c) => [c.label, c.text])) }, glossary, [q.stem, ...q.choices.map((c) => c.text)].join('\n'))
       for (const m of g.changed) glossWarns.push(`${q.order}번(${tag}) ${m}`)
     }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
