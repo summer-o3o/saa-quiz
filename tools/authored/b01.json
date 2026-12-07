@@ -16,7 +16,7 @@
       "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
     ],
     "services": [
-      "S3",
+      "Amazon S3",
       "S3 Transfer Acceleration"
     ],
     "sections": [
@@ -58,8 +58,8 @@
       "D": "**EMR Spark 클러스터**(서버 여러 대로 큰 데이터를 한꺼번에 처리 / EMR: 빅데이터 처리 클러스터): 서버 묶음을 띄우고 관리해야 해서 '최소한의 운영 오버헤드'가 아니에요."
     },
     "services": [
-      "Athena",
-      "S3"
+      "Amazon Athena",
+      "Amazon S3"
     ],
     "sections": [
       22
@@ -100,8 +100,8 @@
       "D": "**aws:PrincipalTag**(사용자에게 붙인 꼬리표로 허용): 사람이 늘 때마다 꼬리표를 달아야 해서 손이 많이 가요."
     },
     "services": [
-      "Organizations",
-      "S3",
+      "AWS Organizations",
+      "Amazon S3",
       "IAM"
     ],
     "sections": [
@@ -150,7 +150,7 @@
     },
     "services": [
       "VPC 엔드포인트",
-      "S3"
+      "Amazon S3"
     ],
     "sections": [
       27
@@ -189,9 +189,9 @@
       "D": "**ALB**: 요청 하나를 서버 하나로만 보내고 결과를 합쳐 주지 않아요. '모든 문서를 한 번에' 못 보여요."
     },
     "services": [
-      "EFS",
-      "EBS",
-      "ALB"
+      "Amazon EFS",
+      "Amazon EBS",
+      "Application Load Balancer"
     ],
     "sections": [
       7
@@ -234,11 +234,12 @@
     ],
     "retired": "Snowball Edge",
     "services": [
-      "Snowball Edge",
-      "S3"
+      "AWS Snowball Edge",
+      "Amazon S3"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'수십 TB 이상 + 네트워크 대역폭 아끼기' 나오면 → Snowball 계열 (오프라인 전송)",
     "marks": {
@@ -275,8 +276,8 @@
       "C": "**Kinesis Data Streams 샤드 1개**(샤드 = 데이터 받는 통로 하나 / Kinesis Data Streams: 실시간 데이터 흐름 받기 / 샤드: 데이터를 나눠 담는 조각): 샤드 하나는 초당 1,000건까지라 '초당 100,000개'를 못 받아요."
     },
     "services": [
-      "SNS",
-      "SQS"
+      "Amazon SNS",
+      "Amazon SQS"
     ],
     "sections": [
       17
@@ -319,7 +320,7 @@
       "D": "**EventBridge**(이벤트·일정 따라 작업 연결): 작업을 쌓아 두지 않아요. '기본 서버'도 그대로 남아요."
     },
     "services": [
-      "SQS",
+      "Amazon SQS",
       "EC2 Auto Scaling"
     ],
     "sections": [
@@ -360,12 +361,13 @@
       "D": "**PC마다 S3 유틸리티**(개인 PC에 업로드 도구 설치): 기존 'SMB' 공유 방식이 깨지고 캐시도 없어 느려요."
     },
     "services": [
-      "Storage Gateway",
+      "AWS Storage Gateway",
       "S3 Glacier"
     ],
     "sections": [
       16,
-      13
+      13,
+      28
     ],
     "key": "'회사 파일 서버 공간을 S3로 늘리기 + 최근 파일은 빠르게' 나오면 → S3 파일 게이트웨이",
     "marks": {
@@ -403,9 +405,9 @@
       "D": "**SQS 표준 대기열**(일반 우편함 / SQS: 메시지를 쌓아 두는 대기열): 순서를 최대한 맞출 뿐 보장하지 않고 중복도 생겨요. '접수된 순서대로'를 못 지켜요."
     },
     "services": [
-      "SQS FIFO",
-      "API Gateway",
-      "Lambda"
+      "Amazon SQS FIFO",
+      "Amazon API Gateway",
+      "AWS Lambda"
     ],
     "sections": [
       17,
@@ -444,8 +446,8 @@
       "D": "**암호화된 EBS**(암호화한 서버 디스크): 파일 위치만 바뀌어요. 교체 부담은 그대로예요."
     },
     "services": [
-      "Secrets Manager",
-      "Aurora"
+      "AWS Secrets Manager",
+      "Amazon Aurora"
     ],
     "sections": [
       26
@@ -485,10 +487,10 @@
       "D": "**Global Accelerator + 도메인 2개**: S3를 대상으로 쓸 수 없고, 도메인을 둘로 나누면 관리도 어려워요."
     },
     "services": [
-      "CloudFront",
-      "S3",
-      "ALB",
-      "Route 53"
+      "Amazon CloudFront",
+      "Amazon S3",
+      "Application Load Balancer",
+      "Amazon Route 53"
     ],
     "sections": [
       15
@@ -527,8 +529,8 @@
       "D": "**DynamoDB 전역 테이블 + Lambda**(DynamoDB: 서버 없는 키-값 NoSQL DB / Lambda: 서버 없이 코드 실행): Secrets Manager가 해 주는 일을 손으로 다시 만드는 셈이에요. 손이 많이 가요."
     },
     "services": [
-      "Secrets Manager",
-      "RDS"
+      "AWS Secrets Manager",
+      "Amazon RDS"
     ],
     "sections": [
       26
@@ -569,7 +571,7 @@
       "D": "**ElastiCache + 스팟**(캐시 + 언제 회수될지 모르는 싼 서버 / ElastiCache: 자주 읽는 데이터를 메모리에 두는 캐시): 이런 구성은 없고, 캐시는 DB 자체를 늘려 주지 않아요."
     },
     "services": [
-      "Aurora",
+      "Amazon Aurora",
       "Aurora Auto Scaling"
     ],
     "sections": [
@@ -618,8 +620,8 @@
       "D": "**Firewall Manager**(여러 계정 방화벽 규칙 한 번에): 관리 도구일 뿐 '트래픽 흐름 검사'를 하는 방화벽 자체가 아니에요."
     },
     "services": [
-      "Network Firewall",
-      "VPC"
+      "AWS Network Firewall",
+      "Amazon VPC"
     ],
     "sections": [
       27,
@@ -659,9 +661,9 @@
       "D": "**Athena 연합 쿼리**(여러 DB를 한 번에 SQL 조회 / Athena: S3 파일에 바로 SQL 조회): 보고서 파일만 만들어 '데이터 시각화'가 없어요."
     },
     "services": [
-      "QuickSight",
-      "S3",
-      "RDS"
+      "Amazon QuickSight",
+      "Amazon S3",
+      "Amazon RDS"
     ],
     "sections": [
       22
@@ -701,8 +703,8 @@
     },
     "services": [
       "IAM",
-      "EC2",
-      "S3"
+      "Amazon EC2",
+      "Amazon S3"
     ],
     "sections": [
       4
@@ -743,8 +745,8 @@
     },
     "services": [
       "S3 이벤트 알림",
-      "SQS",
-      "Lambda"
+      "Amazon SQS",
+      "AWS Lambda"
     ],
     "sections": [
       13,
@@ -790,7 +792,7 @@
     },
     "services": [
       "Gateway Load Balancer",
-      "VPC"
+      "Amazon VPC"
     ],
     "sections": [
       8,
@@ -831,7 +833,7 @@
       "C": "**직접 초기화**(디스크 전체를 한 번 다 읽기): 시간이 오래 걸려서 '시간을 최소화'를 못 해요."
     },
     "services": [
-      "EBS",
+      "Amazon EBS",
       "EBS 스냅샷"
     ],
     "sections": [
@@ -872,11 +874,11 @@
       "C": "**EKS**(AWS가 관리하는 쿠버네티스): 클러스터와 RDS를 직접 운영해야 해서 '최소한의 운영 오버헤드'가 아니에요."
     },
     "services": [
-      "S3",
-      "CloudFront",
-      "API Gateway",
-      "Lambda",
-      "DynamoDB"
+      "Amazon S3",
+      "Amazon CloudFront",
+      "Amazon API Gateway",
+      "AWS Lambda",
+      "Amazon DynamoDB"
     ],
     "sections": [
       20
@@ -1395,7 +1397,8 @@
       "Amazon DynamoDB"
     ],
     "sections": [
-      17
+      17,
+      19
     ],
     "key": "'실시간 + 여러 앱이 같은 데이터 소비' 나오면 → Kinesis Data Streams\n'S3·Redshift로 배달만' 나오면 → Firehose",
     "marks": {

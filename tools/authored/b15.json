@@ -483,7 +483,8 @@
       "D": "**Direct Connect DNS 설정**(Direct Connect: 회사와 AWS를 잇는 전용선 / DNS: 도메인을 IP로 바꾸는 주소록): 그런 기능이 없어요."
     },
     "services": [
-      "Amazon Route 53"
+      "Amazon Route 53",
+      "Amazon Route 53 Resolver"
     ],
     "sections": [
       10
@@ -608,10 +609,12 @@
       "D": "**스팟 코어 + 장기 실행**: HDFS를 잃을 수 있고 낮에도 요금이 나가요."
     },
     "services": [
-      "스팟 인스턴스"
+      "스팟 인스턴스",
+      "Amazon EMR"
     ],
     "sections": [
-      5
+      5,
+      22
     ],
     "key": "EMR 저렴 + 데이터 보존 나오면 → 코어는 온디맨드, 태스크만 스팟 / '하루 몇 시간' 나오면 → 임시 클러스터",
     "marks": {
@@ -825,7 +828,8 @@
     ],
     "sections": [
       17,
-      24
+      24,
+      22
     ],
     "notes": [
       "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
@@ -993,12 +997,15 @@
       "Amazon S3",
       "Amazon DynamoDB",
       "Amazon Kinesis Data Streams",
-      "Amazon Data Firehose"
+      "Amazon Data Firehose",
+      "Amazon Athena",
+      "Amazon QuickSight"
     ],
     "sections": [
       12,
       17,
-      19
+      19,
+      22
     ],
     "notes": [
       "Kinesis Data Firehose는 2024년 2월에 이름이 바뀌어 지금 이름은 Amazon Data Firehose예요. 시험에는 예전 이름으로 나올 수 있어요."
@@ -1249,10 +1256,12 @@
     },
     "services": [
       "IAM 역할",
-      "IAM 정책"
+      "IAM 정책",
+      "AWS Service Catalog"
     ],
     "sections": [
-      4
+      4,
+      30
     ],
     "key": "승인된 구성만 셀프 서비스 + 직접 권한 없이 나오면 → Service Catalog + 시작 제약",
     "marks": {
@@ -1987,10 +1996,12 @@
     },
     "services": [
       "IAM 역할",
-      "IAM 정책"
+      "IAM 정책",
+      "Amazon EKS"
     ],
     "sections": [
-      4
+      4,
+      18
     ],
     "key": "'EKS 파드별 IAM 권한' 나오면 → IRSA(OIDC + 서비스 계정 주석) 또는 EKS Pod Identity",
     "marks": {
@@ -2627,12 +2638,14 @@
       "AWS Lambda",
       "Amazon SNS",
       "Amazon EventBridge",
-      "Amazon CloudFront"
+      "Amazon CloudFront",
+      "AWS CloudTrail"
     ],
     "sections": [
       15,
       17,
-      19
+      19,
+      24
     ],
     "key": "'특정 설정 변경 즉시 알림' 나오면 → CloudTrail → EventBridge 규칙 → Lambda·SNS",
     "marks": {

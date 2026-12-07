@@ -59,7 +59,7 @@
     ],
     "sections": [
       7,
-      19
+      30
     ],
     "key": "EC2·EBS·Lambda 크기 적정화 추천 + 절감액 나오면 → Compute Optimizer",
     "marks": {

@@ -1,4 +1,4 @@
-import type { Question } from './schema'
+import type { Question } from './schema.ts'
 
 /**
  * 유형별 풀기의 문제 유형. 순서는 새 기출(기출2) 분류 순서로 고정한다.

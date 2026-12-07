@@ -323,7 +323,8 @@
       "AWS Snowball Edge"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'수백 TB + 짧은 기한 + 느린 회선' 나오면 → Snowball 여러 대",
     "marks": {
@@ -993,7 +994,8 @@
       "S3 파일 게이트웨이"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'회사 파일 공유에 쓰면 S3로 자동 업로드' 나오면 → S3 파일 게이트웨이",
     "marks": {
@@ -1318,7 +1320,8 @@
     ],
     "sections": [
       16,
-      7
+      7,
+      28
     ],
     "key": "'관리형 SFTP + IP 제한' 나오면 → Transfer Family VPC 엔드포인트(인터넷 연결) + 보안 그룹\n'POSIX 권한 유지' 나오면 → EFS 저장소",
     "marks": {

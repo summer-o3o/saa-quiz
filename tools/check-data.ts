@@ -22,6 +22,8 @@ import { choiceProblems } from './choice-check.ts'
 import { missingRetiredNotes, type RetiredService } from './retired-check.ts'
 import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-check.ts'
 import { loadGlossary, processGlosses } from './gloss.ts'
+import { ALIASES, tagConflicts } from './service-tags.ts'
+import { topicsOf } from '../src/data/topics.ts'
 const err = (m: string) => errors.push(m)
 /** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
 const noKeyList: string[] = []
@@ -279,6 +281,21 @@ function main() {
   for (const l of linkWarns) console.log(`  · ${l}`)
   console.log(`뜻풀이 경고 (${glossWarns.length}) — 처음 나온 용어 뒤에 (쉬운 뜻)이 없거나 문맥과 안 맞음, 용어집 tools/glossary.json · 고치기 npx tsx tools/gloss-fill.ts`)
   for (const l of glossWarns) console.log(`  · ${l}`)
+  // 서비스 태그: 같은 서비스를 두 이름으로 태그하면 통계·오답노트 묶음이 쪼개진다 (tools/service-tags.ts)
+  const allTags = new Set(bank.questions.flatMap((q) => q.services))
+  for (const g of tagConflicts(allTags)) err(`서비스 태그 표기만 다른 같은 서비스: ${g.join(' / ')} → 하나로 통일 (tools/service-tags.ts)`)
+  for (const q of bank.questions) for (const t of q.services) if (ALIASES[t]) err(`${q.order}번(Q${q.numbers[0]}): 서비스 태그 '${t}' → '${ALIASES[t]}'로 쓰기`)
+  // 정답 핵심이 전송 서비스인데 '데이터 전송' 유형(섹션 28 또는 새 기출 분류)에 안 들어간 문제 (인프런 분류 기준)
+  const TRANSFER = /DataSync|Snowball|Snowcone|Snow Family|Storage Gateway|파일 게이트웨이|볼륨 게이트웨이|테이프 게이트웨이|Transfer Family|AWS DMS|Database Migration Service|Application Migration Service|Schema Conversion Tool/
+  const transferWarns: string[] = []
+  for (const q of bank.questions) {
+    if (q.source) continue // 새 기출은 인프런 분류(source)가 유형을 정한다
+    const answerText = q.choices.filter((c) => q.answer.includes(c.label)).map((c) => c.text).join(' ')
+    const core = q.services.filter((t) => TRANSFER.test(t) && answerText.includes(t.replace(/^(Amazon|AWS)\s+/, '').replace(/\s*\(.*\)$/, '')))
+    if (core.length && !topicsOf(q).includes('transfer')) transferWarns.push(`${q.order}번(Q${q.numbers[0]}) ${core.join(', ')} · 지금 유형: ${topicsOf(q).join(', ')}`)
+  }
+  console.log(`데이터 전송 유형 경고 (${transferWarns.length}) — 정답 핵심이 전송 서비스인데 '데이터 전송' 유형이 아님 (섹션 28 추가 검토, src/data/topics.ts)`)
+  for (const l of transferWarns) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))
   if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
   report()

@@ -234,7 +234,8 @@
       "AWS Snowball"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'회선 속도 × 기간 < 데이터 양' 나오면 → Snowball (계산해 보기)",
     "marks": {
@@ -358,7 +359,8 @@
       "AWS Transfer Family"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'SFTP로 S3 + AD 인증' 나오면 → AWS Transfer Family",
     "marks": {
@@ -867,7 +869,8 @@
       "S3 파일 게이트웨이"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
@@ -2378,7 +2381,7 @@
     },
     "services": [
       "Network Load Balancer",
-      "TLS"
+      "SSL/TLS"
     ],
     "sections": [
       8,
@@ -2588,7 +2591,8 @@
     "sections": [
       4,
       25,
-      29
+      29,
+      30
     ],
     "key": "'CloudFormation 배포자 최소 권한' 나오면 → CloudFormation 작업만 허용 + 서비스 역할(스택 역할)",
     "marks": {

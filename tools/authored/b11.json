@@ -292,7 +292,8 @@
     ],
     "sections": [
       16,
-      13
+      13,
+      28
     ],
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
@@ -1044,7 +1045,8 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "notes": [
       "단독형 S3 Glacier 볼트와 볼트 잠금은 2025년 12월 15일부터 새 고객이 쓸 수 없어요. 대신 S3 Glacier 스토리지 클래스와 객체 잠금을 써요. 시험에는 여전히 나올 수 있어요."
@@ -1217,7 +1219,8 @@
     ],
     "sections": [
       16,
-      8
+      8,
+      28
     ],
     "key": "'SFTP 받기 + 관리형' 나오면 → AWS Transfer Family (+ S3)",
     "marks": {
@@ -1569,7 +1572,7 @@
     "services": [
       "Amazon EC2",
       "Amazon RDS",
-      "특정 시점 복구"
+      "특정 시점으로 복구"
     ],
     "sections": [
       11,

@@ -57,7 +57,8 @@
       "AWS Lambda"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'AS2·SFTP·FTPS 파일 전송' 나오면 → AWS Transfer Family",
     "marks": {
@@ -403,7 +404,7 @@
     },
     "services": [
       "Amazon EBS",
-      "다중 연결"
+      "EBS 다중 연결"
     ],
     "sections": [
       7
@@ -1005,7 +1006,8 @@
       "AWS CloudFormation"
     ],
     "sections": [
-      29
+      29,
+      30
     ],
     "key": "'인프라를 코드로 반복 배포' 나오면 → CloudFormation (IaC)",
     "marks": {
@@ -1526,7 +1528,8 @@
     ],
     "sections": [
       17,
-      26
+      26,
+      19
     ],
     "key": "'최소 한 번(at-least-once)' 나오면 → SQS 표준 / '정확히 한 번·순서' 나오면 → SQS FIFO\n'암호화된 SQS를 Lambda가 읽기' 나오면 → 실행 역할에 kms:Decrypt",
     "marks": {
@@ -1751,7 +1754,8 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "notes": [
       "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
@@ -2734,7 +2738,8 @@
       "AWS Service Catalog"
     ],
     "sections": [
-      29
+      29,
+      30
     ],
     "key": "'승인된 리소스를 셀프 서비스로 배포' 나오면 → AWS Service Catalog",
     "marks": {

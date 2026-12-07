@@ -142,12 +142,14 @@
       "Amazon S3",
       "읽기 전용 복제본",
       "Amazon RDS",
-      "EC2 Auto Scaling"
+      "EC2 Auto Scaling",
+      "Amazon CloudFront"
     ],
     "sections": [
       8,
       9,
-      12
+      12,
+      15
     ],
     "key": "웹 확장 + DB 읽기 + 전 세계 다운로드 나오면 → Auto Scaling + 읽기 전용 복제본 + CloudFront",
     "marks": {
@@ -994,7 +996,9 @@
       "AWS CloudFormation"
     ],
     "sections": [
-      29
+      29,
+      30,
+      28
     ],
     "key": "RTO 몇 시간 + 평소 비용 최소 나오면 → 백업·복원(AMI 복사 + CloudFormation)",
     "marks": {
@@ -1032,7 +1036,8 @@
     },
     "services": [
       "EC2 Auto Scaling",
-      "Amazon SQS"
+      "Amazon SQS",
+      "Amazon SQS FIFO"
     ],
     "sections": [
       8,
@@ -1249,12 +1254,14 @@
       "Aurora 글로벌 데이터베이스",
       "Amazon Aurora",
       "EC2 Auto Scaling",
-      "Application Load Balancer"
+      "Application Load Balancer",
+      "Amazon Route 53"
     ],
     "sections": [
       8,
       9,
-      28
+      28,
+      10
     ],
     "key": "RTO 분 단위 + 작게라도 즉시 나오면 → 웜 대기(작게 상시 실행) + Aurora 글로벌 DB",
     "marks": {
@@ -1810,7 +1817,8 @@
     },
     "services": [
       "AWS Lambda",
-      "Amazon SQS"
+      "Amazon SQS",
+      "Amazon SQS FIFO"
     ],
     "sections": [
       17,

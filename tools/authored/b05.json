@@ -573,7 +573,8 @@
     ],
     "sections": [
       28,
-      29
+      29,
+      30
     ],
     "key": "'평소 비용 최소 + RTO 몇 시간' 나오면 → 백업·복원 (AMI 복사 + CloudFormation)",
     "marks": {
@@ -1349,7 +1350,8 @@
       "Amazon Kinesis Data Streams",
       "Amazon MSK",
       "AWS Glue",
-      "Amazon Athena"
+      "Amazon Athena",
+      "Amazon Kinesis Data Analytics"
     ],
     "sections": [
       17,
@@ -1402,7 +1404,8 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'전체 데이터는 회사에 + AWS로 백업' 나오면 → 저장된 볼륨 게이트웨이\n'데이터는 AWS + 자주 쓰는 것만 회사에' 나오면 → 캐시된 볼륨",
     "marks": {
@@ -2013,7 +2016,8 @@
       "볼륨 게이트웨이"
     ],
     "sections": [
-      16
+      16,
+      28
     ],
     "key": "'iSCSI + 최근 데이터만 회사에' 나오면 → 캐시 볼륨 / 'iSCSI + 전체 데이터를 회사에' 나오면 → 저장 볼륨",
     "marks": {
@@ -2046,7 +2050,7 @@
     ],
     "wrong": {
       "A": "**계정마다 따로 확인**: 계정마다 들어가서 보면 번거로워요.",
-      "C": "**RDS 예약 인스턴스 최적화 검사**(RDS: AWS가 관리하는 DB / 예약 인스턴스: 1·3년 약정 할인 서버): 예약은 1~3년 약정이라 '90일 동안'만 쓰는 DB엔 안 맞아요.",
+      "C": "**RDS 예약 인스턴스 최적화 검사**(RDS: AWS가 관리하는 DB / 예약 인스턴스: 1·3년 약정 할인 서버): 지난 사용량을 보고 1~3년 약정 구매를 추천하는 검사예요. PDF 정답은 유휴 DB 검사(D)지만, '90일 동안' 계속 켜져 있는 활성 DB라 이 검사(C)가 더 맞다는 의견도 있어요.",
       "E": "**Redshift 예약 노드 검사**(Redshift: 분석용 데이터 웨어하우스): RDS 비용과 관계없어요."
     },
     "services": [
@@ -2083,7 +2087,8 @@
         "Trusted Advisor 수표를",
         "Trusted Advisor 검사 항목을"
       ]
-    ]
+    ],
+    "ambiguous": "인스턴스가 '활성'이라 유휴 검사보다 예약 인스턴스 최적화(C)가 맞다는 의견이 있어요. PDF 정답을 따랐어요."
   },
   "309": {
     "answer": [
@@ -2570,7 +2575,8 @@
       "Amazon Kinesis Data Analytics"
     ],
     "sections": [
-      17
+      17,
+      22
     ],
     "key": "'수집 데이터 유실 방지 + 실시간 쿼리' 나오면 → Kinesis Data Streams + Data Analytics",
     "marks": {
