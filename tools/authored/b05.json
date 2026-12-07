@@ -89,7 +89,7 @@
       ]
     },
     "core": [
-      "Amazon ElastiCache",
+      "VPC 피어링",
       "보안 그룹"
     ]
   },
@@ -747,7 +747,8 @@
       ]
     },
     "core": [
-      "Amazon RDS"
+      "Amazon RDS",
+      "EC2 Auto Scaling"
     ]
   },
   "277": {
@@ -891,8 +892,7 @@
       ]
     },
     "core": [
-      "AWS Backup",
-      "Amazon DynamoDB"
+      "AWS Backup"
     ]
   },
   "280": {
@@ -1276,7 +1276,7 @@
     "marks": {
       "stem": [
         "공유 파일 저장소",
-        "신청서를 변경해서는 안됩니다"
+        "애플리케이션을 변경해서는 안 됩니다"
       ],
       "A": [
         "Amazon S3 Standard 버킷"
@@ -1293,6 +1293,12 @@
     },
     "core": [
       "Amazon EFS"
+    ],
+    "fixes": [
+      [
+        "신청서를 변경해서는 안됩니다",
+        "애플리케이션을 변경해서는 안 됩니다"
+      ]
     ]
   },
   "289": {
@@ -1337,7 +1343,6 @@
       ]
     },
     "core": [
-      "AWS Lambda",
       "IAM 역할"
     ]
   },
@@ -1422,7 +1427,7 @@
         "서명된 URL"
       ],
       "C": [
-        "AWS 앱싱크"
+        "AWS AppSync"
       ],
       "D": [
         "JSON 웹 토큰(JWT)"
@@ -1434,6 +1439,12 @@
     "core": [
       "서명된 URL",
       "서명된 쿠키"
+    ],
+    "fixes": [
+      [
+        "AWS 앱싱크",
+        "AWS AppSync"
+      ]
     ]
   },
   "292": {
@@ -1589,8 +1600,7 @@
       ]
     },
     "core": [
-      "VPC 엔드포인트",
-      "Amazon S3"
+      "VPC 엔드포인트"
     ]
   },
   "295": {
@@ -1745,7 +1755,8 @@
     "services": [
       "EC2 Auto Scaling",
       "Amazon RDS",
-      "서브넷"
+      "서브넷",
+      "다중 AZ 배포"
     ],
     "sections": [
       8,
@@ -1773,7 +1784,8 @@
       ]
     },
     "core": [
-      "서브넷"
+      "EC2 Auto Scaling",
+      "다중 AZ 배포"
     ]
   },
   "299": {
@@ -1823,8 +1835,7 @@
       ]
     },
     "core": [
-      "Amazon FSx for Lustre",
-      "Amazon S3"
+      "Amazon FSx for Lustre"
     ]
   },
   "300": {
@@ -1842,7 +1853,8 @@
     },
     "services": [
       "예약 인스턴스",
-      "Amazon Aurora"
+      "Amazon Aurora",
+      "예약 DB 인스턴스"
     ],
     "sections": [
       5,
@@ -1870,7 +1882,7 @@
     },
     "core": [
       "예약 인스턴스",
-      "Amazon Aurora"
+      "예약 DB 인스턴스"
     ]
   },
   "301": {
@@ -1906,13 +1918,13 @@
         "30TB"
       ],
       "A": [
-        "AWS 스노우콘"
+        "AWS Snowcone"
       ],
       "B": [
         "Amazon FSx 파일 게이트웨이"
       ],
       "C": [
-        "AWS 데이터싱크"
+        "AWS DataSync"
       ],
       "D": [
         "AWS Transfer Family"
@@ -1920,6 +1932,16 @@
     },
     "core": [
       "AWS DataSync"
+    ],
+    "fixes": [
+      [
+        "AWS 스노우콘",
+        "AWS Snowcone"
+      ],
+      [
+        "AWS 데이터싱크",
+        "AWS DataSync"
+      ]
     ]
   },
   "302": {
@@ -2943,8 +2965,7 @@
     },
     "core": [
       "Amazon API Gateway",
-      "AWS Lambda",
-      "Amazon DynamoDB"
+      "AWS Lambda"
     ]
   },
   "324": {

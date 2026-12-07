@@ -90,8 +90,7 @@
       ]
     },
     "core": [
-      "Amazon Athena",
-      "Amazon S3"
+      "Amazon Athena"
     ]
   },
   "3": {
@@ -143,7 +142,7 @@
       ]
     ],
     "core": [
-      "Amazon S3"
+      "IAM"
     ]
   },
   "4": {
@@ -186,8 +185,7 @@
       ]
     },
     "core": [
-      "VPC 엔드포인트",
-      "Amazon S3"
+      "VPC 엔드포인트"
     ]
   },
   "5": {
@@ -280,8 +278,7 @@
       ]
     },
     "core": [
-      "AWS Snowball Edge",
-      "Amazon S3"
+      "AWS Snowball Edge"
     ]
   },
   "7": {
@@ -393,7 +390,8 @@
     "services": [
       "AWS Storage Gateway",
       "S3 Glacier",
-      "S3 파일 게이트웨이"
+      "S3 파일 게이트웨이",
+      "S3 수명 주기"
     ],
     "sections": [
       16,
@@ -421,7 +419,8 @@
       ]
     },
     "core": [
-      "S3 파일 게이트웨이"
+      "S3 파일 게이트웨이",
+      "S3 수명 주기"
     ]
   },
   "10": {
@@ -556,8 +555,7 @@
       ]
     },
     "core": [
-      "Amazon CloudFront",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "13": {
@@ -699,7 +697,7 @@
       ]
     },
     "core": [
-      "Amazon VPC"
+      "AWS Network Firewall"
     ]
   },
   "16": {
@@ -762,7 +760,8 @@
     "services": [
       "IAM",
       "Amazon EC2",
-      "Amazon S3"
+      "Amazon S3",
+      "IAM 역할"
     ],
     "sections": [
       4
@@ -787,8 +786,7 @@
       ]
     },
     "core": [
-      "IAM",
-      "Amazon EC2"
+      "IAM 역할"
     ]
   },
   "18": {
@@ -885,7 +883,7 @@
       ]
     },
     "core": [
-      "Amazon VPC"
+      "Gateway Load Balancer"
     ]
   },
   "20": {
@@ -980,8 +978,9 @@
       ]
     },
     "core": [
-      "Amazon S3",
-      "Amazon CloudFront"
+      "Amazon CloudFront",
+      "Amazon API Gateway",
+      "AWS Lambda"
     ]
   },
   "22": {
@@ -1762,8 +1761,7 @@
       ]
     },
     "core": [
-      "Amazon CloudFront",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "39": {
@@ -1807,7 +1805,7 @@
       ]
     },
     "core": [
-      "프로비저닝된 IOPS SSD"
+      "Amazon RDS"
     ]
   },
   "40": {
@@ -2150,8 +2148,7 @@
       ]
     },
     "core": [
-      "Amazon Macie",
-      "Amazon SNS"
+      "Amazon Macie"
     ]
   },
   "47": {
@@ -2954,7 +2951,7 @@
       ]
     },
     "core": [
-      "Amazon S3",
+      "S3 이벤트 알림",
       "AWS Lambda"
     ]
   },

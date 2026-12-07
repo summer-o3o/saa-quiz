@@ -384,7 +384,7 @@
       ]
     },
     "core": [
-      "Amazon SQS"
+      "EC2 Auto Scaling"
     ]
   },
   "204": {
@@ -488,7 +488,6 @@
       ]
     ],
     "core": [
-      "Amazon S3",
       "Amazon CloudFront"
     ]
   },
@@ -1974,7 +1973,7 @@
     ],
     "correct": [
       "**AWS Budgets**(예산 넘으면 알림): 계정마다 월별 예산을 만들고 범위를 EC2(AWS의 가상 서버)로 정해요.",
-      "'임계값을 초과하는 즉시' SNS(알림을 여러 곳에 뿌리기)로 알림이 와요. 예산 몇 개는 무료라 가장 비용 효율적이에요."
+      "'임계값을 초과하는 즉시' SNS(알림을 여러 곳에 뿌리기)로 알림이 와요. 알림만 보내는 예산은 무료라(예산 액션을 켠 예산만 처음 2개 무료) 가장 비용 효율적이에요."
     ],
     "wrong": {
       "A": "**Cost Explorer 일일 보고서**(비용 분석 도구 / Cost Explorer: 비용 그래프·예측): 한도를 넘는 즉시 알리는 기능이 없어요.",
@@ -2914,8 +2913,7 @@
       ]
     },
     "core": [
-      "AWS Glue",
-      "AWS Lambda"
+      "AWS Glue"
     ]
   },
   "259": {
@@ -2959,8 +2957,7 @@
       ]
     },
     "core": [
-      "AWS Backup",
-      "Amazon RDS"
+      "AWS Backup"
     ]
   },
   "260": {
@@ -3004,7 +3001,8 @@
       ]
     },
     "core": [
-      "Active Directory"
+      "Active Directory",
+      "Amazon FSx for Windows File Server"
     ]
   },
   "_묶음": "4묶음 Q196~Q260"

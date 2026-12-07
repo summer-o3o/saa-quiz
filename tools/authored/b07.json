@@ -128,8 +128,7 @@
       ]
     },
     "core": [
-      "Amazon Transcribe",
-      "AWS Lambda"
+      "Amazon Transcribe"
     ]
   },
   "394": {
@@ -415,8 +414,7 @@
       ]
     },
     "core": [
-      "AWS WAF",
-      "Amazon API Gateway"
+      "AWS WAF"
     ]
   },
   "400": {
@@ -460,6 +458,7 @@
       ]
     },
     "core": [
+      "DynamoDB Streams",
       "Amazon SNS"
     ]
   },
@@ -506,7 +505,8 @@
       ]
     },
     "core": [
-      "Amazon RDS"
+      "Amazon RDS",
+      "EC2 Auto Scaling"
     ]
   },
   "402": {
@@ -593,7 +593,6 @@
       ]
     },
     "core": [
-      "AWS Lambda",
       "IAM 역할"
     ]
   },
@@ -640,8 +639,7 @@
       ]
     },
     "core": [
-      "Amazon SQS",
-      "AWS Lambda"
+      "Amazon SQS"
     ]
   },
   "405": {
@@ -791,7 +789,7 @@
     ],
     "wrong": {
       "A": "**Route 53 장애 조치 + NLB → Lambda**(Route 53: AWS 도메인 주소록 / NLB: 빠른 TCP·UDP 로드 밸런서 / Lambda: 서버 없이 코드 실행): DNS(도메인을 IP로 바꾸는 주소록) 캐시 때문에 넘어가는 데 시간이 걸리고, NLB는 Lambda를 대상으로 못 써요.",
-      "C": "**Global Accelerator + ALB**(AWS 전용망으로 접속 가속, 고정 IP + 웹 요청 나누는 로드 밸런서): ALB는 웹 전용이라 UDP(빠르지만 보장 없는 통신)를 못 받아요.",
+      "C": "**Global Accelerator + ALB**(Global Accelerator: AWS 전용망으로 접속 가속, 고정 IP / ALB: 웹 요청 나누는 로드 밸런서): ALB는 웹 전용이라 UDP(빠르지만 보장 없는 통신)를 못 받아요.",
       "D": "**Route 53 + ALB**: ALB는 UDP를 못 받고 DNS 캐시 때문에 전환도 느려요."
     },
     "fixes": [
@@ -1413,7 +1411,7 @@
       "**VPC 엔드포인트 + 탄력적 IP + 보안 그룹**(내 VPC 안에 만드는 SFTP 서버 접속 주소 + 바뀌지 않는 고정 퍼블릭 IP 주소 + 서버별 방화벽): 인터넷에서 접속받으면서 보안 그룹으로 믿을 수 있는 IP(인터넷 주소)만 허용해요."
     ],
     "wrong": {
-      "A": "**Transfer Family + EBS**(SFTP·FTP·AS2로 파일을 주고받는 관리형 서버, S3·EFS에 저장 + EC2 한 대에 붙이는 디스크): Transfer Family는 S3(파일 저장소)와 EFS(여러 서버가 함께 쓰는 리눅스 파일 공유)만 저장소로 쓰고 EBS는 쓸 수 없어요.",
+      "A": "**Transfer Family + EBS**(Transfer Family: SFTP·FTP·AS2로 파일을 주고받는 관리형 서버, S3·EFS에 저장 / EBS: EC2 한 대에 붙이는 디스크): Transfer Family는 S3(파일 저장소)와 EFS(여러 서버가 함께 쓰는 리눅스 파일 공유)만 저장소로 쓰고 EBS는 쓸 수 없어요.",
       "C": "**퍼블릭 엔드포인트 + S3**: 퍼블릭 엔드포인트엔 보안 그룹을 못 붙여 IP 제한이 어렵고 S3로는 Linux 권한을 지키기 어려워요.",
       "D": "**내부 전용 VPC 엔드포인트**: 인터넷의 신뢰할 수 있는 IP에서 접속하지 못해요."
     },
@@ -1778,7 +1776,6 @@
       ]
     },
     "core": [
-      "AWS Lambda",
       "IAM 역할"
     ]
   },
@@ -1838,7 +1835,7 @@
     ],
     "wrong": {
       "A": "**매시간 스팟 EC2 변환**(EC2: AWS의 가상 서버): 바로 처리되지 않고 EC2도 관리해야 해요.",
-      "D": "**CSV를 One Zone-IA로**(CSV: 쉼표로 나눈 표 파일 / One Zone-IA: AZ 한 곳에만 두는 더 싼 등급): Glacier보다 비싸고 내구성도 낮아요.",
+      "D": "**CSV를 One Zone-IA로**(CSV: 쉼표로 나눈 표 파일 / One Zone-IA: AZ 한 곳에만 두는 더 싼 등급): Glacier보다 비싸고, AZ(가용 영역, 따로 떨어진 데이터 센터) 하나가 망가지면 데이터를 잃을 수 있어요.",
       "E": "**Standard-IA + RRS**(Standard-IA: 가끔 꺼내는 파일용 싼 저장 등급): Standard-IA는 Glacier보다 비싸고 RRS는 권장하지 않는 옛 저장 등급이에요. 필요 없는 이미지는 지우는 게 가장 싸요."
     },
     "notes": [
@@ -2159,7 +2156,8 @@
       ]
     },
     "core": [
-      "Amazon RDS"
+      "Amazon RDS",
+      "예약 DB 인스턴스"
     ]
   },
   "437": {
@@ -2251,7 +2249,8 @@
       ]
     },
     "core": [
-      "AWS KMS"
+      "AWS KMS",
+      "Amazon RDS"
     ]
   },
   "439": {
@@ -2399,8 +2398,7 @@
       ]
     },
     "core": [
-      "Amazon CloudFront",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "442": {
@@ -2541,7 +2539,8 @@
     ],
     "core": [
       "EC2 Auto Scaling",
-      "Application Load Balancer"
+      "Application Load Balancer",
+      "다중 AZ 배포"
     ]
   },
   "445": {
@@ -2799,7 +2798,7 @@
     "correct": [
       "**두 AZ VPC + 계층 분리 + Auto Scaling**(AZ: 가용 영역, 따로 떨어진 데이터 센터 / VPC: 내 전용 가상 네트워크 / Auto Scaling: 부하 따라 개수 자동 조절): '단일 서버'를 웹·앱·DB 계층으로 나누고 웹·앱 계층은 자동으로 늘려요.",
       "**ELB + 보안 그룹 참조**(앞 계층 보안 그룹만 허용 / ELB: 요청을 서버 여러 대에 나누기 / 보안 그룹: 서버별 방화벽): 웹 앞에 로드 밸런서(요청을 여러 서버에 나누는 장치)를 두고 계층마다 필요한 접근만 열어요.",
-      "**RDS 다중 AZ 클러스터**(RDS: AWS가 관리하는 DB / 다중 AZ: 다른 AZ에 대기 DB): DB는 앱 계층 보안 그룹만 허용해요. 그래서 '보안, 확장성 및 복원력'을 맞춰요."
+      "**RDS 다중 AZ 클러스터**(RDS: AWS가 관리하는 DB / 다중 AZ 클러스터: AZ 3곳에 쓰기 1대 + 읽기도 받는 대기 2대): DB는 앱 계층 보안 그룹만 허용해요. 그래서 '보안, 확장성 및 복원력'을 맞춰요."
     ],
     "wrong": {
       "A": "**기존 구조 그대로 이전**: 계층이 안 나뉘어 모범 사례에 맞지 않아요.",

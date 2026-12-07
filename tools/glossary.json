@@ -1181,8 +1181,13 @@
         },
         {
           "any": [
+            "Aurora"
+          ],
+          "gloss": "다른 AZ에 읽기도 받는 리더 인스턴스"
+        },
+        {
+          "any": [
             "RDS",
-            "Aurora",
             "MySQL",
             "PostgreSQL",
             "Oracle",
@@ -1978,6 +1983,16 @@
       "gloss": "핵심 DB만 켜 두고 서버는 장애 때 켬",
       "aliases": [
         "Pilot Light"
+      ],
+      "contexts": [
+        {
+          "any": [
+            "Elastic Disaster Recovery",
+            "DRS"
+          ],
+          "gloss": "최소한의 복제 자원만 두고 서버는 장애 때 켬",
+          "tier": 0
+        }
       ]
     },
     "런타임 후크": {
@@ -2215,6 +2230,13 @@
       "aliases": [
         "Batch Operations",
         "S3 배치 작업"
+      ]
+    },
+    "다중 AZ DB 클러스터": {
+      "gloss": "AZ 3곳에 쓰기 1대 + 읽기도 받는 대기 2대",
+      "aliases": [
+        "다중 AZ 클러스터",
+        "Multi-AZ DB 클러스터"
       ]
     }
   },

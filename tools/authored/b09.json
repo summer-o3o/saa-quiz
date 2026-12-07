@@ -43,8 +43,7 @@
     },
     "core": [
       "IAM 역할",
-      "AWS STS",
-      "Amazon DynamoDB"
+      "AWS STS"
     ]
   },
   "522": {
@@ -183,8 +182,7 @@
       ]
     },
     "core": [
-      "Amazon Athena",
-      "AWS CloudTrail"
+      "Amazon Athena"
     ]
   },
   "525": {
@@ -763,7 +761,7 @@
       "A"
     ],
     "correct": [
-      "**RDS 다중 AZ DB 클러스터**(RDS: AWS가 관리하는 DB / 다중 AZ: 다른 AZ에 대기 DB): 여러 AZ(가용 영역, 따로 떨어진 데이터 센터)에 예비를 둬서 AZ 장애에도 DB가 계속 돌아요.",
+      "**RDS 다중 AZ DB 클러스터**(RDS: AWS가 관리하는 DB / 다중 AZ DB 클러스터: AZ 3곳에 쓰기 1대 + 읽기도 받는 대기 2대): 여러 AZ(가용 영역, 따로 떨어진 데이터 센터)에 예비를 둬서 AZ 장애에도 DB가 계속 돌아요.",
       "**ElastiCache for Redis**(복제·백업 되는 메모리 캐시): '사용자 세션 상태'를 옮겨 웹 서버를 상태 비저장으로 만들어요. 3 AZ Auto Scaling(부하 따라 개수 자동 조절)으로 '갑자기 증가'하는 트래픽에 맞춰요."
     ],
     "wrong": {
@@ -862,7 +860,7 @@
     ],
     "correct": [
       "**AWS Elastic Disaster Recovery**(서버를 AWS로 계속 복제해 재해 대비): RPO(잃어도 되는 데이터 시간)가 몇 초라 '30초 이하'를 맞춰요.",
-      "평소엔 싼 준비 영역만 두는 파일럿 라이트(핵심 DB만 켜 두고 서버는 장애 때 켬)라 '비용을 최소화'해요. 장애 때 몇 분 안에 서버를 띄워 RTO(복구까지 걸려도 되는 시간) '60 분'도 맞춰요."
+      "평소엔 싼 준비 영역만 두는 파일럿 라이트(최소한의 복제 자원만 두고 서버는 장애 때 켬)라 '비용을 최소화'해요. 장애 때 몇 분 안에 서버를 띄워 RTO(복구까지 걸려도 되는 시간) '60 분'도 맞춰요."
     ],
     "wrong": {
       "A": "**Enterprise Always On 활성/활성**: Enterprise 라이선스와 상시 인프라가 필요해 가장 비싸요.",
@@ -911,13 +909,13 @@
       "D"
     ],
     "correct": [
-      "**Amazon Aurora 다중 AZ**(Amazon Aurora: AWS가 만든 빠른 관리형 DB / 다중 AZ: 다른 AZ에 대기 DB): 데이터를 여러 AZ(가용 영역, 따로 떨어진 데이터 센터)에 저장하고 장애 전환이 빨라서 '더 높은 가용성'을 줘요.",
+      "**Amazon Aurora 다중 AZ**(Amazon Aurora: AWS가 만든 빠른 관리형 DB / 다중 AZ: 다른 AZ에 읽기도 받는 리더 인스턴스): 데이터를 여러 AZ(가용 영역, 따로 떨어진 데이터 센터)에 저장하고 장애 전환이 빨라서 '더 높은 가용성'을 줘요.",
       "보고 기능을 읽기 인스턴스로 보내 '보고를 오프로드'하고 주 인스턴스 부담을 줄여요. '운영상 가장 효율적'이에요."
     ],
     "wrong": {
       "A": "**DMS로 여러 리전 DB**(DMS: DB를 다른 곳으로 옮기는 도구): 복잡하고 동기화도 직접 챙겨야 해요.",
       "B": "**단일 AZ + 같은 AZ 복제본**(AZ: 가용 영역, 따로 떨어진 데이터 센터): AZ 장애에 버티지 못해요.",
-      "C": "**Oracle 다중 AZ DB 클러스터**(다중 AZ: 다른 AZ에 대기 DB): 다중 AZ DB 클러스터는 MySQL·PostgreSQL만 지원해서 Oracle에 못 써요."
+      "C": "**Oracle 다중 AZ DB 클러스터**(다중 AZ DB 클러스터: AZ 3곳에 쓰기 1대 + 읽기도 받는 대기 2대): 다중 AZ DB 클러스터는 MySQL·PostgreSQL만 지원해서 Oracle에 못 써요."
     },
     "ambiguous": "Aurora는 Oracle 엔진을 지원하지 않아서 D를 고르려면 Oracle에서 PostgreSQL 등으로 바꾸는 작업이 필요해요. RDS for Oracle 다중 AZ + 읽기 전용 복제본이 더 맞다는 의견도 있어요. 이 문제는 PDF 정답(D)을 따랐어요.",
     "services": [
@@ -1080,7 +1078,8 @@
     ],
     "services": [
       "Savings Plans",
-      "AWS Organizations"
+      "AWS Organizations",
+      "통합 결제"
     ],
     "sections": [
       5,
@@ -1111,7 +1110,7 @@
     },
     "core": [
       "Savings Plans",
-      "AWS Organizations"
+      "통합 결제"
     ]
   },
   "544": {
@@ -1154,7 +1153,8 @@
       ]
     },
     "core": [
-      "카나리아 릴리스"
+      "카나리아 릴리스",
+      "Amazon API Gateway"
     ]
   },
   "545": {
@@ -1431,7 +1431,6 @@
       ]
     },
     "core": [
-      "AWS Lambda",
       "AWS KMS"
     ]
   },
@@ -2052,7 +2051,6 @@
       ]
     },
     "core": [
-      "Amazon RDS",
       "AWS KMS",
       "클라이언트 측 암호화"
     ]
@@ -2940,7 +2938,7 @@
     "sections": [
       6
     ],
-    "key": "'하드웨어 분리 나오면 → 분산 배치 그룹 / 초저지연 통신' 나오면 → 클러스터 배치 그룹",
+    "key": "'하드웨어 분리' 나오면 → 분산 배치 그룹 / '초저지연 통신' 나오면 → 클러스터 배치 그룹",
     "marks": {
       "stem": [
         "동일한 기본 하드웨어를 공유하지 못하도록"
@@ -2982,7 +2980,7 @@
       5,
       28
     ],
-    "key": "'용량(자리) 보장 나오면 → 온디맨드 용량 예약 / 할인' 나오면 → RI·Savings Plans",
+    "key": "'용량(자리) 보장' 나오면 → 온디맨드 용량 예약 / '할인' 나오면 → RI·Savings Plans",
     "marks": {
       "stem": [
         "장애 조치 지역의 용량을 충족"

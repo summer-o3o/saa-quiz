@@ -225,6 +225,11 @@ function main() {
     if (!q.explanation.correct[0]?.startsWith('**')) err(`${tag}: 정답 첫 줄이 "**용어**(뜻):"로 시작하지 않음`)
     for (const [l, w] of Object.entries(q.explanation.wrong)) if (!w.startsWith('**')) err(`${tag}: 오답 ${l} 줄이 "**보기 요약**:"으로 시작하지 않음`)
     for (const r of (q.keys?.line ?? '').split('\n')) if (r && !r.includes('→')) err(`${tag}: 🔑 외울 것 줄에 "→"가 없음 "${r.slice(0, 40)}"`)
+    // 🔑 따옴표는 키워드만 감싼다: "'A' 나오면 → X". 따옴표 안에 '나오면'이 있거나 줄 안에서 따옴표 짝이 안 맞으면 실패
+    for (const r of (q.keys?.line ?? '').split('\n')) {
+      if ((r.match(/'/g) ?? []).length % 2) err(`${tag}: 🔑 외울 것 줄 따옴표 짝이 안 맞음 "${r.slice(0, 50)}"`)
+      else if ([...r.matchAll(/'([^']*)'/g)].some((m) => m[1].includes('나오면'))) err(`${tag}: 🔑 따옴표 안에 '나오면'이 들어감 → "'키워드' 나오면 → 답" "${r.slice(0, 50)}"`)
+    }
     // 노란 형광펜(문제 조건)은 해설 전체에서, 빨간 형광펜(오답 보기)은 그 보기의 오답 해설에서 찾는다
     if (q.keys) {
       const all = [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes].join('\n')
@@ -304,7 +309,7 @@ function main() {
     if (q.source || q.core?.length !== 1 || !STORE_ONLY.has(q.core[0])) continue
     const ans = q.choices.filter((c) => q.answer.includes(c.label)).map((c) => c.text).join(' ')
     const short = (t: string) => t.replace(/^(Amazon|AWS)\s+/, '').replace(/\s*\(.*\)$/, '')
-    const more = q.services.filter((t) => t !== q.core![0] && topicOfService(t) && (ans.includes(short(t)) || ans.includes(short(t).split(' ').slice(0, 2).join(' ')) || KO[t]?.test(ans)))
+    const more = q.services.filter((t) => !STORE_ONLY.has(t) && topicOfService(t) && (ans.includes(short(t)) || ans.includes(short(t).split(' ').slice(0, 2).join(' ')) || KO[t]?.test(ans)))
     if (more.length) coreSuspect.push(`${q.order}번(Q${q.numbers[0]}) core ${q.core[0]} · 정답 문장에 ${more.join(', ')}`)
   }
   console.log(`핵심 서비스 확인 경고 (${coreSuspect.length}) — core가 S3·Lambda·DynamoDB 하나뿐인데 정답 문장에 다른 서비스가 더 나옴 (정답이 실제로 만들거나 설정하는 서비스인지 확인)`)

@@ -191,7 +191,7 @@
     ],
     "wrong": {
       "A": "**NLB HTTP 상태 확인만**(NLB: 빠른 TCP·UDP 로드 밸런서 / HTTP: 웹 통신 규칙 / 상태 확인: 서버가 살아 있는지 검사): 고장 난 서버를 바꾸는 Auto Scaling(부하 따라 개수 자동 조절) 설정이 없어 수동 재시작이 남아요.",
-      "B": "**cron 스크립트**(정해진 시간마다 도는 작업 / cron: 정해진 시각에 작업 실행): 스크립트를 직접 짜는 방식이라 조건을 어겨요.",
+      "B": "**cron 스크립트**(cron: 정해진 시각에 작업 실행): 스크립트를 직접 짜는 방식이라 조건을 어겨요.",
       "D": "**UnhealthyHostCount 경보**(비정상 서버 수 지표): NLB가 HTTP 오류를 모르면 이 숫자도 안 올라 경보가 안 울려요."
     },
     "services": [
@@ -225,6 +225,10 @@
       [
         "Cloud Watch",
         "CloudWatch"
+      ],
+      [
+        "HTTP 오류가 감지된 경우. 응용 프로그램이",
+        "HTTP 오류가 감지되면 응용 프로그램이"
       ]
     ],
     "core": [
@@ -693,7 +697,8 @@
       ]
     },
     "core": [
-      "Amazon EC2 AMI"
+      "Amazon EC2 AMI",
+      "AWS KMS"
     ]
   },
   "81": {
@@ -900,7 +905,7 @@
     ],
     "wrong": {
       "B": "**S3 수명 주기 정책**(자동 이동·삭제 규칙): 수정·삭제를 막는 기능이 아니에요.",
-      "C": "**버전 관리 + ACL 읽기 전용**(ACL = 접근 권한 목록 / ACL: 접근 허용 목록): 권한 있는 사람은 버전을 지울 수 있어 확실히 못 막아요.",
+      "C": "**버전 관리 + ACL 읽기 전용**(버전 관리: 덮어써도 예전 판 보관 / ACL: 접근 허용 목록): 권한 있는 사람은 버전을 지울 수 있어 확실히 못 막아요.",
       "D": "**EFS 읽기 전용 마운트**(EFS: 여러 서버가 함께 쓰는 리눅스 파일 공유): 그 서버에서만 읽기 전용이에요. 다른 곳에서 쓰기로 연결하면 고칠 수 있어요."
     },
     "services": [
@@ -931,6 +936,12 @@
     "core": [
       "S3 객체 잠금",
       "S3 버전 관리"
+    ],
+    "fixes": [
+      [
+        "새로운 규제 요구 사항에 따라. 새 문서는",
+        "새로운 규제 요구 사항에 따라 새 문서는"
+      ]
     ]
   },
   "86": {
@@ -1599,8 +1610,7 @@
       ]
     },
     "core": [
-      "AWS KMS",
-      "Amazon S3"
+      "AWS KMS"
     ]
   },
   "101": {
@@ -1978,8 +1988,7 @@
     ],
     "core": [
       "Amazon SNS",
-      "Amazon SQS",
-      "Amazon RDS"
+      "Amazon SQS"
     ]
   },
   "109": {
@@ -2280,8 +2289,7 @@
       ]
     },
     "core": [
-      "AWS Lambda",
-      "Amazon S3"
+      "AWS Lambda"
     ]
   },
   "115": {
@@ -2324,8 +2332,7 @@
       ]
     },
     "core": [
-      "VPC 엔드포인트",
-      "Amazon S3"
+      "VPC 엔드포인트"
     ]
   },
   "116": {
@@ -2394,7 +2401,8 @@
     },
     "services": [
       "Amazon CloudWatch Logs",
-      "Amazon OpenSearch Service"
+      "Amazon OpenSearch Service",
+      "CloudWatch Logs 구독"
     ],
     "sections": [
       24
@@ -2423,8 +2431,8 @@
       ]
     },
     "core": [
-      "Amazon CloudWatch Logs",
-      "Amazon OpenSearch Service"
+      "Amazon OpenSearch Service",
+      "CloudWatch Logs 구독"
     ]
   },
   "118": {

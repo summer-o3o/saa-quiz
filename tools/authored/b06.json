@@ -503,8 +503,7 @@
     },
     "core": [
       "AWS Secrets Manager",
-      "AWS KMS",
-      "Amazon Aurora"
+      "AWS KMS"
     ]
   },
   "337": {
@@ -638,8 +637,7 @@
       ]
     },
     "core": [
-      "AWS Secrets Manager",
-      "Amazon RDS"
+      "AWS Secrets Manager"
     ]
   },
   "340": {
@@ -695,7 +693,7 @@
     "wrong": {
       "A": "**EMR → QuickSight SPICE**(EMR: 빅데이터 처리 클러스터 / QuickSight: 그래프·대시보드 BI 도구): 클러스터를 직접 운영하고 열 단위 권한 기능이 없어요.",
       "B": "**Glue Studio + IAM 정책**(Glue Studio: Glue 작업을 화면으로 만들기 / IAM: 사용자·권한 관리): IAM 정책으로는 S3(파일 저장소) 데이터의 열 단위 권한을 못 줘요.",
-      "C": "**Glue Elastic Views + 버킷 정책**(여러 DB 데이터를 묶은 보기를 복제하던 기능, 정식 출시 안 됨 + 버킷에 붙이는 접근 규칙): 버킷 정책은 객체 단위라 열 권한을 못 주고 Elastic Views는 정식 출시되지 않았어요."
+      "C": "**Glue Elastic Views + 버킷 정책**(Glue Elastic Views: 여러 DB 데이터를 묶은 보기를 복제하던 기능, 정식 출시 안 됨 / 버킷 정책: 버킷에 붙이는 접근 규칙): 버킷 정책은 객체 단위라 열 권한을 못 주고 Elastic Views는 정식 출시되지 않았어요."
     },
     "services": [
       "AWS Lake Formation",
@@ -865,8 +863,7 @@
     },
     "core": [
       "Amazon SQS",
-      "SQS 확장 클라이언트 라이브러리",
-      "Amazon S3"
+      "SQS 확장 클라이언트 라이브러리"
     ]
   },
   "345": {
@@ -1433,7 +1430,7 @@
     },
     "core": [
       "Amazon FSx for Windows File Server",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "358": {
@@ -1774,8 +1771,6 @@
       ]
     },
     "core": [
-      "Amazon SNS",
-      "Amazon SQS",
       "AWS KMS"
     ]
   },
@@ -1876,7 +1871,7 @@
       "**Global Accelerator**(AWS 전용망으로 접속 가속, 고정 IP): NLB를 등록하면 가까운 지점에서 AWS 전용망을 타서 '성능과 가용성'이 좋아져요."
     ],
     "wrong": {
-      "B": "**ALB + Global Accelerator**(웹 요청 나누는 로드 밸런서 + AWS 전용망으로 접속 가속, 고정 IP): ALB는 웹(HTTP) 전용이라 UDP(빠르지만 보장 없는 통신)를 못 받아요.",
+      "B": "**ALB + Global Accelerator**(ALB: 웹 요청 나누는 로드 밸런서 / Global Accelerator: AWS 전용망으로 접속 가속, 고정 IP): ALB는 웹(HTTP) 전용이라 UDP(빠르지만 보장 없는 통신)를 못 받아요.",
       "C": "**NLB + CloudFront**(빠른 TCP·UDP 로드 밸런서 + 전 세계 캐시 서버): CloudFront는 웹 전용이라 'UDP 기반 애플리케이션'을 못 받아요.",
       "D": "**ALB + CloudFront**: 둘 다 웹 전용이라 UDP 앱을 못 받아요."
     },
@@ -2097,8 +2092,8 @@
       ]
     },
     "core": [
-      "Amazon EKS",
-      "EBS 암호화"
+      "EBS 암호화",
+      "AWS KMS"
     ]
   },
   "372": {
@@ -2143,7 +2138,6 @@
       ]
     },
     "core": [
-      "Amazon S3",
       "Amazon DynamoDB"
     ]
   },
@@ -2654,7 +2648,8 @@
       ]
     },
     "core": [
-      "전용 호스트"
+      "전용 호스트",
+      "자체 라이선스 사용"
     ]
   },
   "384": {
@@ -2836,7 +2831,7 @@
     },
     "core": [
       "IAM",
-      "AWS CloudFormation"
+      "서비스 역할"
     ]
   },
   "388": {
@@ -2879,8 +2874,7 @@
       ]
     },
     "core": [
-      "보안 그룹",
-      "Amazon RDS"
+      "보안 그룹"
     ]
   },
   "389": {
@@ -2943,7 +2937,8 @@
     "ambiguous": "DynamoDB(B)도 세션을 '지속적으로' 저장하기에 좋아서 B+D를 고르는 의견도 있어요. 이 문제는 PDF 정답(A, D)을 따랐어요.",
     "services": [
       "Application Load Balancer",
-      "Amazon ElastiCache"
+      "Amazon ElastiCache",
+      "고정 세션"
     ],
     "sections": [
       8,
@@ -2972,6 +2967,7 @@
       ]
     },
     "core": [
+      "고정 세션",
       "Amazon ElastiCache"
     ]
   },

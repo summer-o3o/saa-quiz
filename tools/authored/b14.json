@@ -517,7 +517,7 @@
       "**SQS → Fargate ECS 백엔드**(SQS: 메시지를 쌓아 두는 대기열 / Fargate ECS: 서버 관리 없이 ECS 컨테이너 실행): 요청을 쌓아 두고 백엔드가 '자기 속도로 가져가' 처리하며 따로 확장돼요."
     ],
     "wrong": {
-      "A": "**HTTP API + SQS**(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음 + 메시지를 쌓아 두는 대기열): HTTP API엔 API 키(호출자를 구분하는 열쇠 문자열)·사용량 계획이 없어요.",
+      "A": "**HTTP API + SQS**(HTTP API: API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음 / SQS: 메시지를 쌓아 두는 대기열): HTTP API엔 API 키(호출자를 구분하는 열쇠 문자열)·사용량 계획이 없어요.",
       "B": "**REST API + SNS**(API Gateway의 기능 많은 기본 API 종류 + 알림을 여러 곳에 뿌리기): SNS는 쌓지 않고 밀어 넣어서 자기 속도로 못 가져가요.",
       "C": "**HTTP API + SNS**: API 키가 없고 SNS는 대기열 역할을 못 해요."
     },
@@ -1121,7 +1121,7 @@
     "wrong": {
       "A": "**ALB + Elastic Beanstalk**(웹 요청 나누는 로드 밸런서 + 코드만 올리면 서버 자동 구성): 쌓아 둘 큐가 없어 몰릴 때 요청을 잃을 수 있어요.",
       "B": "**ALB + Lambda**(웹 요청 나누는 로드 밸런서 + 서버 없이 코드 실행): 큐가 없어서 실패한 요청을 뺄 곳이 없어요.",
-      "D": "**HTTP API + SNS**(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음 + 알림을 여러 곳에 뿌리기): SNS는 보관하지 않아 처리 실패 때 잃을 수 있어요."
+      "D": "**HTTP API + SNS**(HTTP API: API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음 / SNS: 알림을 여러 곳에 뿌리기): SNS는 보관하지 않아 처리 실패 때 잃을 수 있어요."
     },
     "services": [
       "AWS Lambda",
@@ -1152,7 +1152,13 @@
       "D": [
         "Amazon SNS 토픽"
       ]
-    }
+    },
+    "fixes": [
+      [
+        "점심· 저녁",
+        "점심·저녁"
+      ]
+    ]
   },
   "818": {
     "answer": [
@@ -2696,7 +2702,13 @@
         "AWS CloudTrail에 추적을 만들고",
         "Kinesis Data Streams로 추적"
       ]
-    }
+    },
+    "fixes": [
+      [
+        "허용· 거부",
+        "허용·거부"
+      ]
+    ]
   },
   "854": {
     "answer": [

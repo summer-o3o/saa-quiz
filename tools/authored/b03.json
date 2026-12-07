@@ -89,8 +89,7 @@
       ]
     },
     "core": [
-      "Amazon CloudFront",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "133": {
@@ -1226,8 +1225,7 @@
       ]
     },
     "core": [
-      "Amazon CloudFront",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "156": {
@@ -1426,7 +1424,8 @@
       ]
     },
     "core": [
-      "AWS WAF"
+      "AWS WAF",
+      "Amazon API Gateway"
     ]
   },
   "160": {
@@ -1518,7 +1517,7 @@
     },
     "core": [
       "AWS Lambda",
-      "Amazon S3"
+      "Amazon Aurora"
     ]
   },
   "162": {
@@ -1562,8 +1561,7 @@
       ]
     },
     "core": [
-      "Amazon FSx for Lustre",
-      "Amazon S3"
+      "Amazon FSx for Lustre"
     ]
   },
   "163": {
@@ -1749,8 +1747,7 @@
       ]
     },
     "core": [
-      "Amazon CloudFront",
-      "Amazon S3"
+      "Amazon CloudFront"
     ]
   },
   "167": {
@@ -1923,8 +1920,7 @@
       ]
     },
     "core": [
-      "AWS WAF",
-      "Application Load Balancer"
+      "AWS WAF"
     ]
   },
   "171": {
@@ -2185,8 +2181,7 @@
       ]
     },
     "core": [
-      "VPC 엔드포인트",
-      "Amazon DynamoDB"
+      "VPC 엔드포인트"
     ]
   },
   "177": {
@@ -2739,8 +2734,7 @@
       ]
     },
     "core": [
-      "AWS Transfer Family",
-      "Amazon S3"
+      "AWS Transfer Family"
     ]
   },
   "189": {

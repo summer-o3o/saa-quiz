@@ -184,7 +184,9 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
       for (const h of hs) if (!uniq.some((u) => u.v.canon === h.v.canon)) uniq.push(h)
       if (uniq.length === 1 && inner === uniq[0].v.text) return pick(uniq[0].v.entry, inner, uniq[0])
       const parts = inner.split(/\s*\+\s*/)
-      if (parts.length === uniq.length && parts.every((p, i) => p === uniq[i].v.text)) return uniq.map((u) => pick(u.v.entry, u.v.text, u)).join(' + ')
+      // "뜻 + 뜻"은 뜻에 쉼표가 없을 때만 (쉼표가 있으면 두 뜻이 이어 붙은 것처럼 읽혀서 "용어: 뜻" 형식으로)
+      const glosses = uniq.map((u) => pick(u.v.entry, u.v.text, u))
+      if (parts.length === uniq.length && parts.every((p, i) => p === uniq[i].v.text) && glosses.every((g) => !g.includes(','))) return glosses.join(' + ')
       return uniq.map((u) => label(u, inner)).join(' / ')
     }
     // 굵은 용어가 용어집 용어 그대로면 사람이 쓴 뜻도 용어집 값으로 맞춘다 (915문제 같은 뜻)

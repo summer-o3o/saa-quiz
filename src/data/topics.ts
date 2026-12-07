@@ -37,9 +37,13 @@ export const TOPICS: Topic[] = [
  */
 export const CORE_RULES: Array<[RegExp, string]> = [
   // 특이점과 겹치는 이름을 먼저
+  [/CloudWatch 지표 스트림|CloudWatch Logs 구독|구독 필터/, 'analytics'], // CloudWatch로 데이터를 보내는 흐름 (강사는 Performance Insights도 데이터 분석)
+  [/Application Auto Scaling/, 'compute2'], // ECS·Fargate·DynamoDB 등 EC2가 아닌 조정
+  [/RDS 스토리지|RDS 프로비저닝된 IOPS/, 'database'], // RDS의 스토리지 설정은 DB 유형 (강사도 PIOPS를 DB에)
+  [/통합 결제|할인 공유/, 'cost'], // Organizations를 결제 목적으로 쓸 때
   [/S3 이벤트 알림|AWS Backup|백업 볼트/, 'compute3'],
   [/S3 파일 게이트웨이|Storage Gateway|File Gateway|파일 게이트웨이|볼륨 게이트웨이|테이프 게이트웨이|DataSync|Transfer Family|Snowball|Snowcone|AWS DMS|Database Migration|Schema Conversion|Application Migration Service|Migration Hub|Application Discovery Service|Elastic Disaster Recovery/, 'transfer'],
-  [/CloudFront|Lambda@Edge|^서명된 URL|서명된 쿠키|원본 액세스|지리적 제한/, 'security'],
+  [/CloudFront|^서명된 URL|서명된 쿠키|원본 액세스|지리적 제한/, 'security'],
   [/Global Accelerator/, 'compute1'],
   [/Kinesis|Data Firehose|Managed Service for Apache Flink|Glue|Athena|Redshift|EMR|QuickSight|OpenSearch|Lake Formation|AppFlow|Apache Parquet|페더레이션 쿼리|Rekognition|Transcribe|Comprehend|Textract|Translate|SageMaker|Forecast|Polly|Lex|Kendra|Personalize/, 'analytics'],
   // S3
