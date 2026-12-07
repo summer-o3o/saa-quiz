@@ -2936,8 +2936,7 @@
     "core": [
       "Amazon Textract",
       "Amazon Comprehend Medical",
-      "Amazon Athena",
-      "AWS Lambda"
+      "Amazon Athena"
     ]
   },
   "193": {

@@ -43,7 +43,8 @@
     },
     "core": [
       "Amazon RDS",
-      "자동 백업"
+      "자동 백업",
+      "Amazon EC2 AMI"
     ]
   },
   "392": {
@@ -1342,7 +1343,8 @@
       ]
     },
     "core": [
-      "서비스 제어 정책"
+      "서비스 제어 정책",
+      "EBS 암호화"
     ]
   },
   "420": {
@@ -2057,7 +2059,8 @@
       ]
     },
     "core": [
-      "DynamoDB 글로벌 테이블"
+      "DynamoDB 글로벌 테이블",
+      "Amazon Route 53"
     ]
   },
   "435": {
@@ -2844,7 +2847,8 @@
       ]
     },
     "core": [
-      "Amazon VPC",
+      "EC2 Auto Scaling",
+      "Elastic Load Balancing",
       "Amazon RDS"
     ]
   },

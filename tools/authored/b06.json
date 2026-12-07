@@ -876,7 +876,7 @@
     ],
     "wrong": {
       "B": "**Directory Service AD + ALB**(Directory Service: 관리형 Active Directory / AD: 윈도우 사용자·권한 관리 / ALB: 웹 요청 나누는 로드 밸런서): AD 서버가 늘 켜져 있어 서버리스가 아니고 비싸요.",
-      "C": "**Cognito + S3 Transfer Acceleration**(앱 회원 가입·로그인 + 먼 곳에서 S3로 빨리 올리는 기능): Transfer Acceleration은 S3(파일 저장소) 업로드용이라 웹 앱을 전 세계에 못 줘요.",
+      "C": "**Cognito + S3 Transfer Acceleration**(앱 회원 가입·로그인 + 먼 곳에서 S3로 빨리 올리는 기능): Transfer Acceleration은 S3(파일 저장소) 전송(업로드·다운로드)을 빠르게 할 뿐, 웹 앱을 엣지에서 캐시·실행하진 못해요.",
       "D": "**Directory Service + Elastic Beanstalk**(관리형 Active Directory + 코드만 올리면 서버 자동 구성): EC2(AWS의 가상 서버) 서버로 돌아서 서버리스가 아니에요."
     },
     "services": [
@@ -1285,8 +1285,7 @@
     },
     "core": [
       "Amazon RDS",
-      "다중 AZ 배포",
-      "범용 SSD"
+      "다중 AZ 배포"
     ]
   },
   "354": {

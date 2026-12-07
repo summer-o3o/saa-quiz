@@ -89,7 +89,10 @@ export function topicsOf(q: Pick<Question, 'sections'> & Partial<Pick<Question, 
   }
   const keys = new Set<string>()
   // 첫 PDF 문제: 정답 핵심 서비스(core)로 정한다. 규칙 표에 없으면 강의 섹션으로 대신한다
-  const byCore = (q.core ?? []).map(topicOfService).filter((k): k is string => !!k)
+  // 구매 옵션 조합(예약·스팟·Savings Plans 등 + 온디맨드)을 고르는 문제면 온디맨드 인스턴스도 비용 관리 (강사 분류)
+  const coreTopics = (q.core ?? []).map((c) => [c, topicOfService(c)] as const)
+  const buying = coreTopics.some(([, k]) => k === 'cost')
+  const byCore = coreTopics.map(([c, k]) => (buying && c === '온디맨드 인스턴스' ? 'cost' : k)).filter((k): k is string => !!k)
   if (byCore.length) for (const k of byCore) keys.add(k)
   else for (const s of q.sections) keys.add(BY_SECTION.get(s) ?? 'compute3')
   if (q.services?.some((s) => COST_SERVICE.test(s))) keys.add('cost')

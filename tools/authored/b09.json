@@ -1153,7 +1153,6 @@
       ]
     },
     "core": [
-      "카나리아 릴리스",
       "Amazon API Gateway"
     ]
   },
@@ -1648,8 +1647,7 @@
       ]
     },
     "core": [
-      "VPC 엔드포인트",
-      "Amazon SQS"
+      "VPC 엔드포인트"
     ]
   },
   "556": {
@@ -2237,7 +2235,6 @@
       ]
     },
     "core": [
-      "Amazon S3",
       "Amazon CloudFront"
     ]
   },
