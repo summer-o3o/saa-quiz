@@ -184,7 +184,7 @@
     ],
     "wrong": {
       "B": "**CloudFront + 긴 TTL**(CloudFront: 전 세계 캐시 서버 / TTL: 정한 시간 뒤 자동 만료): HTTP(웹 통신 규칙) 캐시용이라 자체 TCP 게임 트래픽을 못 받아요.",
-      "C": "**API Gateway**(API 주소를 만들어 주는 관문): HTTP API(API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음)용이라 자체 TCP를 못 다뤄요.",
+      "C": "**API Gateway**(API 주소를 만들어 주는 관문): HTTP·WebSocket 요청만 받아서 자체 TCP를 못 다뤄요.",
       "D": "**다른 리전 서버 추가**: 한 리전에만 두려는 요구에 어긋나요."
     },
     "services": [
@@ -1466,7 +1466,7 @@
     ],
     "wrong": {
       "A": "**S3 미리 서명된 URL**(S3: 파일 저장소 / 미리 서명된 URL: 잠깐만 쓰는 접근 링크): 파일마다 주소에 서명이 붙어 URL(웹 주소)이 바뀌고 CloudFront(전 세계 캐시 서버)도 안 거쳐요.",
-      "C": "**CloudFront 서명된 URL**: 파일마다 주소 뒤에 서명이 붙어서 정해진 URL을 그대로 못 써요.",
+      "C": "**CloudFront 서명된 URL**(CloudFront: 전 세계 캐시 서버 / 서명된 URL: 정해진 시간·사람만 쓰도록 서명한 접근 주소): 파일마다 주소 뒤에 서명이 붙어서 정해진 URL을 그대로 못 써요.",
       "D": "**EC2 + 회원마다 IAM 사용자**(EC2: AWS의 가상 서버 / IAM: 사용자·권한 관리): 고객 인증에 안 맞고 전 세계 빠른 전달도 안 돼요."
     },
     "services": [

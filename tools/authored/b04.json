@@ -181,7 +181,13 @@
         "Amazon Rekognition",
         "Amazon Textract"
       ]
-    }
+    },
+    "fixes": [
+      [
+        "성적표 파일",
+        "트랜스크립트 파일"
+      ]
+    ]
   },
   "200": {
     "answer": [

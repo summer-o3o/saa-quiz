@@ -19,8 +19,10 @@ import { join } from 'node:path'
  * tier 1(기본): 가까운 곳 → 줄 → 문제 순서로 보는 문맥
  * weak(tier 2): 흔한 낱말(서버·앱 등) 문맥. 앞 문맥을 모두 못 찾았을 때만 본다
  * local: 가까운 곳·덩어리·그 줄에서만 본다 (문제 전체 낱말로는 고르지 않음. 예: 사설 서브넷의 '데이터 센터' 문맥)
+ * choice: 그 해설의 보기 글(정답 해설은 정답 보기 글)에 낱말이 그대로 있을 때만 (예: 보기에 'HTTP API'가 제품 이름으로 나올 때만 API Gateway HTTP API 뜻)
  */
-export interface GlossContext { any: string[]; gloss: string; weak?: boolean; tier?: 0 | 1 | 2; local?: boolean }
+/** all: choice 문맥에서 any와 함께 이 낱말도 모두 있어야 함 */
+export interface GlossContext { any: string[]; all?: string[]; gloss: string; weak?: boolean; tier?: 0 | 1 | 2; local?: boolean; choice?: boolean }
 /** cover: 사람이 쓴 뜻풀이에 이 낱말이 있으면 이미 풀린 것으로 본다 (예: 다중 AZ → "대기") */
 export interface GlossEntry { gloss: string; aliases?: string[]; contexts?: GlossContext[]; old?: string[]; cover?: string[] }
 export interface Glossary { terms: Record<string, GlossEntry>; oldGlosses?: string[] }
@@ -48,14 +50,15 @@ export function loadGlossary(root: string): GlossBook {
  * 문맥에 맞는 뜻: 앞 단계(덩어리·가까운 곳 → 줄 → 보기 → 문제)부터, 같은 단계에선 낱말이 가장 먼저 나온 문맥.
  * tier 0이 먼저, 흔한 낱말(weak) 문맥은 맨 나중. local 문맥은 앞쪽 localCount 단계에서만 본다
  */
-export function pickGloss(e: GlossEntry, levels: string[], localCount = levels.length): string {
+export function pickGloss(e: GlossEntry, levels: string[], localCount = levels.length, choiceText = ''): string {
   const tierOf = (c: GlossContext) => c.tier ?? (c.weak ? 2 : 1)
+  for (const c of e.contexts ?? []) if (c.choice && c.any.some((w) => choiceText.includes(w)) && (c.all ?? []).every((w) => choiceText.includes(w))) return c.gloss
   for (const tier of [0, 1, 2]) {
     for (const [li, lv] of levels.entries()) {
       // 같은 단계에서는 낱말이 가장 먼저 나온 문맥
       let best: { at: number; gloss: string } | undefined
       for (const c of e.contexts ?? []) {
-        if (tierOf(c) !== tier) continue
+        if (tierOf(c) !== tier || c.choice) continue
         if (c.local && li >= localCount) continue
         for (const w of c.any) {
           const at = lv.indexOf(w)
@@ -169,11 +172,11 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
   const done = new Set<string>()
   const changed: string[] = []
 
-  const doLine = (input: string, where: string, own: string): string => {
+  const doLine = (input: string, where: string, own: string, ownChoice: string): string => {
     let line = stripAuto(input, known)
     const near = (h?: Hit) => (h ? [line.slice(Math.max(0, h.start - 6), h.end + 12)] : [])
     const levels = (span: string, h?: Hit) => [...near(h), span, line, own, qText]
-    const pick = (e: GlossEntry, span: string, h?: Hit) => pickGloss(e, levels(span, h), near(h).length + 2)
+    const pick = (e: GlossEntry, span: string, h?: Hit) => pickGloss(e, levels(span, h), near(h).length + 2, ownChoice)
     const label = (h: Hit, span: string) => `${h.v.text}: ${pick(h.v.entry, span, h)}`
     const compose = (inner: string, hs: Hit[]): string => {
       const uniq: Hit[] = []
@@ -246,10 +249,11 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
   const correct = [...q.correct]
   const wrong = { ...q.wrong }
   const ch = q.choices ?? {}
-  const ownCorrect = [...q.answer.map((a) => ch[a] ?? ''), ...q.correct.map((l) => stripAuto(l, known))].join('\n')
+  const answerText = q.answer.map((a) => ch[a] ?? '').join('\n')
+  const ownCorrect = [answerText, ...q.correct.map((l) => stripAuto(l, known))].join('\n')
   for (const l of labels) {
-    if (l === firstAnswer) correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`, ownCorrect) })
-    else if (wrong[l] !== undefined) wrong[l] = doLine(wrong[l], `오답 ${l}`, ch[l] ?? '')
+    if (l === firstAnswer) correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`, ownCorrect, answerText) })
+    else if (wrong[l] !== undefined) wrong[l] = doLine(wrong[l], `오답 ${l}`, ch[l] ?? '', ch[l] ?? '')
   }
   return { correct, wrong, changed }
 }

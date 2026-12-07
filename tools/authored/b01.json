@@ -596,7 +596,13 @@
       "D": [
         "EC2 스팟 인스턴스"
       ]
-    }
+    },
+    "fixes": [
+      [
+        "Amazon RDS 사용 다른 가용 영역",
+        "Amazon RDS를 사용합니다. 다른 가용 영역"
+      ]
+    ]
   },
   "15": {
     "answer": [
@@ -2524,7 +2530,13 @@
         "Kinesis Data Streams",
         "Kinesis Data Firehose"
       ]
-    }
+    },
+    "fixes": [
+      [
+        "S3 버킷에 추가될 때. AWS Lambda",
+        "S3 버킷에 추가될 때 AWS Lambda"
+      ]
+    ]
   },
   "60": {
     "answer": [

@@ -2161,16 +2161,32 @@
       ]
     },
     "HTTP API": {
-      "gloss": "API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음"
+      "gloss": "HTTP로 부르는 API",
+      "contexts": [
+        {
+          "any": [
+            "HTTP API"
+          ],
+          "gloss": "API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음",
+          "choice": true,
+          "all": [
+            "API Gateway"
+          ]
+        }
+      ]
     },
     "REST API": {
       "gloss": "웹 주소로 데이터를 주고받는 API 방식",
       "contexts": [
         {
           "any": [
-            "API Gateway"
+            "REST API"
           ],
-          "gloss": "API Gateway의 기능 많은 기본 API 종류"
+          "gloss": "API Gateway의 기능 많은 기본 API 종류",
+          "choice": true,
+          "all": [
+            "API Gateway"
+          ]
         }
       ]
     },
@@ -2179,6 +2195,9 @@
     },
     "API 키": {
       "gloss": "호출자를 구분하는 열쇠 문자열"
+    },
+    "서명된 URL": {
+      "gloss": "정해진 시간·사람만 쓰도록 서명한 접근 주소"
     }
   },
   "oldGlosses": [
@@ -2476,6 +2495,7 @@
     "회사와 AWS를 잇는 전용선",
     "회사용 블록 디스크, S3에 백업",
     "흐르는 데이터 실시간 분석",
-    "SFTP·FTP로 파일을 받는 관리형 서버, S3·EFS에 저장"
+    "SFTP·FTP로 파일을 받는 관리형 서버, S3·EFS에 저장",
+    "API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음"
   ]
 }
