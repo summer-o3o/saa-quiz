@@ -3,6 +3,7 @@
  *
  * 한 문제 안에서 용어집 용어가 처음 나올 때 바로 뒤에 "(쉬운 뜻)"이 있어야 한다.
  * - 읽는 순서: 보기 A부터 차례로, 오답 보기는 그 오답 해설, 첫 정답 보기 자리에 정답 해설 전체
+ * - 정답 해설은 결과·오답노트 화면에서 오답보다 먼저 나오므로, 앞 오답 줄과 상관없이 정답 줄 안에서 처음 나온 용어에도 뜻을 단다
  * - 괄호 안 글은 뜻풀이로 보고 용어를 찾지 않는다
  * - 뜻은 문맥에 따라 고른다 (contexts: 그 덩어리 → 그 줄 → 문제 전체 순서로 낱말을 찾음). 예) FSx 다중 AZ = 대기 파일 서버
  * - 굵은 글씨·따옴표 인용 안의 용어는 그 덩어리 뒤에 붙인다. 덩어리가 용어 그 자체가 아니면 "용어: 뜻"으로 어느 말의 뜻인지 밝힌다
@@ -169,7 +170,7 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
   const firstAnswer = [...q.answer].sort()[0]
   // 문맥은 자동 뜻풀이를 지운 글에서 찾는다 (옛 뜻풀이 낱말이 문맥을 잘못 고르지 않게)
   const qText = [context, ...[...q.correct, ...Object.values(q.wrong)].map((l) => stripAuto(l, known))].join('\n')
-  const done = new Set<string>()
+  let done = new Set<string>()
   const changed: string[] = []
 
   const doLine = (input: string, where: string, own: string, ownChoice: string): string => {
@@ -252,7 +253,14 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
   const answerText = q.answer.map((a) => ch[a] ?? '').join('\n')
   const ownCorrect = [answerText, ...q.correct.map((l) => stripAuto(l, known))].join('\n')
   for (const l of labels) {
-    if (l === firstAnswer) correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`, ownCorrect, answerText) })
+    if (l === firstAnswer) {
+      // 정답 이유는 화면마다 자리가 다르다: 한 문제씩 풀기는 보기 순서(첫 정답 보기 아래), 결과·오답노트는 오답보다 먼저.
+      // 그래서 정답 줄은 앞 오답 줄과 상관없이 그 안에서 처음 나온 용어에 뜻을 단다
+      const before = done
+      done = new Set<string>()
+      correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`, ownCorrect, answerText) })
+      done = new Set([...before, ...done])
+    }
     else if (wrong[l] !== undefined) wrong[l] = doLine(wrong[l], `오답 ${l}`, ch[l] ?? '', ch[l] ?? '')
   }
   return { correct, wrong, changed }

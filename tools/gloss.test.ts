@@ -66,8 +66,8 @@ describe('processGlosses', () => {
   it('사람이 쓴 뜻풀이는 남기고 빠진 용어만 덧붙인다', () => {
     expect(run(['**EC2 Docker 클러스터**(직접 꾸린 컨테이너 묶음): 됨', '끝']).correct[0]).toBe('**EC2 Docker 클러스터**(직접 꾸린 컨테이너 묶음 / EC2: AWS의 가상 서버): 됨')
   })
-  it('보기 순서대로 읽어 먼저 나온 오답 해설에서 풀면 정답 해설에선 생략하고, 다시 돌려도 그대로', () => {
-    const lines = { answer: ['B'], correct: ['**Lambda**(서버 없이 코드 실행): 됨', 'S3에 저장해요.'], wrong: { A: '**S3**(파일 저장소): 안 됨' } }
+  it('정답 해설이 먼저 나오는 오답 해설 뒤라도 정답 줄 안에서 처음 나온 용어엔 뜻을 달고, 다시 돌려도 그대로', () => {
+    const lines = { answer: ['B'], correct: ['**Lambda**(서버 없이 코드 실행): 됨', 'S3(파일 저장소)에 저장해요.'], wrong: { A: '**S3**(파일 저장소): 안 됨', C: 'S3와 Lambda는 위에서 풀었어요.' } }
     const r = processGlosses(lines, book)
     expect(r.changed).toEqual([])
   })
@@ -96,5 +96,13 @@ describe('3차 검수: 보기 문맥 · local 문맥 · 사람이 쓴 뜻 속 �
   it('사람이 쓴 뜻 속 같은 용어 조각은 하나만 남긴다', () => {
     const r = processGlosses({ answer: ['A'], correct: ['**Lambda + EC2**(둘을 묶음 / Lambda: 서버 없이 코드 실행 / EC2: AWS의 가상 서버 / Lambda: 서버 없이 코드 실행): 이유'], wrong: {} }, b2)
     expect(r.correct[0]).toBe('**Lambda + EC2**(둘을 묶음 / Lambda: 서버 없이 코드 실행 / EC2: AWS의 가상 서버): 이유')
+  })
+})
+
+describe('5차 검수: 정답 줄은 앞 오답 줄과 상관없이 뜻을 단다', () => {
+  it('오답 A에서 이미 풀린 용어도 정답 줄에서 처음 나오면 뜻을 붙인다', () => {
+    const r = processGlosses({ answer: ['B'], correct: ['**Lambda**: 이유'], wrong: { A: 'Lambda보다 느려요.' } }, book)
+    expect(r.wrong.A).toBe('Lambda(서버 없이 코드 실행)보다 느려요.')
+    expect(r.correct[0]).toBe('**Lambda**(서버 없이 코드 실행): 이유')
   })
 })

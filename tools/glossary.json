@@ -383,7 +383,7 @@
       "gloss": "서버별 방화벽"
     },
     "네트워크 ACL": {
-      "gloss": "서브넷 단위 방화벽",
+      "gloss": "서브넷 단위 방화벽, 허용·거부 규칙 모두 가능",
       "aliases": [
         "NACL"
       ]
@@ -1587,7 +1587,18 @@
       ]
     },
     "ACL": {
-      "gloss": "접근 허용 목록"
+      "gloss": "접근 허용 목록",
+      "contexts": [
+        {
+          "any": [
+            "서브넷",
+            "NACL",
+            "네트워크 ACL"
+          ],
+          "gloss": "서브넷 단위 방화벽, 허용·거부 규칙 모두 가능",
+          "local": true
+        }
+      ]
     },
     "웹 ACL": {
       "gloss": "WAF 규칙 묶음"
@@ -2198,6 +2209,13 @@
     },
     "서명된 URL": {
       "gloss": "정해진 시간·사람만 쓰도록 서명한 접근 주소"
+    },
+    "S3 Batch Operations": {
+      "gloss": "S3 객체 여러 개에 같은 작업을 한꺼번에 실행",
+      "aliases": [
+        "Batch Operations",
+        "S3 배치 작업"
+      ]
     }
   },
   "oldGlosses": [
@@ -2496,6 +2514,7 @@
     "회사용 블록 디스크, S3에 백업",
     "흐르는 데이터 실시간 분석",
     "SFTP·FTP로 파일을 받는 관리형 서버, S3·EFS에 저장",
-    "API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음"
+    "API Gateway의 가볍고 싼 API 종류, REST API보다 기능이 적음",
+    "서브넷 단위 방화벽"
   ]
 }
