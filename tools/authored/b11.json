@@ -434,7 +434,7 @@
       ]
     },
     "core": [
-      "Amazon S3"
+      "VPC 엔드포인트"
     ]
   },
   "664": {
@@ -482,7 +482,8 @@
       ]
     },
     "core": [
-      "배치 그룹"
+      "배치 그룹",
+      "Amazon FSx for NetApp ONTAP"
     ]
   },
   "666": {
@@ -1854,7 +1855,7 @@
       ]
     },
     "core": [
-      "AWS Lambda"
+      "Amazon RDS Proxy"
     ]
   },
   "696": {
@@ -2722,7 +2723,7 @@
       ]
     },
     "core": [
-      "AWS Lambda"
+      "Amazon RDS Proxy"
     ]
   },
   "714": {
@@ -2773,6 +2774,7 @@
       ]
     },
     "core": [
+      "Savings Plans",
       "온디맨드 인스턴스",
       "예약 DB 인스턴스"
     ]

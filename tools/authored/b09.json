@@ -1110,6 +1110,7 @@
       ]
     },
     "core": [
+      "Savings Plans",
       "AWS Organizations"
     ]
   },
@@ -1961,7 +1962,7 @@
       ]
     },
     "core": [
-      "Amazon DynamoDB"
+      "VPC 엔드포인트"
     ]
   },
   "563": {

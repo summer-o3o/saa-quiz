@@ -1250,6 +1250,7 @@
       ]
     },
     "core": [
+      "Savings Plans",
       "AWS Lambda"
     ]
   },
@@ -3087,7 +3088,7 @@
       ]
     },
     "core": [
-      "서비스 제어 정책"
+      "AWS Budgets"
     ]
   },
   "_묶음": "7묶음 Q391~Q455"

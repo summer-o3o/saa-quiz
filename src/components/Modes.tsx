@@ -54,10 +54,12 @@ export function ExamHome() {
   }, [onlyNew, bank, newQs])
 
   const start = (fn: () => void) => (active ? setPending(() => fn) : fn())
+  // 65문항이 안 되는 마지막 세트(전체 15세트 5문항)는 보너스: 문항 수만큼 문제당 2분
+  const isBonus = (s: { ids: string[]; ready: boolean }) => !onlyNew && !s.ready && s.ids.length > 0 && s.ids.length < 65 && s.ids.every((id) => questions.some((q) => q.id === id))
   const startSet = (no: number) =>
     start(() => {
       const set = sets.find((s) => s.no === no)!
-      setActive(newSession('set', set.ids, minutes, no, onlyNew))
+      setActive(newSession('set', set.ids, isBonus(set) ? set.ids.length * 2 : minutes, no, onlyNew))
       nav('/exam/run')
     })
   const startRandom = () =>
@@ -90,17 +92,19 @@ export function ExamHome() {
             const recs = sessions.filter((r) => r.kind === 'set' && r.setNo === s.no && mine(r))
             const lastRec = recs[recs.length - 1]
             const ready = s.ids.filter((id) => questions.some((q) => q.id === id)).length
+            const bonus = isBonus(s)
+            const open = s.ready || bonus
             return (
               <button
                 key={s.no}
                 type="button"
-                disabled={!s.ready}
+                disabled={!open}
                 onClick={() => startSet(s.no)}
-                className={cx('rounded-card p-card text-left transition active:scale-[0.99]', s.ready ? 'bg-surface hover:bg-surface-2' : 'bg-surface opacity-55')}
+                className={cx('rounded-card p-card text-left transition active:scale-[0.99]', open ? 'bg-surface hover:bg-surface-2' : 'bg-surface opacity-55')}
               >
                 <p className="text-lg font-bold">{onlyNew ? `새 기출 ${s.no}세트` : `${s.no}세트`}</p>
                 <p className="text-sm text-muted">
-                  {s.ready ? `${s.ids.length}문제` : `준비 중 (${ready}/65)`}
+                  {s.ready ? `${s.ids.length}문제` : bonus ? `보너스 ${s.ids.length}문항 · ${s.ids.length * 2}분` : `준비 중 (${ready}/65)`}
                 </p>
                 {lastRec ? (
                   <p className="mt-2 text-sm">
@@ -108,7 +112,7 @@ export function ExamHome() {
                     <span className="text-ink-2">{formatDate(lastRec.finishedAt)} · {recs.length}번 풂</span>
                   </p>
                 ) : (
-                  <p className="mt-2 text-sm text-muted">{s.ready ? '아직 안 풂' : ''}</p>
+                  <p className="mt-2 text-sm text-muted">{open ? '아직 안 풂' : ''}</p>
                 )}
               </button>
             )

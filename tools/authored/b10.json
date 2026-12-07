@@ -2556,7 +2556,7 @@
       ]
     ],
     "core": [
-      "AWS Lambda"
+      "S3 미리 서명된 URL"
     ]
   },
   "639": {
@@ -2971,7 +2971,7 @@
       ]
     },
     "core": [
-      "Amazon S3"
+      "Amazon FSx for Lustre"
     ]
   },
   "647": {

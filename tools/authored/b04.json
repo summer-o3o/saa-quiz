@@ -1307,8 +1307,8 @@
       ]
     },
     "core": [
-      "Amazon EKS",
-      "IAM 역할"
+      "IAM 역할",
+      "VPC 엔드포인트"
     ]
   },
   "224": {
@@ -2009,7 +2009,7 @@
       ]
     },
     "core": [
-      "Amazon SNS"
+      "AWS Budgets"
     ]
   },
   "239": {

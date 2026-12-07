@@ -507,7 +507,8 @@
       ]
     },
     "core": [
-      "스팟 인스턴스"
+      "스팟 인스턴스",
+      "Savings Plans"
     ]
   },
   "141": {
@@ -945,7 +946,7 @@
       ]
     },
     "core": [
-      "AWS Lambda"
+      "Amazon SQS FIFO"
     ]
   },
   "150": {
@@ -2140,7 +2141,7 @@
       ]
     },
     "core": [
-      "AWS Lambda"
+      "Amazon RDS Proxy"
     ]
   },
   "176": {
@@ -2567,7 +2568,8 @@
     },
     "services": [
       "Amazon ECS",
-      "태스크 역할"
+      "태스크 역할",
+      "IAM 역할"
     ],
     "sections": [
       18
@@ -2595,7 +2597,7 @@
       ]
     },
     "core": [
-      "Amazon ECS"
+      "IAM 역할"
     ]
   },
   "186": {

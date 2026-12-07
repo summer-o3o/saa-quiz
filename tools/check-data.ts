@@ -296,6 +296,19 @@ function main() {
     if (unknown.length === q.core.length) coreUnknown.push(`${q.order}번(Q${q.numbers[0]}) ${unknown.join(', ')} → 섹션으로 대신`)
   }
   for (const m of coreMissing) err(`${m}: 정답 핵심 서비스(core)가 없음`)
+  // core가 데이터 저장소·호출하는 쪽(S3·Lambda·DynamoDB) 하나뿐인데 정답 문장에 다른 규칙 표 서비스가 더 나오면 core를 잘못 골랐을 수 있다
+  const STORE_ONLY = new Set(['Amazon S3', 'AWS Lambda', 'Amazon DynamoDB'])
+  const KO: Record<string, RegExp> = { 'Amazon RDS Proxy': /RDS 프록시/, 'VPC 엔드포인트': /엔드포인트/, 'Amazon SQS': /대기열/, 'Amazon SQS FIFO': /FIFO/, 'S3 미리 서명된 URL': /사전 지정 URL|사전 서명/, 'AWS Budgets': /예산/, 'Savings Plans': /Savings Plan/ }
+  const coreSuspect: string[] = []
+  for (const q of bank.questions) {
+    if (q.source || q.core?.length !== 1 || !STORE_ONLY.has(q.core[0])) continue
+    const ans = q.choices.filter((c) => q.answer.includes(c.label)).map((c) => c.text).join(' ')
+    const short = (t: string) => t.replace(/^(Amazon|AWS)\s+/, '').replace(/\s*\(.*\)$/, '')
+    const more = q.services.filter((t) => t !== q.core![0] && topicOfService(t) && (ans.includes(short(t)) || ans.includes(short(t).split(' ').slice(0, 2).join(' ')) || KO[t]?.test(ans)))
+    if (more.length) coreSuspect.push(`${q.order}번(Q${q.numbers[0]}) core ${q.core[0]} · 정답 문장에 ${more.join(', ')}`)
+  }
+  console.log(`핵심 서비스 확인 경고 (${coreSuspect.length}) — core가 S3·Lambda·DynamoDB 하나뿐인데 정답 문장에 다른 서비스가 더 나옴 (정답이 실제로 만들거나 설정하는 서비스인지 확인)`)
+  for (const l of coreSuspect) console.log(`  · ${l}`)
   console.log(`유형 규칙 경고 (${coreUnknown.length}) — 핵심 서비스가 규칙 표에 없어 섹션으로 유형을 대신한 문제 (src/data/topics.ts CORE_RULES에 추가 검토)`)
   for (const l of coreUnknown) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))

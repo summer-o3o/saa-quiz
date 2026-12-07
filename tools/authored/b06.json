@@ -1432,8 +1432,8 @@
       ]
     },
     "core": [
-      "Amazon S3",
-      "Amazon CloudFront"
+      "Amazon FSx for Windows File Server",
+      "Amazon S3"
     ]
   },
   "358": {
@@ -1679,7 +1679,8 @@
       ]
     },
     "core": [
-      "Amazon Kinesis Data Streams"
+      "Amazon Kinesis Data Streams",
+      "Amazon SQS FIFO"
     ]
   },
   "363": {

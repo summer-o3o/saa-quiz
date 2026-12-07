@@ -392,7 +392,8 @@
     },
     "services": [
       "AWS Storage Gateway",
-      "S3 Glacier"
+      "S3 Glacier",
+      "S3 파일 게이트웨이"
     ],
     "sections": [
       16,
@@ -420,7 +421,7 @@
       ]
     },
     "core": [
-      "S3 Glacier"
+      "S3 파일 게이트웨이"
     ]
   },
   "10": {
@@ -3001,7 +3002,8 @@
       ]
     },
     "core": [
-      "Amazon FSx for Windows File Server"
+      "Amazon FSx for Windows File Server",
+      "Amazon FSx File Gateway"
     ]
   },
   "65": {

@@ -177,7 +177,8 @@
       ]
     },
     "core": [
-      "EC2 Auto Scaling"
+      "EC2 Auto Scaling",
+      "Amazon RDS Proxy"
     ]
   },
   "70": {
@@ -314,7 +315,7 @@
       ]
     },
     "core": [
-      "Amazon S3"
+      "VPC 엔드포인트"
     ]
   },
   "73": {
@@ -1191,7 +1192,7 @@
       ]
     },
     "core": [
-      "Amazon S3"
+      "VPC 엔드포인트"
     ]
   },
   "92": {
@@ -1240,6 +1241,7 @@
       ]
     },
     "core": [
+      "VPC 엔드포인트",
       "S3 버킷 정책"
     ]
   },

@@ -2887,7 +2887,7 @@
       ]
     },
     "core": [
-      "Amazon S3"
+      "AWS Systems Manager Session Manager"
     ]
   },
   "518": {

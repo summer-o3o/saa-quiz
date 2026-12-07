@@ -41,6 +41,8 @@ describe('유형별 풀기', () => {
     expect(topicsOf({ sections: [28], core: ['AWS Backup'] })).toEqual(['compute3'])
     expect(topicsOf({ sections: [13], core: ['S3 이벤트 알림', 'AWS Lambda'] })).toEqual(['compute2', 'compute3'])
     expect(topicsOf({ sections: [27], core: ['모르는 서비스'] })).toEqual(['network'])
+    expect(topicsOf({ sections: [14], core: ['S3 미리 서명된 URL'] })).toEqual(['s3'])
+    expect(topicsOf({ sections: [15], core: ['서명된 URL'] })).toEqual(['security'])
   })
   it('모든 섹션(1~33)이 유형 하나에만 들어감', () => {
     const all = TOPICS.flatMap((t) => t.sections)
