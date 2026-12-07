@@ -29,7 +29,7 @@ const noKeyList: string[] = []
 const keysMissing: string[] = []
 const linkWarns: string[] = []
 const fragWarns: string[] = []
-/** 한 문제 안에서 용어집 용어가 처음 나오는데 (쉬운 뜻)이 없는 곳 */
+/** 뜻풀이가 빠졌거나 문맥과 안 맞아 gloss-fill이 고칠 줄 */
 const glossWarns: string[] = []
 /** 해설에서 따옴표로 인용할 수 있는 문제 키워드 최대 길이 (긴 조각은 풀어 쓴다) */
 const QUOTE_MAX = 14
@@ -233,10 +233,10 @@ function main() {
         for (const k of ks) if (keyUnlinked(k, w)) linkWarns.push(`${q.order}번(${tag}) 빨간 ${l} '${k}'`)
       }
     }
-    // 용어 뜻풀이: 한 문제 안에서 용어집 용어(tools/glossary.json)가 처음 나오면 바로 뒤에 (쉬운 뜻)이 있어야 한다
+    // 용어 뜻풀이: 문제 안에서 처음 나온 용어집 용어(tools/glossary.json) 뒤에 문맥에 맞는 (쉬운 뜻)이 있어야 한다. gloss-fill이 바꿀 줄을 경고
     {
-      const g = processGlosses({ correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer }, { stem: q.keys?.stem ?? [], choices: q.keys?.choices ?? {} }, glossary, false)
-      for (const m of g.missing) glossWarns.push(`${q.order}번(${tag}) ${m}`)
+      const g = processGlosses({ correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer }, glossary, [q.stem, ...q.choices.map((c) => c.text)].join('\n'))
+      for (const m of g.changed) glossWarns.push(`${q.order}번(${tag}) ${m}`)
     }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
     if (pdfDiff && !q.mismatch) err(`${tag}: PDF 정답 ${q.pdfAnswer}와 다른데 mismatch 표시가 없음`)
@@ -277,7 +277,7 @@ function main() {
   for (const l of fragWarns) console.log(`  · ${l}`)
   console.log(`형광펜-해설 연결 경고 (${linkWarns.length}) — 실패 아님, 해설에 그 조건 설명이 있는지 확인할 목록`)
   for (const l of linkWarns) console.log(`  · ${l}`)
-  console.log(`뜻풀이 빠짐 경고 (${glossWarns.length}) — 문제 안에서 처음 나온 용어 뒤에 (쉬운 뜻)이 없음, 용어집 tools/glossary.json · 채우기 npx tsx tools/gloss-fill.ts`)
+  console.log(`뜻풀이 경고 (${glossWarns.length}) — 처음 나온 용어 뒤에 (쉬운 뜻)이 없거나 문맥과 안 맞음, 용어집 tools/glossary.json · 고치기 npx tsx tools/gloss-fill.ts`)
   for (const l of glossWarns) console.log(`  · ${l}`)
   const remaining = canon.filter((n) => !src.authored.has(n))
   if (remaining.length) console.log(`남은 문제: Q${remaining[0]}부터 ${remaining.length}개`)
