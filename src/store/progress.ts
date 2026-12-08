@@ -10,8 +10,8 @@ import {
   type Mode,
   type NoteEntry,
   type QStat,
-} from '../logic/progress'
-import { EXAM_MINUTE_OPTIONS, EXAM_MINUTES_DEFAULT } from '../logic/pace'
+} from '../shared/logic/progress'
+import { EXAM_MINUTE_OPTIONS, EXAM_MINUTES_DEFAULT } from '../shared/logic/pace'
 
 /**
  * 저장 형식 버전. 형식을 바꾸면 숫자를 올리고 migrateProgress에 옛 형식 → 새 형식 변환을 추가한다.
@@ -161,7 +161,7 @@ export const emptyProgress = (): ProgressData => ({
 })
 
 /** 예전 저장 형식을 지금 형식으로 옮긴다. 모르는 값은 기본값으로 채운다. */
-export function migrateProgress(persisted: unknown, fromVersion: number): ProgressData {
+export const migrateProgress = (persisted: unknown, fromVersion: number): ProgressData => {
   const base = emptyProgress()
   if (!persisted || typeof persisted !== 'object') return base
   const p = persisted as Partial<ProgressData>
@@ -196,7 +196,7 @@ export function migrateProgress(persisted: unknown, fromVersion: number): Progre
 }
 
 interface Actions {
-  answer: (qid: string, picked: string[], correct: boolean, mode: Mode, now?: Date) => AnswerEvents
+  answer: (input: { qid: string; picked: string[]; correct: boolean; mode: Mode; now: Date }) => AnswerEvents
   addNote: (qid: string) => void
   removeNote: (qid: string) => void
   setMemo: (qid: string, memo: string) => void
@@ -221,13 +221,13 @@ export const useProgress = create<ProgressStore>()(
   persist(
     (set, get) => ({
       ...emptyProgress(),
-      answer: (qid, picked, correct, mode, now = new Date()) => {
+      answer: ({ qid, picked, correct, mode, now }) => {
         const s = get()
         const { state, events } = recordAnswer(s, { qid, picked, correct, mode, now, dailyGoal: s.settings.dailyGoal })
         set({ stats: state.stats, note: state.note, days: state.days, xpTotal: state.xpTotal })
         return events
       },
-      addNote: (qid) => set((s) => ({ note: addToNote(s, qid, new Date()).note })),
+      addNote: (qid) => set((s) => ({ note: addToNote({ state: s, qid, now: new Date() }).note })),
       removeNote: (qid) => set((s) => ({ note: removeFromNote(s, qid).note })),
       setMemo: (qid, memo) =>
         set((s) => {
@@ -268,7 +268,7 @@ export const useProgress = create<ProgressStore>()(
 )
 
 /** 저장소에서 함수(액션)를 빼고 데이터만 */
-export function pickData(s: ProgressData): ProgressData {
+export const pickData = (s: ProgressData): ProgressData => {
   return {
     stats: s.stats,
     note: s.note,
@@ -293,7 +293,7 @@ export const todayStat = (days: Record<string, DayStat>): DayStat =>
   days[dayKey()] ?? { answered: 0, correct: 0, xp: 0, goalBonus: false }
 
 /** 모드별 문제 범위(전체 / 새 기출만)와 바꾸는 함수 */
-export function useScope(mode: ScopeMode): [Scope, (v: Scope) => void] {
+export const useScope = (mode: ScopeMode): [Scope, (v: Scope) => void] => {
   const scope = useProgress((s) => s.settings.scope?.[mode] ?? DEFAULT_SETTINGS.scope[mode])
   const setSettings = useProgress((s) => s.setSettings)
   return [scope, (v) => setSettings({ scope: { ...DEFAULT_SETTINGS.scope, ...useProgress.getState().settings.scope, [mode]: v } })]

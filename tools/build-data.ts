@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 import { QuestionBankSchema, type Question, type QuestionBank } from '../src/data/schema.ts'
 import { normalizeText } from '../src/data/normalize.ts'
-import { mixedSets } from '../src/logic/examSets.ts'
+import { mixedSets } from '../src/shared/logic/examSets.ts'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const SET_SIZE = 65
@@ -81,7 +81,7 @@ export interface Sources {
   authoredFiles: Record<string, number[]>
 }
 
-export function loadSources(): Sources {
+export const loadSources = (): Sources => {
   const rawPath = join(ROOT, 'tools/raw/raw.json')
   if (!existsSync(rawPath)) {
     throw new Error('tools/raw/raw.json 이 없어요. 먼저 `npm run extract` 를 실행하세요.')
@@ -115,38 +115,51 @@ export function loadSources(): Sources {
     }
   }
   return { raw, dup, authored, authoredFiles }
-}
+};
 
 /** PDF 번호 → 대표 번호 */
-export function canonicalMap(dup: Duplicates): Map<number, number> {
+export const canonicalMap = (dup: Duplicates): Map<number, number> => {
   const m = new Map<number, number>()
   for (const g of dup.groups) for (const n of g) m.set(n, g[0])
   return m
-}
+};
 
 /** 중복을 합친 뒤의 대표 번호 목록 (PDF 순서) */
-export function canonicalNumbers(dup: Duplicates): number[] {
+export const canonicalNumbers = (dup: Duplicates): number[] => {
   const cm = canonicalMap(dup)
   const out: number[] = []
   for (let n = 1; n <= PDF_TOTAL; n++) if ((cm.get(n) ?? n) === n) out.push(n)
   return out
 }
 
-function membersOf(dup: Duplicates, n: number): number[] {
+const membersOf = (dup: Duplicates, n: number): number[] => {
   return dup.groups.find((g) => g[0] === n) ?? [n]
 }
 
-function sameSet(a: string[], b: string[]) {
+const sameSet = (a: string[], b: string[]) => {
   return a.length === b.length && [...a].sort().join() === [...b].sort().join()
 }
 
-function applyFixes(s: string, fixes: Authored['fixes']) {
+const applyFixes = (s: string, fixes: Authored['fixes']) => {
   let out = s
   for (const [from, to] of fixes ?? []) out = out.split(from).join(to)
   return out
 }
 
-export function buildQuestion(src: Sources, n: number, order: number): Question {
+/** 형광펜 키워드 (key·marks를 쓴 문제만) */
+const keysOf = (a: Authored, choices: readonly { label: string }[]) => {
+  if (!a.key || !a.marks) return {}
+  const marks = a.marks
+  const keys = {
+    line: a.key,
+    stem: marks.stem ?? [],
+    choices: Object.fromEntries(choices.map((c) => [c.label, marks[c.label] ?? []])),
+    ...(a.noKeys ? { none: a.noKeys } : {}),
+  }
+  return { keys }
+}
+
+export const buildQuestion = ({ src, n, order }: { src: Sources; n: number; order: number }): Question => {
   const a = src.authored.get(n)!
   const members = membersOf(src.dup, n)
   const r = src.raw[n - 1]
@@ -209,16 +222,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     ...(mismatch ? { mismatch } : {}),
     ...(a.ambiguous ? { ambiguous: a.ambiguous } : {}),
     explanation: { correct: a.correct, wrong, notes: a.notes ?? [], ...(a.correctFor ? { correctFor: a.correctFor } : {}) },
-    ...(a.key && a.marks
-      ? {
-          keys: {
-            line: a.key,
-            stem: a.marks.stem ?? [],
-            choices: Object.fromEntries(choices.map((c) => [c.label, a.marks?.[c.label] ?? []])),
-            ...(a.noKeys ? { none: a.noKeys } : {}),
-          },
-        }
-      : {}),
+    ...keysOf(a, choices),
     links: linkSet.map((url) => ({ url })),
     pdfExplanation,
     ...(r.sourceUrl ? { sourceUrl: r.sourceUrl } : {}),
@@ -229,11 +233,11 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
   }
 }
 
-export function buildBank(src: Sources): QuestionBank {
+export const buildBank = (src: Sources): QuestionBank => {
   const canon = canonicalNumbers(src.dup)
   const questions: Question[] = []
   canon.forEach((n, i) => {
-    if (src.authored.has(n)) questions.push(buildQuestion(src, n, i + 1))
+    if (src.authored.has(n)) questions.push(buildQuestion({ src, n, order: i + 1 }))
   })
   // 실제 시험처럼 유형이 고르게 섞인 세트 (src/logic/examSets.ts). 해설 안 된 문제가 있으면 그 세트는 준비 안 됨
   const missing = canon.filter((n) => !src.authored.has(n)).map((n) => ({ id: `q${n}`, sections: [] as number[] }))
@@ -255,7 +259,7 @@ export function buildBank(src: Sources): QuestionBank {
   return QuestionBankSchema.parse(bank)
 }
 
-function main() {
+const main = () => {
   const src = loadSources()
   const bank = buildBank(src)
   const out = join(ROOT, 'public/data/questions.json')

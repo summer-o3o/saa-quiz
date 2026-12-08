@@ -24,7 +24,7 @@ import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-chec
 import { loadGlossary, processGlosses } from './gloss.ts'
 import { ALIASES, tagConflicts } from './service-tags.ts'
 import { topicOfService } from '../src/data/topics.ts'
-import { splitCorrect } from '../src/logic/correctSplit.ts'
+import { splitCorrect } from '../src/shared/logic/correctSplit.ts'
 const err = (m: string) => errors.push(m)
 /** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
 const noKeyList: string[] = []
@@ -42,13 +42,13 @@ const splitSentences = (line: string) => line.split(/(?<=요\.)\s+|(?<=요)\s+(?
 
 const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4 }
 /** 문제 문장에서 "(2개 선택)", "(두 가지를 선택하세요)" 같은 문구를 찾아 개수를 돌려준다 */
-export function pickCountFromStem(stem: string): number | null {
+export const pickCountFromStem = (stem: string): number | null => {
   const m = stem.match(/\(\s*(\d|두|세|네)\s*(?:개|가지)[^)]*?(?:선택|고르)/)
   if (!m) return null
   return KOR_NUM[m[1]] ?? Number(m[1])
 }
 
-function glossaryAlternatives(): Array<{ alt: string; official: string }> {
+const glossaryAlternatives = (): Array<{ alt: string; official: string }> => {
   const p = join(homedir(), 'Desktop/workspace/aws-course/notes/용어집.md')
   if (!existsSync(p)) {
     warns.push('용어집.md를 찾지 못해 용어 검사를 건너뜀')
@@ -67,7 +67,7 @@ function glossaryAlternatives(): Array<{ alt: string; official: string }> {
     }
   }
   return out
-}
+};
 
 
 // 형광펜 ↔ 해설 연결 경고: 키워드의 핵심 단어(한글은 앞 두 글자, 영문·숫자는 단어 그대로)가 해설에 하나도 없으면 목록에만 올린다 (실패 아님)
@@ -83,7 +83,7 @@ const LINK_ALIAS: Record<string, string> = {
 const LINK_SYN: Record<string, string[]> = {
   비용: ['싸', '저렴', '요금'], 효율: ['싸', '저렴', '비용'], 최고: ['가장'], 즉시: ['바로', '밀리초'], 실시: ['바로'],
 }
-export function linkTokens(key: string): string[] {
+export const linkTokens = (key: string): string[] => {
   const out: string[] = []
   for (const m of key.matchAll(/[A-Za-z0-9][A-Za-z0-9.\-/]*|[가-힣]+/g)) {
     let w = m[0]
@@ -97,17 +97,17 @@ export function linkTokens(key: string): string[] {
   for (const t of [...out]) out.push(...(LINK_SYN[t] ?? []))
   return out
 }
-export function keyUnlinked(key: string, text: string): boolean {
+export const keyUnlinked = (key: string, text: string): boolean => {
   const t = linkTokens(key)
   return t.length > 0 && !t.some((x) => text.includes(x))
-}
+};
 
 // 보기 키워드가 조사·동사로 끝나는 조각("~를 사용하여", "~을 구성", "및 여러 컨테이너")인지: 칩으로 맨 앞에 붙으니 핵심 이름이어야 한다
 const FRAG_PART = /[가-힣A-Za-z0-9)](에서는|으로는|에서|으로|에는|을|를|은|는|에|로|와|과|하여|하고|해서|하는|하도록|도록)$/
 const FRAG_NOUN_OK = new Set(['결과', '효과', '과정', '제로'])
 const FRAG_VERB_NOUN = new Set('구성 생성 사용 설정 배포 활성화 호스팅 통합 추가 변경 교체 저장 복사 구독 시작 연결 지정 적용 실행 전송 수정 삭제 탑재 마이그레이션 프로비저닝 구현 구매 호출 작성 선택'.split(' '))
 const FRAG_VERB = new Set('만들고 만듭니다 켠 켜고 둔 두고 쓰는 쓰도록 사용하여 사용해 이용하여 통해 위해 받아 보내고 보냅니다 넣고 옮기고 실행되는 생성하고 구성하고 설정하고 배포하고 호출하여 늘립니다 줄입니다 바꿉니다 사용합니다 합니다'.split(' '))
-export function isFragmentKey(k: string): boolean {
+export const isFragmentKey = (k: string): boolean => {
   const ws = k.trim().split(/\s+/)
   const last = ws[ws.length - 1]
   const first = ws[0]
@@ -118,7 +118,7 @@ export function isFragmentKey(k: string): boolean {
   return FRAG_PART.test(last)
 }
 
-function main() {
+const main = () => {
   const src = loadSources()
 
   // 1) PDF 번호 검사
@@ -252,7 +252,7 @@ function main() {
     }
     // 용어 뜻풀이: 문제 안에서 처음 나온 용어집 용어(tools/glossary.json) 뒤에 문맥에 맞는 (쉬운 뜻)이 있어야 한다. gloss-fill이 바꿀 줄을 경고
     {
-      const g = processGlosses({ correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer, choices: Object.fromEntries(q.choices.map((c) => [c.label, c.text])) }, glossary, [q.stem, ...q.choices.map((c) => c.text)].join('\n'))
+      const g = processGlosses({ q: { correct: q.explanation.correct, wrong: q.explanation.wrong, answer: q.answer, choices: Object.fromEntries(q.choices.map((c) => [c.label, c.text])) }, book: glossary, context: [q.stem, ...q.choices.map((c) => c.text)].join('\n') })
       for (const m of g.changed) glossWarns.push(`${q.order}번(${tag}) ${m}`)
     }
     const pdfDiff = q.pdfAnswer.join() !== q.answer.join()
@@ -331,7 +331,7 @@ function main() {
   report()
 }
 
-function report() {
+const report = () => {
   for (const w of warns) console.log(`  참고: ${w}`)
   if (errors.length) {
     for (const e of errors) console.log(`  ✕ ${e}`)

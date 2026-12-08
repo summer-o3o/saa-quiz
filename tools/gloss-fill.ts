@@ -30,7 +30,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   const data = JSON.parse(readFileSync(p, 'utf8')) as Record<string, AuthoredQ | string>
   for (const [n, q] of Object.entries(data)) {
     if (typeof q !== 'object') continue
-    const r = processGlosses({ ...q, choices: chs.get(Number(n)) }, book, ctx.get(Number(n)) ?? '')
+    const r = processGlosses({ q: { ...q, choices: chs.get(Number(n)) }, book, context: ctx.get(Number(n)) ?? '' })
     const before = [...q.correct, ...Object.values(q.wrong)]
     const after = [...r.correct, ...Object.values(r.wrong)]
     before.forEach((b, i) => { if (b !== after[i]) samples.push(`Q${n}\n  전: ${b}\n  후: ${after[i]}`) })

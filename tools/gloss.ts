@@ -32,7 +32,7 @@ export interface GlossBook { variants: Variant[]; known: Set<string> }
 
 const allGlosses = (e: GlossEntry) => [e.gloss, ...(e.contexts ?? []).map((c) => c.gloss)]
 
-export function makeBook(g: Glossary): GlossBook {
+export const makeBook = (g: Glossary): GlossBook => {
   const variants: Variant[] = []
   const known = new Set<string>(g.oldGlosses ?? [])
   for (const [canon, entry] of Object.entries(g.terms)) {
@@ -43,15 +43,15 @@ export function makeBook(g: Glossary): GlossBook {
   return { variants, known }
 }
 
-export function loadGlossary(root: string): GlossBook {
+export const loadGlossary = (root: string): GlossBook => {
   return makeBook(JSON.parse(readFileSync(join(root, 'tools/glossary.json'), 'utf8')) as Glossary)
-}
+};
 
 /**
  * 문맥에 맞는 뜻: 앞 단계(덩어리·가까운 곳 → 줄 → 보기 → 문제)부터, 같은 단계에선 낱말이 가장 먼저 나온 문맥.
  * tier 0이 먼저, 흔한 낱말(weak) 문맥은 맨 나중. local 문맥은 앞쪽 localCount 단계에서만 본다
  */
-export function pickGloss(e: GlossEntry, levels: string[], localCount = levels.length, choiceText = ''): string {
+export const pickGloss = (e: GlossEntry, { levels, localCount = levels.length, choiceText = '' }: { levels: string[]; localCount?: number; choiceText?: string }): string => {
   const tierOf = (c: GlossContext) => c.tier ?? (c.weak ? 2 : 1)
   for (const c of e.contexts ?? []) if (c.choice && c.any.some((w) => choiceText.includes(w)) && (c.all ?? []).every((w) => choiceText.includes(w))) return c.gloss
   for (const tier of [0, 1, 2]) {
@@ -77,7 +77,7 @@ const ALNUM = /[A-Za-z0-9]/
 interface Hit { start: number; end: number; v: Variant }
 
 /** 괄호 밖에서 용어를 긴 것부터 겹치지 않게 찾는다 */
-export function findTerms(text: string, vs: Variant[]): Hit[] {
+export const findTerms = (text: string, vs: Variant[]): Hit[] => {
   const taken = new Array<boolean>(text.length).fill(false)
   let depth = 0
   for (let i = 0; i < text.length; i++) {
@@ -103,10 +103,10 @@ export function findTerms(text: string, vs: Variant[]): Hit[] {
     }
   }
   return hits.sort((a, b) => a.start - b.start)
-}
+};
 
 /** s가 용어집 뜻(들을 " + "로 이은 것)인지 */
-function coveredByKnown(s: string, known: Set<string>): boolean {
+const coveredByKnown = (s: string, known: Set<string>): boolean => {
   if (known.has(s)) return true
   let i = s.indexOf(' + ')
   while (i >= 0) {
@@ -114,15 +114,15 @@ function coveredByKnown(s: string, known: Set<string>): boolean {
     i = s.indexOf(' + ', i + 1)
   }
   return false
-}
+};
 
 /** 괄호 안 글이 용어집에서 만든 뜻풀이인지: "뜻", "뜻 + 뜻", "용어: 뜻 / 용어: 뜻" */
-export function isAutoGloss(g: string, known: Set<string>): boolean {
+export const isAutoGloss = (g: string, known: Set<string>): boolean => {
   return g.split(' / ').every((p) => coveredByKnown(p.replace(/^[^:()]{1,40}: /, ''), known))
-}
+};
 
 /** 맨 바깥 괄호 묶음 [시작, 끝) 목록 */
-function parenGroups(text: string): Array<[number, number]> {
+const parenGroups = (text: string): Array<[number, number]> => {
   const out: Array<[number, number]> = []
   let depth = 0
   let st = -1
@@ -131,17 +131,17 @@ function parenGroups(text: string): Array<[number, number]> {
     else if (text[i] === ')' && depth > 0) { depth--; if (depth === 0) out.push([st, i + 1]) }
   }
   return out
-}
+};
 
 /** 자동 뜻풀이 괄호를 모두 지운다 */
-export function stripAuto(line: string, known: Set<string>): string {
+export const stripAuto = (line: string, known: Set<string>): string => {
   let out = line
   for (const [a, b] of parenGroups(line).reverse()) if (isAutoGloss(line.slice(a + 1, b - 1), known)) out = out.slice(0, a) + out.slice(b)
   return out
 }
 
 interface Span { start: number; end: number; inner: string }
-function spansOf(text: string): Span[] {
+const spansOf = (text: string): Span[] => {
   const out: Span[] = []
   for (const m of text.matchAll(/\*\*(.+?)\*\*/g)) out.push({ start: m.index, end: m.index + m[0].length, inner: m[1] })
   for (const m of text.matchAll(/'([^'\n]+)'/g)) {
@@ -149,7 +149,7 @@ function spansOf(text: string): Span[] {
     if (!out.some((o) => s.start < o.end && s.end > o.start)) out.push(s)
   }
   return out.sort((a, b) => a.start - b.start)
-}
+};
 
 /** choices: 보기 글 (라벨 → 글). 정답 해설은 정답 보기 글, 오답 해설은 그 보기 글을 문제 전체보다 먼저 문맥으로 본다 */
 export interface GlossLines { correct: string[]; wrong: Record<string, string>; answer: string[]; choices?: Record<string, string> }
@@ -164,7 +164,7 @@ export interface GlossResult {
  * 보기 순서대로 해설 줄을 돌며 자동 뜻풀이를 다시 만든다.
  * context: 문제 글·보기 글 (문맥 고를 때 마지막 단계)
  */
-export function processGlosses(q: GlossLines, book: GlossBook, context = ''): GlossResult {
+export const processGlosses = ({ q, book, context = '' }: { q: GlossLines; book: GlossBook; context?: string }): GlossResult => {
   const { variants: vs, known } = book
   const labels = [...new Set([...q.answer, ...Object.keys(q.wrong)])].sort()
   const firstAnswer = [...q.answer].sort()[0]
@@ -173,26 +173,26 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
   let done = new Set<string>()
   const changed: string[] = []
 
-  const doLine = (input: string, where: string, own: string, ownChoice: string): string => {
+  const doLine = ({ input, where, own, ownChoice }: { input: string; where: string; own: string; ownChoice: string }): string => {
     let line = stripAuto(input, known)
     const near = (h?: Hit) => (h ? [line.slice(Math.max(0, h.start - 6), h.end + 12)] : [])
     const levels = (span: string, h?: Hit) => [...near(h), span, line, own, qText]
-    const pick = (e: GlossEntry, span: string, h?: Hit) => pickGloss(e, levels(span, h), near(h).length + 2, ownChoice)
-    const label = (h: Hit, span: string) => `${h.v.text}: ${pick(h.v.entry, span, h)}`
+    const pick = (e: GlossEntry, { span, h }: { span: string; h?: Hit }) => pickGloss(e, { levels: levels(span, h), localCount: near(h).length + 2, choiceText: ownChoice })
+    const label = (h: Hit, span: string) => `${h.v.text}: ${pick(h.v.entry, { span, h })}`
     const compose = (inner: string, hs: Hit[]): string => {
       const uniq: Hit[] = []
       for (const h of hs) if (!uniq.some((u) => u.v.canon === h.v.canon)) uniq.push(h)
-      if (uniq.length === 1 && inner === uniq[0].v.text) return pick(uniq[0].v.entry, inner, uniq[0])
+      if (uniq.length === 1 && inner === uniq[0].v.text) return pick(uniq[0].v.entry, { span: inner, h: uniq[0] })
       const parts = inner.split(/\s*\+\s*/)
       // "뜻 + 뜻"은 뜻에 쉼표가 없을 때만 (쉼표가 있으면 두 뜻이 이어 붙은 것처럼 읽혀서 "용어: 뜻" 형식으로)
-      const glosses = uniq.map((u) => pick(u.v.entry, u.v.text, u))
+      const glosses = uniq.map((u) => pick(u.v.entry, { span: u.v.text, h: u }))
       if (parts.length === uniq.length && parts.every((p, i) => p === uniq[i].v.text) && glosses.every((g) => !g.includes(','))) return glosses.join(' + ')
       return uniq.map((u) => label(u, inner)).join(' / ')
     }
     // 굵은 용어가 용어집 용어 그대로면 사람이 쓴 뜻도 용어집 값으로 맞춘다 (915문제 같은 뜻)
     const bm = line.match(/^\*\*(.+?)\*\*\(([^()]*)\)/)
     const ex = bm ? vs.find((v) => v.text === bm[1]) : undefined
-    if (bm && ex) line = `**${bm[1]}**(${pick(ex.entry, bm[1])})` + line.slice(bm[0].length)
+    if (bm && ex) line = `**${bm[1]}**(${pick(ex.entry, { span: bm[1] })})` + line.slice(bm[0].length)
 
     const spans = spansOf(line)
     const hits = findTerms(line, vs)
@@ -223,7 +223,7 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
           }).map((part) => {
             const m = part.match(/^([^:()]{1,40}): (.+)$/)
             const v = m && known.has(m[2]) ? vs.find((x) => x.text === m[1]) : undefined
-            return m && v ? `${m[1]}: ${pick(v.entry, sp.inner)}` : part
+            return m && v ? `${m[1]}: ${pick(v.entry, { span: sp.inner })}` : part
           }).join(' / ')
           if (g !== line.slice(a, b)) edits.push({ a, b, text: g })
           const covered = (x: Hit) => sp.inner === x.v.text || sp.inner.endsWith(x.v.text) || g.includes(`${x.v.text}:`) ||
@@ -242,7 +242,7 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
       }
       done.add(h.v.canon)
       if (line[h.end] === '(') continue
-      edits.push({ a: h.end, b: h.end, text: `(${pick(h.v.entry, h.v.text, h)})` })
+      edits.push({ a: h.end, b: h.end, text: `(${pick(h.v.entry, { span: h.v.text, h })})` })
     }
     for (const e of edits.sort((x, y) => y.a - x.a)) line = line.slice(0, e.a) + e.text + line.slice(e.b)
     if (line !== input) changed.push(where)
@@ -260,10 +260,10 @@ export function processGlosses(q: GlossLines, book: GlossBook, context = ''): Gl
       // 그래서 정답 줄은 앞 오답 줄과 상관없이 그 안에서 처음 나온 용어에 뜻을 단다
       const before = done
       done = new Set<string>()
-      correct.forEach((c, i) => { correct[i] = doLine(c, `정답 ${i + 1}줄`, ownCorrect, answerText) })
+      correct.forEach((c, i) => { correct[i] = doLine({ input: c, where: `정답 ${i + 1}줄`, own: ownCorrect, ownChoice: answerText }) })
       done = new Set([...before, ...done])
     }
-    else if (wrong[l] !== undefined) wrong[l] = doLine(wrong[l], `오답 ${l}`, ch[l] ?? '', ch[l] ?? '')
+    else if (wrong[l] !== undefined) wrong[l] = doLine({ input: wrong[l], where: `오답 ${l}`, own: ch[l] ?? '', ownChoice: ch[l] ?? '' })
   }
   return { correct, wrong, changed }
 }

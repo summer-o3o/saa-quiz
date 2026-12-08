@@ -30,7 +30,7 @@ const FIXES: Array<[RegExp, string]> = [
   [/\s+\)/g, ')'],
 ]
 
-export function normalizeText(input: string): string {
+export const normalizeText = (input: string): string => {
   let s = input.replace(/\s+/g, ' ').trim()
   // 조사는 "S3 의 이벤트"처럼 뒤에 다시 조사가 올 수 있어 두 번 돌린다
   s = s.replace(PARTICLE_RE, '$1$2').replace(PARTICLE_RE, '$1$2')

@@ -29,7 +29,7 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 }
 
-function cacheHeader(urlPath) {
+const cacheHeader = (urlPath) => {
   if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable'
   return 'no-cache'
 }

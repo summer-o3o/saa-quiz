@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { newSession } from '../logic/session'
+import { newSession } from '../domains/exam/logic/session'
 import { backupFileName, makeBackup, parseBackup } from './backup'
 import { migrateProgress, pickData, STORAGE_KEY, STORAGE_VERSION, useProgress } from './progress'
 
 /** 새로 고침 흉내: localStorage 값은 그대로 두고 메모리 상태만 비운 뒤 다시 읽는다 */
-async function reload() {
+const reload = async () => {
   const raw = localStorage.getItem(STORAGE_KEY)!
   useProgress.setState({ activeExam: undefined, note: {}, stats: {} })
   localStorage.setItem(STORAGE_KEY, raw)
@@ -19,7 +19,7 @@ beforeEach(() => {
 describe('실전 모드 이어 풀기 저장', () => {
   it('답·깃발·현재 위치·남은 시간이 localStorage에 저장되고 다시 읽힘', async () => {
     const st = useProgress.getState()
-    st.setActiveExam(newSession('set', ['q1', 'q2', 'q3'], 130, 1))
+    st.setActiveExam(newSession({ kind: 'set', qids: ['q1', 'q2', 'q3'], minutes: 130, now: new Date(), setNo: 1 }))
     useProgress.getState().patchActiveExam({ answers: { q1: ['A'], q2: ['B', 'D'] }, flags: ['q2'], index: 2, remainingMs: 5_000_000 })
 
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
@@ -40,10 +40,10 @@ describe('실전 모드 이어 풀기 저장', () => {
 describe('오답노트 흐름 (새로 고침 후에도 유지)', () => {
   it('틀림 → 오답노트 → 2번 연속 맞힘 → 졸업 → 다시 읽어도 졸업 상태', async () => {
     const s = useProgress.getState()
-    s.answer('q7', ['B'], false, 'single')
+    s.answer({ qid: 'q7', picked: ['B'], correct: false, mode: 'single', now: new Date() })
     expect(useProgress.getState().note.q7.wrongCount).toBe(1)
-    s.answer('q7', ['A'], true, 'review')
-    const ev = useProgress.getState().answer('q7', ['A'], true, 'review')
+    s.answer({ qid: 'q7', picked: ['A'], correct: true, mode: 'review', now: new Date() })
+    const ev = useProgress.getState().answer({ qid: 'q7', picked: ['A'], correct: true, mode: 'review', now: new Date() })
     expect(ev.graduated).toBe(true)
     await reload()
     expect(useProgress.getState().note.q7.graduatedAt).toBeTruthy()
@@ -53,9 +53,9 @@ describe('오답노트 흐름 (새로 고침 후에도 유지)', () => {
 describe('기록 내보내기·가져오기', () => {
   it('내보낸 파일을 가져오면 XP·스트릭 날짜·오답노트·메모가 같음', () => {
     const s = useProgress.getState()
-    s.answer('q1', ['A'], true, 'single', new Date('2026-12-01T10:00:00'))
-    s.answer('q2', ['B'], false, 'single', new Date('2026-12-02T10:00:00'))
-    s.answer('q3', ['C'], true, 'single', new Date('2026-12-03T10:00:00'))
+    s.answer({ qid: 'q1', picked: ['A'], correct: true, mode: 'single', now: new Date('2026-12-01T10:00:00') })
+    s.answer({ qid: 'q2', picked: ['B'], correct: false, mode: 'single', now: new Date('2026-12-02T10:00:00') })
+    s.answer({ qid: 'q3', picked: ['C'], correct: true, mode: 'single', now: new Date('2026-12-03T10:00:00') })
     s.setMemo('q2', 'NAT 게이트웨이는 퍼블릭 서브넷')
     s.setSettings({ dailyGoal: 40 })
     const before = pickData(useProgress.getState())

@@ -35,6 +35,6 @@ export const SECTIONS: Record<number, string> = {
   33: '시험 준비와 마무리',
 }
 
-export function sectionLabel(n: number): string {
+export const sectionLabel = (n: number): string => {
   return `섹션 ${n} ${SECTIONS[n] ?? ''}`.trim()
 }

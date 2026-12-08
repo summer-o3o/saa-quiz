@@ -33,17 +33,17 @@ export const useBank = create<BankState>()((set, get) => ({
   },
 }))
 
-export function useQuestions(): Question[] {
+export const useQuestions = (): Question[] => {
   return useBank((s) => s.bank?.questions ?? EMPTY)
 }
 const EMPTY: Question[] = []
 
-export function imgUrl(src: string): string {
+export const imgUrl = (src: string): string => {
   return `${import.meta.env.BASE_URL}${src}`
-}
+};
 
 /** 마지막으로 본 데이터와 비교해 새 문제 알림을 만든다 (처음 열 때는 알림 없음) */
-function dataNotice(bank: QuestionBank): string | null {
+const dataNotice = (bank: QuestionBank): string | null => {
   const p = useProgress.getState()
   if (p.seenDataVersion === bank.version) return null
   const prevCount = p.seenQuestionCount

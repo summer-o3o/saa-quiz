@@ -67,7 +67,7 @@ export const CORE_RULES: Array<[RegExp, string]> = [
 ]
 
 /** 서비스 이름 하나의 유형 (규칙 표에 없으면 undefined) */
-export function topicOfService(name: string): string | undefined {
+export const topicOfService = (name: string): string | undefined => {
   return CORE_RULES.find(([re]) => re.test(name))?.[1]
 }
 
@@ -77,12 +77,12 @@ const BY_SOURCE = new Map<string, string>(TOPICS.map((t) => [t.source, t.key]))
 const COST_SERVICE = /Savings Plans|절감형 플랜|예약 인스턴스|Reserved|스팟|Spot|Cost Explorer|Budgets|Compute Optimizer|Trusted Advisor|비용/
 
 /** "기출2 컴퓨팅 - 2 문제 3" → "컴퓨팅 - 2" */
-export function sourceCategory(source: string): string {
+export const sourceCategory = (source: string): string => {
   return source.replace(/^기출\d+\s*/, '').replace(/\s*문제\s*\d+$/, '')
-}
+};
 
 /** 문제가 들어가는 유형 key 목록 (TOPICS 순서) */
-export function topicsOf(q: Pick<Question, 'sections'> & Partial<Pick<Question, 'source' | 'services' | 'core'>>): string[] {
+export const topicsOf = (q: Pick<Question, 'sections'> & Partial<Pick<Question, 'source' | 'services' | 'core'>>): string[] => {
   if (q.source) {
     const k = BY_SOURCE.get(sourceCategory(q.source))
     if (k) return [k]
@@ -99,6 +99,6 @@ export function topicsOf(q: Pick<Question, 'sections'> & Partial<Pick<Question, 
   return TOPICS.map((t) => t.key).filter((k) => keys.has(k))
 }
 
-export function topicByKey(key: string | null | undefined): Topic | undefined {
+export const topicByKey = (key: string | null | undefined): Topic | undefined => {
   return TOPICS.find((t) => t.key === key)
 }

@@ -35,13 +35,13 @@ export const ALIASES: Record<string, string> = {
 }
 
 /** 표기만 다른지 비교하는 열쇠: Amazon/AWS 접두어·괄호·띄어쓰기·하이픈·대소문자를 뺀다 */
-export function tagKey(s: string): string {
+export const tagKey = (s: string): string => {
   const t = ALIASES[s] ?? s
   return t.replace(/^(Amazon|AWS)\s+/i, '').replace(/\(.*?\)/g, '').toLowerCase().replace(/[\s\-·]/g, '')
-}
+};
 
 /** 같은 서비스인데 이름이 다른 태그 묶음 (2개 이상인 것만) */
-export function tagConflicts(tags: Iterable<string>): string[][] {
+export const tagConflicts = (tags: Iterable<string>): string[][] => {
   const g = new Map<string, Set<string>>()
   for (const s of tags) {
     const k = tagKey(s)

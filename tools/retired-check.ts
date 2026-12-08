@@ -17,7 +17,7 @@ interface Q {
 }
 
 /** 문제나 보기(번역 전 원문 포함)에 종료·변경 서비스가 나오는데 notes에 참고 줄이 없는 곳을 찾는다. 목록: tools/retired-services.json */
-export function missingRetiredNotes(questions: Q[], services: RetiredService[]): string[] {
+export const missingRetiredNotes = (questions: Q[], services: RetiredService[]): string[] => {
   const out: string[] = []
   for (const q of questions) {
     const text = [q.stem, ...q.choices.map((c) => c.text), q.original?.stem ?? '', ...(q.original?.choices ?? []).map((c) => c.text)].join(' ')

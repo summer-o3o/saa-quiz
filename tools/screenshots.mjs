@@ -41,15 +41,15 @@ const ok = (m) => {
   console.log('  ✓', m)
 }
 
-function day(offset) {
+const day = (offset) => {
   const d = new Date()
   d.setDate(d.getDate() - offset)
   const p = (n) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
-}
+};
 
 /** 화면 확인용 기록 (스트릭 4일, 오답노트, 진행 중 실전, 지난 결과) */
-function seed(extra = {}) {
+const seed = (extra = {}) => {
   const now = new Date().toISOString()
   const ids = Q.map((q) => q.id)
   const stats = {}
@@ -88,7 +88,7 @@ const VIEWS = {
   laptop: { width: 1440, height: 900, deviceScaleFactor: 1 },
 }
 
-async function newPage(browser, view, state) {
+const newPage = async (browser, { view, state }) => {
   const ctx = await browser.createBrowserContext()
   const page = await ctx.newPage()
   await page.setViewport(view)
@@ -98,21 +98,21 @@ async function newPage(browser, view, state) {
   return { ctx, page }
 }
 
-async function go(page, hash) {
+const go = async (page, hash) => {
   await page.goto(`${BASE}/?r=${Date.now()}#${hash}`, { waitUntil: 'networkidle0' })
   await page.waitForFunction(() => !document.body.innerText.includes('불러오는 중'), { timeout: 10000 })
   await sleep(250)
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-async function clickChoice(page, label) {
+const clickChoice = async (page, label) => {
   await page.evaluate((l) => {
     const btn = [...document.querySelectorAll('[role=group][aria-label="보기"] button')].find((b) => b.querySelector('.sr-only')?.textContent?.startsWith(l + '.'))
     btn?.click()
   }, label)
   await sleep(60)
 }
-async function clickText(page, text) {
+const clickText = async (page, text) => {
   const done = await page.evaluate((t) => {
     const el = [...document.querySelectorAll('button, a')].find((b) => b.textContent?.trim().startsWith(t))
     el?.click()
@@ -120,10 +120,10 @@ async function clickText(page, text) {
   }, text)
   if (!done) throw new Error(`버튼 없음: ${text}`)
   await sleep(120)
-}
+};
 
 /** 가로 스크롤·잘림·글 줄 길이 검사 */
-async function layoutCheck(page, label) {
+const layoutCheck = async (page, label) => {
   const r = await page.evaluate(() => {
     const de = document.documentElement
     const vw = de.clientWidth
@@ -155,11 +155,11 @@ async function layoutCheck(page, label) {
   return r
 }
 
-async function shot(page, name) {
+const shot = async (page, name) => {
   await page.screenshot({ path: join(OUT, `${name}.png`), fullPage: false })
 }
 
-async function main() {
+const main = async () => {
   const server = spawn(process.execPath, [join(ROOT, 'tools/static-server.mjs'), String(PORT), join(ROOT, 'dist'), '127.0.0.1'], { stdio: 'ignore' })
   await sleep(400)
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-first-run', '--no-default-browser-check'] })
@@ -184,7 +184,7 @@ async function main() {
     ]
     const widthReport = []
     for (const s of sizes) {
-      const { ctx, page } = await newPage(browser, { width: s.width, height: s.height, deviceScaleFactor: 1, isMobile: s.width < 1000, hasTouch: s.width < 1000 }, seed())
+      const { ctx, page } = await newPage(browser, { view: { width: s.width, height: s.height, deviceScaleFactor: 1, isMobile: s.width < 1000, hasTouch: s.width < 1000 }, state: seed() })
       let worst = 0
       for (const [hash, name] of routes) {
         await go(page, hash)
@@ -206,7 +206,7 @@ async function main() {
     // 2) 장면 ①~⑩
     console.log('\n[장면] shots/')
     for (const [vname, view] of Object.entries(VIEWS)) {
-      const { ctx, page } = await newPage(browser, view, seed())
+      const { ctx, page } = await newPage(browser, { view: view, state: seed() })
       // ① 홈
       await go(page, '/')
       await shot(page, `01-home-${vname}`)
@@ -266,12 +266,13 @@ async function main() {
         const hl = await page.evaluate(() => ({
           stem: document.querySelectorAll('main .prose-q > p mark.hl').length,
           answer: document.querySelectorAll('[data-mark="answer"] mark.hl, [data-mark="correct"] mark.hl, [data-mark="missed"] mark.hl').length,
-          wrong: document.querySelectorAll('[data-mark="wrong"] mark.hl, [data-mark="none"] mark.hl').length,
-          points: !!document.querySelector('[data-points]'),
+          // 보기 글만 센다 (오답 해설 줄의 문제 키워드 노랑 칠은 뺌)
+          wrong: [...document.querySelectorAll('[data-mark="wrong"] mark.hl, [data-mark="none"] mark.hl')].filter((m) => !m.closest('[data-why]')).length,
+          points: !!document.querySelector('[data-key-line]'),
         }))
         if (hl.stem > 0 && hl.answer > 0 && hl.wrong === 0 && hl.points) ok(`형광펜: 문제 글 ${hl.stem}곳 · 정답 보기 ${hl.answer}곳 · 오답 보기 0곳, 학습 포인트 나옴`)
         else fail(`형광펜 이상: ${JSON.stringify(hl)}`)
-        await page.evaluate(() => document.querySelector('[data-points]')?.scrollIntoView({ block: 'center' }))
+        await page.evaluate(() => document.querySelector('[data-key-line]')?.scrollIntoView({ block: 'center' }))
         await sleep(200)
         await shot(page, `14-highlight-${vname}`)
         // 해설을 읽느라 내리면 문제 글이 한 줄로 따라오고, 누르면 전체 펼침
@@ -330,6 +331,31 @@ async function main() {
         await sleep(700)
         await shot(page, `04-partial-${vname}`)
       }
+      // ④-2 정답 여럿: 정답 이유가 정답 보기마다 나뉨 (Q51은 해설 줄 순서가 정답 순서와 반대: D 줄이 먼저)
+      const split = Q.find((q) => q.numbers.includes(51))
+      if (split && vname === 'phone') {
+        await go(page, `/single?q=${split.id}`)
+        for (const l of split.answer) await clickChoice(page, l)
+        await clickText(page, '확인')
+        await sleep(600)
+        await shot(page, `04b-multi-split-${vname}`)
+        const cards = await page.evaluate((answer) => {
+          const btns = [...document.querySelectorAll('[role=group][aria-label="보기"] button')]
+          return answer.map((l) => {
+            const b = btns.find((x) => x.querySelector('.sr-only')?.textContent?.startsWith(l + '.'))
+            const why = b?.querySelector('[data-why="correct"]')
+            return { label: l, title: why?.querySelector('span')?.textContent ?? '', text: why?.textContent ?? '', key: !!why?.querySelector('[data-key-line]') }
+          })
+        }, split.answer)
+        const [b, d] = cards
+        const good =
+          cards.every((c) => c.title === `✓ 정답 ${c.label} 이유`) &&
+          b.text.includes('Amazon SES') && !b.text.includes('EventBridge 예약 규칙') &&
+          d.text.includes('EventBridge 예약 규칙') && !d.text.includes('이메일 대량 발송') &&
+          !b.key && d.key
+        if (good) ok('정답 여럿: 정답 이유가 정답 보기마다 나뉘고 🔑 줄은 마지막 정답 보기에')
+        else fail(`정답 이유 나누기 이상: ${JSON.stringify(cards)}`)
+      }
       // ⑤ PDF 정답과 다름
       if (mismatch) {
         await go(page, `/single?q=${mismatch.id}`)
@@ -362,7 +388,7 @@ async function main() {
       const ids = Q.map((q) => q.id)
       const target = ids[0]
       const st = seed({ note: { [target]: { addedAt: new Date().toISOString(), wrongCount: 2, lastAt: new Date().toISOString(), wrongPicks: [['B']], streak: 1, manual: false } } })
-      const { ctx, page } = await newPage(browser, VIEWS.phone, st)
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: st })
       await go(page, `/review/run?ids=${target}`)
       await shot(page, `08b-review-run-phone`)
       const q = Q.find((x) => x.id === target)
@@ -407,7 +433,7 @@ async function main() {
       const st = seed()
       st.settings.sound = true
       st.settings.vibration = true
-      const { ctx, page } = await newPage(browser, VIEWS.phone, st)
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: st })
       await page.evaluateOnNewDocument(() => {
         window.__osc = 0
         window.__vib = 0
@@ -457,7 +483,7 @@ async function main() {
       // 오답노트에도 범위 버튼이 보이게 새 기출 문제 하나를 넣는다
       const nq = Q.find((q) => q.flags.new)
       st.note[nq.id] = { addedAt: new Date().toISOString(), wrongCount: 1, lastAt: new Date().toISOString(), wrongPicks: [['A']], streak: 0, manual: false }
-      const { ctx, page } = await newPage(browser, VIEWS.phone, st)
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: st })
       const selected = () => page.evaluate(() => document.querySelector('[role=radiogroup] [aria-checked="true"]')?.textContent?.trim() ?? '')
       const bad = []
       for (const [path, name] of [['/exam', '실전 모드'], ['/topic', '유형별 풀기'], ['/single', '한 문제씩'], ['/review', '오답노트']]) {
@@ -480,7 +506,7 @@ async function main() {
       const st = seed()
       st.settings.theme = 'dark'
       for (const [vname, view] of Object.entries(VIEWS)) {
-        const { ctx, page } = await newPage(browser, view, st)
+        const { ctx, page } = await newPage(browser, { view: view, state: st })
         await go(page, '/')
         await shot(page, `09a-dark-home-${vname}`)
         await go(page, `/single?q=${single.id}`)
@@ -495,7 +521,7 @@ async function main() {
     // 3) 재미 요소 검사
     console.log('\n[재미 요소]')
     {
-      const { ctx, page } = await newPage(browser, VIEWS.phone, seed())
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: seed() })
       await go(page, `/single?q=${single.id}`)
       await clickChoice(page, single.answer[0])
       await clickText(page, '확인')
@@ -541,7 +567,7 @@ async function main() {
       await ctx.close()
     }
     {
-      const { ctx, page } = await newPage(browser, VIEWS.phone, seed())
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: seed() })
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
       await go(page, `/single?q=${single.id}`)
       await clickChoice(page, single.answer[0])
@@ -557,7 +583,7 @@ async function main() {
     console.log('\n[실전 이어 풀기]')
     {
       const st = seed({ activeExam: undefined })
-      const { ctx, page } = await newPage(browser, VIEWS.laptop, st)
+      const { ctx, page } = await newPage(browser, { view: VIEWS.laptop, state: st })
       await go(page, '/exam')
       await clickText(page, '랜덤 65문제').catch(() => {})
       await sleep(300)
@@ -592,7 +618,7 @@ async function main() {
     // 5) 이어 풀기 카드 밀어서 지우기 (폰 터치)
     console.log('\n[이어 풀기 지우기]')
     {
-      const { ctx, page } = await newPage(browser, VIEWS.phone, seed())
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: seed() })
       await go(page, '/')
       const card = await page.$('a[href="#/exam/run"]')
       const box = await card.boundingBox()

@@ -12,7 +12,7 @@ export const BackupSchema = z.object({
   data: z.record(z.string(), z.unknown()),
 })
 
-export function makeBackup(data: ProgressData, now: Date = new Date()): string {
+export const makeBackup = (data: ProgressData, now: Date = new Date()): string => {
   return JSON.stringify(
     {
       app: 'saa-quiz',
@@ -25,7 +25,7 @@ export function makeBackup(data: ProgressData, now: Date = new Date()): string {
   )
 }
 
-export function parseBackup(text: string): ProgressData {
+export const parseBackup = (text: string): ProgressData => {
   let json: unknown
   try {
     json = JSON.parse(text)
@@ -38,7 +38,17 @@ export function parseBackup(text: string): ProgressData {
   return migrateProgress(parsed.data.data, parsed.data.format)
 }
 
-export function backupFileName(now: Date = new Date()): string {
+export const backupFileName = (now: Date = new Date()): string => {
   const p = (n: number) => String(n).padStart(2, '0')
   return `saa-quiz-기록-${now.getFullYear()}${p(now.getMonth() + 1)}${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}.json`
 }
+
+const DAY_MS = 86400000
+/** 이 날수 이상 백업 안 했으면 빨갛게 */
+export const STALE_BACKUP_DAYS = 7
+
+/** 마지막 백업 뒤 지난 날수 (백업한 적 없으면 null) */
+export const backupAgeDays = ({ lastBackupAt, now }: { lastBackupAt?: string; now: number }): number | null =>
+  lastBackupAt ? Math.floor((now - new Date(lastBackupAt).getTime()) / DAY_MS) : null
+
+export const isBackupStale = (age: number | null): boolean => age === null || STALE_BACKUP_DAYS <= age
