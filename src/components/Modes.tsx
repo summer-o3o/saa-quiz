@@ -271,11 +271,31 @@ export function ReviewRun() {
   return <QuizScreen key={idsParam} mode="review" ids={ids} title="오답노트 다시 풀기" onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))} onFinish={setSummary} />
 }
 
-/** 유형별 풀기: 유형 고르기. "전체 / 새 기출만"으로 범위를 바꾼다 */
+/** 유형별 풀기에서 체크한 유형 (탭을 닫기 전까지 기억: 풀고 돌아와도 그대로) */
+const MIX_KEY = 'saa-quiz:topic-mix'
+function loadMix(): string[] {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(MIX_KEY) ?? '[]')
+    return Array.isArray(v) ? v.filter((k) => topicByKey(k)) : []
+  } catch {
+    return []
+  }
+}
+
+/** 유형별 풀기: 유형 고르기. 줄을 누르면 그 유형만, 체크박스로 여러 유형을 골라 섞어 풀 수도 있다. "전체 / 새 기출만"으로 범위를 바꾼다 */
 export function TopicHome() {
+  const nav = useNavigate()
   const questions = useBank((s) => s.bank?.questions)
   const stats = useProgress((s) => s.stats)
   const [scope, setScope] = useScope('topic')
+  const [picked, setPicked] = useState<string[]>(loadMix)
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(MIX_KEY, JSON.stringify(picked))
+    } catch {
+      /* 저장 못 해도 동작은 그대로 */
+    }
+  }, [picked])
   const all = questions ?? []
   const newCount = all.filter((q) => q.flags.new).length
   const onlyNew = scope === 'new' && newCount > 0
@@ -287,64 +307,112 @@ export function TopicHome() {
     const correct = seen.reduce((n, q) => n + stats[q.id].correct, 0)
     return { t, total: qs.length, unseen: qs.length - seen.length, acc: seenCount ? Math.round((correct / seenCount) * 100) : null }
   })
+  const usable = rows.filter((r) => r.total).map((r) => r.t.key)
+  const chosen = TOPICS.map((t) => t.key).filter((k) => picked.includes(k) && usable.includes(k))
+  // 여러 유형에 걸친 문제는 한 번만 센다
+  const mixCount = chosen.length ? pool.filter((q) => topicsOf(q).some((k) => chosen.includes(k))).length : 0
+  const toggle = (key: string) => setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]))
+  const allPicked = usable.length > 0 && chosen.length === usable.length
   return (
     <>
       <PageHeader title="유형별 풀기" />
-      <Page>
-        <p className="prose-q text-ink-2">유형을 고르면 그 유형 문제를 무작위 순서로 풀어요. 고르면 바로 정답과 해설이 나와요.</p>
+      <Page className={chosen.length ? 'pb-48!' : undefined}>
+        <p className="prose-q text-ink-2">유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 왼쪽 체크박스로 여러 유형을 고르면 섞어서 풀 수 있어요. 고르면 바로 정답과 해설이 나와요.</p>
         <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={all.length} newCount={newCount} />
-        <ul className="auto-cards mt-4">
-          {rows.map(({ t, total, unseen, acc }) => (
-            <li key={t.key}>
-              <Link
-                to={total ? `/topic/run?t=${t.key}` : '#'}
-                aria-disabled={!total}
-                onClick={(e) => {
-                  if (!total) e.preventDefault()
-                }}
-                className={cx('flex min-h-tap items-center gap-3 rounded-card bg-surface p-card transition active:scale-[0.99]', total ? 'hover:bg-surface-2' : 'opacity-55')}
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-lg font-bold">{t.name}</span>
-                    <span className="text-sm font-semibold text-muted">{total}문제</span>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-muted">{chosen.length ? `${chosen.length}개 유형 고름` : '섞어 풀 유형을 체크해 보세요'}</p>
+          <button
+            type="button"
+            className="min-h-tap rounded-xl px-3 text-sm font-bold text-primary"
+            onClick={() => setPicked(allPicked ? [] : usable)}
+            disabled={!usable.length}
+          >
+            {allPicked ? '모두 해제' : '모두 선택'}
+          </button>
+        </div>
+        <ul className="auto-cards mt-2">
+          {rows.map(({ t, total, unseen, acc }) => {
+            const on = chosen.includes(t.key)
+            return (
+              <li key={t.key} className={cx('flex items-stretch rounded-card bg-surface transition', total === 0 && 'opacity-55', on && 'ring-2 ring-primary')}>
+                <label className={cx('flex shrink-0 items-center pl-card pr-1', total ? 'cursor-pointer' : 'cursor-not-allowed')}>
+                  <input
+                    type="checkbox"
+                    className="size-6 accent-[var(--color-primary)]"
+                    checked={on}
+                    disabled={!total}
+                    onChange={() => toggle(t.key)}
+                    aria-label={`${t.name} 섞어 풀기에 넣기`}
+                  />
+                </label>
+                <Link
+                  to={total ? `/topic/run?t=${t.key}` : '#'}
+                  aria-disabled={!total}
+                  onClick={(e) => {
+                    if (!total) e.preventDefault()
+                  }}
+                  className={cx('flex min-h-tap min-w-0 flex-1 items-center gap-3 rounded-card p-card pl-3 transition active:scale-[0.99]', total > 0 && 'hover:bg-surface-2')}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-lg font-bold">{t.name}</span>
+                      <span className="text-sm font-semibold text-muted">{total}문제</span>
+                    </span>
+                    <span className="block text-sm text-muted">{t.desc}</span>
+                    <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
+                      <Badge>안 푼 문제 {unseen}</Badge>
+                      {acc !== null && <Badge tone={acc >= 72 ? 'ok' : 'bad'}>정답률 {acc}%</Badge>}
+                    </span>
                   </span>
-                  <span className="block text-sm text-muted">{t.desc}</span>
-                  <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
-                    <Badge>안 푼 문제 {unseen}</Badge>
-                    {acc !== null && <Badge tone={acc >= 72 ? 'ok' : 'bad'}>정답률 {acc}%</Badge>}
-                  </span>
-                </span>
-                <ChevronRight className="size-5 shrink-0 text-muted" />
-              </Link>
-            </li>
-          ))}
+                  <ChevronRight className="size-5 shrink-0 text-muted" />
+                </Link>
+              </li>
+            )
+          })}
         </ul>
-        <p className="prose-q mt-4 text-sm text-muted">한 문제가 여러 유형에 걸치면 각 유형에 다 들어가요. 유형은 강의 섹션 기준으로 묶었어요.</p>
+        <p className="prose-q mt-4 text-sm text-muted">한 문제가 여러 유형에 걸치면 각 유형에 다 들어가요. 섞어 풀 때는 한 번만 나와요.</p>
       </Page>
+      {chosen.length > 0 && (
+        <div className="fixed inset-x-0 z-30 px-gutter pb-2" style={{ bottom: 'calc(3.25rem + max(1rem, env(safe-area-inset-bottom)))' }}>
+          <div className="mx-auto w-full max-w-[min(100%,40rem)]">
+            <Button big className="w-full shadow-lg" onClick={() => nav(`/topic/run?t=${chosen.join(',')}`)}>
+              {chosen.length === 1 ? `${topicByKey(chosen[0])?.name} 풀기` : `${chosen.length}개 유형 섞어 풀기`} · {mixCount}문제
+            </Button>
+          </div>
+        </div>
+      )}
     </>
   )
 }
 
-/** 유형별 풀기: 고른 유형의 문제를 섞어서 한 문제씩. 다시 풀면 순서를 새로 섞는다 */
+/** 유형별 풀기: 고른 유형(쉼표로 여러 개)의 문제를 섞어서 한 문제씩. 여러 유형에 걸친 문제는 한 번만. 다시 풀면 순서를 새로 섞는다 */
 export function TopicRun() {
   const nav = useNavigate()
   const questions = useBank((s) => s.bank?.questions)
   const [scope] = useScope('topic')
   const [params] = useSearchParams()
-  const topic = topicByKey(params.get('t'))
+  const tParam = params.get('t') ?? ''
+  const topics = useMemo(
+    () => TOPICS.filter((t) => tParam.split(',').includes(t.key)),
+    [tParam],
+  )
+  const keys = topics.map((t) => t.key).join(',')
   const [round, setRound] = useState(0)
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   const newCount = (questions ?? []).filter((q) => q.flags.new).length
   const onlyNew = scope === 'new' && newCount > 0
   // 들어올 때와 "다시 풀기"를 누를 때마다 순서를 새로 섞는다
   const ids = useMemo(
-    () => (topic ? shuffle((questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).includes(topic.key)).map((q) => q.id)) : []),
+    () =>
+      topics.length
+        ? shuffle((questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).some((k) => topics.some((t) => t.key === k))).map((q) => q.id))
+        : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [questions, topic, onlyNew, round],
+    [questions, keys, onlyNew, round],
   )
-  if (!topic || !ids.length) return <Empty title="풀 문제가 없어요" to="/topic" cta="유형 고르기" />
-  const title = `${topic.name}${onlyNew ? ' (새 기출)' : ''}`
+  if (!topics.length || !ids.length) return <Empty title="풀 문제가 없어요" to="/topic" cta="유형 고르기" />
+  const name = topics.length === 1 ? topics[0].name : `${topics.length}개 유형 섞어 풀기`
+  const title = `${name}${onlyNew ? ' (새 기출)' : ''}`
   if (summary)
     return (
       <SummaryScreen
@@ -359,13 +427,17 @@ export function TopicRun() {
     )
   return (
     <QuizScreen
-      key={`${topic.key}-${onlyNew}-${round}`}
+      key={`${keys}-${onlyNew}-${round}`}
       mode="topic"
       ids={ids}
       title={`유형별 풀기 · ${title}`}
       top={
         <p className="prose-q mb-3 flex flex-wrap items-center gap-1.5 text-sm font-bold text-primary">
-          <span className="rounded-full bg-primary-soft px-3 py-1">{topic.name}</span>
+          {topics.map((t) => (
+            <span key={t.key} className="rounded-full bg-primary-soft px-3 py-1">
+              {t.name}
+            </span>
+          ))}
           {onlyNew && <span className="rounded-full bg-primary-soft px-3 py-1">새 기출만</span>}
         </p>
       }
