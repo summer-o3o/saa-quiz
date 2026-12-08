@@ -271,31 +271,33 @@ export function ReviewRun() {
   return <QuizScreen key={idsParam} mode="review" ids={ids} title="오답노트 다시 풀기" onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))} onFinish={setSummary} />
 }
 
-/** 유형별 풀기에서 체크한 유형 (탭을 닫기 전까지 기억: 풀고 돌아와도 그대로) */
+/** 유형별 풀기의 섞어 풀기 상태 (탭을 닫기 전까지 기억: 풀고 돌아와도 그대로) */
 const MIX_KEY = 'saa-quiz:topic-mix'
-function loadMix(): string[] {
+type MixState = { on: boolean; keys: string[] }
+function loadMix(): MixState {
   try {
-    const v = JSON.parse(sessionStorage.getItem(MIX_KEY) ?? '[]')
-    return Array.isArray(v) ? v.filter((k) => topicByKey(k)) : []
+    const v = JSON.parse(sessionStorage.getItem(MIX_KEY) ?? 'null')
+    const keys = Array.isArray(v?.keys) ? (v.keys as unknown[]).filter((k): k is string => typeof k === 'string' && !!topicByKey(k)) : []
+    return { on: v?.on === true, keys }
   } catch {
-    return []
+    return { on: false, keys: [] }
   }
 }
 
-/** 유형별 풀기: 유형 고르기. 줄을 누르면 그 유형만, 체크박스로 여러 유형을 골라 섞어 풀 수도 있다. "전체 / 새 기출만"으로 범위를 바꾼다 */
+/** 유형별 풀기: 유형 고르기. 줄을 누르면 그 유형만 풀고, "섞어 풀기"를 누르면 체크박스가 나와 여러 유형을 골라 섞어 풀 수 있다. "전체 / 새 기출만"으로 범위를 바꾼다 */
 export function TopicHome() {
   const nav = useNavigate()
   const questions = useBank((s) => s.bank?.questions)
   const stats = useProgress((s) => s.stats)
   const [scope, setScope] = useScope('topic')
-  const [picked, setPicked] = useState<string[]>(loadMix)
+  const [mix, setMix] = useState<MixState>(loadMix)
   useEffect(() => {
     try {
-      sessionStorage.setItem(MIX_KEY, JSON.stringify(picked))
+      sessionStorage.setItem(MIX_KEY, JSON.stringify(mix))
     } catch {
       /* 저장 못 해도 동작은 그대로 */
     }
-  }, [picked])
+  }, [mix])
   const all = questions ?? []
   const newCount = all.filter((q) => q.flags.new).length
   const onlyNew = scope === 'new' && newCount > 0
@@ -308,64 +310,87 @@ export function TopicHome() {
     return { t, total: qs.length, unseen: qs.length - seen.length, acc: seenCount ? Math.round((correct / seenCount) * 100) : null }
   })
   const usable = rows.filter((r) => r.total).map((r) => r.t.key)
-  const chosen = TOPICS.map((t) => t.key).filter((k) => picked.includes(k) && usable.includes(k))
+  const chosen = mix.on ? TOPICS.map((t) => t.key).filter((k) => mix.keys.includes(k) && usable.includes(k)) : []
   // 여러 유형에 걸친 문제는 한 번만 센다
   const mixCount = chosen.length ? pool.filter((q) => topicsOf(q).some((k) => chosen.includes(k))).length : 0
-  const toggle = (key: string) => setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]))
+  const toggle = (key: string) => setMix((m) => ({ ...m, keys: m.keys.includes(key) ? m.keys.filter((k) => k !== key) : [...m.keys, key] }))
   const allPicked = usable.length > 0 && chosen.length === usable.length
   return (
     <>
       <PageHeader title="유형별 풀기" />
       <Page className={chosen.length ? 'pb-48!' : undefined}>
-        <p className="prose-q text-ink-2">유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 왼쪽 체크박스로 여러 유형을 고르면 섞어서 풀 수 있어요. 고르면 바로 정답과 해설이 나와요.</p>
+        <p className="prose-q text-ink-2">
+          {mix.on
+            ? '섞어 풀 유형을 눌러 고르세요. 고른 유형의 문제를 섞어서 무작위 순서로 풀어요.'
+            : '유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 여러 유형을 함께 풀려면 "섞어 풀기"를 눌러요.'}
+        </p>
         <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={all.length} newCount={newCount} />
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-muted">{chosen.length ? `${chosen.length}개 유형 고름` : '섞어 풀 유형을 체크해 보세요'}</p>
-          <button
-            type="button"
-            className="min-h-tap rounded-xl px-3 text-sm font-bold text-primary"
-            onClick={() => setPicked(allPicked ? [] : usable)}
-            disabled={!usable.length}
-          >
-            {allPicked ? '모두 해제' : '모두 선택'}
-          </button>
+        <div className="mt-4 flex min-h-tap items-center justify-between gap-2">
+          {mix.on ? (
+            <>
+              <p className="min-w-0 flex-1 text-sm font-semibold text-muted">{chosen.length ? `${chosen.length}개 유형 고름` : '유형을 골라 주세요'}</p>
+              <button type="button" className="min-h-tap rounded-xl px-3 text-sm font-bold text-primary" onClick={() => setMix((m) => ({ ...m, keys: allPicked ? [] : usable }))} disabled={!usable.length}>
+                {allPicked ? '모두 해제' : '모두 선택'}
+              </button>
+              <Button tone="soft" className="min-h-tap px-4 text-sm" onClick={() => setMix({ on: false, keys: [] })}>
+                취소
+              </Button>
+            </>
+          ) : (
+            <>
+              <p className="min-w-0 flex-1 text-sm font-semibold text-muted">유형 {TOPICS.length}가지</p>
+              <Button tone="soft" className="min-h-tap px-4 text-sm text-primary" onClick={() => setMix({ on: true, keys: [] })} disabled={!usable.length}>
+                섞어 풀기
+              </Button>
+            </>
+          )}
         </div>
         <ul className="auto-cards mt-2">
           {rows.map(({ t, total, unseen, acc }) => {
             const on = chosen.includes(t.key)
-            return (
-              <li key={t.key} className={cx('flex items-stretch rounded-card bg-surface transition', total === 0 && 'opacity-55', on && 'ring-2 ring-primary')}>
-                <label className={cx('flex shrink-0 items-center pl-card pr-1', total ? 'cursor-pointer' : 'cursor-not-allowed')}>
-                  <input
-                    type="checkbox"
-                    className="size-6 accent-[var(--color-primary)]"
-                    checked={on}
-                    disabled={!total}
-                    onChange={() => toggle(t.key)}
-                    aria-label={`${t.name} 섞어 풀기에 넣기`}
-                  />
-                </label>
-                <Link
-                  to={total ? `/topic/run?t=${t.key}` : '#'}
-                  aria-disabled={!total}
-                  onClick={(e) => {
-                    if (!total) e.preventDefault()
-                  }}
-                  className={cx('flex min-h-tap min-w-0 flex-1 items-center gap-3 rounded-card p-card pl-3 transition active:scale-[0.99]', total > 0 && 'hover:bg-surface-2')}
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-lg font-bold">{t.name}</span>
-                      <span className="text-sm font-semibold text-muted">{total}문제</span>
-                    </span>
-                    <span className="block text-sm text-muted">{t.desc}</span>
-                    <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
-                      <Badge>안 푼 문제 {unseen}</Badge>
-                      {acc !== null && <Badge tone={acc >= 72 ? 'ok' : 'bad'}>정답률 {acc}%</Badge>}
-                    </span>
+            const body = (
+              <>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="text-lg font-bold">{t.name}</span>
+                    <span className="text-sm font-semibold text-muted">{total}문제</span>
                   </span>
-                  <ChevronRight className="size-5 shrink-0 text-muted" />
-                </Link>
+                  <span className="block text-sm text-muted">{t.desc}</span>
+                  <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
+                    <Badge>안 푼 문제 {unseen}</Badge>
+                    {acc !== null && <Badge tone={acc >= 72 ? 'ok' : 'bad'}>정답률 {acc}%</Badge>}
+                  </span>
+                </span>
+              </>
+            )
+            const base = 'flex min-h-tap items-center gap-3 rounded-card bg-surface p-card transition active:scale-[0.99]'
+            return (
+              <li key={t.key}>
+                {mix.on ? (
+                  <label className={cx(base, total ? 'cursor-pointer hover:bg-surface-2' : 'cursor-not-allowed opacity-55', on && 'ring-2 ring-primary')}>
+                    <input
+                      type="checkbox"
+                      className="size-6 shrink-0 accent-[var(--color-primary)]"
+                      checked={on}
+                      disabled={!total}
+                      onChange={() => toggle(t.key)}
+                      aria-label={`${t.name} 섞어 풀기에 넣기`}
+                    />
+                    {body}
+                  </label>
+                ) : (
+                  <Link
+                    to={total ? `/topic/run?t=${t.key}` : '#'}
+                    aria-disabled={!total}
+                    onClick={(e) => {
+                      if (!total) e.preventDefault()
+                    }}
+                    className={cx(base, total ? 'hover:bg-surface-2' : 'opacity-55')}
+                  >
+                    {body}
+                    <ChevronRight className="size-5 shrink-0 text-muted" />
+                  </Link>
+                )}
               </li>
             )
           })}

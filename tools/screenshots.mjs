@@ -228,13 +228,16 @@ async function main() {
       await clickText(page, '전체')
       await sleep(150)
       await shot(page, `01d-topic-${vname}`)
-      // 체크박스로 두 유형 골라 섞어 풀기
+      // 섞어 풀기 → 체크박스로 두 유형 골라 섞어 풀기
+      await clickText(page, '섞어 풀기')
+      await sleep(150)
       await page.click('input[aria-label="S3 섞어 풀기에 넣기"]')
       await page.click('input[aria-label="네트워크 섞어 풀기에 넣기"]')
       await sleep(150)
       await shot(page, `01d-topic-mix-${vname}`)
       await clickText(page, '모두 선택')
       await clickText(page, '모두 해제')
+      await clickText(page, '취소')
       await go(page, '/topic/run?t=network')
       await shot(page, `01e-topic-run-${vname}`)
       await go(page, '/topic/run?t=s3,network')
