@@ -5,7 +5,7 @@ import { formatDate } from '../lib/hooks'
 import { topicByKey, topicsOf, TOPICS } from '../data/topics'
 import { sample, singleOrder } from '../logic/select'
 import { pacePlan } from '../logic/pace'
-import { useProgress, useScope } from '../store/progress'
+import { useProgress, useScope, type QuizKind, type QuizResume } from '../store/progress'
 import { SessionCard } from './ExamResult'
 import { sessionTitle } from '../logic/stats'
 import { ExamScreen } from './ExamScreen'
@@ -264,12 +264,34 @@ export function NewRun() {
 export function ReviewRun() {
   const nav = useNavigate()
   const [params] = useSearchParams()
-  const idsParam = params.get('ids') ?? ''
+  const setActiveQuiz = useProgress((s) => s.setActiveQuiz)
+  // ?resume=1: 저장해 둔 순서·위치·결과로 이어 풀기 (들어올 때 한 번 읽음)
+  const [saved] = useState(() => {
+    const r = params.get('resume') === '1' ? useProgress.getState().activeQuiz?.review : undefined
+    return r && r.ids.length && r.index < r.ids.length ? r : undefined
+  })
+  const idsParam = saved ? saved.ids.join(',') : (params.get('ids') ?? '')
   const ids = useMemo(() => idsParam.split(',').filter(Boolean), [idsParam])
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   if (!ids.length) return <Empty title="다시 풀 문제가 없어요" to="/review" cta="오답노트로" />
   if (summary) return <SummaryScreen title="오답노트 결과" s={summary} again="오답노트로" onAgain={() => nav('/review')} />
-  return <QuizScreen key={idsParam} mode="review" ids={ids} title="오답노트 다시 풀기" onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))} onFinish={setSummary} />
+  const title = '오답노트 다시 풀기'
+  return (
+    <QuizScreen
+      key={`${idsParam}-${!!saved}`}
+      mode="review"
+      ids={ids}
+      initialIndex={saved?.index ?? 0}
+      initialSummary={saved?.summary}
+      title={title}
+      onStep={({ index, summary: s }) => setActiveQuiz('review', { ids, index: index + 1, title, summary: s })}
+      onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))}
+      onFinish={(s) => {
+        setActiveQuiz('review', undefined)
+        setSummary(s)
+      }}
+    />
+  )
 }
 
 /** 유형별 풀기의 섞어 풀기 상태 (탭을 닫기 전까지 기억: 풀고 돌아와도 그대로) */
@@ -308,6 +330,7 @@ export function TopicHome() {
   const stats = useProgress((s) => s.stats)
   const [scope, setScope] = useScope('topic')
   const [mix, setMix] = useState<MixState>(loadMix)
+  const resume = useProgress((s) => s.activeQuiz?.topic)
   const [count, setCount] = useState<number>(loadCount)
   useEffect(() => {
     try {
@@ -356,6 +379,7 @@ export function TopicHome() {
             : '유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 여러 유형을 함께 풀려면 "섞어 풀기"를 눌러요.'}
         </p>
         <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={all.length} newCount={newCount} />
+        {resume && <QuizResumeCard kind="topic" r={resume} to={`/topic/run?t=${resume.t ?? ''}&resume=1`} className="mt-4" />}
         <div className="mt-4 flex min-h-tap items-center justify-between gap-2">
           {mix.on ? (
             <>
@@ -498,10 +522,16 @@ function CountPicker({ name, total, last, onClose, onStart }: { name: string; to
 export function TopicRun() {
   const nav = useNavigate()
   const questions = useBank((s) => s.bank?.questions)
+  const setActiveQuiz = useProgress((s) => s.setActiveQuiz)
   const [scope] = useScope('topic')
   const [params] = useSearchParams()
   const tParam = params.get('t') ?? ''
   const limit = parseCount(params.get('n'))
+  // ?resume=1: 저장해 둔 순서·위치·결과로 이어 풀기 (들어올 때 한 번 읽음)
+  const [saved] = useState(() => {
+    const r = params.get('resume') === '1' ? useProgress.getState().activeQuiz?.topic : undefined
+    return r && r.ids.length && r.index < r.ids.length ? r : undefined
+  })
   const topics = useMemo(
     () => TOPICS.filter((t) => tParam.split(',').includes(t.key)),
     [tParam],
@@ -509,22 +539,25 @@ export function TopicRun() {
   const keys = topics.map((t) => t.key).join(',')
   const [round, setRound] = useState(0)
   const [summary, setSummary] = useState<QuizSummary | null>(null)
+  const resuming = !!saved && round === 0
   const newCount = (questions ?? []).filter((q) => q.flags.new).length
-  const onlyNew = scope === 'new' && newCount > 0
+  const onlyNew = resuming ? !!saved.onlyNew : scope === 'new' && newCount > 0
   // 들어올 때와 "다시 풀기"를 누를 때마다 순서를 새로 섞는다. 여러 유형이면 실전처럼 유형이 고르게 흩어지게 (mixedOrder)
   const ids = useMemo(
     () =>
-      topics.length
-        ? mixedOrder(
-            (questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).some((k) => topics.some((t) => t.key === k))),
-            topics.map((t) => t.key),
-          )
-            // 고르게 흩뿌린 순서라 앞에서 자르면 고른 유형이 비율대로 들어간다
-            .slice(0, limit || undefined)
-            .map((q) => q.id)
-        : [],
+      resuming
+        ? saved.ids
+        : topics.length
+          ? mixedOrder(
+              (questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).some((k) => topics.some((t) => t.key === k))),
+              topics.map((t) => t.key),
+            )
+              // 고르게 흩뿌린 순서라 앞에서 자르면 고른 유형이 비율대로 들어간다
+              .slice(0, limit || undefined)
+              .map((q) => q.id)
+          : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [questions, keys, onlyNew, round, limit],
+    [questions, keys, onlyNew, round, limit, resuming],
   )
   if (!topics.length || !ids.length) return <Empty title="풀 문제가 없어요" to="/topic" cta="유형 고르기" />
   const name = topics.length === 1 ? topics[0].name : `${topics.length}개 유형 섞어 풀기`
@@ -543,9 +576,11 @@ export function TopicRun() {
     )
   return (
     <QuizScreen
-      key={`${keys}-${onlyNew}-${round}-${limit}`}
+      key={`${keys}-${onlyNew}-${round}-${limit}-${resuming}`}
       mode="topic"
       ids={ids}
+      initialIndex={resuming ? saved.index : 0}
+      initialSummary={resuming ? saved.summary : undefined}
       title={`유형별 풀기 · ${title}`}
       top={
         <p className="prose-q mb-3 flex flex-wrap items-center gap-1.5 text-sm font-bold text-primary">
@@ -557,8 +592,31 @@ export function TopicRun() {
           {onlyNew && <span className="rounded-full bg-primary-soft px-3 py-1">새 기출만</span>}
         </p>
       }
+      // 문제를 확인하고 넘어갈 때마다 이어 풀기 저장. 끝까지 풀면 지운다
+      onStep={({ index, summary: s }) => setActiveQuiz('topic', { ids, index: index + 1, title, summary: s, t: keys, ...(onlyNew ? { onlyNew } : {}) })}
       onExit={(s) => (s.answered ? setSummary(s) : nav('/topic'))}
-      onFinish={setSummary}
+      onFinish={(s) => {
+        setActiveQuiz('topic', undefined)
+        setSummary(s)
+      }}
     />
+  )
+}
+
+/** 유형별 풀기·오답노트 이어 풀기 카드. 실전 이어 풀기처럼 왼쪽으로 밀면 지우기 */
+export function QuizResumeCard({ kind, r, to, className }: { kind: QuizKind; r: QuizResume; to: string; className?: string }) {
+  const setActiveQuiz = useProgress((s) => s.setActiveQuiz)
+  return (
+    <div className={className}>
+      <SwipeResume to={to} name={r.title} onDelete={() => setActiveQuiz(kind, undefined)} className="bg-primary text-on-primary">
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-bold">{r.title} 이어 풀기</span>
+          <span className="block text-sm opacity-80">
+            {r.index}/{r.ids.length}문제 · 정답 {r.summary.correct}개
+          </span>
+        </span>
+        <ChevronRight className="size-6" />
+      </SwipeResume>
+    </div>
   )
 }

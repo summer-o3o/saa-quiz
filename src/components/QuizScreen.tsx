@@ -14,20 +14,11 @@ import { ExplanationView, QuestionTags } from './Explanation'
 import { Celebration, ComboBadge, Confetti, XPFloat } from './Fun'
 import { MemoField } from './MemoField'
 import { ResultSheet } from './ResultSheet'
-import { BottomBar, Button, NewBadge, ProgressBar, XIcon } from './ui'
+import { BottomBar, Button, ChevronLeft, ChevronRight, NewBadge, ProgressBar, XIcon } from './ui'
 import { cx } from '../lib/cx'
 
-export interface QuizSummary {
-  answered: number
-  correct: number
-  bestCombo: number
-  xp: number
-  noteAdded: number
-  graduated: number
-  durationMs: number
-  results: boolean[]
-  answers: Record<string, string[]>
-}
+import type { QuizSummary } from '../store/progress'
+export type { QuizSummary }
 
 export function QuestionBody({ q, index, total, marks, stemRef }: { q: Question; index?: number; total?: number; marks?: readonly string[]; stemRef?: React.Ref<HTMLParagraphElement> }) {
   return (
@@ -125,6 +116,7 @@ export function QuizScreen({
   onStep,
   endless,
   top,
+  initialSummary,
 }: {
   mode: Exclude<Mode, 'exam'>
   ids: string[]
@@ -133,11 +125,13 @@ export function QuizScreen({
   onExit: (s: QuizSummary) => void
   onFinish: (s: QuizSummary) => void
   /** 문제 하나를 확인하고 "계속"을 눌렀을 때 (이어 풀기 저장용) */
-  onStep?: (info: { index: number; qid: string; picked: string[]; correct: boolean; xp: number; addedToNote: boolean }) => void
+  onStep?: (info: { index: number; qid: string; picked: string[]; correct: boolean; xp: number; addedToNote: boolean; summary: QuizSummary }) => void
   /** 한 문제씩 모드: 끝까지 가면 처음부터 다시 */
   endless?: boolean
   /** 문제 위에 놓을 것 (한 문제씩의 범위 고르기) */
   top?: React.ReactNode
+  /** 이어 풀기: 지난번까지의 결과 (점수·시간을 이어서 센다) */
+  initialSummary?: QuizSummary
 }) {
   const byId = useBank((s) => s.byId)
   const settings = useProgress((s) => s.settings)
@@ -155,17 +149,27 @@ export function QuizScreen({
   const [confetti, setConfetti] = useState(0)
   const [xpFloat, setXpFloat] = useState({ amount: 0, k: 0 })
   const [phrase, setPhrase] = useState('')
-  const [answeredCount, setAnsweredCount] = useState(0)
+  const [answeredCount, setAnsweredCount] = useState(initialSummary?.answered ?? 0)
   const [noteMsg, setNoteMsg] = useState<string | undefined>()
   // 문제 글이 화면 위로 사라지면, 머리 아래에 한 줄로 따라오게 한다 (누르면 전체 펼침)
   const stemEl = useRef<HTMLParagraphElement>(null)
   const [celebrate, setCelebrate] = useState<null | { kind: 'goal' | 'graduate'; title: string; sub?: string }>(null)
-  const summary = useRef<QuizSummary>({ answered: 0, correct: 0, bestCombo: 0, xp: 0, noteAdded: 0, graduated: 0, durationMs: 0, results: [], answers: {} })
+  const summary = useRef<QuizSummary>(
+    initialSummary
+      ? { ...initialSummary, results: [...initialSummary.results], answers: { ...initialSummary.answers } }
+      : { answered: 0, correct: 0, bestCombo: 0, xp: 0, noteAdded: 0, graduated: 0, durationMs: 0, results: [], answers: {} },
+  )
   const startedAt = useRef(0)
+  // 이번에 푼 문제 (순서대로). "이전" 버튼으로 내 답·정답·해설을 다시 본다. 이어 풀기면 지난번에 푼 것도 넣는다
+  const [history, setHistory] = useState<{ qid: string; picked: string[] }[]>(() =>
+    initialSummary ? ids.slice(0, initialIndex).filter((id) => initialSummary.answers[id]).map((id) => ({ qid: id, picked: initialSummary.answers[id] })) : [],
+  )
+  // 보고 있는 이전 문제 (history 안 위치). null이면 지금 문제
+  const [peek, setPeek] = useState<number | null>(null)
   const lastStep = useRef<{ picked: string[]; correct: boolean; xp: number; addedToNote: boolean } | null>(null)
 
   useEffect(() => {
-    startedAt.current = Date.now()
+    startedAt.current = Date.now() - (summary.current.durationMs ?? 0)
   }, [])
 
   const q = byId.get(ids[index])
@@ -184,6 +188,7 @@ export function QuizScreen({
     s.correct += g.correct ? 1 : 0
     s.results.push(g.correct)
     s.answers[q.id] = picked
+    setHistory((h) => [...h, { qid: q.id, picked }])
     s.xp += events.xp
     if (events.addedToNote) s.noteAdded += 1
     if (events.graduated) s.graduated += 1
@@ -219,7 +224,7 @@ export function QuizScreen({
 
   const onContinue = useCallback(() => {
     if (!q) return
-    if (lastStep.current) onStep?.({ index, qid: q.id, ...lastStep.current })
+    if (lastStep.current) onStep?.({ index, qid: q.id, ...lastStep.current, summary: finishSummary() })
     lastStep.current = null
     setPicked([])
     setChecked(null)
@@ -237,7 +242,7 @@ export function QuizScreen({
   // 키보드: 1~6/A~F 고르기, Enter 확인·계속
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!q || celebrate) return
+      if (!q || celebrate || peek !== null) return
       const t = e.target as HTMLElement
       if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return
       if (e.key === 'Enter') {
@@ -253,12 +258,14 @@ export function QuizScreen({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [q, checked, onCheck, onContinue, celebrate])
+  }, [q, checked, onCheck, onContinue, celebrate, peek])
 
   if (!q) {
     return <p className="p-gutter text-muted">문제를 불러오는 중…</p>
   }
 
+  // 지금 문제를 확인했으면 history 마지막이 지금 문제라서 그 앞까지만 "이전"
+  const prevCount = checked ? history.length - 1 : history.length
   const inNote = !!note[q.id] && !note[q.id].graduatedAt
   const multi = q.pick > 1
   // 확인한 뒤에만: 문제 글·정답 보기 키워드는 노란 형광펜, 오답 보기 키워드는 빨간 형광펜
@@ -271,6 +278,17 @@ export function QuizScreen({
           <button type="button" onClick={() => onExit(finishSummary())} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface" aria-label="그만 풀기">
             <XIcon className="size-6 text-muted" />
           </button>
+          {prevCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setPeek(prevCount - 1)}
+              className="flex min-h-11 shrink-0 items-center gap-0.5 rounded-full bg-surface pl-2 pr-3 text-sm font-bold text-ink-2 hover:bg-surface-2"
+              aria-label="이전 문제와 해설 보기"
+            >
+              <ChevronLeft className="size-4" />
+              이전
+            </button>
+          )}
           <div className="min-w-0 flex-1">
             <ProgressBar value={endless ? answeredCount % 10 || (answeredCount > 0 ? 10 : 0) : index + (checked ? 1 : 0)} max={endless ? 10 : ids.length} tone={checked?.correct ? 'ok' : 'primary'} />
           </div>
@@ -371,6 +389,9 @@ export function QuizScreen({
           continueLabel={!endless && index + 1 >= ids.length ? '결과 보기' : '계속'}
         />
       )}
+      {peek !== null && history[peek] && (
+        <PeekView entry={history[peek]} pos={peek} count={prevCount} onMove={setPeek} onClose={() => setPeek(null)} />
+      )}
       <XPFloat amount={xpFloat.amount} k={xpFloat.k} />
       <Confetti fire={confetti} />
       <Celebration
@@ -381,6 +402,88 @@ export function QuizScreen({
         goal={{ value: today.answered, goal: settings.dailyGoal }}
         onClose={() => setCelebrate(null)}
       />
+    </div>
+  )
+}
+
+/**
+ * 이전 문제 다시 보기: 이번에 푼 문제를 내가 고른 답·정답·해설과 함께 본다 (다시 채점하지 않음).
+ * 이전/다음으로 넘기고, "지금 문제로"·Esc로 닫는다.
+ */
+function PeekView({ entry, pos, count, onMove, onClose }: { entry: { qid: string; picked: string[] }; pos: number; count: number; onMove: (i: number) => void; onClose: () => void }) {
+  const byId = useBank((s) => s.byId)
+  const q = byId.get(entry.qid)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowLeft' && pos > 0) onMove(pos - 1)
+      else if (e.key === 'ArrowRight' && pos + 1 < count) onMove(pos + 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [pos, count, onMove, onClose])
+  useEffect(() => {
+    box.current?.scrollTo({ top: 0 })
+  }, [pos])
+  if (!q) return null
+  const hl = findHighlights(q)
+  const multi = q.pick > 1
+  const right = grade(q.answer, entry.picked).correct
+  return (
+    <div ref={box} className="fixed inset-0 z-50 overflow-y-auto bg-bg" role="dialog" aria-modal="true" aria-label="이전 문제와 해설" data-peek>
+      <header className="sticky top-0 z-10 bg-bg/95 backdrop-blur pt-safe">
+        <div className="mx-auto flex w-full max-w-[min(100%,60rem)] items-center gap-2 px-gutter py-3">
+          <button type="button" onClick={onClose} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface" aria-label="지금 문제로 돌아가기">
+            <XIcon className="size-6 text-muted" />
+          </button>
+          <p className="min-w-0 flex-1 truncate font-bold">
+            이전 문제 <span className="tabular-nums text-muted">{pos + 1}/{count}</span>
+          </p>
+          <span className={cx('shrink-0 rounded-full px-3 py-1 text-sm font-bold', right ? 'bg-ok-soft text-ok-ink' : 'bg-bad-soft text-bad-ink')}>{right ? '맞음' : '틀림'}</span>
+        </div>
+      </header>
+      <main className="prose-q mx-auto w-full max-w-[min(100%,60rem)] px-gutter pb-40 pt-2">
+        <QuestionBody q={q} marks={hl.stem} />
+        <div className="mt-5 space-y-3" role="group" aria-label="보기">
+          {q.choices.map((c) => (
+            <ChoiceCard
+              key={c.label}
+              choice={c}
+              multi={multi}
+              mark={markFor(c.label, q.answer, entry.picked, true)}
+              marks={hl.choices[c.label]?.keys}
+              tone={hl.choices[c.label]?.tone}
+              stemKeys={hl.stem}
+              disabled
+              reason={
+                !q.answer.includes(c.label)
+                  ? q.explanation.wrong[c.label]
+                  : c.label === q.answer[0]
+                    ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key: hl.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined, answers: q.answer.map((l) => ({ label: l, keys: hl.choices[l]?.keys ?? [] })) }
+                    : undefined
+              }
+              onClick={() => {}}
+            />
+          ))}
+        </div>
+        <section className="mt-6 rounded-card bg-surface p-card" aria-label="해설">
+          <ExplanationView q={q} picked={entry.picked} reasonsInline />
+        </section>
+      </main>
+      <BottomBar>
+        <div className="flex w-full gap-2">
+          <Button tone="soft" className="min-h-tap px-4" disabled={pos <= 0} onClick={() => onMove(pos - 1)} aria-label="그 전 문제">
+            <ChevronLeft className="size-5" />
+          </Button>
+          <Button big className="flex-1" onClick={onClose}>
+            지금 문제로
+          </Button>
+          <Button tone="soft" className="min-h-tap px-4" disabled={pos + 1 >= count} onClick={() => onMove(pos + 1)} aria-label="다음 문제">
+            <ChevronRight className="size-5" />
+          </Button>
+        </div>
+      </BottomBar>
     </div>
   )
 }

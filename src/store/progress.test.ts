@@ -124,3 +124,20 @@ describe('기록 내보내기·가져오기', () => {
     expect(backupFileName(new Date(2026, 11, 3, 9, 5))).toBe('saa-quiz-기록-20261203-0905.json')
   })
 })
+
+describe('유형별 풀기·오답노트 이어 풀기 (activeQuiz)', () => {
+  const summary = { answered: 2, correct: 1, bestCombo: 1, xp: 10, noteAdded: 1, graduated: 0, durationMs: 5000, results: [true, false], answers: { q1: ['A'], q2: ['B'] } }
+  it('새로 고침해도 남고, 종류마다 따로 지운다', async () => {
+    useProgress.getState().setActiveQuiz('topic', { ids: ['q1', 'q2', 'q3'], index: 2, title: 'S3', summary, t: 's3' })
+    useProgress.getState().setActiveQuiz('review', { ids: ['q4', 'q5'], index: 1, title: '오답노트 다시 풀기', summary })
+    await reload()
+    expect(useProgress.getState().activeQuiz?.topic?.index).toBe(2)
+    expect(useProgress.getState().activeQuiz?.review?.ids).toEqual(['q4', 'q5'])
+    useProgress.getState().setActiveQuiz('topic', undefined)
+    expect(useProgress.getState().activeQuiz?.topic).toBeUndefined()
+    expect(useProgress.getState().activeQuiz?.review?.index).toBe(1)
+  })
+  it('옛 형식(activeQuiz 없음)도 그대로 읽힌다', () => {
+    expect(migrateProgress({ stats: {} }, STORAGE_VERSION).activeQuiz).toBeUndefined()
+  })
+})

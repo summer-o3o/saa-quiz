@@ -96,6 +96,34 @@ export interface SessionRecord {
   noteAdded: number
 }
 
+/** 한 문제씩 풀기 화면의 결과 모음 (유형별 풀기·오답노트 이어 풀기에도 저장) */
+export interface QuizSummary {
+  answered: number
+  correct: number
+  bestCombo: number
+  xp: number
+  noteAdded: number
+  graduated: number
+  durationMs: number
+  results: boolean[]
+  answers: Record<string, string[]>
+}
+
+/** 이어 풀 수 있는 한 문제씩 풀이 종류 */
+export type QuizKind = 'topic' | 'review'
+
+/** 유형별 풀기·오답노트 다시 풀기 이어 풀기: 섞인 문제 순서, 다음에 풀 위치, 지금까지 결과 */
+export interface QuizResume {
+  ids: string[]
+  /** 다음에 풀 문제 위치 (ids 안) */
+  index: number
+  title: string
+  summary: QuizSummary
+  /** 유형별 풀기: 고른 유형 키(쉼표)와 새 기출만 여부 (머리 표시용) */
+  t?: string
+  onlyNew?: boolean
+}
+
 export interface ProgressData {
   stats: Record<string, QStat>
   note: Record<string, NoteEntry>
@@ -104,6 +132,8 @@ export interface ProgressData {
   xpTotal: number
   sessions: SessionRecord[]
   activeExam?: ActiveSession
+  /** 유형별 풀기·오답노트 다시 풀기의 이어 풀기 (문제를 확인할 때마다 저장, 끝까지 풀면 지움) */
+  activeQuiz?: Partial<Record<QuizKind, QuizResume>>
   /** 한 문제씩 모드에서 마지막으로 본 순서 (singleOrder 안의 위치) */
   singleCursor: number
   /** 한 문제씩 모드의 섞인 문제 순서 (문제 id). 비어 있으면 처음 들어올 때 만든다 */
@@ -173,6 +203,7 @@ interface Actions {
   setSettings: (patch: Partial<Settings>) => void
   setActiveExam: (s: ActiveSession | undefined) => void
   patchActiveExam: (patch: Partial<ActiveSession>) => void
+  setActiveQuiz: (kind: QuizKind, r: QuizResume | undefined) => void
   addSession: (r: SessionRecord) => void
   setSingleCursor: (n: number) => void
   setSingleOrder: (order: string[], cursor: number) => void
@@ -208,6 +239,13 @@ export const useProgress = create<ProgressStore>()(
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
       setActiveExam: (activeExam) => set({ activeExam }),
       patchActiveExam: (patch) => set((s) => (s.activeExam ? { activeExam: { ...s.activeExam, ...patch } } : {})),
+      setActiveQuiz: (kind, r) =>
+        set((s) => {
+          const activeQuiz = { ...s.activeQuiz }
+          if (r) activeQuiz[kind] = r
+          else delete activeQuiz[kind]
+          return { activeQuiz }
+        }),
       addSession: (r) => set((s) => ({ sessions: [...s.sessions, r] })),
       setSingleCursor: (singleCursor) => set({ singleCursor }),
       setSingleOrder: (singleOrder, singleCursor) => set({ singleOrder, singleCursor }),
@@ -239,6 +277,7 @@ export function pickData(s: ProgressData): ProgressData {
     xpTotal: s.xpTotal,
     sessions: s.sessions,
     activeExam: s.activeExam,
+    activeQuiz: s.activeQuiz,
     singleCursor: s.singleCursor,
     singleOrder: s.singleOrder,
     newCursor: s.newCursor,

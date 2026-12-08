@@ -9,6 +9,7 @@ import { reviewOrder } from '../logic/select'
 import { useProgress, useScope } from '../store/progress'
 import { Badge, Button, NewBadge, Page, PageHeader, ScopeToggle } from './ui'
 import { cx } from '../lib/cx'
+import { QuizResumeCard } from './Modes'
 
 type Sort = 'count' | 'recent' | 'topic' | 'service'
 
@@ -69,6 +70,7 @@ export function WrongNote() {
   const byId = useBank((s) => s.byId)
   const note = useProgress((s) => s.note)
   const memos = useProgress((s) => s.memos)
+  const resume = useProgress((s) => s.activeQuiz?.review)
   const [tab, setTab] = useState<'active' | 'grad'>('active')
   const [sort, setSort] = useState<Sort>('count')
   const [savedScope, setScope] = useScope('review')
@@ -106,6 +108,7 @@ export function WrongNote() {
     <>
       <PageHeader title="오답노트" />
       <Page>
+        {resume && <QuizResumeCard kind="review" r={resume} to="/review/run?resume=1" className="mb-3" />}
         <ScopeToggle className="mb-3" value={scope} onChange={setScope} allCount={activeAll.length + gradAll.length} newCount={newInNote} />
         <div className="flex gap-2" role="tablist">
           {(
