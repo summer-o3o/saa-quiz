@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
 import { topicByKey, topicsOf, TOPICS } from '../data/topics'
@@ -316,8 +316,12 @@ export function TopicHome() {
       /* 저장 못 해도 동작은 그대로 */
     }
   }, [count])
-  const nq = count ? `&n=${count}` : ''
-  const howMany = (total: number) => (count && count < total ? count : total)
+  // 유형(또는 섞어 풀기 버튼)을 누르면 몇 문제 풀지 고르는 창을 띄운다
+  const [picking, setPicking] = useState<null | { keys: string[]; total: number; name: string }>(null)
+  const startRun = (keys: string[], n: number, total: number) => {
+    setCount(n >= total ? 0 : n)
+    nav(`/topic/run?t=${keys.join(',')}${n < total ? `&n=${n}` : ''}`)
+  }
   useEffect(() => {
     try {
       sessionStorage.setItem(MIX_KEY, JSON.stringify(mix))
@@ -352,45 +356,6 @@ export function TopicHome() {
             : '유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 여러 유형을 함께 풀려면 "섞어 풀기"를 눌러요.'}
         </p>
         <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={all.length} newCount={newCount} />
-        {(() => {
-          // 최대값 = 고른 유형(섞어 풀기면 고른 것 합계, 아니면 가장 큰 유형)의 문제 수. 끝까지 밀면 전체
-          const maxN = Math.max(1, chosen.length ? mixCount : Math.max(0, ...rows.map((r) => r.total)))
-          const value = count ? Math.min(count, maxN) : maxN
-          const set = (v: number) => setCount(v >= maxN ? 0 : Math.max(1, v))
-          const label = count && count < maxN ? `${count}문제` : '전체'
-          return (
-            <div className="mt-4 rounded-card bg-surface p-card">
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor="topic-count" className="text-sm font-semibold text-muted">
-                  한 번에 풀 문제 수
-                </label>
-                <span className="text-lg font-bold text-primary" data-topic-count>
-                  {label}
-                </span>
-              </div>
-              <div className="mt-1 flex items-center gap-2">
-                <button type="button" className="grid size-tap shrink-0 place-items-center rounded-xl bg-surface-2 text-xl font-bold disabled:opacity-40" onClick={() => set(value - 1)} disabled={value <= 1} aria-label="1문제 줄이기">
-                  −
-                </button>
-                <input
-                  id="topic-count"
-                  type="range"
-                  min={1}
-                  max={maxN}
-                  step={1}
-                  value={value}
-                  onChange={(e) => set(Number(e.target.value))}
-                  aria-valuetext={label}
-                  className="h-tap min-w-0 flex-1 cursor-pointer accent-[var(--color-primary)]"
-                />
-                <button type="button" className="grid size-tap shrink-0 place-items-center rounded-xl bg-surface-2 text-xl font-bold disabled:opacity-40" onClick={() => set(value + 1)} disabled={value >= maxN} aria-label="1문제 늘리기">
-                  +
-                </button>
-              </div>
-              <p className="text-xs text-muted">끝까지 밀면 전체예요. 유형 문제가 이보다 적으면 있는 만큼 나와요.</p>
-            </div>
-          )
-        })()}
         <div className="mt-4 flex min-h-tap items-center justify-between gap-2">
           {mix.on ? (
             <>
@@ -419,7 +384,7 @@ export function TopicHome() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2">
                     <span className="text-lg font-bold">{t.name}</span>
-                    <span className="text-sm font-semibold text-muted">{total}문제{count && count < total ? ` 중 ${count}문제` : ''}</span>
+                    <span className="text-sm font-semibold text-muted">{total}문제</span>
                   </span>
                   <span className="block text-sm text-muted">{t.desc}</span>
                   <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
@@ -445,17 +410,15 @@ export function TopicHome() {
                     {body}
                   </label>
                 ) : (
-                  <Link
-                    to={total ? `/topic/run?t=${t.key}${nq}` : '#'}
-                    aria-disabled={!total}
-                    onClick={(e) => {
-                      if (!total) e.preventDefault()
-                    }}
-                    className={cx(base, total ? 'hover:bg-surface-2' : 'opacity-55')}
+                  <button
+                    type="button"
+                    disabled={!total}
+                    onClick={() => setPicking({ keys: [t.key], total, name: t.name })}
+                    className={cx(base, 'w-full text-left', total ? 'hover:bg-surface-2' : 'opacity-55')}
                   >
                     {body}
                     <ChevronRight className="size-5 shrink-0 text-muted" />
-                  </Link>
+                  </button>
                 )}
               </li>
             )
@@ -466,13 +429,68 @@ export function TopicHome() {
       {chosen.length > 0 && (
         <div className="fixed inset-x-0 z-30 px-gutter pb-2" style={{ bottom: 'calc(3.25rem + max(1rem, env(safe-area-inset-bottom)))' }}>
           <div className="mx-auto w-full max-w-[min(100%,40rem)]">
-            <Button big className="w-full shadow-lg" onClick={() => nav(`/topic/run?t=${chosen.join(',')}${nq}`)}>
-              {chosen.length === 1 ? `${topicByKey(chosen[0])?.name} 풀기` : `${chosen.length}개 유형 섞어 풀기`} · {howMany(mixCount)}문제
+            <Button big className="w-full shadow-lg" onClick={() => setPicking({ keys: chosen, total: mixCount, name: chosen.length === 1 ? (topicByKey(chosen[0])?.name ?? '') : `${chosen.length}개 유형 섞어 풀기` })}>
+              {chosen.length === 1 ? `${topicByKey(chosen[0])?.name} 풀기` : `${chosen.length}개 유형 섞어 풀기`} · {mixCount}문제
             </Button>
           </div>
         </div>
       )}
+      {picking && <CountPicker key={picking.keys.join(',')} {...picking} last={count} onClose={() => setPicking(null)} onStart={(n) => startRun(picking.keys, n, picking.total)} />}
     </>
+  )
+}
+
+/** 몇 문제 풀지 고르는 창: 슬라이더(1개 단위)와 −/+ 버튼. 처음 값은 지난번 고른 수(없거나 넘치면 전체) */
+function CountPicker({ name, total, last, onClose, onStart }: { name: string; total: number; last: number; onClose: () => void; onStart: (n: number) => void }) {
+  const [n, setN] = useState(last && last < total ? last : total)
+  const set = (v: number) => setN(Math.min(total, Math.max(1, v)))
+  const label = n >= total ? `전체 ${total}문제` : `${n}문제`
+  const step = 'grid size-tap shrink-0 place-items-center rounded-xl bg-surface-2 text-xl font-bold disabled:opacity-40'
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={name}
+      actions={
+        <>
+          <Button tone="soft" className="flex-1" onClick={onClose}>
+            취소
+          </Button>
+          <Button className="flex-1" onClick={() => onStart(n)}>
+            {n >= total ? '전체 풀기' : `${n}문제 풀기`}
+          </Button>
+        </>
+      }
+    >
+      <div className="flex items-baseline justify-between gap-2">
+        <label htmlFor="topic-count" className="text-sm font-semibold text-muted">
+          몇 문제 풀까요?
+        </label>
+        <span className="text-lg font-bold text-primary" data-topic-count>
+          {label}
+        </span>
+      </div>
+      <div className="mt-1 flex items-center gap-2">
+        <button type="button" className={step} onClick={() => set(n - 1)} disabled={n <= 1} aria-label="1문제 줄이기">
+          −
+        </button>
+        <input
+          id="topic-count"
+          type="range"
+          min={1}
+          max={total}
+          step={1}
+          value={n}
+          onChange={(e) => set(Number(e.target.value))}
+          aria-valuetext={label}
+          className="h-tap min-w-0 flex-1 cursor-pointer accent-[var(--color-primary)]"
+        />
+        <button type="button" className={step} onClick={() => set(n + 1)} disabled={n >= total} aria-label="1문제 늘리기">
+          +
+        </button>
+      </div>
+      <p className="text-xs text-muted">무작위 순서로 {n >= total ? '모두' : `${n}문제만`} 풀어요.</p>
+    </Modal>
   )
 }
 
