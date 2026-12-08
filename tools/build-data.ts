@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 import { QuestionBankSchema, type Question, type QuestionBank } from '../src/data/schema.ts'
 import { normalizeText } from '../src/data/normalize.ts'
+import { mixedSets } from '../src/logic/examSets.ts'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const SET_SIZE = 65
@@ -232,12 +233,13 @@ export function buildBank(src: Sources): QuestionBank {
   canon.forEach((n, i) => {
     if (src.authored.has(n)) questions.push(buildQuestion(src, n, i + 1))
   })
-  const sets = []
-  for (let i = 0; i < canon.length; i += SET_SIZE) {
-    const ids = canon.slice(i, i + SET_SIZE).map((n) => `q${n}`)
-    const ready = canon.slice(i, i + SET_SIZE).every((n) => src.authored.has(n)) && ids.length === SET_SIZE
-    sets.push({ no: sets.length + 1, ids, ready })
-  }
+  // 실제 시험처럼 유형이 고르게 섞인 세트 (src/logic/examSets.ts). 해설 안 된 문제가 있으면 그 세트는 준비 안 됨
+  const missing = canon.filter((n) => !src.authored.has(n)).map((n) => ({ id: `q${n}`, sections: [] as number[] }))
+  const sets = mixedSets([...questions, ...missing], SET_SIZE).map((chunk, i) => {
+    const ids = chunk.map((q) => q.id)
+    const ready = ids.length === SET_SIZE && ids.every((id) => src.authored.has(Number(id.slice(1))))
+    return { no: i + 1, ids, ready }
+  })
   const hash = createHash('sha256').update(JSON.stringify(questions)).digest('hex').slice(0, 8)
   const bank: QuestionBank = {
     version: `${questions.length}-${hash}`,

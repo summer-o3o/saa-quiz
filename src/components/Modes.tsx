@@ -11,6 +11,7 @@ import { sessionTitle } from '../logic/stats'
 import { ExamScreen } from './ExamScreen'
 import { SwipeResume } from './SwipeResume'
 import { newSession } from '../logic/session'
+import { mixedSets } from '../logic/examSets'
 import { QuizScreen, type QuizSummary } from './QuizScreen'
 import { Badge, Button, Card, ChevronRight, Empty, Modal, Page, PageHeader, ScopeToggle } from './ui'
 import { cx } from '../lib/cx'
@@ -45,12 +46,12 @@ export function ExamHome() {
   const onlyNew = scope === 'new'
   const newQs = useMemo(() => (bank?.questions ?? []).filter((q) => q.flags.new), [bank])
   const pool = onlyNew ? newQs : questions
-  // 새 기출 세트: 새 문제를 순서대로 65문제씩 (65개가 안 되는 나머지는 랜덤 65문제에서 나와요)
+  // 새 기출 세트: 실제 시험처럼 유형을 고르게 섞어 65문제씩 (65개가 안 되는 나머지는 랜덤 65문제에서 나와요)
   const sets = useMemo(() => {
     if (!onlyNew) return bank?.sets ?? []
-    const out = []
-    for (let i = 0; i + 65 <= newQs.length; i += 65) out.push({ no: out.length + 1, ids: newQs.slice(i, i + 65).map((q) => q.id), ready: true })
-    return out
+    return mixedSets(newQs, 65)
+      .filter((c) => c.length === 65)
+      .map((c, i) => ({ no: i + 1, ids: c.map((q) => q.id), ready: true }))
   }, [onlyNew, bank, newQs])
 
   const start = (fn: () => void) => (active ? setPending(() => fn) : fn())
@@ -77,7 +78,7 @@ export function ExamHome() {
           65문항 · {minutes}분 · 푸는 동안에는 정답을 보여 주지 않아요. 중간에 닫아도 답과 남은 시간이 저장돼요.
         </p>
         <ScopeToggle className="mt-4" value={scope} onChange={setScope} allCount={questions.length} newCount={newQs.length} />
-        {onlyNew && <p className="mt-2 text-sm text-muted">새 기출 {newQs.length}문제를 순서대로 65문제씩 묶은 세트예요. 남는 {newQs.length % 65}문제는 랜덤 65문제에서 나와요.</p>}
+        {onlyNew && <p className="mt-2 text-sm text-muted">새 기출 {newQs.length}문제를 실제 시험처럼 유형을 고르게 섞어 65문제씩 묶은 세트예요. 남는 {newQs.length % 65}문제는 랜덤 65문제에서 나와요.</p>}
         <PacePlanCard minutes={minutes} />
         {active && (
           <div className="mt-4">
