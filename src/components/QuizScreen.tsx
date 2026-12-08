@@ -72,8 +72,9 @@ export function StickyStem({ q, stemRef, marks }: { q: Question; stemRef: React.
   useEffect(() => {
     const el = stemRef.current
     if (!el) return
-    // 머리 높이만큼 위를 잘라 본다 (실전 모드 머리는 더 높다)
-    const head = document.querySelector('header')?.getBoundingClientRect().height ?? 64
+    // 머리 높이만큼 위를 잘라 본다 (실전 모드 머리는 더 높다). 이전 문제 보기 창 안이면 그 창의 머리로 잰다
+    const header = el.closest('[data-peek]')?.querySelector('header') ?? document.querySelector('header')
+    const head = header?.getBoundingClientRect().height ?? 64
     const io = new IntersectionObserver(([e]) => setGone(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: `-${Math.round(head)}px 0px 0px 0px` })
     io.observe(el)
     return () => {
@@ -414,6 +415,7 @@ function PeekView({ entry, pos, count, onMove, onClose }: { entry: { qid: string
   const byId = useBank((s) => s.byId)
   const q = byId.get(entry.qid)
   const box = useRef<HTMLDivElement>(null)
+  const stemEl = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -442,9 +444,10 @@ function PeekView({ entry, pos, count, onMove, onClose }: { entry: { qid: string
           </p>
           <span className={cx('shrink-0 rounded-full px-3 py-1 text-sm font-bold', right ? 'bg-ok-soft text-ok-ink' : 'bg-bad-soft text-bad-ink')}>{right ? '맞음' : '틀림'}</span>
         </div>
+        <StickyStem q={q} stemRef={stemEl} marks={hl.stem} />
       </header>
       <main className="prose-q mx-auto w-full max-w-[min(100%,60rem)] px-gutter pb-40 pt-2">
-        <QuestionBody q={q} marks={hl.stem} />
+        <QuestionBody q={q} marks={hl.stem} stemRef={stemEl} />
         <div className="mt-5 space-y-3" role="group" aria-label="보기">
           {q.choices.map((c) => (
             <ChoiceCard

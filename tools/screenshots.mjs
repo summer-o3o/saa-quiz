@@ -293,6 +293,26 @@ async function main() {
         await shot(page, `15b-sticky-stem-open-${vname}`)
         if (bar && bar.top < 160 && bar.h < 70 && bar.expanded === 'false' && open.expanded === 'true' && open.h > bar.h) ok(`문제 글 따라오기: 내리면 위에 한 줄(${bar.h}px), 누르면 펼침(${open.h}px)`)
         else fail(`문제 글 따라오기 이상: ${JSON.stringify({ bar, open })}`)
+        // 이전 문제 보기 창에서도 내리면 문제 글이 따라온다
+        await clickText(page, '계속')
+        await sleep(500)
+        await clickText(page, '이전')
+        await sleep(500)
+        await page.evaluate(() => {
+          const box = document.querySelector('[data-peek]')
+          box?.scrollTo(0, box.scrollHeight)
+        })
+        await sleep(400)
+        const peekBar = await page.evaluate(() => {
+          const el = document.querySelector('[data-peek] [data-sticky-stem] button')
+          if (!el) return null
+          const r = el.getBoundingClientRect()
+          return { top: Math.round(r.top), h: Math.round(r.height) }
+        })
+        await shot(page, `15c-peek-sticky-stem-${vname}`)
+        if (peekBar && peekBar.top < 160 && peekBar.h < 70) ok(`이전 문제 보기: 내리면 문제 글이 위에 한 줄(${peekBar.h}px)`)
+        else fail(`이전 문제 보기에서 문제 글이 따라오지 않음: ${JSON.stringify(peekBar)}`)
+        await page.keyboard.press('Escape')
       }
       // ③ 오답 시트
       await go(page, `/single?q=${single.id}`)
