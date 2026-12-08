@@ -285,6 +285,22 @@ function loadMix(): MixState {
   }
 }
 
+// 한 번에 풀 문제 수 (슬라이더, 1개 단위). 0 = 전체. 껐다 켜도 남게 localStorage에 둔다
+const COUNT_KEY = 'saa-quiz:topic-count'
+function loadCount(): number {
+  try {
+    const v = Number(localStorage.getItem(COUNT_KEY))
+    return Number.isInteger(v) && v > 0 ? v : 0
+  } catch {
+    return 0
+  }
+}
+/** 주소의 n(문제 수)을 읽는다. 없거나 이상하면 0(전체) */
+function parseCount(v: string | null): number {
+  const n = Number(v)
+  return Number.isInteger(n) && n > 0 ? n : 0
+}
+
 /** 유형별 풀기: 유형 고르기. 줄을 누르면 그 유형만 풀고, "섞어 풀기"를 누르면 체크박스가 나와 여러 유형을 골라 섞어 풀 수 있다. "전체 / 새 기출만"으로 범위를 바꾼다 */
 export function TopicHome() {
   const nav = useNavigate()
@@ -292,6 +308,16 @@ export function TopicHome() {
   const stats = useProgress((s) => s.stats)
   const [scope, setScope] = useScope('topic')
   const [mix, setMix] = useState<MixState>(loadMix)
+  const [count, setCount] = useState<number>(loadCount)
+  useEffect(() => {
+    try {
+      localStorage.setItem(COUNT_KEY, String(count))
+    } catch {
+      /* 저장 못 해도 동작은 그대로 */
+    }
+  }, [count])
+  const nq = count ? `&n=${count}` : ''
+  const howMany = (total: number) => (count && count < total ? count : total)
   useEffect(() => {
     try {
       sessionStorage.setItem(MIX_KEY, JSON.stringify(mix))
@@ -326,6 +352,45 @@ export function TopicHome() {
             : '유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 여러 유형을 함께 풀려면 "섞어 풀기"를 눌러요.'}
         </p>
         <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={all.length} newCount={newCount} />
+        {(() => {
+          // 최대값 = 고른 유형(섞어 풀기면 고른 것 합계, 아니면 가장 큰 유형)의 문제 수. 끝까지 밀면 전체
+          const maxN = Math.max(1, chosen.length ? mixCount : Math.max(0, ...rows.map((r) => r.total)))
+          const value = count ? Math.min(count, maxN) : maxN
+          const set = (v: number) => setCount(v >= maxN ? 0 : Math.max(1, v))
+          const label = count && count < maxN ? `${count}문제` : '전체'
+          return (
+            <div className="mt-4 rounded-card bg-surface p-card">
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="topic-count" className="text-sm font-semibold text-muted">
+                  한 번에 풀 문제 수
+                </label>
+                <span className="text-lg font-bold text-primary" data-topic-count>
+                  {label}
+                </span>
+              </div>
+              <div className="mt-1 flex items-center gap-2">
+                <button type="button" className="grid size-tap shrink-0 place-items-center rounded-xl bg-surface-2 text-xl font-bold disabled:opacity-40" onClick={() => set(value - 1)} disabled={value <= 1} aria-label="1문제 줄이기">
+                  −
+                </button>
+                <input
+                  id="topic-count"
+                  type="range"
+                  min={1}
+                  max={maxN}
+                  step={1}
+                  value={value}
+                  onChange={(e) => set(Number(e.target.value))}
+                  aria-valuetext={label}
+                  className="h-tap min-w-0 flex-1 cursor-pointer accent-[var(--color-primary)]"
+                />
+                <button type="button" className="grid size-tap shrink-0 place-items-center rounded-xl bg-surface-2 text-xl font-bold disabled:opacity-40" onClick={() => set(value + 1)} disabled={value >= maxN} aria-label="1문제 늘리기">
+                  +
+                </button>
+              </div>
+              <p className="text-xs text-muted">끝까지 밀면 전체예요. 유형 문제가 이보다 적으면 있는 만큼 나와요.</p>
+            </div>
+          )
+        })()}
         <div className="mt-4 flex min-h-tap items-center justify-between gap-2">
           {mix.on ? (
             <>
@@ -354,7 +419,7 @@ export function TopicHome() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2">
                     <span className="text-lg font-bold">{t.name}</span>
-                    <span className="text-sm font-semibold text-muted">{total}문제</span>
+                    <span className="text-sm font-semibold text-muted">{total}문제{count && count < total ? ` 중 ${count}문제` : ''}</span>
                   </span>
                   <span className="block text-sm text-muted">{t.desc}</span>
                   <span className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
@@ -381,7 +446,7 @@ export function TopicHome() {
                   </label>
                 ) : (
                   <Link
-                    to={total ? `/topic/run?t=${t.key}` : '#'}
+                    to={total ? `/topic/run?t=${t.key}${nq}` : '#'}
                     aria-disabled={!total}
                     onClick={(e) => {
                       if (!total) e.preventDefault()
@@ -401,8 +466,8 @@ export function TopicHome() {
       {chosen.length > 0 && (
         <div className="fixed inset-x-0 z-30 px-gutter pb-2" style={{ bottom: 'calc(3.25rem + max(1rem, env(safe-area-inset-bottom)))' }}>
           <div className="mx-auto w-full max-w-[min(100%,40rem)]">
-            <Button big className="w-full shadow-lg" onClick={() => nav(`/topic/run?t=${chosen.join(',')}`)}>
-              {chosen.length === 1 ? `${topicByKey(chosen[0])?.name} 풀기` : `${chosen.length}개 유형 섞어 풀기`} · {mixCount}문제
+            <Button big className="w-full shadow-lg" onClick={() => nav(`/topic/run?t=${chosen.join(',')}${nq}`)}>
+              {chosen.length === 1 ? `${topicByKey(chosen[0])?.name} 풀기` : `${chosen.length}개 유형 섞어 풀기`} · {howMany(mixCount)}문제
             </Button>
           </div>
         </div>
@@ -418,6 +483,7 @@ export function TopicRun() {
   const [scope] = useScope('topic')
   const [params] = useSearchParams()
   const tParam = params.get('t') ?? ''
+  const limit = parseCount(params.get('n'))
   const topics = useMemo(
     () => TOPICS.filter((t) => tParam.split(',').includes(t.key)),
     [tParam],
@@ -434,10 +500,13 @@ export function TopicRun() {
         ? mixedOrder(
             (questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).some((k) => topics.some((t) => t.key === k))),
             topics.map((t) => t.key),
-          ).map((q) => q.id)
+          )
+            // 고르게 흩뿌린 순서라 앞에서 자르면 고른 유형이 비율대로 들어간다
+            .slice(0, limit || undefined)
+            .map((q) => q.id)
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [questions, keys, onlyNew, round],
+    [questions, keys, onlyNew, round, limit],
   )
   if (!topics.length || !ids.length) return <Empty title="풀 문제가 없어요" to="/topic" cta="유형 고르기" />
   const name = topics.length === 1 ? topics[0].name : `${topics.length}개 유형 섞어 풀기`
@@ -456,7 +525,7 @@ export function TopicRun() {
     )
   return (
     <QuizScreen
-      key={`${keys}-${onlyNew}-${round}`}
+      key={`${keys}-${onlyNew}-${round}-${limit}`}
       mode="topic"
       ids={ids}
       title={`유형별 풀기 · ${title}`}
