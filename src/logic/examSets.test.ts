@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mixedSets } from './examSets'
+import { mixedOrder, mixedSets } from './examSets'
 
 // 기출2처럼 유형 순서대로 번호가 붙은 문제 130개 (source 분류 = 유형)
 const cats = ['AWS S3', '스토리지', '네트워크', '보안', '비용 관리']
@@ -37,5 +37,22 @@ describe('mixedSets', () => {
 
   it('같은 입력이면 늘 같은 세트', () => {
     expect(mixedSets(qs, 65)).toEqual(mixedSets([...qs].reverse(), 65))
+  })
+})
+
+describe('mixedOrder (섞어 풀기)', () => {
+  const picked = ['s3', 'storage', 'network', 'security', 'cost']
+  it('앞쪽 절반에도 고른 유형이 모두 비슷하게 나오고, 문제는 한 번씩만', () => {
+    const order = mixedOrder(qs, picked)
+    expect(new Set(order.map((q) => q.id)).size).toBe(130)
+    const half = order.slice(0, 65)
+    for (const c of cats) {
+      const n = half.filter((q) => q.source.includes(c)).length
+      expect(n).toBeGreaterThanOrEqual(12)
+      expect(n).toBeLessThanOrEqual(14)
+    }
+  })
+  it('부를 때마다 순서가 바뀐다', () => {
+    expect(mixedOrder(qs, picked).map((q) => q.id)).not.toEqual(mixedOrder(qs, picked).map((q) => q.id))
   })
 })

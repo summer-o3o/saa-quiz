@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useBank } from '../data/bank'
 import { formatDate } from '../lib/hooks'
 import { topicByKey, topicsOf, TOPICS } from '../data/topics'
-import { sample, shuffle, singleOrder } from '../logic/select'
+import { sample, singleOrder } from '../logic/select'
 import { pacePlan } from '../logic/pace'
 import { useProgress, useScope } from '../store/progress'
 import { SessionCard } from './ExamResult'
@@ -11,7 +11,7 @@ import { sessionTitle } from '../logic/stats'
 import { ExamScreen } from './ExamScreen'
 import { SwipeResume } from './SwipeResume'
 import { newSession } from '../logic/session'
-import { mixedSets } from '../logic/examSets'
+import { mixedOrder, mixedSets } from '../logic/examSets'
 import { QuizScreen, type QuizSummary } from './QuizScreen'
 import { Badge, Button, Card, ChevronRight, Empty, Modal, Page, PageHeader, ScopeToggle } from './ui'
 import { cx } from '../lib/cx'
@@ -427,11 +427,14 @@ export function TopicRun() {
   const [summary, setSummary] = useState<QuizSummary | null>(null)
   const newCount = (questions ?? []).filter((q) => q.flags.new).length
   const onlyNew = scope === 'new' && newCount > 0
-  // 들어올 때와 "다시 풀기"를 누를 때마다 순서를 새로 섞는다
+  // 들어올 때와 "다시 풀기"를 누를 때마다 순서를 새로 섞는다. 여러 유형이면 실전처럼 유형이 고르게 흩어지게 (mixedOrder)
   const ids = useMemo(
     () =>
       topics.length
-        ? shuffle((questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).some((k) => topics.some((t) => t.key === k))).map((q) => q.id))
+        ? mixedOrder(
+            (questions ?? []).filter((q) => (!onlyNew || q.flags.new) && topicsOf(q).some((k) => topics.some((t) => t.key === k))),
+            topics.map((t) => t.key),
+          ).map((q) => q.id)
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [questions, keys, onlyNew, round],
