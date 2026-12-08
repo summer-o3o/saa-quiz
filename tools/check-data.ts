@@ -24,6 +24,7 @@ import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-chec
 import { loadGlossary, processGlosses } from './gloss.ts'
 import { ALIASES, tagConflicts } from './service-tags.ts'
 import { topicOfService } from '../src/data/topics.ts'
+import { splitCorrect } from '../src/logic/correctSplit.ts'
 const err = (m: string) => errors.push(m)
 /** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
 const noKeyList: string[] = []
@@ -169,6 +170,15 @@ function main() {
     const said = pickCountFromStem(q.stem)
     if (said !== null && said !== q.answer.length) err(`${tag}: 문제는 ${said}개 선택인데 정답은 ${q.answer.length}개`)
     if (said === null && q.answer.length > 1) err(`${tag}: 정답이 ${q.answer.length}개인데 문제에 "n개 선택" 문구가 없음`)
+    const cf = q.explanation.correctFor
+    if (cf) {
+      if (q.answer.length < 2) err(`${tag}: 정답이 하나인데 correctFor가 있음`)
+      if (cf.length !== q.explanation.correct.length) err(`${tag}: correctFor ${cf.length}개 ≠ 정답 이유 ${q.explanation.correct.length}줄`)
+      for (const l of cf) if (l !== '*' && !q.answer.includes(l)) err(`${tag}: correctFor '${l}'는 정답이 아님`)
+      if (cf.some((l) => l !== '*')) for (const a of q.answer) if (!cf.includes(a)) err(`${tag}: correctFor에 정답 ${a} 줄이 없음`)
+    } else if (q.answer.length > 1 && !splitCorrect(q)) {
+      warns.push(`${tag}: 정답 이유 줄을 정답 보기마다 못 나눔 (첫 정답 보기에 한꺼번에, 필요하면 authored correctFor)`)
+    }
     const wrongLabels = labels.filter((l) => !q.answer.includes(l))
     for (const l of wrongLabels) {
       const why = q.explanation.wrong[l]

@@ -25,6 +25,11 @@ export const ExplanationSchema = z.object({
   wrong: z.record(z.string().regex(/^[A-H]$/), z.string().min(4)),
   /** 서비스 종료 안내, 최근 바뀐 숫자 같은 참고 한 줄 */
   notes: z.array(z.string()),
+  /**
+   * 정답이 여러 개일 때 정답 이유 줄마다 어느 정답 보기 카드 아래에 둘지 (correct와 같은 길이, '*'=공통 → 마지막 정답 보기).
+   * 없으면 화면이 글 겹침으로 알아서 나눈다(src/logic/correctSplit.ts). 모두 '*'면 첫 정답 보기에 한꺼번에.
+   */
+  correctFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
 })
 
 /**

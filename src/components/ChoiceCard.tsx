@@ -135,7 +135,7 @@ export function ChoiceCard({
 }: {
   choice: Choice;
   /** 확인 뒤 보기 바로 아래에 붙는 해설: 오답이면 왜 틀렸는지(글 한 줄), 정답이면 정답 이유(제목 + 여러 줄) */
-  reason?: string | { title: string; lines: string[]; key?: { line: string; marks: readonly string[] }; answers?: readonly { label: string; keys: readonly string[] }[] };
+  reason?: string | { title: string; lines: string[]; key?: { line: string; marks: readonly string[] }; marks?: readonly string[]; answers?: readonly { label: string; keys: readonly string[] }[] };
   /** 이 보기 글에 칠할 키워드 (확인 뒤에만 준다) */
   marks?: readonly string[];
   /** 정답 보기는 노란색(hl), 오답 보기는 빨간색(bad) */
@@ -241,7 +241,7 @@ export function ChoiceCard({
               {reason.answers && <AnswerChips answers={reason.answers} text={reason.lines.join("\n")} />}
               {reason.lines.map((line, i) => (
                 <span key={i} className="mt-1 block">
-                  <Marked text={line} marks={reason.key?.marks} />
+                  <Marked text={line} marks={reason.key?.marks ?? reason.marks} />
                 </span>
               ))}
               {reason.key && <KeyRules line={reason.key.line} className="mt-2 bg-bg/70" />}

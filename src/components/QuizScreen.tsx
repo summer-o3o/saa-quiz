@@ -9,7 +9,8 @@ import { ENCOURAGE, GOAL_DONE, GRADUATE, nextPhrase, pickPhrase, PRAISE } from '
 import { isComboMilestone, nextCombo, type Mode } from '../logic/progress'
 import { todayStat, useProgress } from '../store/progress'
 import { ChoiceCard, Marked } from './ChoiceCard'
-import { findHighlights } from '../logic/keywords'
+import { findHighlights, type Highlights } from '../logic/keywords'
+import { splitCorrect } from '../logic/correctSplit'
 import { ExplanationView, QuestionTags } from './Explanation'
 import { Celebration, ComboBadge, Confetti, XPFloat } from './Fun'
 import { MemoField } from './MemoField'
@@ -19,6 +20,24 @@ import { cx } from '../lib/cx'
 
 import type { QuizSummary } from '../store/progress'
 export type { QuizSummary }
+
+/**
+ * 보기 카드 아래에 붙일 해설. 오답은 그 보기의 이유 한 줄.
+ * 정답이 여럿이면 정답 이유 줄을 정답 보기마다 나눠 붙이고(🔑 줄은 마지막 정답 보기),
+ * 나누기가 애매하면 첫 정답 보기에 한꺼번에.
+ */
+function choiceReason(q: Question, label: string, hl: Highlights | null) {
+  if (!q.answer.includes(label)) return q.explanation.wrong[label]
+  const multi = q.answer.length > 1
+  const key = hl?.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined
+  const split = multi ? splitCorrect(q) : null
+  if (split) {
+    const last = label === q.answer[q.answer.length - 1]
+    return { title: `정답 ${label} 이유`, lines: split[label], key: last ? key : undefined, marks: key?.marks, answers: [{ label, keys: hl?.choices[label]?.keys ?? [] }] }
+  }
+  if (label !== q.answer[0]) return undefined
+  return { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key, answers: q.answer.map((l) => ({ label: l, keys: hl?.choices[l]?.keys ?? [] })) }
+}
 
 export function QuestionBody({ q, index, total, marks, stemRef }: { q: Question; index?: number; total?: number; marks?: readonly string[]; stemRef?: React.Ref<HTMLParagraphElement> }) {
   return (
@@ -324,15 +343,7 @@ export function QuizScreen({
                   tone={hl?.choices[c.label]?.tone}
                   stemKeys={hl?.stem}
                   disabled={!!checked}
-                  reason={
-                    !checked
-                      ? undefined
-                      : !q.answer.includes(c.label)
-                        ? q.explanation.wrong[c.label]
-                        : c.label === q.answer[0]
-                          ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key: hl?.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined, answers: q.answer.map((l) => ({ label: l, keys: hl?.choices[l]?.keys ?? [] })) }
-                          : undefined
-                  }
+                  reason={checked ? choiceReason(q, c.label, hl) : undefined}
                   onClick={() => {
                     setPicked((p) => togglePick(p, c.label, q.pick))
                     feedback('tap', { sound: false, vibration: settings.vibration })
@@ -459,13 +470,7 @@ function PeekView({ entry, pos, count, onMove, onClose }: { entry: { qid: string
               tone={hl.choices[c.label]?.tone}
               stemKeys={hl.stem}
               disabled
-              reason={
-                !q.answer.includes(c.label)
-                  ? q.explanation.wrong[c.label]
-                  : c.label === q.answer[0]
-                    ? { title: multi ? `정답 ${q.answer.join(', ')} 이유` : '정답 이유', lines: q.explanation.correct, key: hl.line ? { line: hl.line, marks: [...hl.stem, ...hl.answerKeys] } : undefined, answers: q.answer.map((l) => ({ label: l, keys: hl.choices[l]?.keys ?? [] })) }
-                    : undefined
-              }
+              reason={choiceReason(q, c.label, hl)}
               onClick={() => {}}
             />
           ))}

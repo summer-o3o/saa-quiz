@@ -58,6 +58,8 @@ export const AuthoredSchema = z.object({
   legacy: z.boolean().optional(),
   links: z.array(z.string()).optional(),
   fixes: z.array(z.tuple([z.string(), z.string()])).optional(),
+  /** 정답 여럿일 때 correct 줄마다 붙일 정답 보기 ('*'=공통). 자동 나누기가 틀릴 때만 */
+  correctFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
   /** PDF 해설이 다른 문제 것으로 잘못 붙었을 때 덮어쓰기 (빈 배열이면 PDF 해설을 안 보임) */
   pdfExplanation: z.array(z.string()).optional(),
   /** 보기가 그림이라 글자로 안 뽑힐 때, 그림에서 옮겨 적은 코드(JSON 등). 화면에서 코드 블록으로 보인다. */
@@ -206,7 +208,7 @@ export function buildQuestion(src: Sources, n: number, order: number): Question 
     pdfAnswer,
     ...(mismatch ? { mismatch } : {}),
     ...(a.ambiguous ? { ambiguous: a.ambiguous } : {}),
-    explanation: { correct: a.correct, wrong, notes: a.notes ?? [] },
+    explanation: { correct: a.correct, wrong, notes: a.notes ?? [], ...(a.correctFor ? { correctFor: a.correctFor } : {}) },
     ...(a.key && a.marks
       ? {
           keys: {
