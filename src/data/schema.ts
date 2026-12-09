@@ -43,6 +43,11 @@ export const KeysSchema = z.object({
   choices: z.record(z.string().regex(/^[A-H]$/), z.array(z.string().min(1))),
   /** 정말 칠할 키워드가 없을 때만: 'stem' 또는 보기 라벨 → 없는 이유 (검사에서 따로 목록으로 보여 준다) */
   none: z.record(z.string(), z.string().min(10)).optional(),
+  /**
+   * 정답이 여러 개일 때 🔑 규칙(줄바꿈·" / "로 나뉜 조각)마다 어느 정답 보기 카드에 둘지 ('*'=공통 → 마지막 정답 보기).
+   * 없으면 화면이 글 겹침으로 알아서 나눈다(splitKeyRules).
+   */
+  lineFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
 })
 
 export const MismatchSchema = z.object({

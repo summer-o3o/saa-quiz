@@ -1881,7 +1881,8 @@
       "AWS Lambda",
       "S3 수명 주기",
       "S3 Glacier"
-    ]
+    ],
+    "keyFor": ["C", "C"]
   },
   "431": {
     "answer": [
@@ -2907,7 +2908,8 @@
     "core": [
       "Amazon RDS",
       "Amazon ECS"
-    ]
+    ],
+    "keyFor": ["*", "*"]
   },
   "452": {
     "answer": [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { splitCorrect } from './correctSplit'
+import { keyRulesOf, splitCorrect, splitKeyRules } from './correctSplit'
 import type { Question } from '../../data/schema'
 import raw from '../../../public/data/questions.json?raw'
 
@@ -58,6 +58,35 @@ describe('정답 이유 나누기: 실제 문제', () => {
       if (!s) continue
       for (const l of q.answer) expect(s[l].length, `${q.id} ${l}`).toBeGreaterThan(0)
       expect(Object.values(s).flat().sort(), q.id).toEqual([...q.explanation.correct].sort())
+    }
+  })
+})
+
+describe('🔑 규칙 나누기', () => {
+  const bank = JSON.parse(raw) as { questions: Question[] }
+  const byNum = (n: number) => bank.questions.find((q) => q.numbers.includes(n))!
+  const keySplit = (q: Question) => splitKeyRules({ q, line: q.keys!.line, split: splitCorrect(q)! })
+
+  it('줄바꿈과 괄호 밖 " / "로 자름', () => {
+    expect(keyRulesOf("'a' 나오면 → X(b / c) / 'd' 나오면 → Y\n'e' 나오면 → Z")).toEqual(["'a' 나오면 → X(b / c)", "'d' 나오면 → Y", "'e' 나오면 → Z"])
+  })
+  it('Q779: 다중 AZ 규칙은 B, 예약된 조정 규칙은 E', () => {
+    const s = keySplit(byNum(779))
+    expect(s.B).toEqual(["'한 리전 안 고가용성' 나오면 → 다중 AZ"])
+    expect(s.E).toEqual(["'매일 같은 시각 급증' 나오면 → 예약된 조정"])
+  })
+  it('Q125: keyFor가 있으면 그대로', () => {
+    const q = byNum(125)
+    const s = keySplit(q)
+    expect(s.A).toHaveLength(1)
+    expect(s.E[0]).toContain('ALB')
+  })
+  it('나눠도 규칙이 빠지거나 겹치지 않음', () => {
+    for (const q of bank.questions.filter((x) => x.answer.length > 1 && x.keys)) {
+      const split = splitCorrect(q)
+      if (!split) continue
+      const s = splitKeyRules({ q, line: q.keys!.line, split })
+      expect(Object.values(s).flat().sort(), q.id).toEqual(keyRulesOf(q.keys!.line).sort())
     }
   })
 })

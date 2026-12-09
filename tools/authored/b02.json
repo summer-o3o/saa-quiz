@@ -414,7 +414,8 @@
     },
     "core": [
       "보안 그룹"
-    ]
+    ],
+    "keyFor": ["*", "*"]
   },
   "75": {
     "answer": [
@@ -2804,7 +2805,8 @@
       "Amazon VPC",
       "NAT 게이트웨이",
       "Application Load Balancer"
-    ]
+    ],
+    "keyFor": ["A", "E"]
   },
   "126": {
     "answer": [

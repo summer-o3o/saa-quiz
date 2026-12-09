@@ -24,7 +24,7 @@ import { crossQuestionDuplicates, hangulRatio, type DupAllow } from './text-chec
 import { loadGlossary, processGlosses } from './gloss.ts'
 import { ALIASES, tagConflicts } from './service-tags.ts'
 import { topicOfService } from '../src/data/topics.ts'
-import { splitCorrect } from '../src/shared/logic/correctSplit.ts'
+import { keyRulesOf, splitCorrect } from '../src/shared/logic/correctSplit.ts'
 const err = (m: string) => errors.push(m)
 /** 키워드가 정말 없다고 적은 곳 (사람이 다시 확인할 목록) */
 const noKeyList: string[] = []
@@ -178,6 +178,13 @@ const main = () => {
       if (cf.some((l) => l !== '*')) for (const a of q.answer) if (!cf.includes(a)) err(`${tag}: correctFor에 정답 ${a} 줄이 없음`)
     } else if (q.answer.length > 1 && !splitCorrect(q)) {
       warns.push(`${tag}: 정답 이유 줄을 정답 보기마다 못 나눔 (첫 정답 보기에 한꺼번에, 필요하면 authored correctFor)`)
+    }
+    const kf = q.keys?.lineFor
+    if (kf && q.keys) {
+      const rules = keyRulesOf(q.keys.line)
+      if (q.answer.length < 2) err(`${tag}: 정답이 하나인데 keyFor가 있음`)
+      if (kf.length !== rules.length) err(`${tag}: keyFor ${kf.length}개 ≠ 🔑 규칙 ${rules.length}개`)
+      for (const l of kf) if (l !== '*' && !q.answer.includes(l)) err(`${tag}: keyFor '${l}'는 정답이 아님`)
     }
     const wrongLabels = labels.filter((l) => !q.answer.includes(l))
     for (const l of wrongLabels) {

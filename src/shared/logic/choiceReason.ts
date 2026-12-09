@@ -1,5 +1,5 @@
 import type { Question } from '../../data/schema.ts'
-import { splitCorrect, type CorrectSplit } from './correctSplit.ts'
+import { splitCorrect, splitKeyRules, type CorrectSplit } from './correctSplit.ts'
 import type { Highlights } from './keywords.ts'
 
 /**
@@ -25,11 +25,17 @@ const keyRuleOf = (hl: Highlights | null): CorrectReason['key'] =>
 const answerChipsOf = (labels: readonly string[], hl: Highlights | null) =>
   labels.map((label) => ({ label, keys: hl?.choices[label]?.keys ?? [] }))
 
-/** 정답이 여럿이고 나눌 수 있을 때: 그 정답 보기 몫의 줄만, 🔑 줄은 마지막 정답 보기에 */
+/** 이 정답 보기 몫의 🔑 규칙만 (없으면 undefined) */
+const ownKeyOf = ({ q, label, split, key }: { q: ReasonInput; label: string; split: CorrectSplit; key: CorrectReason['key'] }): CorrectReason['key'] => {
+  if (!key) return undefined
+  const mine = splitKeyRules({ q, line: key.line, split })[label]
+  return mine.length ? { line: mine.join('\n'), marks: key.marks } : undefined
+}
+
+/** 정답이 여럿이고 나눌 수 있을 때: 그 정답 보기 몫의 줄과 🔑 규칙만 */
 const splitReason = ({ q, label, split, hl }: { q: ReasonInput; label: string; split: CorrectSplit; hl: Highlights | null }): CorrectReason => {
   const key = keyRuleOf(hl)
-  const isLast = label === q.answer[q.answer.length - 1]
-  return { title: `정답 ${label} 이유`, lines: split[label], key: isLast ? key : undefined, marks: key?.marks, answers: answerChipsOf([label], hl) }
+  return { title: `정답 ${label} 이유`, lines: split[label], key: ownKeyOf({ q, label, split, key }), marks: key?.marks, answers: answerChipsOf([label], hl) }
 }
 
 /** 정답이 하나거나 나눌 수 없을 때: 첫 정답 보기에 한꺼번에 */

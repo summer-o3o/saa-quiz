@@ -749,7 +749,8 @@
     "core": [
       "Amazon RDS",
       "EC2 Auto Scaling"
-    ]
+    ],
+    "keyFor": ["A", "*"]
   },
   "277": {
     "answer": [
@@ -848,7 +849,8 @@
     "core": [
       "Amazon DynamoDB",
       "Amazon Macie"
-    ]
+    ],
+    "keyFor": ["E", "E"]
   },
   "279": {
     "answer": [

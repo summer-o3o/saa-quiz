@@ -7,6 +7,7 @@ import type { Question } from '../../data/schema.ts'
  *    줄이 정답 수보다 많으면 어느 보기와도 고르게 겹치는 줄을 공통 설명으로 빼고 (findSharedLines)
  *    모든 정답 보기가 한 줄 이상 받는 배정 중 점수 합이 가장 큰 것을 고른다 (bestAssignment)
  * 공통 줄은 마지막 정답 보기에 붙인다. 배정이 애매하면(점수 합 동점·모두 '*') null → 첫 정답 보기에 한꺼번에.
+ * 🔑 규칙도 같은 방식으로 정답 보기마다 나눈다 (splitKeyRules).
  */
 export type CorrectSplit = Record<string, string[]>
 type SplitInput = Pick<Question, 'answer' | 'choices' | 'explanation' | 'keys'>
@@ -120,6 +121,65 @@ const fromScores = (q: SplitInput): CorrectSplit | null => {
     labelOf: (i) => {
       const at = own.indexOf(i)
       return at >= 0 ? q.answer[best[at]] : undefined
+    },
+  })
+}
+
+// ── 🔑 줄 나누기 ─────────────────────────────────────
+
+/** 🔑 줄을 규칙 하나씩: 줄바꿈과 괄호 밖의 " / "로 자른다 */
+export const keyRulesOf = (line: string): string[] =>
+  line
+    .split('\n')
+    .flatMap((l) => {
+      const parts: string[] = []
+      let depth = 0
+      let start = 0
+      for (let i = 0; i < l.length; i++) {
+        if (l[i] === '(') depth++
+        if (l[i] === ')') depth--
+        if (depth === 0 && l.startsWith(' / ', i)) {
+          parts.push(l.slice(start, i))
+          start = i + 3
+        }
+      }
+      return [...parts, l.slice(start)]
+    })
+    .map((s) => s.trim())
+    .filter(Boolean)
+
+/** scores[규칙][정답 순번]: 보기 글 + 그 보기 몫 해설 줄과 겹치는 정도 */
+const keyScoreMatrix = ({ q, rules, split }: { q: SplitInput; rules: readonly string[]; split: CorrectSplit }): number[][] =>
+  rules.map((rule) =>
+    q.answer.map((l) => scoreLine({ line: rule, choiceText: `${choiceTextOf(q, l)} ${split[l].map(stripParens).join(' ')}`, keys: q.keys?.choices[l] ?? [] })),
+  )
+
+/** 한 줄에서 점수가 가장 큰 정답 순번. 동점이거나 0이면 undefined */
+const argmaxOf = (row: readonly number[]): number | undefined => {
+  const top = Math.max(...row)
+  return 0 < top && row.filter((s) => s === top).length === 1 ? row.indexOf(top) : undefined
+}
+
+/**
+ * 정답이 여럿일 때 🔑 규칙을 정답 보기마다 나눈다.
+ * authored lineFor(규칙마다 라벨, '*'=공통)가 있으면 그대로 따른다.
+ * 없으면 규칙이 정답 수 이상일 때 모든 정답 보기가 하나 이상 받는 배정 중 점수 합이 가장 큰 것,
+ * 아니면(또는 배정이 애매하면) 규칙마다 가장 많이 겹치는 정답 보기에. 그래도 애매하면 마지막 정답 보기에.
+ */
+export const splitKeyRules = ({ q, line, split }: { q: SplitInput; line: string; split: CorrectSplit }): CorrectSplit => {
+  const rules = keyRulesOf(line)
+  const fixed = q.keys?.lineFor
+  if (fixed && fixed.length === rules.length) return groupLines({ lines: rules, answers: q.answer, labelOf: (i) => fixed[i] })
+  const scores = keyScoreMatrix({ q, rules, split })
+  const all = rules.map((_, i) => i)
+  const best = rules.length >= q.answer.length ? bestAssignment({ scores, rows: all, answerCount: q.answer.length }) : null
+  const indexOf = (i: number): number | undefined => (best ? best[i] : argmaxOf(scores[i]))
+  return groupLines({
+    lines: rules,
+    answers: q.answer,
+    labelOf: (i) => {
+      const j = indexOf(i)
+      return j === undefined ? undefined : q.answer[j]
     },
   })
 }

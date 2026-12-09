@@ -352,8 +352,10 @@ const main = async () => {
           cards.every((c) => c.title === `✓ 정답 ${c.label} 이유`) &&
           b.text.includes('Amazon SES') && !b.text.includes('EventBridge 예약 규칙') &&
           d.text.includes('EventBridge 예약 규칙') && !d.text.includes('이메일 대량 발송') &&
-          !b.key && d.key
-        if (good) ok('정답 여럿: 정답 이유가 정답 보기마다 나뉘고 🔑 줄은 마지막 정답 보기에')
+          b.key && d.key &&
+          b.text.includes("'HTML 이메일 발송'") && !b.text.includes("'정해진 시각마다 실행'") &&
+          d.text.includes("'정해진 시각마다 실행'") && !d.text.includes("'HTML 이메일 발송'")
+        if (good) ok('정답 여럿: 정답 이유와 🔑 규칙이 정답 보기마다 나뉨')
         else fail(`정답 이유 나누기 이상: ${JSON.stringify(cards)}`)
       }
       // ⑤ PDF 정답과 다름
