@@ -56,6 +56,11 @@ export const CountPicker = ({ name, total, last, onClose, onStart }: { name: str
         </button>
       </div>
       <p className="text-xs text-muted">무작위 순서로 {all ? '모두' : `${n}문제만`} 풀어요.</p>
+      {!all && (
+        <Button tone="soft" className="mt-3 w-full" onClick={() => onStart(total)} data-count-all>
+          전체 {total}문제 바로 풀기
+        </Button>
+      )}
     </Modal>
   )
 }

@@ -3,6 +3,8 @@
  * 기록의 키는 언제나 문제 id("q12")라서 데이터가 65문제씩 늘어나도 기존 기록이 그대로 남는다.
  */
 
+import type { QuizKind, QuizResume } from '../../store/progress'
+
 export const XP_CORRECT = 10
 export const XP_GRADUATE = 20
 export const XP_DAILY_GOAL = 50
@@ -208,3 +210,9 @@ export const bestComboOf = (results: readonly boolean[]): number => {
 
 /** 오답노트에 들어 있고 아직 졸업하지 않았는지 */
 export const isActiveNote = (entry: NoteEntry | undefined): boolean => !!entry && !entry.graduatedAt
+
+/** 이어 풀기 카드가 여는 주소 (유형별 풀기는 고른 유형 키를 함께) */
+export const quizResumePathOf = ({ kind, r }: { kind: QuizKind; r: Pick<QuizResume, 't'> }): string => {
+  if (kind === 'topic') return `/topic/run?t=${r.t ?? ''}&resume=1`
+  return '/review/run?resume=1'
+}

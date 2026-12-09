@@ -238,6 +238,15 @@ const main = async () => {
       await clickText(page, '모두 선택')
       await clickText(page, '모두 해제')
       await clickText(page, '취소')
+      // 몇 문제 풀까요? → 수를 줄여도 "전체 바로 풀기"는 문제 수 없이 전체로
+      await clickText(page, '네트워크')
+      await sleep(200)
+      await page.click('button[aria-label="1문제 줄이기"]')
+      await sleep(100)
+      await page.click('[data-count-all]')
+      await sleep(300)
+      if (/\/topic\/run\?t=network$/.test(decodeURIComponent(page.url()))) ok('전체 바로 풀기 → 문제 수 없이 전체')
+      else fail(`전체 바로 풀기 주소가 이상함: ${page.url()}`)
       await go(page, '/topic/run?t=network')
       await shot(page, `01e-topic-run-${vname}`)
       await go(page, '/topic/run?t=s3,network')
@@ -650,6 +659,30 @@ const main = async () => {
         if (modal.includes('이어서 풀 수 없어요') && !left && !stillCard) ok('이어 풀기: 왼쪽으로 쓸기 → 휴지통 → "이어서 풀 수 없어요" 모달 → 지우기')
         else fail(`이어 풀기 지우기 실패 ${JSON.stringify({ modal, left: !!left, stillCard: !!stillCard })}`)
       }
+      await ctx.close()
+    }
+
+    // 6) 홈에도 유형별 풀기·오답노트 이어 풀기 카드
+    console.log('\n[홈 이어 풀기]')
+    {
+      const { ctx, page } = await newPage(browser, { view: VIEWS.phone, state: seed() })
+      await go(page, '/')
+      await page.evaluate((k, ids) => {
+        const s = JSON.parse(localStorage.getItem(k))
+        const summary = { answered: 2, correct: 1, bestCombo: 1, xp: 10, noteAdded: 1, graduated: 0, durationMs: 60000, results: [true, false] }
+        s.state.activeQuiz = {
+          topic: { ids, index: 2, title: '네트워크', summary, t: 'network' },
+          review: { ids, index: 2, title: '오답노트', summary },
+        }
+        localStorage.setItem(k, JSON.stringify(s))
+      }, KEY, Q.slice(0, 5).map((q) => q.id))
+      await page.reload({ waitUntil: 'networkidle0' })
+      await sleep(300)
+      const topic = await page.$('a[href="#/topic/run?t=network&resume=1"]')
+      const review = await page.$('a[href="#/review/run?resume=1"]')
+      await shot(page, '13c-home-quiz-resume-phone')
+      if (topic && review) ok('홈: 유형별 풀기·오답노트 이어 풀기 카드가 보임')
+      else fail(`홈 이어 풀기 카드 없음 ${JSON.stringify({ topic: !!topic, review: !!review })}`)
       await ctx.close()
     }
   } finally {

@@ -4,6 +4,7 @@ import { monthDayOf } from '../../../shared/logic/statsSeries'
 import { useProgress } from '../../../store/progress'
 import { DataStatusCard } from './DataStatusCard'
 import { HomeExamResume } from './HomeExamResume'
+import { QuizResumeCard } from '../../../shared/components/ui/QuizResumeCard'
 import { ModeCards } from './ModeCards'
 import { TodayCard } from './TodayCard'
 import { WeakTopCard } from './WeakTopCard'
@@ -20,9 +21,10 @@ const HomeHeader = () => (
   </header>
 )
 
-/** 홈: 오늘 목표 · 이어 풀기 · 모드 · 약한 분야 · 준비 현황 */
+/** 홈: 오늘 목표 · 이어 풀기(실전·유형별·오답노트) · 모드 · 약한 분야 · 준비 현황 */
 export const Home = () => {
   const activeExam = useProgress((s) => s.activeExam)
+  const activeQuiz = useProgress((s) => s.activeQuiz)
   return (
     <main className="mx-auto w-full max-w-[min(100%,90rem)] flex-1 px-gutter pb-32 pt-safe">
       <HomeHeader />
@@ -30,6 +32,8 @@ export const Home = () => {
         <div className="space-y-4">
           <TodayCard />
           {activeExam && <HomeExamResume active={activeExam} />}
+          {activeQuiz?.topic && <QuizResumeCard kind="topic" r={activeQuiz.topic} />}
+          {activeQuiz?.review && <QuizResumeCard kind="review" r={activeQuiz.review} />}
           <ModeCards />
         </div>
         <div className="space-y-4">

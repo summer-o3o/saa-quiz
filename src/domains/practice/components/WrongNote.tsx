@@ -4,7 +4,7 @@ import { useWrongNote } from '../hooks/useWrongNote'
 import type { NoteSort, NoteTab } from '../logic/noteList'
 import { reviewOrder } from '../../../shared/logic/select'
 import { useProgress } from '../../../store/progress'
-import { QuizResumeCard } from './QuizResumeCard'
+import { QuizResumeCard } from '../../../shared/components/ui/QuizResumeCard'
 import { Button } from '../../../shared/components/ui/Button'
 import { Page, PageHeader } from '../../../shared/components/ui/Page'
 import { ScopeToggle } from '../../../shared/components/ui/ScopeToggle'
@@ -42,7 +42,7 @@ export const WrongNote = () => {
     <>
       <PageHeader title="오답노트" />
       <Page>
-        {resume && <QuizResumeCard kind="review" r={resume} to="/review/run?resume=1" className="mb-3" />}
+        {resume && <QuizResumeCard kind="review" r={resume} className="mb-3" />}
         <ScopeToggle className="mb-3" value={note.scope} onChange={note.setScope} allCount={note.allCount} newCount={note.newCount} />
         <NoteTabs value={tab} activeCount={note.activeIds.length} gradCount={note.gradCount} onChange={setTab} />
         <NoteSortBar value={sort} onChange={setSort} />

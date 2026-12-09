@@ -6,7 +6,7 @@ import { useTopicMix } from '../hooks/useTopicMix'
 import { useTopicRows } from '../hooks/useTopicRows'
 import { mixName, mixStartLabel, questionsInTopics, topicRunPath } from '../logic/topicRun'
 import { useProgress } from '../../../store/progress'
-import { QuizResumeCard } from './QuizResumeCard'
+import { QuizResumeCard } from '../../../shared/components/ui/QuizResumeCard'
 import { Page, PageHeader } from '../../../shared/components/ui/Page'
 import { ScopeToggle } from '../../../shared/components/ui/ScopeToggle'
 import { CountPicker } from './CountPicker'
@@ -43,7 +43,7 @@ export const TopicHome = () => {
             : '유형을 누르면 그 유형 문제를 무작위 순서로 풀어요. 여러 유형을 함께 풀려면 "섞어 풀기"를 눌러요.'}
         </p>
         <ScopeToggle className="mt-4" value={onlyNew ? 'new' : 'all'} onChange={setScope} allCount={allCount} newCount={newCount} />
-        {resume && <QuizResumeCard kind="topic" r={resume} to={`/topic/run?t=${resume.t ?? ''}&resume=1`} className="mt-4" />}
+        {resume && <QuizResumeCard kind="topic" r={resume} className="mt-4" />}
         {mix.on ? (
           <MixOnToolbar chosenCount={mix.chosen.length} allPicked={mix.allPicked} canMix={usable.length > 0} onToggleAll={mix.toggleAll} onClose={mix.close} />
         ) : (

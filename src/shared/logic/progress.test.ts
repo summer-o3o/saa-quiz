@@ -13,6 +13,7 @@ import {
   XP_DAILY_GOAL,
   XP_GRADUATE,
   type ProgressCore,
+  quizResumePathOf,
 } from './progress'
 
 const empty = (): ProgressCore => ({ stats: {}, note: {}, days: {}, xpTotal: 0 })
@@ -128,5 +129,12 @@ describe('스트릭(연속 공부 일수)', () => {
   })
   it('날짜 키는 기기 시간대 기준', () => {
     expect(dayKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
+  })
+})
+
+describe('quizResumePathOf', () => {
+  it('유형별 풀기는 고른 유형 키를 붙이고, 오답노트는 resume만', () => {
+    expect(quizResumePathOf({ kind: 'topic', r: { t: 's3,network' } })).toBe('/topic/run?t=s3,network&resume=1')
+    expect(quizResumePathOf({ kind: 'review', r: {} })).toBe('/review/run?resume=1')
   })
 })
