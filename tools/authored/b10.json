@@ -571,7 +571,7 @@
     "notes": [
       "Amazon FSx File Gateway는 2024년 10월 28일부터 새 고객이 쓸 수 없어요(기존 고객은 계속 사용). 대신 FSx for Windows File Server를 직접 쓰거나 FSx for ONTAP FlexCache 등을 써요. 시험에는 그대로 나올 수 있어서 답은 그대로예요."
     ],
-    "key": "S3 데이터를 가끔 SQL로 + 저렴 나오면 → Glue 크롤러 + Athena",
+    "key": "'SMB로 쓰는 장치 → S3' 나오면 → S3 파일 게이트웨이\n'S3 데이터 테이블 만들기' 나오면 → Glue 크롤러\n'S3를 SQL로 가끔' 나오면 → Amazon Athena",
     "marks": {
       "stem": [
         "SMB 파일 공유",
@@ -601,6 +601,11 @@
       "AWS Storage Gateway",
       "AWS Glue",
       "Amazon Athena"
+    ],
+    "keyFor": [
+      "A",
+      "C",
+      "F"
     ]
   },
   "599": {
@@ -631,7 +636,7 @@
       30,
       1
     ],
-    "key": "'Outposts 고객 책임' 나오면 → 전원·네트워크·건물 보안·용량 계획 (장비 관리는 AWS)",
+    "key": "'Outposts 고객 책임' 나오면 → 전원·네트워크 연결\n'데이터 센터 책임' 나오면 → 물리 보안·접근 제어\n'Outposts 용량 계획' 나오면 → ECS 추가 용량",
     "marks": {
       "stem": [
         "회사 운영팀에서는 어떤 활동을 담당",
@@ -658,6 +663,11 @@
     },
     "core": [
       "AWS Outposts"
+    ],
+    "keyFor": [
+      "A",
+      "C",
+      "F"
     ]
   },
   "600": {
@@ -1489,7 +1499,7 @@
       7,
       28
     ],
-    "key": "NFS 공유 파일 + 회사에서 온라인 이전 나오면 → EFS + DataSync",
+    "key": "'AWS에서 NFS 공유' 나오면 → Amazon EFS\n'중단 없이 온라인 이전' 나오면 → DataSync 에이전트",
     "marks": {
       "stem": [
         "기존 서비스를 중단하지 않고",
@@ -1516,6 +1526,10 @@
     "core": [
       "Amazon EFS",
       "AWS DataSync"
+    ],
+    "keyFor": [
+      "B",
+      "E"
     ]
   },
   "618": {
@@ -2477,7 +2491,7 @@
     "sections": [
       19
     ],
-    "key": "'0에서 급증 + 키-값' 나오면 → Lambda + DynamoDB",
+    "key": "'0에서 갑자기 급증하는 처리' 나오면 → AWS Lambda\n'키-값 데이터 + 예측 불가 증가' 나오면 → Amazon DynamoDB",
     "marks": {
       "stem": [
         "초당 0건의 요청에서 500건 이상",
@@ -2502,6 +2516,10 @@
     "core": [
       "AWS Lambda",
       "Amazon DynamoDB"
+    ],
+    "keyFor": [
+      "B",
+      "C"
     ]
   },
   "638": {
@@ -2637,7 +2655,7 @@
       19,
       26
     ],
-    "key": "Lambda가 KMS 암호 해독 나오면 → 실행 역할 권한 + KMS 키 정책",
+    "key": "'키 쓰는 주체 허용' 나오면 → KMS 키 정책에 Lambda 역할\n'Lambda가 복호화' 나오면 → kms:Decrypt 실행 역할",
     "marks": {
       "stem": [
         "AWS Key Management Service(AWS KMS) 키",
@@ -2680,6 +2698,10 @@
     "core": [
       "AWS KMS",
       "IAM 역할"
+    ],
+    "keyFor": [
+      "B",
+      "E"
     ]
   },
   "641": {
@@ -2847,7 +2869,7 @@
     "sections": [
       26
     ],
-    "key": "여러 하위 도메인 HTTPS 나오면 → 와일드카드 인증서(*.도메인) + DNS 검증",
+    "key": "'여러 하위 도메인 HTTPS' 나오면 → 와일드카드 인증서(*.도메인)\n'인증서 자동 갱신' 나오면 → DNS 검증",
     "marks": {
       "stem": [
         "하위 도메인",
@@ -2877,6 +2899,10 @@
     ],
     "core": [
       "AWS Certificate Manager"
+    ],
+    "keyFor": [
+      "A",
+      "E"
     ]
   },
   "645": {

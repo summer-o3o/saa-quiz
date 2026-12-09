@@ -1,0 +1,512 @@
+{
+ "586": {
+  "gist": "R&D 계정을 새 조직(새 관리 계정)으로 옮기기",
+  "steps": [
+   "계정은 두 조직에 동시에 못 속하고, 관리 계정은 다른 조직 멤버가 못 돼 A·D 탈락",
+   "새 계정 + 리소스 이전은 필요 없는 큰 일이라 C 탈락",
+   "이전 조직을 떠난 뒤 새 조직으로 초대"
+  ]
+ },
+ "587": {
+  "gist": "여러 웹 앱의 고객 활동을 갑작스런 증가에도 수집, 인증 단계 포함",
+  "steps": [
+   "GWLB는 방화벽 장비용이라 A·D 탈락",
+   "Data Streams는 S3로 바로 못 가고 인증도 직접 처리라 B 탈락",
+   "API Gateway(Lambda 권한 부여자) → Kinesis Data Firehose → S3"
+  ]
+ },
+ "588": {
+  "gist": "RDS SQL Server Enterprise DR, RPO·RTO 24시간 (가장 싸게)",
+  "steps": [
+   "다른 리전 복제본·DMS는 계속 켜 둬 비싸 A·B 탈락",
+   "네이티브 백업 복사는 직접 만들 게 많아 C 탈락",
+   "자동 스냅샷을 24시간마다 다른 리전에 복사"
+  ]
+ },
+ "589": {
+  "gist": "웹 서버에 둔 세션 상태를 서버 장애 때도 잃지 않게, 고가용성",
+  "steps": [
+   "Memcached는 복제가 없고, Storage Gateway는 세션 저장소가 아니라 A·C 탈락",
+   "RDS도 되지만 자주 읽고 쓰는 세션엔 느려 D 탈락",
+   "ElastiCache for Redis에 세션 저장"
+  ]
+ },
+ "590": {
+  "gist": "한 달에 한 번 보고서 쿼리 때 RDS MySQL이 느려짐, 평소 성능 유지",
+  "steps": [
+   "백업 복원·S3 내보내기는 최신이 아니고 일이 생겨 B·C 탈락",
+   "한 달 한 번 때문에 키우면 낭비라 D 탈락",
+   "읽기 전용 복제본으로 보고서"
+  ]
+ },
+ "591": {
+  "gist": "EKS 마이크로서비스로 요청을 알맞게 라우팅 (가장 싸게)",
+  "steps": [
+   "NLB는 URL 경로로 못 나눠 A 탈락",
+   "Lambda·API Gateway는 요청당 요금·추가 구성이 붙어 C·D 탈락",
+   "AWS Load Balancer Controller로 ALB"
+  ]
+ },
+ "592": {
+  "gist": "저작권 이미지를 전 세계에 빠르게, 특정 국가 차단, 비용 최소",
+  "steps": [
+   "퍼블릭 버킷·IAM 사용자는 나라별로 못 막거나 관리가 불가능해 A·B 탈락",
+   "나라마다 EC2는 비싸 C 탈락",
+   "S3 + CloudFront 지리적 제한 + 서명된 URL"
+  ]
+ },
+ "593": {
+  "gist": "ElastiCache Redis를 노드·AZ 장애에도 성능 저하·데이터 손실 없이",
+  "steps": [
+   "AOF만은 AZ 장애 자동 전환이 없어 B 탈락",
+   "읽기 복제본 추가는 읽기 성능용, Auto Scaling은 용량용이라 C·D 탈락",
+   "여러 노드 샤드의 다중 AZ Redis 복제 그룹"
+  ]
+ },
+ "594": {
+  "gist": "EC2 앱이 메모리에 올라오는 데 오래 걸림 → 다음 테스트에서 시작 시간 단축",
+  "steps": [
+   "인스턴스 추가·스팟·용량 예약은 메모리 채우는 시간을 못 줄여 A·B·D 탈락",
+   "최대 절전 모드 + Auto Scaling 웜 풀(미리 데워 둔 인스턴스)"
+  ]
+ },
+ "595": {
+  "gist": "아무 요일에나 오는 갑작스런 트래픽 증가 중에도 성능 유지 (가장 싸게)",
+  "steps": [
+   "수동·일정 조정은 불규칙한 증가를 놓쳐 A·D 탈락",
+   "예측 조정은 반복 패턴용이라 B 탈락",
+   "동적 조정"
+  ]
+ },
+ "596": {
+  "gist": "EC2 PostgreSQL, 월 판매 이벤트 때 예측 불가 증가로 연결 문제 (가장 싸게)",
+  "steps": [
+   "EC2 DB엔 자동 크기 조정이 없어 B 탈락",
+   "큰 RDS는 평소에도 비싸고, Redshift는 거래 DB가 아니라 C·D 탈락",
+   "Aurora Serverless v2"
+  ]
+ },
+ "597": {
+  "gist": "내부 API Gateway + Lambda, 매일 처음 쓸 때 지연이 김",
+  "steps": [
+   "조절 한도·메모리는 콜드 스타트와 상관없어 A·D 탈락",
+   "경보로 깨우면 환경 하나만 데워져 C 탈락",
+   "출근 전 예약 조정으로 프로비저닝된 동시성 높이기"
+  ]
+ },
+ "598": {
+  "gist": "온프레미스 장치가 SMB로 쓰는 .csv를 AWS에서 SQL로 주기적 쿼리 (가장 싸게, 3개)",
+  "steps": [
+   "FSx 파일 게이트웨이는 S3에 안 둬서 B 탈락",
+   "EMR·Redshift는 계속 켜 둬 비싸 D·E 탈락",
+   "S3 파일 게이트웨이(A) + Glue 크롤러로 테이블(C) + Athena 쿼리(F)"
+  ]
+ },
+ "599": {
+  "gist": "Outposts에서 ECS·RDS 결제 앱, 회사 운영 팀 책임 (3개)",
+  "steps": [
+   "하이퍼바이저·인프라 가용성·부품 유지 관리는 AWS 몫이라 B·D·E 탈락",
+   "전원·네트워크(A) + 데이터 센터 물리 보안(C) + ECS 추가 용량(F)"
+  ]
+ },
+ "600": {
+  "gist": "비표준 TCP 포트 공개 엔드포인트, 초당 300만 요청을 짧은 지연으로",
+  "steps": [
+   "ALB·CloudFront·API Gateway는 HTTP·HTTPS만이라 B·C·D 탈락",
+   "Network Load Balancer"
+  ]
+ },
+ "601": {
+  "gist": "RDS PostgreSQL → Aurora PostgreSQL, 다운타임·데이터 손실 최소 (운영 최소)",
+  "steps": [
+   "스냅샷·S3 가져오기는 그 뒤 바뀐 데이터가 빠져 A·C 탈락",
+   "pg_dump는 오래 걸려 서비스가 멈춰 D 탈락",
+   "Aurora 읽기 복제본 생성 → 승격"
+  ]
+ },
+ "602": {
+  "gist": "수백 대 EBS EC2를 재해 후 모두 복구 (노력 최소)",
+  "steps": [
+   "인스턴스마다 스냅샷·Lambda 관리는 번거로워 A·D 탈락",
+   "Elastic Beanstalk은 복구 도구가 아니라 B 탈락",
+   "AWS Backup 계획 + API·CLI로 여러 대 복원"
+  ]
+ },
+ "603": {
+  "gist": "S3의 반구조화 데이터 수천 항목을 서버리스로 대규모 병렬 처리 (운영 효율 최고)",
+  "steps": [
+   "인라인 맵은 동시 처리가 40개 정도로 제한돼 A 탈락",
+   "Glue·Lambda 직접 조정은 안 맞거나 일이 많아 C·D 탈락",
+   "Step Functions 분산 맵 상태"
+  ]
+ },
+ "604": {
+  "gist": "10PB를 6주 안에 S3로, 500Mbps 회선의 80%",
+  "steps": [
+   "DataSync·rsync·CLI는 회선 속도에 묶여 6주 안에 못 끝나 A·B·C 탈락",
+   "여러 대의 AWS Snowball"
+  ]
+ },
+ "605": {
+  "gist": "온프레미스 iSCSI 서버 줄이기, 자주 쓰는 데이터는 짧은 지연, 인프라 변경 최소",
+  "steps": [
+   "파일 게이트웨이는 iSCSI 블록이 아니고, EBS는 회사 서버가 못 써 A·B 탈락",
+   "저장 볼륨은 데이터 전체를 회사에 둬 C 탈락",
+   "캐시 볼륨 게이트웨이"
+  ]
+ },
+ "606": {
+  "gist": "내구성 최대, 언제든 바로 사용, 30일 지나면 거의 안 봄 (가장 싸게)",
+  "steps": [
+   "Glacier는 바로 못 꺼내고, One Zone-IA는 내구성이 낮아 A·C 탈락",
+   "패턴을 이미 아니 Intelligent-Tiering은 감시 요금만 들어 D 탈락",
+   "S3 Standard → 30일 후 Standard-IA"
+  ]
+ },
+ "607": {
+  "gist": "RDS Oracle에 6MB BLOB 문서가 쌓여 느려지고 비쌈 → 성능 개선, 가용성 유지 (가장 싸게)",
+  "steps": [
+   "마그네틱·IOPS 증가는 느려지거나 비싸고 BLOB 문제가 남아 A·B 탈락",
+   "DynamoDB는 400KB 제한이라 D 탈락",
+   "문서는 S3에 두고 DB엔 메타데이터만"
+  ]
+ },
+ "608": {
+  "gist": "2만 개 매장의 등록된 IP만 ALB 웹 서비스에 접근",
+  "steps": [
+   "Firewall Manager도 결국 WAF 규칙이 필요하고, ALB엔 Lambda IP 검사가 없어 B·C 탈락",
+   "NACL은 규칙 수가 적어 2만 개를 못 넣어 D 탈락",
+   "ALB에 WAF 웹 ACL IP 세트"
+  ]
+ },
+ "609": {
+  "gist": "Lake Formation 플랫폼에서 민감한 데이터 부분 접근 막기",
+  "steps": [
+   "테이블 단위 IAM 역할은 민감 부분까지 보여 A 탈락",
+   "Lambda로 지우기는 필요한 사람도 못 쓰거나 노출 구간이 생겨 C·D 탈락",
+   "데이터 필터로 행·셀 수준 보안"
+  ]
+ },
+ "610": {
+  "gist": "EC2 → S3 데이터는 공용 인터넷 금지 + 온프레미스 서버가 EC2 결과를 사용",
+  "steps": [
+   "EC2 인터페이스 엔드포인트·Transit Gateway는 S3 경로가 아니라 A·C 탈락",
+   "NAT는 인터넷으로 나가 D 탈락",
+   "S3 게이트웨이 엔드포인트 + 온프레미스 ↔ VPC Direct Connect"
+  ]
+ },
+ "611": {
+  "gist": "타사가 보내는 데이터 급증에 EC2가 503 → 더 확장 가능한 구조",
+  "steps": [
+   "사용량 계획은 넘는 요청을 거절하고, SNS는 보관이 없어 B·C 탈락",
+   "ECS도 급증에 늦게 반응해 D 탈락",
+   "Kinesis Data Streams로 받고 Lambda로 처리"
+  ]
+ },
+ "612": {
+  "gist": "프라이빗 EC2가 인터넷 없이 S3의 민감 정보 처리",
+  "steps": [
+   "인터넷 게이트웨이·NAT는 인터넷을 거쳐 A·C 탈락",
+   "VPN은 회사 ↔ VPC 연결이라 B 탈락",
+   "VPC 엔드포인트 + 버킷 정책 허용"
+  ]
+ },
+ "613": {
+  "gist": "EKS 쿠버네티스 비밀 암호화 (운영 최소)",
+  "steps": [
+   "앱 코드·Lambda 암호화는 직접 관리라 A·C 탈락",
+   "Parameter Store로 옮겨도 쿠버네티스 비밀은 그대로라 D 탈락",
+   "KMS로 EKS 비밀 암호화 켜기"
+  ]
+ },
+ "614": {
+  "gist": "웹 서버만 앱 서버에 접근 (둘 다 Auto Scaling)",
+  "steps": [
+   "PrivateLink·VPC 엔드포인트는 같은 VPC 안 제한용이 아니라 A·B 탈락",
+   "NACL은 바뀌는 IP를 못 따라가 C 탈락",
+   "앱 서버 앞 ALB + 보안 그룹으로 웹 서버만 허용"
+  ]
+ },
+ "615": {
+  "gist": "EKS 마이크로서비스 앱의 지표·로그를 한곳에서 수집·요약",
+  "steps": [
+   "에이전트만·App Mesh는 요약 화면이 바로 없어 A·B 탈락",
+   "CloudTrail은 API 기록이라 C 탈락",
+   "CloudWatch Container Insights"
+  ]
+ },
+ "616": {
+  "gist": "계정·워크로드·S3 접근의 악의적 활동을 계속 감시 + 대시보드",
+  "steps": [
+   "Macie·Inspector·Config는 위협 탐지가 아니라 탈락",
+   "GuardDuty → Security Hub"
+  ]
+ },
+ "617": {
+  "gist": "온프레미스 NFS 200GB를 서비스 중단 없이 옮기고 AWS에서 NFS로 접근 (가장 싸게, 2개)",
+  "steps": [
+   "Lustre·S3는 NFS 공유로 맞지 않아 A·C 탈락",
+   "손 복사는 옮기는 중 바뀐 파일을 못 맞춰 D 탈락",
+   "EFS(B) + DataSync 에이전트·작업(E)"
+  ]
+ },
+ "618": {
+  "gist": "FSx for Windows, RPO 5분, us-west-2에 복제, 5년간 누구도 삭제 불가",
+  "steps": [
+   "단일 AZ는 유지 관리·장애 때 RPO를 못 지켜 A·D 탈락",
+   "거버넌스 모드는 풀 수 있어 B 탈락",
+   "다중 AZ FSx + AWS Backup us-west-2 복사 + 규정 준수 모드 볼트 잠금"
+  ]
+ },
+ "619": {
+  "gist": "루트 권한 개발자 계정에서 필수 CloudTrail 설정을 못 바꾸게",
+  "steps": [
+   "루트엔 IAM 정책을 못 붙이고, 계정 안 추적은 루트가 지울 수 있어 A·B 탈락",
+   "서비스 연결 역할은 막지 못해 D 탈락",
+   "CloudTrail 변경 금지 SCP"
+  ]
+ },
+ "620": {
+  "gist": "내구성 있고 일관되게 지연 짧은 스토리지",
+  "steps": [
+   "인스턴스 스토어·Memcached는 데이터가 사라질 수 있어 A·B 탈락",
+   "처리량 최적화 HDD는 지연이 길어 D 탈락",
+   "프로비저닝된 IOPS SSD EBS"
+  ]
+ },
+ "621": {
+  "gist": "us-west-1 새 사진을 us-east-1에도 저장 (운영 최소)",
+  "steps": [
+   "CORS·수명 주기는 다른 리전에 복사하지 않아 B·C 탈락",
+   "Lambda 복사는 코드 관리가 생겨 D 탈락",
+   "S3 교차 리전 복제"
+  ]
+ },
+ "622": {
+  "gist": "정적 단일 페이지 + 아침 4시간 수백만 명, 스키마를 빨리 바꿀 수 있게, 확장성 최대 (2개)",
+  "steps": [
+   "Aurora는 스키마 변경이 번거롭고, Auto Scaling은 급증에 늦어 B·C 탈락",
+   "EC2 + EFS는 관리가 필요해 E 탈락",
+   "DynamoDB 온디맨드(A) + S3 + CloudFront(D)"
+  ]
+ },
+ "623": {
+  "gist": "API Gateway REST API를 SQL 주입·XSS로부터 보호 (운영 가장 효율적)",
+  "steps": [
+   "Shield는 SQL 주입·XSS를 못 막아 A·C 탈락",
+   "CloudFront + WAF는 구성 요소가 하나 늘어 D 탈락",
+   "AWS WAF"
+  ]
+ },
+ "624": {
+  "gist": "1,500명 온프레미스 AD 사용자가 별도 ID 없이 AWS 리소스 접근",
+  "steps": [
+   "IAM 사용자는 ID가 하나 더 생기고, Cognito는 앱 사용자용이라 A·B 탈락",
+   "교차 계정 역할은 AD 인증이 아니라 C 탈락",
+   "SAML 2.0 페더레이션 + 역할을 AD 그룹에 매핑"
+  ]
+ },
+ "625": {
+  "gist": "여러 ALB 웹사이트, 나라별 배포 권한을 지켜 맞는 콘텐츠 제공",
+  "steps": [
+   "WAF는 막기만 할 뿐 지역별로 보내지 않아 A·B 탈락",
+   "지리 근접은 거리 기준이라 나라 경계를 못 지켜 D 탈락",
+   "Route 53 지리적 위치 라우팅"
+  ]
+ },
+ "626": {
+  "gist": "온프레미스 데이터를 S3로 옮기고 전송 후 무결성 자동 검증",
+  "steps": [
+   "Snowball·파일 게이트웨이는 온라인 검증 전송이 아니라 A·C 탈락",
+   "Transfer Acceleration 장치는 없어 D 탈락",
+   "DataSync 에이전트로 온라인 전송(자동 검증)"
+  ]
+ },
+ "627": {
+  "gist": "DNS 서버 2대(200개 영역, 하루 100만 요청)를 AWS로, 가용성 최대 + 운영 최소",
+  "steps": [
+   "EC2 DNS는 직접 관리하고 단일 장애 지점이라 B·D 탈락",
+   "SMS는 종료된 서비스라 C 탈락",
+   "Route 53에 영역 파일 가져오기"
+  ]
+ },
+ "628": {
+  "gist": "여러 계정·리전 S3의 불완전한 멀티파트 업로드 보고 (운영 최소)",
+  "steps": [
+   "Config·SCP·다중 리전 액세스 포인트는 업로드 상태를 보고하지 않아 탈락",
+   "S3 Storage Lens"
+  ]
+ },
+ "629": {
+  "gist": "RDS MySQL 버전 업그레이드를 데이터 손실 없이 빠르게 테스트 (운영 최소)",
+  "steps": [
+   "바로 업그레이드는 테스트가 없고, 백업 복원은 오래 걸려 A·B 탈락",
+   "DMS 복제는 관리가 많아 C 탈락",
+   "RDS 블루/그린 배포"
+  ]
+ },
+ "630": {
+  "gist": "매일 한 번 최대 2시간, 중단되면 처음부터 다시 (가장 싸게)",
+  "steps": [
+   "예약 인스턴스·EC2 ECS는 하루 내내 요금이라 A·D 탈락",
+   "Lambda는 실행 시간 한도로 2시간을 못 채워 B 탈락",
+   "EventBridge 일정 + ECS Fargate 작업"
+  ]
+ },
+ "631": {
+  "gist": "사용자 관계 DB의 변경을 감지해 관계 분석 + 추천 (운영 최소)",
+  "steps": [
+   "QLDB는 원장 DB라 관계 분석에 안 맞아 C·D 탈락",
+   "Kinesis는 연결을 직접 만들어야 해 A 탈락",
+   "Neptune(그래프 DB) + Neptune Streams"
+  ]
+ },
+ "632": {
+  "gist": "여러 AZ EC2가 매시간 분석·수정하는 계속 커지는 대량 데이터",
+  "steps": [
+   "Glacier는 자주 고치는 데이터에 안 맞아 A 탈락",
+   "EBS는 한 AZ에 묶여 B·D 탈락",
+   "Amazon EFS 마운트"
+  ]
+ },
+ "633": {
+  "gist": "다중 AZ RDS PostgreSQL, 쿼리가 성능 저하의 주원인",
+  "steps": [
+   "다중 AZ 예비는 읽기를 안 받아 A 탈락",
+   "Transfer Acceleration·Firehose는 DB 부하와 상관없어 B·D 탈락",
+   "읽기 전용 복제본으로 읽기 분산"
+  ]
+ },
+ "634": {
+  "gist": "S3 원격 분석 데이터를 여러 컨설팅 대행사에 읽기 공유, 보안·운영 효율 최대",
+  "steps": [
+   "S3 글로벌 테이블은 없고, 버킷 공개는 위험해 A·B 탈락",
+   "분석가마다 IAM 사용자는 관리가 커 D 탈락",
+   "대행사 계정에 S3 교차 계정 접근"
+  ]
+ },
+ "635": {
+  "gist": "FSx for ONTAP(CIFS·NFS) 스토리지 DR, 보조 리전도 같은 프로토콜 (운영 최소)",
+  "steps": [
+   "S3·EFS는 CIFS·NFS를 그대로 못 써 A·D 탈락",
+   "Backup 복원은 느리고 단계가 많아 B 탈락",
+   "보조 리전 FSx for ONTAP + SnapMirror 복제"
+  ]
+ },
+ "636": {
+  "gist": "S3 이벤트를 SNS로 보내는 Lambda 앱, 확장 가능하게 처리",
+  "steps": [
+   "ECS·EKS 경유는 관리만 늘어 A·B 탈락",
+   "SMS는 종료된 이전 서비스라 D 탈락",
+   "SNS → SQS 구독 → Lambda 트리거"
+  ]
+ },
+ "637": {
+  "gist": "초당 0~500 요청으로 갑자기 변함, 1GB 미만 키-값 데이터 (2개)",
+  "steps": [
+   "Fargate·EC2는 급증에 늦게 늘어 A·D 탈락",
+   "Aurora는 키-값엔 과해 E 탈락",
+   "Lambda(B) + DynamoDB(C)"
+  ]
+ },
+ "638": {
+  "gist": "S3 연구 데이터를 전 세계 직원과 안전하게 공유 (운영 최소)",
+  "steps": [
+   "직원마다 IAM 사용자·파일 게이트웨이·SFTP는 관리가 많아 B·C·D 탈락",
+   "Lambda로 S3 미리 서명된 URL 생성"
+  ]
+ },
+ "639": {
+  "gist": "ALB 트래픽이 EC2 한 대에 몰려 지연",
+  "steps": [
+   "NLB·인스턴스 추가·상태 확인은 몰림 원인을 못 고쳐 B·C·D 탈락",
+   "원인인 고정 세션(스티키 세션) 끄기"
+  ]
+ },
+ "640": {
+  "gist": "Lambda가 KMS로 암호화된 S3 파일을 받아 복호화할 권한 (2개)",
+  "steps": [
+   "리소스 정책은 호출 권한이고, 키 정책엔 역할을 써야 해 A·C 탈락",
+   "IAM 정책은 함수가 아니라 역할에 붙여 D 탈락",
+   "키 정책에서 Lambda 역할에 Decrypt(B) + kms:Decrypt 실행 역할(E)"
+  ]
+ },
+ "641": {
+  "gist": "관리 계정에서 모든 계정 CUR을 월 1회 자세히 분석 (확장·가장 싸게)",
+  "steps": [
+   "CUR은 Kinesis로 못 보내 A·D 탈락",
+   "멤버 계정마다 + Redshift는 필요 없고 비싸 C 탈락",
+   "관리 계정 CUR → S3 → Athena"
+  ]
+ },
+ "642": {
+  "gist": "UDP 게임 EC2 Auto Scaling을 트래픽에 맞춰 확장·축소",
+  "steps": [
+   "ALB는 UDP가 안 돼 B 탈락",
+   "Route 53 가중치·NAT 포트 전달은 실시간 분산이 아니라 C·D 탈락",
+   "Auto Scaling 그룹에 NLB 연결"
+  ]
+ },
+ "643": {
+  "gist": "여러 웹사이트의 매일 수십 GB 로그를 주 1회 표준 SQL로 분석 (가장 싸게)",
+  "steps": [
+   "RDS·OpenSearch·EMR은 계속 켜 둬 비싸 B·C·D 탈락",
+   "S3 + Athena"
+  ]
+ },
+ "644": {
+  "gist": "example.com과 나라별 하위 도메인 ALB 트래픽 암호화 (2개)",
+  "steps": [
+   "비공개 인증서·최상위만은 브라우저가 못 믿거나 하위 도메인이 빠져 B·C 탈락",
+   "이메일 → DNS 전환 방식은 없어 D 탈락",
+   "ACM 일반 + 와일드카드 인증서(A) + DNS 검증 레코드(E)"
+  ]
+ },
+ "645": {
+  "gist": "AWS 밖 여러 공급업체 외부 키 관리자의 키로 암호화·복호화 (운영 최소)",
+  "steps": [
+   "CloudHSM·기본 KMS 키 저장소는 키가 AWS 안에 있어 A·C·D 탈락",
+   "KMS 외부 키 저장소(XKS)"
+  ]
+ },
+ "646": {
+  "gist": "수백 대 HPC가 1ms 안 병렬 공유 파일 시스템 + 처리 뒤 수동 후처리",
+  "steps": [
+   "EFS·S3 탑재는 지연·처리량이 모자라 A·B 탈락",
+   "RAM은 파일 시스템을 주지 않아 D 탈락",
+   "FSx for Lustre + S3 연결"
+  ]
+ },
+ "647": {
+  "gist": "전 세계 VoIP 게임, 리전 간 자동 장애 조치, IP 캐싱에 기대지 않고 지연 최소",
+  "steps": [
+   "Route 53은 DNS 캐시로 전환이 늦어 B 탈락",
+   "CloudFront·ALB는 UDP가 안 돼 C·D 탈락",
+   "Global Accelerator + 상태 확인"
+  ]
+ },
+ "648": {
+  "gist": "수천 대 HPC가 동시에 접근하는 고가용성·고처리량·밀리초 미만 스토리지",
+  "steps": [
+   "Lustre 스크래치는 복제가 없어 고가용성이 아니라 A 탈락",
+   "EFS는 수천 대 병렬 HPC 지연을 못 맞춰 C·D 탈락",
+   "FSx for Lustre 퍼시스턴트"
+  ]
+ },
+ "649": {
+  "gist": "RDS PostgreSQL에서 최대 15,000 IOPS, 용량과 따로 성능 지정 (가장 싸게)",
+  "steps": [
+   "gp2·마그네틱은 IOPS를 따로 못 정해 A·D 탈락",
+   "io1은 gp3보다 비싸 B 탈락",
+   "gp3 + 15,000 IOPS"
+  ]
+ },
+ "650": {
+  "gist": "SQL Server Enterprise를 관리형으로, 거래 + 분석 보고서 분리 (운영 최소)",
+  "steps": [
+   "EC2 SQL Server는 직접 관리라 B 탈락",
+   "DynamoDB·Aurora MySQL은 코드를 크게 고쳐야 해 C·D 탈락",
+   "RDS for SQL Server + 보고용 읽기 복제본"
+  ]
+ }
+}

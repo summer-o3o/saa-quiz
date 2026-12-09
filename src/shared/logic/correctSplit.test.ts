@@ -49,8 +49,9 @@ describe('정답 이유 나누기: 실제 문제', () => {
     expect(s.A).toEqual([q.explanation.correct[0]])
     expect(s.B).toEqual(q.explanation.correct.slice(1))
   })
-  it('Q423: correctFor 모두 * → 첫 정답 보기에 한꺼번에(null)', () => {
-    expect(splitCorrect(byNum(423))).toBeNull()
+  it('correctFor 모두 * → 첫 정답 보기에 한꺼번에(null)', () => {
+    const q = { ...byNum(423), explanation: { ...byNum(423).explanation, correctFor: ['*', '*'] } }
+    expect(splitCorrect(q)).toBeNull()
   })
   it('정답 여럿인 문제는 모든 정답 보기가 한 줄 이상 받거나 한꺼번에(null)', () => {
     for (const q of bank.questions.filter((x) => x.answer.length > 1)) {
@@ -80,6 +81,17 @@ describe('🔑 규칙 나누기', () => {
     const s = keySplit(q)
     expect(s.A).toHaveLength(1)
     expect(s.E[0]).toContain('ALB')
+  })
+  it('정답이 여럿이면 정답 보기마다 🔑 규칙이 하나 이상 붙음', () => {
+    const missing = bank.questions
+      .filter((x) => x.answer.length > 1 && x.keys)
+      .flatMap((q) => {
+        const split = splitCorrect(q)
+        if (!split) return [`${q.id} 정답 이유를 못 나눔`]
+        const s = splitKeyRules({ q, line: q.keys!.line, split })
+        return q.answer.filter((l) => !s[l]?.length).map((l) => `${q.id} ${l}`)
+      })
+    expect(missing).toEqual([])
   })
   it('나눠도 규칙이 빠지거나 겹치지 않음', () => {
     for (const q of bank.questions.filter((x) => x.answer.length > 1 && x.keys)) {

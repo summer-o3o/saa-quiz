@@ -389,7 +389,7 @@
     "sections": [
       27
     ],
-    "key": "'보안 그룹 최소 개방' 나오면 → 웹은 443을 인터넷에, DB는 DB 포트를 웹 보안 그룹에만\n'응답 트래픽' 나오면 → 보안 그룹은 상태 저장이라 자동 허용",
+    "key": "'퍼블릭 웹 티어' 나오면 → 웹 보안 그룹 0.0.0.0/0:443\n'DB는 웹 서버만' 나오면 → DB 보안 그룹 출처 = 웹 보안 그룹(1433)\n'응답 트래픽' 나오면 → 보안 그룹은 상태 저장이라 자동 허용",
     "marks": {
       "stem": [
         "퍼블릭 웹 티어",
@@ -415,7 +415,11 @@
     "core": [
       "보안 그룹"
     ],
-    "keyFor": ["*", "*"]
+    "keyFor": [
+      "A",
+      "C",
+      "*"
+    ]
   },
   "75": {
     "answer": [
@@ -1228,7 +1232,7 @@
       27,
       14
     ],
-    "key": "'VPC 안에서만 S3 접근 허용' 나오면 → S3 게이트웨이 엔드포인트 + 버킷 정책(aws:SourceVpce)",
+    "key": "'VPC 안에서 S3 접근' 나오면 → S3 게이트웨이 엔드포인트\n'그 VPC에서만 허용' 나오면 → 버킷 정책(aws:SourceVpce)",
     "marks": {
       "stem": [
         "민감한 사용자 정보",
@@ -1254,6 +1258,10 @@
     "core": [
       "VPC 엔드포인트",
       "S3 버킷 정책"
+    ],
+    "keyFor": [
+      "A",
+      "C"
     ]
   },
   "93": {
@@ -1681,7 +1689,7 @@
       28,
       7
     ],
-    "key": "'회사 파일(NFS·SMB)을 EFS·S3·FSx로 자동 이전' 나오면 → AWS DataSync",
+    "key": "'EFS 쓰는 EC2' 나오면 → EFS와 같은 AZ에 EC2\n'회사 NFS 데이터를 자동 이전' 나오면 → DataSync 에이전트 설치",
     "marks": {
       "stem": [
         "NFS 기반 파일 시스템",
@@ -1707,6 +1715,10 @@
     "core": [
       "AWS DataSync",
       "Amazon EFS"
+    ],
+    "keyFor": [
+      "A",
+      "B"
     ]
   },
   "103": {
@@ -1773,7 +1785,7 @@
       26,
       15
     ],
-    "key": "'대규모 DDoS 방어' 나오면 → Shield Advanced + CloudFront (+ WAF)",
+    "key": "'대규모 DDoS 차단' 나오면 → Shield Advanced\n'다운타임 없이 공격 흡수' 나오면 → CloudFront로 정적·동적 콘텐츠",
     "marks": {
       "stem": [
         "대규모 DDoS 공격",
@@ -1799,6 +1811,10 @@
     "core": [
       "AWS Shield Advanced",
       "Amazon CloudFront"
+    ],
+    "keyFor": [
+      "A",
+      "C"
     ]
   },
   "105": {
@@ -2357,7 +2373,7 @@
       15,
       12
     ],
-    "key": "'정적 사이트 + 서버 관리 싫음 + HTTPS' 나오면 → S3 정적 호스팅 + CloudFront",
+    "key": "'HTTPS + 보안 향상' 나오면 → CloudFront\n'정적 사이트 + 패치 부담 없음' 나오면 → S3 정적 웹 호스팅",
     "marks": {
       "stem": [
         "1년에 4번 업데이트",
@@ -2384,6 +2400,10 @@
     "core": [
       "Amazon CloudFront",
       "S3 정적 웹 사이트 호스팅"
+    ],
+    "keyFor": [
+      "A",
+      "D"
     ]
   },
   "117": {
@@ -2806,7 +2826,10 @@
       "NAT 게이트웨이",
       "Application Load Balancer"
     ],
-    "keyFor": ["A", "E"]
+    "keyFor": [
+      "A",
+      "E"
+    ]
   },
   "126": {
     "answer": [
@@ -2980,7 +3003,7 @@
       9,
       18
     ],
-    "key": "'인프라·용량 계획 부담 없애기' 나오면 → 관리형 서비스 (Aurora·Fargate)",
+    "key": "'DB 용량 관리 부담' 나오면 → Amazon Aurora\n'컨테이너 서버 관리 부담' 나오면 → ECS on Fargate",
     "marks": {
       "stem": [
         "인프라 및 용량 계획을 유지 관리하는 운영 오버헤드",
@@ -3006,6 +3029,10 @@
       "Amazon Aurora",
       "Amazon ECS",
       "AWS Fargate"
+    ],
+    "keyFor": [
+      "A",
+      "E"
     ]
   },
   "130": {

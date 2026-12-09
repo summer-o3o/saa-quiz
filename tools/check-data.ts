@@ -218,6 +218,13 @@ const main = () => {
         if (!parenBalanced(k)) err(`${tag}: 키워드 괄호 짝이 안 맞음 "${k}"`)
       }
     }
+    // 풀이 길잡이(요약·고르는 순서): 모든 문제에 있어야 하고, 괄호 짝·원문 어미 금지
+    const ex = q.explanation
+    if (!ex.gist) err(`${tag}: 풀이 길잡이(gist·steps)가 없음 (tools/authored-solve)`)
+    for (const line of ex.gist ? [ex.gist, ...(ex.steps ?? [])] : []) {
+      if (!parenBalanced(line)) err(`${tag}: 풀이 길잡이 괄호 짝이 안 맞음 "${line.slice(0, 40)}"`)
+      if (line.includes('니다')) err(`${tag}: 풀이 길잡이에 원문 어미("니다")가 들어 있음 "${line.slice(0, 40)}"`)
+    }
     // 해설 문장 다듬기 규칙: 괄호 짝, 원문 어미("~니다") 금지, 한 문장에 따옴표 인용 1개까지, 인용은 짧은 문제 키워드만
     const stemKeys = q.keys?.stem ?? []
     for (const line of [...q.explanation.correct, ...Object.values(q.explanation.wrong), ...q.explanation.notes]) {

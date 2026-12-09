@@ -58,6 +58,10 @@ export const AuthoredSchema = z.object({
   legacy: z.boolean().optional(),
   links: z.array(z.string()).optional(),
   fixes: z.array(z.tuple([z.string(), z.string()])).optional(),
+  /** 풀이 길잡이 (tools/authored-solve에서 합침): 문제 한 줄 요약 */
+  gist: z.string().optional(),
+  /** 풀이 길잡이: 조건으로 보기를 거르는 순서 1~3줄 */
+  steps: z.array(z.string()).optional(),
   /** 정답 여럿일 때 correct 줄마다 붙일 정답 보기 ('*'=공통). 자동 나누기가 틀릴 때만 */
   correctFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
   /** 정답 여럿일 때 🔑 규칙마다 붙일 정답 보기 ('*'=공통). 자동 나누기가 틀릴 때만 */
@@ -116,8 +120,27 @@ export const loadSources = (): Sources => {
       authoredFiles[f].push(n)
     }
   }
+  mergeSolveGuides(authored)
   return { raw, dup, authored, authoredFiles }
 };
+
+const SolveSchema = z.object({ gist: z.string().min(4), steps: z.array(z.string().min(4)).min(1).max(3) })
+
+/** tools/authored-solve/*.json(문제 번호 → 요약·고르는 순서)을 authored에 합친다 */
+const mergeSolveGuides = (authored: Map<number, Authored>) => {
+  const dir = join(ROOT, 'tools/authored-solve')
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : []
+  for (const f of files) {
+    const obj = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Record<string, unknown>
+    for (const [k, v] of Object.entries(obj)) {
+      const a = authored.get(Number(k))
+      if (!a) throw new Error(`authored-solve/${f} Q${k}: authored에 없는 문제`)
+      const parsed = SolveSchema.safeParse(v)
+      if (!parsed.success) throw new Error(`authored-solve/${f} Q${k}: 형식 오류\n${z.prettifyError(parsed.error)}`)
+      Object.assign(a, parsed.data)
+    }
+  }
+}
 
 /** PDF 번호 → 대표 번호 */
 export const canonicalMap = (dup: Duplicates): Map<number, number> => {
@@ -224,7 +247,7 @@ export const buildQuestion = ({ src, n, order }: { src: Sources; n: number; orde
     pdfAnswer,
     ...(mismatch ? { mismatch } : {}),
     ...(a.ambiguous ? { ambiguous: a.ambiguous } : {}),
-    explanation: { correct: a.correct, wrong, notes: a.notes ?? [], ...(a.correctFor ? { correctFor: a.correctFor } : {}) },
+    explanation: { correct: a.correct, wrong, notes: a.notes ?? [], ...(a.correctFor ? { correctFor: a.correctFor } : {}), ...(a.gist ? { gist: a.gist, steps: a.steps ?? [] } : {}) },
     ...keysOf(a, choices),
     links: linkSet.map((url) => ({ url })),
     pdfExplanation,

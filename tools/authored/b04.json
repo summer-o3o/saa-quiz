@@ -72,7 +72,7 @@
       28,
       9
     ],
-    "key": "'개발 변경 최소 이전' 나오면 → 같은 엔진·플랫폼 그대로 (Beanstalk, RDS 같은 엔진)",
+    "key": "'.NET 앱 개발 변경 최소' 나오면 → Elastic Beanstalk .NET 다중 AZ\n'Oracle DB 그대로' 나오면 → DMS로 RDS for Oracle 다중 AZ",
     "marks": {
       "stem": [
         "Microsoft .NET",
@@ -98,6 +98,10 @@
     "core": [
       "AWS Elastic Beanstalk",
       "AWS DMS"
+    ],
+    "keyFor": [
+      "B",
+      "E"
     ]
   },
   "198": {
@@ -1436,7 +1440,7 @@
       22,
       19
     ],
-    "key": "'수백만 장치 데이터 수집 + 운영 최소' 나오면 → API Gateway + Kinesis + Firehose + Glue",
+    "key": "'S3 원시 데이터 처리' 나오면 → AWS Glue\n'수백만 장치 데이터 수집' 나오면 → API Gateway + Kinesis + Firehose",
     "marks": {
       "stem": [
         "수백만 개로 증가",
@@ -1463,6 +1467,10 @@
       "Amazon API Gateway",
       "Amazon Kinesis Data Firehose",
       "AWS Glue"
+    ],
+    "keyFor": [
+      "A",
+      "E"
     ]
   },
   "227": {
@@ -1759,7 +1767,7 @@
     "sections": [
       4
     ],
-    "key": "'루트 사용자 보호' 나오면 → 강력한 암호 + MFA (액세스 키 만들지 않기)",
+    "key": "'루트 사용자 보호' 나오면 → 강력한 암호\n'루트 로그인 보호' 나오면 → MFA",
     "marks": {
       "stem": [
         "루트 사용자 액세스를 보호"
@@ -1782,6 +1790,10 @@
     },
     "core": [
       "루트 사용자"
+    ],
+    "keyFor": [
+      "A",
+      "B"
     ]
   },
   "234": {
@@ -2390,7 +2402,7 @@
     "sections": [
       9
     ],
-    "key": "'RDS 읽기 전용 복제본 만들기 전 준비' 나오면 → 자동 백업 켜기(보존 1일 이상)",
+    "key": "'복제본 만들기 전 정리' 나오면 → 장기 실행 트랜잭션 끝내기\n'읽기 전용 복제본 준비' 나오면 → 자동 백업 켜기(보존 1일 이상)",
     "marks": {
       "stem": [
         "읽기 전용 복제본을 추가",
@@ -2414,6 +2426,10 @@
     },
     "core": [
       "Amazon RDS"
+    ],
+    "keyFor": [
+      "C",
+      "E"
     ]
   },
   "248": {
@@ -2791,7 +2807,7 @@
       13,
       14
     ],
-    "key": "'모든 버전 보존 + 실수 삭제 방지' 나오면 → S3 버전 관리 + MFA 삭제",
+    "key": "'모든 버전 보존' 나오면 → S3 버전 관리\n'실수 삭제 방지' 나오면 → MFA 삭제",
     "marks": {
       "stem": [
         "우발적인 문서 삭제",
@@ -2816,6 +2832,10 @@
     "core": [
       "S3 버전 관리",
       "MFA 삭제"
+    ],
+    "keyFor": [
+      "B",
+      "D"
     ]
   },
   "257": {

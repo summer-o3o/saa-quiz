@@ -6,6 +6,7 @@ import { CorrectReasons } from './CorrectReasons'
 import { AmbiguousNote, DocLinks, NotesBox, PdfOriginal } from './ExtraInfo'
 import { MismatchBox } from './MismatchBox'
 import { QuestionTags } from './QuestionTags'
+import { SolveGuide } from './SolveGuide'
 import { MyWrongReasons, OtherWrongReasons } from './WrongReasons'
 
 type ExplanationViewProps = {
@@ -18,7 +19,7 @@ type ExplanationViewProps = {
 
 /**
  * 해설. picked를 주면 내가 고른 오답의 이유를 맨 위에 강조한다.
- * 순서: (PDF 정답과 다름 안내) → 내가 고른 오답이 틀린 이유 → 정답 이유 → 나머지 오답 이유 → 참고 → 공식 문서
+ * 순서: (PDF 정답과 다름 안내) → 풀이 길잡이 → 내가 고른 오답이 틀린 이유 → 정답 이유 → 나머지 오답 이유 → 참고 → 공식 문서
  */
 export const ExplanationView = ({ q, picked, showTags = true, reasonsInline = false }: ExplanationViewProps) => {
   const g = picked ? grade(q.answer, picked) : null
@@ -30,6 +31,7 @@ export const ExplanationView = ({ q, picked, showTags = true, reasonsInline = fa
     <div className="prose-q space-y-4">
       {q.mismatch && <MismatchBox mismatch={q.mismatch} answer={q.answer} />}
       {q.ambiguous && <AmbiguousNote text={q.ambiguous} />}
+      {q.explanation.gist && <SolveGuide gist={q.explanation.gist} steps={q.explanation.steps ?? []} marks={hl.stem} />}
       {fullReasons && g && myWrong.length > 0 && <MyWrongReasons q={q} hl={hl} g={g} />}
       {g && showsMissedLine({ g, reasonsInline }) && <p className="rounded-2xl bg-bad-soft p-4 font-semibold text-bad-ink">{missedLineOf(g)}</p>}
       {fullReasons && <CorrectReasons q={q} hl={hl} />}

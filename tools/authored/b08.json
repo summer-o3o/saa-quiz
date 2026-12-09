@@ -1319,7 +1319,7 @@
     "sections": [
       25
     ],
-    "key": "'여러 계정 + 회사 디렉터리로 SSO' 나오면 → Organizations + IAM Identity Center",
+    "key": "'여러 계정 통합' 나오면 → Organizations 모든 기능\n'회사 디렉터리로 로그인' 나오면 → IAM Identity Center",
     "marks": {
       "stem": [
         "많은 새 AWS 계정",
@@ -1344,6 +1344,10 @@
     "core": [
       "AWS Organizations",
       "AWS IAM Identity Center"
+    ],
+    "keyFor": [
+      "A",
+      "E"
     ]
   },
   "485": {
@@ -1896,7 +1900,7 @@
     "notes": [
       "Snowball Edge는 2025년 11월부터 새 고객 주문을 받지 않아요. 대신 DataSync 등을 써요. 시험에는 여전히 나올 수 있어요."
     ],
-    "key": "'회사 저장소 부족 + 로컬 캐시' 나오면 → Storage Gateway (NFS·SMB → 파일 게이트웨이, 블록 → 볼륨 게이트웨이, 백업 테이프 → 테이프 게이트웨이)",
+    "key": "'NFS 대체 + 로컬 캐시' 나오면 → 파일 게이트웨이\n'블록 스토리지 대체 + 로컬 캐시' 나오면 → 볼륨 게이트웨이",
     "marks": {
       "stem": [
         "블록 스토리지와 NFS 스토리지",
@@ -1923,6 +1927,10 @@
       "AWS Storage Gateway",
       "S3 파일 게이트웨이",
       "볼륨 게이트웨이"
+    ],
+    "keyFor": [
+      "B",
+      "D"
     ]
   },
   "497": {
@@ -2079,7 +2087,7 @@
       28,
       16
     ],
-    "key": "'윈도우 파일 서버 → FSx + 권한 유지' 나오면 → DataSync (S3 거치면 권한 사라짐)",
+    "key": "'Windows 파일 → FSx 권한 유지' 나오면 → DataSync 에이전트\n'회선 부족 + FSx 이전' 나오면 → Snowcone 안 DataSync 에이전트",
     "marks": {
       "stem": [
         "파일 권한을 보존",
@@ -2103,6 +2111,10 @@
     },
     "core": [
       "AWS DataSync"
+    ],
+    "keyFor": [
+      "A",
+      "D"
     ]
   },
   "501": {
@@ -2179,7 +2191,7 @@
       8,
       15
     ],
-    "key": "'서버 한 대 웹사이트 → 성능·복원력' 나오면 → 공유 파일(EFS) + Auto Scaling + ALB + CloudFront",
+    "key": "'여러 서버가 이미지 공유' 나오면 → Amazon EFS\n'서버 한 대 복원력' 나오면 → AMI + ALB + Auto Scaling + CloudFront",
     "marks": {
       "stem": [
         "단일 EC2 인스턴스",
@@ -2205,6 +2217,10 @@
     "core": [
       "Amazon EFS",
       "EC2 Auto Scaling"
+    ],
+    "keyFor": [
+      "C",
+      "E"
     ]
   },
   "503": {
@@ -2451,7 +2467,7 @@
     "sections": [
       28
     ],
-    "key": "'EC2 백업 자동화 + 다른 리전 복사' 나오면 → AWS Backup 복사 규칙 또는 DLM AMI 정책(교차 리전 복사)",
+    "key": "'EC2 백업 자동 + 다른 리전' 나오면 → AMI 수명 주기 정책 교차 리전 복사\n'중앙 백업 + 다른 리전' 나오면 → AWS Backup 복사 규칙",
     "marks": {
       "stem": [
         "24시간 이상의 데이터 손실",
@@ -2477,6 +2493,10 @@
     "core": [
       "Amazon Data Lifecycle Manager",
       "AWS Backup"
+    ],
+    "keyFor": [
+      "B",
+      "D"
     ]
   },
   "509": {
@@ -2772,7 +2792,7 @@
     "sections": [
       22
     ],
-    "key": "'페타바이트 분석·데이터 웨어하우스' 나오면 → Redshift / '캐시' 나오면 → ElastiCache",
+    "key": "'Redshift 보안' 나오면 → 클라이언트·서버 측 암호화\n'앱이 쉴 때 분석' 나오면 → Redshift 분석 워크로드\n'페타바이트 분석' 나오면 → Redshift 확장",
     "marks": {
       "stem": [
         "Amazon Redshift에 적합한 사용 사례"
@@ -2799,7 +2819,11 @@
     "core": [
       "Amazon Redshift"
     ],
-    "keyFor": ["*", "*"]
+    "keyFor": [
+      "B",
+      "C",
+      "E"
+    ]
   },
   "516": {
     "answer": [

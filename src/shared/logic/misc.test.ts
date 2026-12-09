@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { normalizeText } from '../../data/normalize'
 import { ENCOURAGE, pickPhrase, PRAISE } from './phrases'
+import { questionCategoryOf } from './questionLabel'
 import { reviewOrder, singleOrder } from './select'
 import { topicsOf, TOPICS } from '../../data/topics'
 import { findHighlights, splitMarks } from './keywords'
@@ -128,5 +129,12 @@ describe('새 기출만 범위', () => {
     expect(m.activeDaily).toBeUndefined()
     expect(m.settings.dailyImmediate).toBeUndefined()
     expect(m.settings.scope).toEqual({ exam: 'new', topic: 'new', single: 'new', review: 'new' })
+  })
+})
+
+describe('questionCategoryOf', () => {
+  it('새 기출은 원래 위치, 예전 기출도 같은 분류 이름', () => {
+    expect(questionCategoryOf({ source: '기출2 AWS S3 문제 1', sections: [], services: [] })).toBe('기출2 AWS S3 문제 1')
+    expect(questionCategoryOf({ sections: [5], services: ['Amazon EC2'], core: ['Amazon EC2 Auto Scaling'] })).toBe('기출1 컴퓨팅 - 1')
   })
 })

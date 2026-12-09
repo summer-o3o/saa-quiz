@@ -20,7 +20,7 @@
     "sections": [
       15
     ],
-    "key": "'기기·헤더별로 다른 콘텐츠를 전 세계에' 나오면 → CloudFront + Lambda@Edge",
+    "key": "'여러 버전 콘텐츠를 전 세계에' 나오면 → CloudFront 캐시\n'기기(User-Agent)별 콘텐츠' 나오면 → Lambda@Edge",
     "marks": {
       "stem": [
         "장치에 따라 다양한 버전의 콘텐츠"
@@ -45,6 +45,10 @@
     "core": [
       "Amazon CloudFront",
       "Lambda@Edge"
+    ],
+    "keyFor": [
+      "A",
+      "C"
     ]
   },
   "262": {
@@ -114,7 +118,7 @@
     "sections": [
       18
     ],
-    "key": "'컨테이너 + 인프라 관리 안 함' 나오면 → ECS(또는 EKS) on Fargate",
+    "key": "'컨테이너 오케스트레이션' 나오면 → Amazon ECS\n'인프라 관리 안 함' 나오면 → Fargate 시작 유형",
     "marks": {
       "stem": [
         "추가 인프라를 관리할 수 없습니다",
@@ -140,6 +144,10 @@
     "core": [
       "Amazon ECS",
       "AWS Fargate"
+    ],
+    "keyFor": [
+      "A",
+      "D"
     ]
   },
   "264": {
@@ -750,7 +758,10 @@
       "Amazon RDS",
       "EC2 Auto Scaling"
     ],
-    "keyFor": ["A", "*"]
+    "keyFor": [
+      "A",
+      "*"
+    ]
   },
   "277": {
     "answer": [
@@ -822,7 +833,7 @@
       19,
       26
     ],
-    "key": "'민감·재무 정보 찾기' 나오면 → Macie\n'이메일 알림' 나오면 → SNS",
+    "key": "'계층 데이터를 빠르게 조회' 나오면 → DynamoDB\n'민감·재무 정보 찾기' 나오면 → Macie\n'이메일 알림' 나오면 → SNS",
     "marks": {
       "stem": [
         "최소 대기 시간 응답",
@@ -850,7 +861,11 @@
       "Amazon DynamoDB",
       "Amazon Macie"
     ],
-    "keyFor": ["E", "E"]
+    "keyFor": [
+      "B",
+      "E",
+      "E"
+    ]
   },
   "279": {
     "answer": [

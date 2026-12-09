@@ -1,17 +1,17 @@
 import type { Ref } from 'react'
 import type { Question } from '../../../data/schema'
-import { questionNumbers } from '../../logic/questionLabel'
+import { questionCategoryOf, questionNumbers } from '../../logic/questionLabel'
 import { Marked } from './Marked'
 import { NewBadge } from '../ui/Badge'
 import { ZoomImage } from './ZoomImage'
 
-/** 문제 위 한 줄: NEW · 몇 번째 · Q번호 · 출처 · 예전 시험/종료 서비스 */
+/** 문제 위 한 줄: NEW · 몇 번째 · Q번호 · 출처(예전 기출은 유형) · 예전 시험/종료 서비스 */
 const QuestionMeta = ({ q, position }: { q: Question; position?: { index: number; total: number } }) => (
   <p className="text-sm font-semibold text-muted">
     {q.flags.new && <NewBadge source={q.source} className="mr-1.5 align-[1px]" />}
     {position && `${position.index + 1} / ${position.total} · `}
     {questionNumbers(q)}
-    {q.source && ` · ${q.source}`}
+    {` · ${questionCategoryOf(q)}`}
     {q.flags.legacy && ' · 예전 시험(SAA-C02)'}
     {q.flags.retired && ` · 지금은 없는 서비스(${q.flags.retired})`}
   </p>

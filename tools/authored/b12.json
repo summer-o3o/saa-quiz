@@ -83,7 +83,7 @@
     "notes": [
       "Kinesis Data Analytics는 2023년 8월 30일에 이름이 바뀌어 지금 이름은 Amazon Managed Service for Apache Flink예요. 시험에는 예전 이름으로 나올 수 있어요."
     ],
-    "key": "'Athena 빠르게·싸게' 나오면 → 파티션 + Parquet 같은 열 형식 + 압축",
+    "key": "'Athena 읽는 양 줄이기' 나오면 → 날짜·지역 파티션\n'Athena 빠르게' 나오면 → Glue로 Parquet 변환",
     "marks": {
       "stem": [
         "특정 지역의 특정 날짜",
@@ -118,6 +118,10 @@
     "core": [
       "AWS Glue",
       "Apache Parquet"
+    ],
+    "keyFor": [
+      "B",
+      "E"
     ]
   },
   "718": {

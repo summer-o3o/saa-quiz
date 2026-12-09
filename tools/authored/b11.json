@@ -217,7 +217,7 @@
       8,
       9
     ],
-    "key": "'코드 변경 최소 + 복원성' 나오면 → 웹: ALB + Auto Scaling, DB: RDS 다중 AZ",
+    "key": "'웹 계층 복원성' 나오면 → ALB + Auto Scaling\n'DB 복원성 + 변경 최소' 나오면 → RDS 다중 AZ",
     "marks": {
       "stem": [
         "단일 노드 MySQL 데이터베이스",
@@ -243,6 +243,10 @@
     "core": [
       "Application Load Balancer",
       "Amazon RDS"
+    ],
+    "keyFor": [
+      "A",
+      "C"
     ]
   },
   "659": {
@@ -838,7 +842,7 @@
     "sections": [
       23
     ],
-    "key": "ML 경험 없이 시계열 예측 나오면 → Amazon Forecast (2024-07부터 새 고객 불가)",
+    "key": "'ML 없이 예측 결과 제공' 나오면 → Forecast + Lambda 함수 URL\n'S3 기록으로 예측 학습' 나오면 → Amazon Forecast 예측기",
     "marks": {
       "stem": [
         "기계 학습(ML) 경험이 없으며",
@@ -864,6 +868,10 @@
     "core": [
       "Amazon Forecast",
       "AWS Lambda"
+    ],
+    "keyFor": [
+      "D",
+      "E"
     ]
   },
   "674": {
@@ -2216,7 +2224,7 @@
       10,
       8
     ],
-    "key": "'고가용성' 나오면 → 여러 AZ에 분산 (+ Auto Scaling 상태 확인)",
+    "key": "'다른 AZ에 서버' 나오면 → 새 EC2 + Route 53\n'고가용성 + 상태 확인' 나오면 → 여러 AZ Auto Scaling",
     "marks": {
       "stem": [
         "단일 가용 영역",
@@ -2242,6 +2250,10 @@
     "core": [
       "Amazon Route 53",
       "EC2 Auto Scaling"
+    ],
+    "keyFor": [
+      "A",
+      "D"
     ]
   },
   "705": {

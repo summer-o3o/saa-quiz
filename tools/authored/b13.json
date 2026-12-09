@@ -398,7 +398,7 @@
     "sections": [
       13
     ],
-    "key": "'보관 의무 끝남' 나오면 → 수명 주기 만료(삭제) 규칙",
+    "key": "'접근 빈도별 비용 절감' 나오면 → Standard-IA → Deep Archive 수명 주기\n'보관 의무 끝남' 나오면 → 수명 주기 만료(삭제)",
     "marks": {
       "stem": [
         "가용 영역 하나에 장애가 나도 잃으면 안 됩니다",
@@ -421,7 +421,11 @@
       "E": [
         "5년이 지난 데이터를 삭제하는 수명 주기 만료 규칙"
       ]
-    }
+    },
+    "keyFor": [
+      "B",
+      "E"
+    ]
   },
   "736": {
     "answer": [
@@ -1316,7 +1320,7 @@
     "sections": [
       28
     ],
-    "key": "서버 그대로 이전(리호스팅) + 짧은 전환 나오면 → Application Migration Service(MGN)",
+    "key": "'서버 그대로 이전' 나오면 → MGN 복제 에이전트\n'이전 전 검증' 나오면 → 테스트 인스턴스\n'짧은 전환' 나오면 → 컷오버 인스턴스",
     "marks": {
       "stem": [
         "서버를 그대로 옮기는(리호스팅)",
@@ -1341,7 +1345,12 @@
       "F": [
         "AWS App2Container"
       ]
-    }
+    },
+    "keyFor": [
+      "A",
+      "C",
+      "E"
+    ]
   },
   "758": {
     "answer": [
@@ -1452,7 +1461,7 @@
       9,
       28
     ],
-    "key": "SQL Server → Aurora PostgreSQL + 코드 변경 최소 나오면 → Babelfish",
+    "key": "'T-SQL 그대로 PostgreSQL' 나오면 → Babelfish 엔드포인트\n'Babelfish로 데이터 이전' 나오면 → 스키마 스크립트 + DMS",
     "marks": {
       "stem": [
         "SQL Server 드라이버로 접속해 T-SQL 쿼리",
@@ -1473,7 +1482,11 @@
       "E": [
         "AWS DMS로 애플리케이션 안의 SQL 쿼리를"
       ]
-    }
+    },
+    "keyFor": [
+      "A",
+      "D"
+    ]
   },
   "761": {
     "answer": [

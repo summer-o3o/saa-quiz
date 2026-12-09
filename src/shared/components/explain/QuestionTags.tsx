@@ -1,6 +1,6 @@
 import type { Question } from '../../../data/schema'
 import { sectionLabel } from '../../../data/sections'
-import { questionNumbers } from '../../logic/questionLabel'
+import { questionCategoryOf, questionNumbers } from '../../logic/questionLabel'
 import { Badge, NewBadge } from '../ui/Badge'
 
 /** 문제 태그: 번호·출처·섹션·서비스·특이 사항 */
@@ -8,7 +8,7 @@ export const QuestionTags = ({ q }: { q: Question }) => (
   <div className="flex flex-wrap gap-1.5">
     {q.flags.new && <NewBadge source={q.source} />}
     <Badge>{questionNumbers(q)}</Badge>
-    {q.source && <Badge>{q.source}</Badge>}
+    <Badge>{questionCategoryOf(q)}</Badge>
     {q.sections.map((s) => (
       <Badge key={s} tone="primary">
         {sectionLabel(s)}

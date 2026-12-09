@@ -71,7 +71,7 @@
     "notes": [
       "AWS App Mesh는 2024년 9월부터 새 고객이 쓸 수 없고 2026년 9월에 지원이 끝났어요. 대신 Amazon ECS Service Connect 등을 써요. 시험에는 여전히 나올 수 있어요."
     ],
-    "key": "'EKS 자동 확장' 나오면 → 포드는 HPA, 노드는 Cluster Autoscaler(또는 Karpenter)",
+    "key": "'EKS 포드 자동 확장' 나오면 → Metrics Server + HPA\n'EKS 노드 자동 확장' 나오면 → Cluster Autoscaler",
     "marks": {
       "stem": [
         "워크로드에 따라 확장 및 축소",
@@ -96,6 +96,10 @@
     },
     "core": [
       "Cluster Autoscaler"
+    ],
+    "keyFor": [
+      "B",
+      "C"
     ]
   },
   "523": {
@@ -540,7 +544,7 @@
       26,
       19
     ],
-    "key": "'고객별 하위 도메인 HTTPS API' 나오면 → 와일드카드 DNS + 와일드카드 ACM 인증서 + API Gateway 사용자 정의 도메인",
+    "key": "'고객별 하위 도메인' 나오면 → 와일드카드 DNS 레코드\n'하위 도메인 HTTPS' 나오면 → 같은 리전 와일드카드 ACM 인증서\n'API에 회사 도메인' 나오면 → API Gateway 사용자 정의 도메인",
     "marks": {
       "stem": [
         "개별적이고 안전한 URL",
@@ -569,6 +573,11 @@
     "core": [
       "Amazon Route 53",
       "AWS Certificate Manager"
+    ],
+    "keyFor": [
+      "A",
+      "D",
+      "F"
     ]
   },
   "533": {
@@ -976,7 +985,7 @@
       19,
       20
     ],
-    "key": "'로그인·회원 관리' 나오면 → Cognito 사용자 풀 / 'AWS 리소스 임시 권한' 나오면 → 자격 증명 풀",
+    "key": "'요청 없으면 요금 없음' 나오면 → API Gateway + Lambda + DynamoDB\n'회원 로그인' 나오면 → Cognito 사용자 풀\n'프런트엔드 호스팅' 나오면 → AWS Amplify(CloudFront)",
     "marks": {
       "stem": [
         "오랫동안 유휴 상태",
@@ -1008,7 +1017,11 @@
       "Amazon Cognito",
       "AWS Amplify"
     ],
-    "keyFor": ["C", "C"]
+    "keyFor": [
+      "A",
+      "C",
+      "E"
+    ]
   },
   "542": {
     "answer": [
@@ -1086,7 +1099,7 @@
       5,
       25
     ],
-    "key": "다른 계정도 RI·Savings Plans 할인 받기 나오면 → Organizations 통합 결제 + 관리 계정에서 할인 공유",
+    "key": "'다른 계정도 할인 받기' 나오면 → 관리 계정에서 할인 공유\n'Savings Plan 공유 준비' 나오면 → 기존 계정으로 Organizations 만들기",
     "marks": {
       "stem": [
         "개별적으로 청구되는",
@@ -1112,6 +1125,10 @@
     "core": [
       "Savings Plans",
       "통합 결제"
+    ],
+    "keyFor": [
+      "A",
+      "E"
     ]
   },
   "544": {
@@ -1409,7 +1426,7 @@
       19,
       26
     ],
-    "key": "Lambda가 KMS로 복호화 나오면 → 실행 역할 권한 + KMS 키 정책 둘 다",
+    "key": "'Lambda가 KMS로 복호화' 나오면 → 실행 역할에 KMS 권한\n'키 쓰는 주체 허용' 나오면 → KMS 키 정책에 실행 역할",
     "marks": {
       "stem": [
         "환경 변수를 해독하고 사용하는 데 필요한 권한"
@@ -1432,6 +1449,10 @@
     },
     "core": [
       "AWS KMS"
+    ],
+    "keyFor": [
+      "B",
+      "D"
     ]
   },
   "551": {
@@ -1806,7 +1827,7 @@
       30,
       25
     ],
-    "key": "'태그별 비용 보기(조직)' 나오면 → 관리 계정에서 사용자 정의 비용 할당 태그 활성화",
+    "key": "'태그별 비용 보기' 나오면 → 결제 콘솔에서 사용자 정의 태그 선택\n'조직 비용 할당 태그' 나오면 → 관리 계정에서 활성화",
     "marks": {
       "stem": [
         "각 컴퓨팅 리소스에 태그를 지정",
@@ -1830,6 +1851,10 @@
     },
     "core": [
       "비용 할당 태그"
+    ],
+    "keyFor": [
+      "B",
+      "E"
     ]
   },
   "560": {
@@ -1938,7 +1963,7 @@
       27,
       19
     ],
-    "key": "'게이트웨이 엔드포인트' 나오면 → 라우팅 테이블에 연결 (보안 그룹·ENI 없음, 무료)",
+    "key": "'게이트웨이 엔드포인트 사용' 나오면 → 라우팅 테이블 항목\n'인터넷 없이 DynamoDB' 나오면 → DynamoDB 게이트웨이 엔드포인트",
     "marks": {
       "stem": [
         "인터넷을 통해 이동하지 않도록"
@@ -1961,6 +1986,10 @@
     },
     "core": [
       "VPC 엔드포인트"
+    ],
+    "keyFor": [
+      "A",
+      "B"
     ]
   },
   "563": {

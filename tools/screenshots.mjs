@@ -264,6 +264,9 @@ const main = async () => {
         const why = await page.evaluate(() => !!document.querySelector('[data-mark="correct"] [data-why="correct"]'))
         if (why) ok('정답 이유가 정답 보기 카드 바로 아래에 나옴')
         else fail('정답 이유가 정답 보기 카드 아래에 없음')
+        const guide = await page.evaluate(() => document.querySelector('[data-solve-guide]')?.textContent ?? '')
+        if (guide.includes('이렇게 풀어요') && guide.length > 30) ok('풀이 길잡이(요약 + 고르는 순서)가 나옴')
+        else fail('풀이 길잡이 상자가 없음')
       }
       // 형광펜·학습 포인트: Q2(S3 JSON + 운영 오버헤드 → Athena)
       if (vname === 'phone' && Q.some((x) => x.id === 'q2')) {

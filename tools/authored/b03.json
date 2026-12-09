@@ -2660,7 +2660,7 @@
       9,
       18
     ],
-    "key": "'고가용성 + 수동 개입 최소' 나오면 → RDS 다중 AZ + Fargate",
+    "key": "'관계형 DB 고가용성' 나오면 → RDS 다중 AZ\n'컨테이너 + 수동 개입 최소' 나오면 → ECS Fargate",
     "marks": {
       "stem": [
         "고가용성",
@@ -2686,6 +2686,10 @@
       "Amazon RDS",
       "Amazon ECS",
       "AWS Fargate"
+    ],
+    "keyFor": [
+      "A",
+      "D"
     ]
   },
   "188": {
@@ -2901,7 +2905,7 @@
       23,
       22
     ],
-    "key": "'스캔 문서 → 글자' 나오면 → Textract / '의료 정보 추출' 나오면 → Comprehend Medical / '음성 → 글' 나오면 → Transcribe",
+    "key": "'S3 문서를 SQL로 조회' 나오면 → S3 + Athena\n'스캔 문서 → 글자' 나오면 → Textract / '의료 정보 추출' 나오면 → Comprehend Medical / '음성 → 글' 나오면 → Transcribe",
     "marks": {
       "stem": [
         "의료 정보를 추출",
@@ -2938,7 +2942,12 @@
       "Amazon Comprehend Medical",
       "Amazon Athena"
     ],
-    "keyFor": ["E", "E", "*"]
+    "keyFor": [
+      "B",
+      "E",
+      "E",
+      "*"
+    ]
   },
   "193": {
     "answer": [

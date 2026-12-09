@@ -30,6 +30,10 @@ export const ExplanationSchema = z.object({
    * 없으면 화면이 글 겹침으로 알아서 나눈다(src/logic/correctSplit.ts). 모두 '*'면 첫 정답 보기에 한꺼번에.
    */
   correctFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
+  /** 풀이 길잡이: 문제가 원하는 것 한 줄 요약 (조건 → 원하는 것) */
+  gist: z.string().optional(),
+  /** 풀이 길잡이: 조건으로 보기를 거르는 순서 1~3줄 */
+  steps: z.array(z.string()).optional(),
 })
 
 /**
