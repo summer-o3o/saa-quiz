@@ -31,7 +31,7 @@ export const ExplanationView = ({ q, picked, showTags = true, reasonsInline = fa
     <div className="prose-q space-y-4">
       {q.mismatch && <MismatchBox mismatch={q.mismatch} answer={q.answer} />}
       {q.ambiguous && <AmbiguousNote text={q.ambiguous} />}
-      {q.explanation.gist && <SolveGuide gist={q.explanation.gist} steps={q.explanation.steps ?? []} marks={hl.stem} />}
+      {q.explanation.gist && <SolveGuide gist={q.explanation.gist} steps={q.explanation.steps ?? []} answer={q.answer} marks={hl.stem} />}
       {fullReasons && g && myWrong.length > 0 && <MyWrongReasons q={q} hl={hl} g={g} />}
       {g && showsMissedLine({ g, reasonsInline }) && <p className="rounded-2xl bg-bad-soft p-4 font-semibold text-bad-ink">{missedLineOf(g)}</p>}
       {fullReasons && <CorrectReasons q={q} hl={hl} />}

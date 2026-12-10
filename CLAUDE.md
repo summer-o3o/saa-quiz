@@ -17,7 +17,7 @@
 - 효과음·진동은 `src/shared/lib/feedback.ts`: 화면을 벗어나면 AudioContext를 닫고 다음 탭에서 새로 만든다(아이폰이 돌아온 뒤 소리 없는 상태에 머무는 문제). navigator.vibrate가 없으면(아이폰) 숨긴 `<input switch>` 눌러 햅틱
 - 지문·보기 번역이 깨진 곳은 authored `fixes`(`[원문 조각, 고친 글]`, 지문·보기 모두에 적용)로 고친다. 원문 뜻은 그대로, 바꾼 보기의 형광펜 키워드가 보기 글에 남는지 check-data로 확인. 질문 문장이 빠진 지문도 fixes로 끝에 붙임
 - `tools/authored/batch-NN.json` : 문제별로 직접 쓴 정답 판단·해설·태그 (65문제 묶음)
-- 풀이 길잡이: `tools/authored-solve/bNN.json`(문제 번호 → `gist` 문제 한 줄 요약 + `steps` 조건으로 보기를 거르는 순서 1~3줄) → build-data가 authored에 합쳐 `explanation.gist`·`steps` → 해설 맨 위 "🧭 이렇게 풀어요" 상자(`SolveGuide`, 문제 키워드 형광펜). 모든 문제에 있어야 함(check-data 오류). 문제 위 분류 한 줄은 `questionCategoryOf`: 새 기출은 source, 첫 PDF 문제는 "기출1 유형 분류"
+- 풀이 길잡이: `tools/authored-solve/bNN.json`(문제 번호 → `gist` 문제 한 줄 요약 + `steps` 보기마다 한 줄 `"B: 이유"`, 줄 수 = 보기 수(보기가 10개면 10줄), 오답 줄 먼저·정답 줄 마지막, 정답이 여럿이면 정답마다 한 줄. check-data가 줄 수·빠진 보기·순서를 오류로 막음) → build-data가 authored에 합쳐 `explanation.gist`·`steps` → 해설 맨 위 "🧭 이렇게 풀어요" 상자(`SolveGuide`, 문제 키워드 형광펜). 모든 문제에 있어야 함(check-data 오류). 문제 위 분류 한 줄은 `questionCategoryOf`: 새 기출은 source, 첫 PDF 문제는 "기출1 유형 분류"
 - 정답이 여럿이면 🔑 규칙도 정답 보기마다 하나 이상(`correctSplit.test.ts`가 실제 데이터로 검사). 규칙이 정답 수보다 적으면 정답마다 한 줄씩 나눠 쓰고 `keyFor`로 배정
 - `tools/build-data.ts` → `public/data/questions.json` (raw + authored 합치기, zod 검사)
 - `tools/check-data.ts` : 데이터 검사 ("문제 없음"이 나와야 함)

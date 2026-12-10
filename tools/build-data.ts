@@ -60,7 +60,7 @@ export const AuthoredSchema = z.object({
   fixes: z.array(z.tuple([z.string(), z.string()])).optional(),
   /** 풀이 길잡이 (tools/authored-solve에서 합침): 문제 한 줄 요약 */
   gist: z.string().optional(),
-  /** 풀이 길잡이: 조건으로 보기를 거르는 순서 1~3줄 */
+  /** 풀이 길잡이: 보기마다 한 줄 ("B: 이유", 보기 수만큼, 오답 먼저 → 정답 마지막) */
   steps: z.array(z.string()).optional(),
   /** 정답 여럿일 때 correct 줄마다 붙일 정답 보기 ('*'=공통). 자동 나누기가 틀릴 때만 */
   correctFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
@@ -124,7 +124,12 @@ export const loadSources = (): Sources => {
   return { raw, dup, authored, authoredFiles }
 };
 
-const SolveSchema = z.object({ gist: z.string().min(4), steps: z.array(z.string().min(4)).min(1).max(3) })
+/** 길잡이 한 줄: "B: 이유" (보기 라벨 + 그 보기를 거르거나 고르는 이유) */
+const STEP_LINE = /^[A-J]: .{4,}$/s
+const SolveSchema = z.object({ gist: z.string().min(4), steps: z.array(z.string().regex(STEP_LINE, '"B: 이유" 형식이어야 함')).min(2) })
+
+/** "B: 이유" → { label, text } */
+const parseStep = (line: string) => ({ label: line.slice(0, 1), text: line.slice(3) })
 
 /** tools/authored-solve/*.json(문제 번호 → 요약·고르는 순서)을 authored에 합친다 */
 const mergeSolveGuides = (authored: Map<number, Authored>) => {
@@ -247,7 +252,7 @@ export const buildQuestion = ({ src, n, order }: { src: Sources; n: number; orde
     pdfAnswer,
     ...(mismatch ? { mismatch } : {}),
     ...(a.ambiguous ? { ambiguous: a.ambiguous } : {}),
-    explanation: { correct: a.correct, wrong, notes: a.notes ?? [], ...(a.correctFor ? { correctFor: a.correctFor } : {}), ...(a.gist ? { gist: a.gist, steps: a.steps ?? [] } : {}) },
+    explanation: { correct: a.correct, wrong, notes: a.notes ?? [], ...(a.correctFor ? { correctFor: a.correctFor } : {}), ...(a.gist ? { gist: a.gist, steps: (a.steps ?? []).map(parseStep) } : {}) },
     ...keysOf(a, choices),
     links: linkSet.map((url) => ({ url })),
     pdfExplanation,

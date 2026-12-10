@@ -32,8 +32,8 @@ export const ExplanationSchema = z.object({
   correctFor: z.array(z.string().regex(/^([A-H]|\*)$/)).optional(),
   /** 풀이 길잡이: 문제가 원하는 것 한 줄 요약 (조건 → 원하는 것) */
   gist: z.string().optional(),
-  /** 풀이 길잡이: 조건으로 보기를 거르는 순서 1~3줄 */
-  steps: z.array(z.string()).optional(),
+  /** 풀이 길잡이: 보기마다 한 줄(보기 수만큼). 오답 먼저, 정답이 마지막 */
+  steps: z.array(z.object({ label: z.string(), text: z.string() })).optional(),
 })
 
 /**
@@ -131,5 +131,7 @@ export type Explanation = z.infer<typeof ExplanationSchema>
 export type Keys = z.infer<typeof KeysSchema>
 export type Mismatch = z.infer<typeof MismatchSchema>
 export type Question = z.infer<typeof QuestionSchema>
+/** 풀이 길잡이 한 줄: 보기 라벨 + 이유 */
+export type SolveStep = NonNullable<Question['explanation']['steps']>[number]
 export type ExamSet = z.infer<typeof ExamSetSchema>
 export type QuestionBank = z.infer<typeof QuestionBankSchema>

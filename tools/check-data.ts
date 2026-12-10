@@ -221,7 +221,18 @@ const main = () => {
     // 풀이 길잡이(요약·고르는 순서): 모든 문제에 있어야 하고, 괄호 짝·원문 어미 금지
     const ex = q.explanation
     if (!ex.gist) err(`${tag}: 풀이 길잡이(gist·steps)가 없음 (tools/authored-solve)`)
-    for (const line of ex.gist ? [ex.gist, ...(ex.steps ?? [])] : []) {
+    // 길잡이 줄은 보기마다 하나씩(보기 수 = 줄 수), 오답 줄이 먼저 오고 정답 줄이 마지막
+    if (ex.gist) {
+      const steps = ex.steps ?? []
+      const labels = steps.map((s) => s.label)
+      const missing = q.choices.map((c) => c.label).filter((l) => !labels.includes(l))
+      if (steps.length !== q.choices.length) err(`${tag}: 풀이 길잡이 줄이 ${steps.length}개, 보기는 ${q.choices.length}개 (보기마다 한 줄)`)
+      if (missing.length > 0) err(`${tag}: 풀이 길잡이에 보기 ${missing.join('·')} 줄이 없음`)
+      if (new Set(labels).size !== labels.length) err(`${tag}: 풀이 길잡이에 같은 보기 줄이 두 번 나옴`)
+      const firstRight = labels.findIndex((l) => q.answer.includes(l))
+      if (labels.slice(firstRight).some((l) => !q.answer.includes(l))) err(`${tag}: 풀이 길잡이는 오답 줄 먼저, 정답 줄은 마지막에`)
+    }
+    for (const line of ex.gist ? [ex.gist, ...(ex.steps ?? []).map((s) => s.text)] : []) {
       if (!parenBalanced(line)) err(`${tag}: 풀이 길잡이 괄호 짝이 안 맞음 "${line.slice(0, 40)}"`)
       if (line.includes('니다')) err(`${tag}: 풀이 길잡이에 원문 어미("니다")가 들어 있음 "${line.slice(0, 40)}"`)
     }

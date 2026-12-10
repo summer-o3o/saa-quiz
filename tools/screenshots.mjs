@@ -267,6 +267,12 @@ const main = async () => {
         const guide = await page.evaluate(() => document.querySelector('[data-solve-guide]')?.textContent ?? '')
         if (guide.includes('이렇게 풀어요') && guide.length > 30) ok('풀이 길잡이(요약 + 고르는 순서)가 나옴')
         else fail('풀이 길잡이 상자가 없음')
+        const counts = await page.evaluate(() => ({
+          steps: document.querySelectorAll('[data-solve-step]').length,
+          choices: document.querySelectorAll('[data-mark]').length,
+        }))
+        if (counts.steps > 0 && counts.steps === counts.choices) ok(`풀이 길잡이 줄이 보기 수(${counts.choices})만큼 나옴`)
+        else fail(`풀이 길잡이 줄 ${counts.steps}개, 보기 ${counts.choices}개`)
       }
       // 형광펜·학습 포인트: Q2(S3 JSON + 운영 오버헤드 → Athena)
       if (vname === 'phone' && Q.some((x) => x.id === 'q2')) {
