@@ -8,7 +8,7 @@ type SolveGuideProps = {
   marks: readonly string[]
 }
 
-/** 풀이 길잡이: 문제가 원하는 것 한 줄 + 보기마다 한 줄(오답을 거르는 이유 → 정답) */
+/** 풀이 길잡이: 문제가 원하는 것 한 줄 + 보기 순서대로 한 줄씩(정답 줄은 초록 ✓) */
 export const SolveGuide = ({ gist, steps, answer, marks }: SolveGuideProps) => (
   <section className="rounded-2xl bg-primary-soft p-4" aria-label="이렇게 풀어요" data-solve-guide>
     <p className="text-sm font-bold text-primary">🧭 이렇게 풀어요</p>

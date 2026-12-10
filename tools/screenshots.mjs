@@ -273,6 +273,12 @@ const main = async () => {
         }))
         if (counts.steps > 0 && counts.steps === counts.choices) ok(`풀이 길잡이 줄이 보기 수(${counts.choices})만큼 나옴`)
         else fail(`풀이 길잡이 줄 ${counts.steps}개, 보기 ${counts.choices}개`)
+        const order = await page.evaluate(() => ({
+          steps: [...document.querySelectorAll('[data-solve-step]')].map((e) => e.getAttribute('data-solve-step')).join(),
+          sorted: [...document.querySelectorAll('[data-solve-step]')].map((e) => e.getAttribute('data-solve-step')).sort().join(),
+        }))
+        if (order.steps === order.sorted) ok(`풀이 길잡이 줄이 보기 순서대로(${order.steps})`)
+        else fail(`풀이 길잡이 줄 순서가 보기 순서와 다름: ${order.steps}`)
       }
       // 형광펜·학습 포인트: Q2(S3 JSON + 운영 오버헤드 → Athena)
       if (vname === 'phone' && Q.some((x) => x.id === 'q2')) {
