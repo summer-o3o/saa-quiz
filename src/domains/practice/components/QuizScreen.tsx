@@ -2,7 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { useAnswerFeedback } from '../hooks/useAnswerFeedback'
 import { useChoiceReasons } from '../../../shared/hooks/useChoiceReasons'
 import { useQuizKeys } from '../hooks/useQuizKeys'
-import { useQuizRun, type StepInfo } from '../hooks/useQuizRun'
+import { useQuizRun, type SaveInfo, type StepInfo } from '../hooks/useQuizRun'
 import { feedback } from '../../../shared/lib/feedback'
 import { useWide } from '../../../shared/hooks/useMediaQuery'
 import { scrollToGradedChoice, scrollToTop } from '../../../shared/lib/scroll'
@@ -30,6 +30,8 @@ type QuizScreenProps = {
   onFinish: (s: QuizSummary) => void
   /** 문제 하나를 확인하고 "계속"을 눌렀을 때 (이어 풀기 저장용) */
   onStep?: (info: StepInfo) => void
+  /** 문제 하나를 확인한 직후 (이어 풀기 저장용: 오답노트 기록과 같은 때) */
+  onSave?: (info: SaveInfo) => void
   /** 한 문제씩 모드: 끝까지 가면 처음부터 다시 */
   endless?: boolean
   /** 문제 위에 놓을 것 (한 문제씩의 범위 고르기) */
@@ -42,13 +44,13 @@ type QuizScreenProps = {
  * 한 문제씩 풀기 화면 (한 문제씩·유형별 풀기·오답노트 다시 풀기).
  * 고르기 → 확인 → 결과 시트(정답·해설·오답 이유) → 계속.
  */
-export const QuizScreen = ({ mode, ids, initialIndex = 0, title, onExit, onFinish, onStep, endless = false, top, initialSummary }: QuizScreenProps) => {
+export const QuizScreen = ({ mode, ids, initialIndex = 0, title, onExit, onFinish, onStep, onSave, endless = false, top, initialSummary }: QuizScreenProps) => {
   const settings = useProgress((s) => s.settings)
   const note = useProgress((s) => s.note)
   const days = useProgress((s) => s.days)
   const addNote = useProgress((s) => s.addNote)
   const wide = useWide()
-  const run = useQuizRun({ mode, ids, initialIndex, initialSummary, endless, onStep, onFinish })
+  const run = useQuizRun({ mode, ids, initialIndex, initialSummary, endless, onStep, onSave, onFinish })
   const fb = useAnswerFeedback()
   // 보고 있는 이전 문제 (history 안 위치). null이면 지금 문제
   const [peek, setPeek] = useState<number | null>(null)

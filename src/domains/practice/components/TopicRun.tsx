@@ -31,9 +31,9 @@ export const TopicRun = () => {
       initialSummary={run.resumed?.summary}
       title={`유형별 풀기 · ${run.title}`}
       top={<TopicChips topics={run.topics} onlyNew={run.onlyNew} />}
-      // 문제를 확인하고 넘어갈 때마다 이어 풀기 저장. 끝까지 풀면 지운다
-      onStep={({ index, summary: s }) =>
-        setActiveQuiz('topic', { ids: run.ids, index: index + 1, title: run.title, summary: s, t: run.keys, ...(run.onlyNew ? { onlyNew: true } : {}) })
+      // 문제를 확인할 때마다(오답노트 기록과 같은 때) 이어 풀기 저장. 마지막 문제를 확인하면 지운다
+      onSave={({ nextIndex, done, summary: s }) =>
+        setActiveQuiz('topic', done ? undefined : { ids: run.ids, index: nextIndex, title: run.title, summary: s, t: run.keys, ...(run.onlyNew ? { onlyNew: true } : {}) })
       }
       onExit={(s) => (s.answered ? setSummary(s) : nav('/topic'))}
       onFinish={(s) => {

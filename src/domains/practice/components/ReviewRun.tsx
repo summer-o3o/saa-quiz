@@ -28,7 +28,8 @@ export const ReviewRun = () => {
       initialIndex={saved?.index ?? 0}
       initialSummary={saved?.summary}
       title={TITLE}
-      onStep={({ index, summary: s }) => setActiveQuiz('review', { ids, index: index + 1, title: TITLE, summary: s })}
+      // 문제를 확인할 때마다(오답노트 기록과 같은 때) 이어 풀기 저장. 마지막 문제를 확인하면 지운다
+      onSave={({ nextIndex, done, summary: s }) => setActiveQuiz('review', done ? undefined : { ids, index: nextIndex, title: TITLE, summary: s })}
       onExit={(s) => (s.answered ? setSummary(s) : nav('/review'))}
       onFinish={(s) => {
         setActiveQuiz('review', undefined)
